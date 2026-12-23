@@ -1,0 +1,1471 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-spacing="standard" data-motion="standard" style="font-size:100%">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Anatomy of Pricing, Elasticity &amp; Break-Even</title>
+<meta name="description" content="A standalone interactive bench connecting price, unit demand elasticity, contribution margin, break-even volume, markup vs. margin, and the hidden cost of discounting." />
+<meta property="og:title" content="Anatomy of Pricing, Elasticity &amp; Break-Even" />
+<meta property="og:description" content="Adjust price, variable cost, fixed costs, and elasticity to watch the break-even chart, revenue test, and profit curve update live." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>
+  :root {
+    --bg: #F3F4F0;
+    --surface: #FCFCFA;
+    --subtle: #E8EBE4;
+    --grid-dot: #C9CEC4;
+    --border: #C4CAC0;
+    --border-strong: #58635A;
+    --ink: #141916;
+    --muted: #45524B;
+    --bench-face: #FFFFFF;
+    --bench-side: #DFE3DA;
+    --accent: #0E6245;
+    --accent-hover: #0A4B34;
+    --accent-soft: #E1F0EA;
+    --accent-btn: #0E6245;
+    --accent-btn-hover: #0A4B34;
+    --accent-btn-ink: #FFFFFF;
+    --rev: #244B73;
+    --rev-soft: #E5EDF6;
+    --warn: #87570F;
+    --warn-fill: #C68B2C;
+    --warn-soft: #F7EFDD;
+    --risk: #9E2E23;
+    --risk-soft: #FBEAE8;
+    --ok: #0E6245;
+    --ok-soft: #E1F0EA;
+    --err: #9E2E23;
+    --err-soft: #FBEAE8;
+    --focus: #0E6245;
+    --shadow-sm: 0 2px 8px rgba(20, 25, 22, 0.05);
+    --shadow-md: 0 12px 32px rgba(20, 25, 22, 0.08);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --line: 1.62;
+    --para-gap: 0.95rem;
+    --font-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --maxw: 1120px;
+  }
+
+  html[data-theme="dark"] {
+    --bg: #0D1110;
+    --surface: #141A18;
+    --subtle: #1B2320;
+    --grid-dot: #26312D;
+    --border: #2F3D38;
+    --border-strong: #82978E;
+    --ink: #EDF2EF;
+    --muted: #B2C3BC;
+    --bench-face: #1A221F;
+    --bench-side: #111715;
+    --accent: #68D3A6;
+    --accent-hover: #8CE0BD;
+    --accent-soft: #133025;
+    --accent-btn: #0E6B4B;
+    --accent-btn-hover: #0B563C;
+    --accent-btn-ink: #FFFFFF;
+    --rev: #8CB8EB;
+    --rev-soft: #162638;
+    --warn: #EAB960;
+    --warn-fill: #D59B38;
+    --warn-soft: #312510;
+    --risk: #F3968B;
+    --risk-soft: #3A1A17;
+    --ok: #68D3A6;
+    --ok-soft: #133025;
+    --err: #F3968B;
+    --err-soft: #3A1A17;
+    --focus: #68D3A6;
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.42);
+  }
+
+  html[data-spacing="relaxed"] { --line: 1.85; --para-gap: 1.25rem; letter-spacing: 0.015em; }
+
+  html[data-motion="reduced"] *,
+  html[data-motion="reduced"] *::before,
+  html[data-motion="reduced"] *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html[data-motion="standard"] *,
+    html[data-motion="standard"] *::before,
+    html[data-motion="standard"] *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans);
+    line-height: var(--line); min-height: 100vh; text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-serif); font-weight: 600; line-height: 1.15;
+    letter-spacing: -0.015em; color: var(--ink); text-wrap: balance; margin: 0;
+  }
+  p { margin: 0 0 var(--para-gap) 0; }
+  p:last-child { margin-bottom: 0; }
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .skip-link {
+    position: absolute; left: -9999px; top: 0; background: var(--accent-btn); color: var(--accent-btn-ink);
+    padding: 0.8rem 1.2rem; font-weight: 700; z-index: 9999; border-radius: 0 0 var(--radius-sm) 0;
+  }
+  .skip-link:focus { left: 0; outline: 3px solid var(--focus); outline-offset: 2px; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+  /* Top Bar */
+  .topbar { position: sticky; top: 0; z-index: 40; background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+  .topbar-inner { max-width: var(--maxw); margin: 0 auto; padding: 0.55rem 1.25rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.55rem; }
+  .topbar-actions { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+  .access-panel { border-top: 1px solid var(--border); background: var(--subtle); }
+  .access-panel[hidden] { display: none; }
+  .access-inner { max-width: var(--maxw); margin: 0 auto; padding: 0.85rem 1.25rem; display: flex; flex-wrap: wrap; gap: 0.9rem 1.4rem; align-items: center; }
+  .access-group { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+  .access-label { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-right: 0.25rem; }
+  .progress-wrap { height: 3px; background: var(--subtle); width: 100%; overflow: hidden; }
+  .progress-fill { height: 100%; width: 16.67%; background: var(--accent); transition: width 240ms ease; }
+
+  /* Buttons */
+  .btn {
+    appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+    min-height: 40px; padding: 0.45rem 0.9rem; border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
+    font-family: var(--font-sans); font-size: 0.88rem; font-weight: 600; line-height: 1.2; cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+  .btn:hover { background: var(--subtle); border-color: var(--ink); }
+  .btn-sm { min-height: 36px; padding: 0.35rem 0.72rem; font-size: 0.82rem; }
+  .btn-ghost { border-color: var(--border); background: transparent; }
+  .btn-primary { background: var(--accent-btn); border-color: var(--accent-btn); color: var(--accent-btn-ink); }
+  .btn-primary:hover { background: var(--accent-btn-hover); border-color: var(--accent-btn-hover); }
+  .btn[aria-pressed="true"] { background: var(--accent-btn); border-color: var(--accent-btn); color: var(--accent-btn-ink); }
+
+  /* Shell & Hero */
+  .shell { max-width: var(--maxw); margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  .hero { max-width: 74ch; margin-bottom: 1.55rem; }
+  .hero-kicker { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.55rem; }
+  .hero h1 { font-size: clamp(2.05rem, 4.1vw, 2.95rem); margin-bottom: 0.75rem; }
+  .hero-lead { font-size: 1.03rem; color: var(--muted); max-width: 64ch; }
+
+  /* Chapter Tabs */
+  .tablist-wrap { margin-bottom: 1.75rem; border-bottom: 1px solid var(--border); padding-bottom: 0.8rem; }
+  .tablist-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.6rem; font-size: 0.85rem; color: var(--muted); }
+  .tablist-meta strong { font-family: var(--font-mono); color: var(--accent); font-weight: 600; }
+  .tablist { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.45rem; }
+  .tab-btn {
+    position: relative; appearance: none; display: flex; flex-direction: column; align-items: flex-start; gap: 0.16rem;
+    min-height: 54px; padding: 0.55rem 0.7rem; border-radius: var(--radius-sm);
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+    font-family: var(--font-sans); font-size: 0.83rem; font-weight: 600; text-align: left; cursor: pointer;
+    line-height: 1.22; transition: background-color 140ms ease, border-color 140ms ease;
+  }
+  .tab-btn:hover { border-color: var(--accent); background: var(--subtle); }
+  .tab-btn[aria-selected="true"] { background: var(--accent-btn); border-color: var(--accent-btn); color: var(--accent-btn-ink); }
+  .tab-num { font-family: var(--font-mono); font-size: 0.72rem; opacity: 0.82; }
+  .tab-done { position: absolute; top: 0.48rem; right: 0.5rem; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); display: none; }
+  .tab-btn.is-visited .tab-done { display: block; }
+  .tab-btn[aria-selected="true"] .tab-done { background: var(--accent-btn-ink); opacity: 0.85; }
+
+  .panel { display: block; }
+  .panel[hidden] { display: none; }
+  .section-block { margin-bottom: 2.1rem; }
+  .section-head { margin-bottom: 1.05rem; max-width: 70ch; }
+  .section-head h2 { font-size: clamp(1.45rem, 2.6vw, 1.9rem); margin-bottom: 0.35rem; }
+  .section-head p { font-size: 0.96rem; color: var(--muted); }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.2rem 1.3rem; box-shadow: var(--shadow-sm); margin-bottom: 1.15rem; }
+
+  /* Bench Frame */
+  .bench-card { background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius); box-shadow: var(--shadow-md); overflow: hidden; margin-bottom: 1.85rem; }
+  .bench-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem;
+    padding: 0.65rem 1rem; border-bottom: 1px solid var(--border); background: var(--subtle);
+    font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted);
+  }
+  .bench-fig { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+  .bench-fig strong { color: var(--ink); font-weight: 600; }
+  .bench-controls { display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
+  .bench-stage {
+    padding: 1.1rem 1rem 0.85rem; background-color: var(--bg);
+    background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+    background-size: 18px 18px; border-bottom: 1px solid var(--border);
+  }
+  .bench-svg { display: block; width: 100%; height: auto; max-height: 410px; user-select: none; }
+  .part-node { cursor: pointer; outline: none; }
+  .part-ring { opacity: 0; transition: opacity 150ms ease; pointer-events: none; }
+  .part-node:hover .part-ring, .part-node:focus-visible .part-ring, .part-node.is-active .part-ring { opacity: 1; }
+  .bench-svg.labels-off .part-label-grp { opacity: 0; pointer-events: none; }
+
+  /* Step Inspection Strip */
+  .step-strip {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1rem; align-items: center;
+    padding: 0.95rem 1.2rem; background: var(--surface); border-bottom: 1px solid var(--border);
+  }
+  .step-index { font-family: var(--font-mono); font-size: 0.95rem; font-weight: 700; color: var(--accent-btn-ink); background: var(--accent-btn); padding: 0.35rem 0.65rem; border-radius: 6px; min-width: 2.8rem; text-align: center; }
+  .step-copy h3 { font-size: 1.08rem; margin-bottom: 0.15rem; }
+  .step-copy p { font-size: 0.9rem; color: var(--muted); margin: 0; }
+  .step-metric { font-family: var(--font-mono); font-size: 0.98rem; font-weight: 600; color: var(--ink); text-align: right; white-space: nowrap; }
+  .step-metric small { display: block; font-size: 0.72rem; font-weight: 500; color: var(--muted); }
+
+  /* Sliders & Deck */
+  .deck { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; padding: 1rem 1.2rem; background: var(--surface); border-bottom: 1px solid var(--border); }
+  .deck-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; margin-bottom: 1rem; }
+  .deck-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; margin-bottom: 1rem; }
+  .ctrl-box { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.75rem 0.88rem; background: var(--bg); }
+  .ctrl-box label { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.82rem; font-weight: 600; color: var(--ink); margin-bottom: 0.4rem; gap: 0.4rem; }
+  .ctrl-val { font-family: var(--font-mono); font-size: 0.88rem; font-weight: 700; color: var(--accent); white-space: nowrap; }
+  .ctrl-val.rev { color: var(--rev); }
+  .ctrl-val.warn { color: var(--warn); }
+  .ctrl-val.risk { color: var(--risk); }
+  .ctrl-box input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+  .ctrl-hint { font-size: 0.76rem; color: var(--muted); margin-top: 0.28rem; line-height: 1.36; }
+
+  /* Identity & Presets */
+  .identity-strip {
+    padding: 0.85rem 1.2rem; background: var(--surface); border-bottom: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.7rem;
+    font-family: var(--font-mono); font-size: 0.86rem;
+  }
+  .id-eq { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; font-weight: 600; }
+  .id-pill { padding: 0.22rem 0.58rem; border-radius: 6px; border: 1px solid var(--border); background: var(--subtle); font-size: 0.8rem; font-weight: 700; }
+  .id-pill.ok { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+  .id-pill.warn { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
+  .id-pill.bad { background: var(--risk-soft); border-color: var(--risk); color: var(--risk); }
+
+  .presets-bar { padding: 0.85rem 1.2rem; background: var(--subtle); display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+  .presets-label { font-family: var(--font-mono); font-size: 0.73rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-right: 0.25rem; }
+  .preset-note { width: 100%; font-size: 0.88rem; color: var(--ink); padding-top: 0.35rem; margin-top: 0.2rem; border-top: 1px dashed var(--border); }
+  .preset-note strong { color: var(--accent); }
+
+  /* KPI Grid */
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.65rem; margin-bottom: 1rem; }
+  .kpi-box { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.75rem 0.88rem; background: var(--bg); }
+  .kpi-box small { display: block; font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 0.18rem; }
+  .kpi-box strong { font-family: var(--font-mono); font-size: 1.22rem; color: var(--ink); }
+  .kpi-box.is-good { background: var(--ok-soft); border-color: var(--ok); }
+  .kpi-box.is-good strong { color: var(--ok); }
+  .kpi-box.is-warn { background: var(--warn-soft); border-color: var(--warn); }
+  .kpi-box.is-warn strong { color: var(--warn); }
+  .kpi-box.is-bad { background: var(--risk-soft); border-color: var(--risk); }
+  .kpi-box.is-bad strong { color: var(--risk); }
+
+  /* Parts List */
+  .parts-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--border); }
+  .parts-item {
+    display: grid; grid-template-columns: 3.1rem minmax(170px, 230px) minmax(0, 1fr);
+    gap: 0.6rem 1.1rem; align-items: baseline; padding: 0.88rem 0.65rem;
+    border-bottom: 1px solid var(--border); cursor: pointer; transition: background-color 140ms ease;
+  }
+  .parts-item:hover, .parts-item.is-active { background: var(--accent-soft); }
+  .part-num { font-family: var(--font-mono); font-size: 0.92rem; font-weight: 600; color: var(--accent); }
+  .part-name { font-family: var(--font-serif); font-size: 1.05rem; font-weight: 600; color: var(--ink); }
+  .part-desc { font-size: 0.91rem; color: var(--muted); margin: 0; }
+  .part-desc strong { color: var(--ink); }
+
+  /* Elasticity Good Guesser */
+  .tx-list { display: grid; gap: 0.45rem; }
+  .tx-btn {
+    appearance: none; width: 100%; text-align: left; font-family: var(--font-sans); font-size: 0.88rem;
+    padding: 0.6rem 0.8rem; border-radius: var(--radius-sm); border: 1px solid var(--border);
+    background: var(--bg); color: var(--ink); cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center; gap: 0.7rem;
+  }
+  .tx-btn:hover { border-color: var(--accent); background: var(--subtle); }
+  .tx-btn.is-in { background: var(--warn-soft); border-color: var(--warn); }
+  .tx-btn.is-out { background: var(--rev-soft); border-color: var(--rev); }
+  .tx-tag { font-family: var(--font-mono); font-size: 0.73rem; font-weight: 700; white-space: nowrap; }
+  .tx-detail { margin-top: 0.75rem; padding: 0.72rem 0.9rem; border-radius: var(--radius-sm); background: var(--subtle); border: 1px solid var(--border); font-size: 0.88rem; line-height: 1.5; }
+
+  /* Bars & Alerts */
+  .bar-rows { display: grid; gap: 0.6rem; margin-top: 0.75rem; }
+  .bar-row { display: grid; grid-template-columns: minmax(150px, 220px) minmax(0, 1fr) 105px; gap: 0.7rem; align-items: center; font-size: 0.86rem; }
+  .bar-track { height: 15px; border-radius: 7px; background: var(--subtle); border: 1px solid var(--border); overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 6px; transition: width 180ms ease; background: var(--accent); }
+  .bar-fill.rev { background: var(--rev); }
+  .bar-fill.warn { background: var(--warn-fill); }
+  .bar-fill.risk { background: var(--risk); }
+  .bar-val { font-family: var(--font-mono); font-size: 0.83rem; font-weight: 700; text-align: right; }
+
+  .alert-box { margin-top: 0.9rem; padding: 0.78rem 0.95rem; border-radius: var(--radius-sm); border: 1px solid var(--border); border-left: 4px solid var(--accent); background: var(--subtle); font-size: 0.89rem; line-height: 1.5; }
+  .alert-box.is-warn { background: var(--warn-soft); border-color: var(--warn); border-left-color: var(--warn); }
+  .alert-box.is-risk { background: var(--risk-soft); border-color: var(--risk); border-left-color: var(--risk); }
+
+  /* Two-col helper */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .mini-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; padding: 0.65rem 0.85rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); margin-bottom: 0.95rem; }
+
+  /* Playbook */
+  .mgr-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.6rem; margin-bottom: 0.8rem; }
+  .mgr-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .mgr-progress { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); }
+  .mgr-panel { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1.05rem 1.15rem; background: var(--bg); }
+  .mgr-q { font-weight: 600; font-size: 0.98rem; margin: 0 0 0.7rem; color: var(--ink); }
+  .mgr-choices { display: grid; gap: 0.45rem; }
+  .mgr-choice {
+    appearance: none; width: 100%; text-align: left; font-family: var(--font-sans); font-size: 0.9rem;
+    padding: 0.68rem 0.88rem; border-radius: var(--radius-sm); border: 1px solid var(--border);
+    background: var(--surface); color: var(--ink); cursor: pointer;
+    display: flex; align-items: flex-start; gap: 0.6rem; line-height: 1.44;
+  }
+  .mgr-choice:hover { border-color: var(--accent); background: var(--subtle); }
+  .mgr-choice.is-best { border-color: var(--ok); background: var(--ok-soft); }
+  .mgr-choice.is-warn { border-color: var(--warn); background: var(--warn-soft); }
+  .mgr-choice.is-risk { border-color: var(--err); background: var(--err-soft); }
+  .mgr-key { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; min-width: 1.5rem; height: 1.5rem; display: inline-flex; align-items: center; justify-content: center; border-radius: 4px; border: 1px solid var(--border); background: var(--bg); flex-shrink: 0; }
+  .mgr-fb { margin-top: 0.8rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); padding: 0.85rem 0.95rem; font-size: 0.89rem; }
+  .mgr-fb-head { font-weight: 700; margin-bottom: 0.25rem; }
+  .mgr-fb-head.best { color: var(--ok); }
+  .mgr-fb-head.warn { color: var(--warn); }
+  .mgr-fb-head.risk { color: var(--err); }
+  .mgr-imp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; margin-top: 0.65rem; }
+  .mgr-imp-item { border: 1px solid var(--border); border-radius: 6px; padding: 0.5rem 0.65rem; background: var(--bg); }
+  .mgr-imp-lbl { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); display: flex; justify-content: space-between; margin-bottom: 0.25rem; }
+  .mgr-imp-track { height: 7px; border-radius: 4px; background: var(--subtle); overflow: hidden; }
+  .mgr-imp-bar { height: 100%; border-radius: 4px; background: var(--accent); transition: width 180ms ease; }
+  .mgr-imp-bar.mid { background: var(--warn-fill); }
+  .mgr-imp-bar.low { background: var(--risk); }
+
+  /* Quiz */
+  .quiz-summary { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.65rem; padding: 0.7rem 0.95rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); margin-bottom: 1rem; font-size: 0.9rem; }
+  .quiz-summary strong { font-family: var(--font-mono); color: var(--accent); }
+  .scenario-grid { display: grid; gap: 0.95rem; }
+  .q-card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 1.05rem 1.2rem; box-shadow: var(--shadow-sm); }
+  .q-card fieldset { border: 0; padding: 0; margin: 0; }
+  .q-legend { font-size: 1rem; font-weight: 600; color: var(--ink); margin-bottom: 0.75rem; line-height: 1.42; }
+  .q-tag { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 0.2rem; }
+  .choice-list { display: grid; gap: 0.42rem; }
+  .choice-btn {
+    appearance: none; width: 100%; text-align: left; font-family: var(--font-sans); font-size: 0.91rem;
+    padding: 0.62rem 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border);
+    background: var(--bg); color: var(--ink); cursor: pointer; display: flex; align-items: flex-start; gap: 0.6rem;
+  }
+  .choice-btn:hover { border-color: var(--accent); background: var(--subtle); }
+  .choice-btn.is-correct { background: var(--ok-soft); border-color: var(--ok); }
+  .choice-btn.is-wrong { background: var(--err-soft); border-color: var(--err); }
+  .choice-key { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; min-width: 1.45rem; height: 1.45rem; border-radius: 4px; border: 1px solid var(--border); background: var(--surface); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .feedback { margin-top: 0.7rem; padding: 0.65rem 0.85rem; border-radius: var(--radius-sm); font-size: 0.88rem; }
+  .feedback.ok { background: var(--ok-soft); border: 1px solid var(--ok); }
+  .feedback.err { background: var(--err-soft); border: 1px solid var(--err); }
+
+  /* Table, Nav, Footer */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 0.89rem; margin-top: 0.8rem; }
+  .data-table th, .data-table td { text-align: left; padding: 0.6rem 0.7rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .data-table th { font-family: var(--font-mono); font-size: 0.73rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); background: var(--subtle); }
+  .chapter-nav { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.85rem; padding-top: 1.15rem; border-top: 1px solid var(--border); }
+  .site-footer { max-width: var(--maxw); margin: 0 auto; padding: 1.25rem; border-top: 1px solid var(--border); font-size: 0.84rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; }
+
+  @media (max-width: 960px) {
+    .tablist { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .deck, .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-2, .deck-2, .deck-3, .mgr-imp-grid { grid-template-columns: 1fr; }
+    .bar-row { grid-template-columns: 1fr 88px; }
+    .bar-row > span:first-child { grid-column: 1 / -1; }
+    .step-strip { grid-template-columns: auto minmax(0, 1fr); }
+    .step-metric { grid-column: 1 / -1; text-align: left; padding-top: 0.25rem; border-top: 1px solid var(--border); }
+    .parts-item { grid-template-columns: 2.5rem minmax(0, 1fr); }
+    .part-desc { grid-column: 2 / -1; }
+  }
+  @media (max-width: 600px) {
+    .tablist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .deck, .kpi-grid { grid-template-columns: 1fr; }
+    .shell { padding: 1.4rem 0.9rem 3rem; }
+  }
+  @media print {
+    .topbar, .tablist-wrap, .chapter-nav, .bench-controls, .presets-bar { display: none !important; }
+    .panel[hidden] { display: block !important; }
+    body { background: #FFFFFF; color: #000000; }
+  }
+</style>
+<script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
+<body>
+<a class="skip-link" href="#main-content">Skip to interactive bench</a>
+
+<header class="topbar" role="banner">
+  <div class="topbar-inner">
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-sm btn-ghost" id="btn-theme-quick" aria-label="Toggle light and dark theme">Theme: Light</button>
+      <button type="button" class="btn btn-sm btn-ghost" id="btn-access-toggle" aria-expanded="false" aria-controls="access-panel">Display &amp; access</button>
+    </div>
+  </div>
+  <div class="access-panel" id="access-panel" hidden>
+    <div class="access-inner" role="region" aria-label="Display and reading preferences">
+      <div class="access-group">
+        <span class="access-label">Theme</span>
+        <button type="button" class="btn btn-sm" data-theme="light" aria-pressed="true">Light</button>
+        <button type="button" class="btn btn-sm" data-theme="dark" aria-pressed="false">Dark</button>
+      </div>
+      <div class="access-group">
+        <span class="access-label">Text size</span>
+        <button type="button" class="btn btn-sm" data-size="100%" aria-pressed="true">100%</button>
+        <button type="button" class="btn btn-sm" data-size="115%" aria-pressed="false">115%</button>
+        <button type="button" class="btn btn-sm" data-size="130%" aria-pressed="false">130%</button>
+      </div>
+      <div class="access-group">
+        <span class="access-label">Spacing</span>
+        <button type="button" class="btn btn-sm" data-space="standard" aria-pressed="true">Standard</button>
+        <button type="button" class="btn btn-sm" data-space="relaxed" aria-pressed="false">Relaxed</button>
+      </div>
+      <div class="access-group">
+        <span class="access-label">Motion</span>
+        <button type="button" class="btn btn-sm" data-motion="standard" aria-pressed="true">Standard</button>
+        <button type="button" class="btn btn-sm" data-motion="reduced" aria-pressed="false">Reduced</button>
+      </div>
+    </div>
+  </div>
+  <div class="progress-wrap" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+</header>
+
+<main id="main-content" class="shell">
+  <section class="hero" aria-labelledby="page-title">
+    <p class="hero-kicker">Business Fundamentals · Interactive Pricing Bench</p>
+    <h1 id="page-title">Anatomy of Pricing, Elasticity &amp; Break-Even</h1>
+    <p class="hero-lead"><strong>Higher revenue doesn’t guarantee higher profit.</strong> Adjust price, unit cost, fixed overhead, and buyer sensitivity for <em>Harbor Roasters</em> to see where break-even sits, why discounts demand huge extra volume, and how markup differs from margin.</p>
+  </section>
+
+  <nav class="tablist-wrap" aria-label="Lesson chapters">
+    <div class="tablist-meta">
+      <span id="chapter-meta">Chapter 1 of 6 · Self-contained interactive lesson</span>
+    </div>
+    <div class="tablist" role="tablist" aria-label="Pricing, Elasticity and Break-Even chapters">
+      <button type="button" class="tab-btn is-visited" role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true" data-tab="0"><span class="tab-done" aria-hidden="true"></span><span class="tab-num">01</span><span>Pricing Bench</span></button>
+      <button type="button" class="tab-btn" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false" data-tab="1"><span class="tab-done" aria-hidden="true"></span><span class="tab-num">02</span><span>Elasticity Lab</span></button>
+      <button type="button" class="tab-btn" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" data-tab="2"><span class="tab-done" aria-hidden="true"></span><span class="tab-num">03</span><span>Markup &amp; Goals</span></button>
+      <button type="button" class="tab-btn" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" data-tab="3"><span class="tab-done" aria-hidden="true"></span><span class="tab-num">04</span><span>Discount Danger</span></button>
+      <button type="button" class="tab-btn" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" data-tab="4"><span class="tab-done" aria-hidden="true"></span><span class="tab-num">05</span><span>Pricing Playbook</span></button>
+      <button type="button" class="tab-btn" role="tab" id="tab-5" aria-controls="panel-5" aria-selected="false" data-tab="5"><span class="tab-done" aria-hidden="true"></span><span class="tab-num">06</span><span>Mastery Check</span></button>
+    </div>
+  </nav>
+
+  <!-- CHAPTER 01: INTERACTIVE BREAK-EVEN BENCH -->
+  <section class="panel" role="tabpanel" id="panel-0" aria-labelledby="tab-0">
+    <section class="bench-card" aria-label="Interactive Break-Even schematic bench">
+      <div class="bench-bar">
+        <div class="bench-fig">
+          <strong>Fig 1</strong>
+          <span>·</span>
+          <span>Live break-even &amp; operating profit chart</span>
+          <span>·</span>
+          <span class="mono" style="font-size:0.74rem;">keys: ← → step · L labels · R reset</span>
+        </div>
+        <div class="bench-controls">
+          <button type="button" class="btn btn-sm btn-ghost" id="btn-step-prev" aria-label="Previous part">&larr;</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="btn-step-next" aria-label="Next part">&rarr;</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="btn-toggle-labels" aria-pressed="true">labels on</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="btn-reset-bench">reset</button>
+        </div>
+      </div>
+
+      <div class="bench-stage">
+        <svg id="bench-svg" class="bench-svg" viewBox="0 0 960 400" role="img" aria-labelledby="be-svg-title be-svg-desc">
+          <title id="be-svg-title">Interactive Break-Even and Contribution Margin Chart.</title>
+          <desc id="be-svg-desc">Live chart plotting Total Revenue, Total Cost, Fixed Costs, shaded Loss and Profit zones, the Break-Even intersection, and the Current Demand marker.</desc>
+
+          <!-- Outer drafting border -->
+          <rect x="18" y="16" width="924" height="368" rx="10" fill="none" stroke="var(--border)" stroke-dasharray="4 6" />
+
+          <!-- Chart plot panel: x=92..680, y=54..318 (w=588, h=264) -->
+          <rect x="92" y="54" width="588" height="264" rx="4" fill="var(--bench-face)" stroke="var(--border-strong)" stroke-width="1.2" />
+
+          <!-- Dynamic grid lines & shaded profit/loss zones -->
+          <g id="svg-grid-grp"></g>
+          <polygon id="svg-loss-poly" points="92,318 92,318 92,318" fill="var(--risk)" opacity="0.14" />
+          <polygon id="svg-prof-poly" points="92,318 92,318 92,318" fill="var(--accent)" opacity="0.18" />
+
+          <!-- Fixed cost floor -->
+          <line id="svg-fc-line" x1="92" y1="240" x2="680" y2="240" stroke="var(--warn-fill)" stroke-width="2" stroke-dasharray="6 5" />
+          <!-- Total Cost line -->
+          <line id="svg-tc-line" x1="92" y1="240" x2="680" y2="120" stroke="var(--risk)" stroke-width="3" stroke-linecap="round" />
+          <!-- Total Revenue line -->
+          <line id="svg-tr-line" x1="92" y1="318" x2="680" y2="70" stroke="var(--rev)" stroke-width="3.2" stroke-linecap="round" />
+
+          <!-- Axis labels -->
+          <text x="386" y="346" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="var(--muted)" id="svg-x-title">UNITS SOLD PER MONTH (0 → 8,000)</text>
+          <text x="82" y="64" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="var(--muted)" id="svg-y-max">$100k</text>
+          <text x="82" y="190" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="var(--muted)" id="svg-y-mid">$50k</text>
+          <text x="82" y="321" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="var(--muted)">$0</text>
+          <text x="92" y="333" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="var(--muted)">0</text>
+          <text x="386" y="333" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="var(--muted)" id="svg-x-mid">4,000</text>
+          <text x="680" y="333" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="var(--muted)" id="svg-x-max">8,000</text>
+
+          <!-- Line legend inside plot top-left -->
+          <g class="part-label-grp">
+            <rect x="104" y="64" width="194" height="58" rx="6" fill="var(--surface)" opacity="0.93" stroke="var(--border)" />
+            <line x1="116" y1="80" x2="136" y2="80" stroke="var(--rev)" stroke-width="3" />
+            <text x="143" y="83" font-family="system-ui, sans-serif" font-size="10.5" fill="var(--ink)">Total Revenue (P × Q)</text>
+            <line x1="116" y1="96" x2="136" y2="96" stroke="var(--risk)" stroke-width="3" />
+            <text x="143" y="99" font-family="system-ui, sans-serif" font-size="10.5" fill="var(--ink)">Total Cost (FC + VC × Q)</text>
+            <line x1="116" y1="112" x2="136" y2="112" stroke="var(--warn-fill)" stroke-width="2" stroke-dasharray="4 3" />
+            <text x="143" y="115" font-family="system-ui, sans-serif" font-size="10.5" fill="var(--ink)">Fixed Costs (FC floor)</text>
+          </g>
+
+          <!-- Break-even vertical drop & dot -->
+          <line id="svg-bep-drop" x1="300" y1="180" x2="300" y2="318" stroke="var(--warn)" stroke-width="1.5" stroke-dasharray="4 4" />
+          <g class="part-node" id="svg-part-4" data-part="4" role="button" tabindex="0" aria-label="Part 05: Break-Even Point">
+            <circle class="part-ring" id="svg-bep-ring" cx="300" cy="180" r="15" fill="none" stroke="var(--warn)" stroke-width="2" stroke-dasharray="4 3" />
+            <circle id="svg-bep-dot" cx="300" cy="180" r="7" fill="var(--warn-fill)" stroke="var(--surface)" stroke-width="2" />
+            <text id="svg-bep-lbl" x="300" y="164" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="var(--warn)">BEP</text>
+          </g>
+
+          <!-- Current Q vertical drop & profit/loss marker -->
+          <line id="svg-cur-drop" x1="386" y1="150" x2="386" y2="318" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 3" />
+          <circle id="svg-cur-tr-dot" cx="386" cy="150" r="6" fill="var(--rev)" stroke="var(--surface)" stroke-width="2" />
+          <circle id="svg-cur-tc-dot" cx="386" cy="190" r="6" fill="var(--risk)" stroke="var(--surface)" stroke-width="2" />
+
+          <!-- RIGHT-HAND CLICKABLE ANATOMY CARDS (generous widths: 222px!) -->
+          <g class="part-node is-active" id="svg-part-0" data-part="0" role="button" tabindex="0" aria-label="Part 01: Unit Price and Demand">
+            <rect class="part-ring" x="698" y="48" width="228" height="48" rx="9" fill="none" stroke="var(--rev)" stroke-width="1.6" stroke-dasharray="4 3" />
+            <rect x="704" y="54" width="216" height="36" rx="7" fill="var(--bench-face)" stroke="var(--rev)" stroke-width="1.4" />
+            <text x="716" y="70" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="var(--rev)">01 · PRICE &amp; DEMAND</text>
+            <text x="716" y="83" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600" fill="var(--ink)" id="svg-c0">$12.00 · 4,000 units</text>
+          </g>
+          <g class="part-node" id="svg-part-1" data-part="1" role="button" tabindex="0" aria-label="Part 02: Variable Cost">
+            <rect class="part-ring" x="698" y="102" width="228" height="48" rx="9" fill="none" stroke="var(--risk)" stroke-width="1.6" stroke-dasharray="4 3" />
+            <rect x="704" y="108" width="216" height="36" rx="7" fill="var(--bench-face)" stroke="var(--border-strong)" stroke-width="1.2" />
+            <text x="716" y="124" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="var(--risk)">02 · VARIABLE COST / UNIT</text>
+            <text x="716" y="137" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600" fill="var(--ink)" id="svg-c1">$5.00 per bag</text>
+          </g>
+          <g class="part-node" id="svg-part-2" data-part="2" role="button" tabindex="0" aria-label="Part 03: Fixed Costs">
+            <rect class="part-ring" x="698" y="156" width="228" height="48" rx="9" fill="none" stroke="var(--warn)" stroke-width="1.6" stroke-dasharray="4 3" />
+            <rect x="704" y="162" width="216" height="36" rx="7" fill="var(--bench-face)" stroke="var(--border-strong)" stroke-width="1.2" />
+            <text x="716" y="178" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="var(--warn)">03 · FIXED COSTS / MO</text>
+            <text x="716" y="191" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600" fill="var(--ink)" id="svg-c2">$18,000 overhead</text>
+          </g>
+          <g class="part-node" id="svg-part-3" data-part="3" role="button" tabindex="0" aria-label="Part 04: Contribution Margin">
+            <rect class="part-ring" x="698" y="210" width="228" height="48" rx="9" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 3" />
+            <rect x="704" y="216" width="216" height="36" rx="7" fill="var(--bench-face)" stroke="var(--accent)" stroke-width="1.4" />
+            <text x="716" y="232" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="var(--accent)">04 · CONTRIBUTION MARGIN</text>
+            <text x="716" y="245" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600" fill="var(--ink)" id="svg-c3">$7.00 / unit (58.3%)</text>
+          </g>
+          <g class="part-node" id="svg-part-5" data-part="5" role="button" tabindex="0" aria-label="Part 06: Operating Profit">
+            <rect class="part-ring" x="698" y="264" width="228" height="58" rx="9" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 3" />
+            <rect x="704" y="270" width="216" height="46" rx="7" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6" id="svg-prof-box" />
+            <text x="716" y="288" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="var(--accent)" id="svg-c5-lbl">06 · MONTHLY PROFIT</text>
+            <text x="716" y="306" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="var(--accent)" id="svg-c5-val">+$10,000</text>
+          </g>
+
+          <!-- Bottom full-width Break-Even Formula Strip (generous 820px width!) -->
+          <rect x="86" y="352" width="788" height="24" rx="5" fill="var(--subtle)" stroke="var(--border)" />
+          <text x="480" y="368" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--ink)" id="svg-be-banner">BEP = $18,000 ÷ $7.00 = 2,572 units ($30,857 revenue)  ·  Margin of Safety: +1,428 units (+35.7%)</text>
+        </svg>
+      </div>
+
+      <!-- Active Part Strip -->
+      <div class="step-strip" aria-live="polite">
+        <span class="step-index" id="active-part-num">01</span>
+        <div class="step-copy">
+          <h3 id="active-part-title">Unit Price &amp; Demand</h3>
+          <p id="active-part-body"></p>
+        </div>
+        <div class="step-metric">
+          <span id="active-part-metric">$12.00</span>
+          <small id="active-part-sub">unit price</small>
+        </div>
+      </div>
+
+      <!-- Interactive Control Deck -->
+      <div class="deck">
+        <div class="ctrl-box">
+          <label for="sl-price"><span>Unit Price (P)</span><span class="ctrl-val rev" id="val-price">$12.00</span></label>
+          <input type="range" id="sl-price" min="4" max="24" step="0.5" value="12" />
+          <div class="ctrl-hint">Higher price lifts margin per bag—but lowers unit sales via elasticity.</div>
+        </div>
+        <div class="ctrl-box">
+          <label for="sl-vc"><span>Variable Cost (VC)</span><span class="ctrl-val risk" id="val-vc">$5.00</span></label>
+          <input type="range" id="sl-vc" min="1" max="12" step="0.5" value="5" />
+          <div class="ctrl-hint">Beans, bag, label &amp; shipping per unit sold.</div>
+        </div>
+        <div class="ctrl-box">
+          <label for="sl-fc"><span>Fixed Costs / mo (FC)</span><span class="ctrl-val warn" id="val-fc">$18k</span></label>
+          <input type="range" id="sl-fc" min="5000" max="45000" step="1000" value="18000" />
+          <div class="ctrl-hint">Rent, salaried staff, insurance &amp; equipment leases.</div>
+        </div>
+        <div class="ctrl-box">
+          <label for="sl-ed"><span>Elasticity (|Ed|)</span><span class="ctrl-val" id="val-ed">1.40</span></label>
+          <input type="range" id="sl-ed" min="0.4" max="2.5" step="0.1" value="1.4" />
+          <div class="ctrl-hint">Under 1.0 = inelastic (sticky buyers); over 1.0 = elastic (price-sensitive).</div>
+        </div>
+      </div>
+
+      <!-- Identity Strip -->
+      <div class="identity-strip">
+        <div class="id-eq">
+          <span>CM/unit =</span>
+          <strong style="color:var(--accent);" id="id-cm">$7.00</strong>
+          <span>·</span>
+          <span>Revenue =</span>
+          <strong style="color:var(--rev);" id="id-rev">$48,000</strong>
+          <span>·</span>
+          <span>Total Cost =</span>
+          <strong style="color:var(--risk);" id="id-tc">$38,000</strong>
+        </div>
+        <span class="id-pill ok" id="id-status">Profitable · Above BEP</span>
+      </div>
+
+      <!-- Real-World Presets -->
+      <div class="presets-bar">
+        <span class="presets-label">Archetypes</span>
+        <button type="button" class="btn btn-sm" data-preset="coffee" aria-pressed="true">Specialty Coffee Bag</button>
+        <button type="button" class="btn btn-sm" data-preset="inelastic" aria-pressed="false">Essential / Inelastic</button>
+        <button type="button" class="btn btn-sm" data-preset="elastic" aria-pressed="false">Commodity / Elastic</button>
+        <button type="button" class="btn btn-sm" data-preset="leverage" aria-pressed="false">High-Fixed Café / SaaS</button>
+        <div class="preset-note" id="preset-note"></div>
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="parts-heading">
+      <header class="section-head">
+        <h2 id="parts-heading">The six pricing levers</h2>
+        <p>Click any row to highlight that lever on the break-even chart above.</p>
+      </header>
+      <ol class="parts-list" id="parts-list"></ol>
+    </section>
+
+    <div class="chapter-nav">
+      <span style="font-size:0.85rem; color:var(--muted);">Chapter 1 of 6</span>
+      <button type="button" class="btn btn-primary" data-jump="1">Next: Elasticity Lab →</button>
+    </div>
+  </section>
+
+  <!-- CHAPTER 02: ELASTICITY LAB -->
+  <section class="panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" hidden>
+    <section class="section-block" aria-labelledby="el-heading">
+      <header class="section-head">
+        <h2 id="el-heading">Elasticity &amp; the Total Revenue Test</h2>
+        <p>Price elasticity measures how sharply unit demand reacts when you raise or lower your price. Test a <strong>+10%</strong> or <strong>−10%</strong> move right here using your active bench values.</p>
+      </header>
+      <div class="card">
+        <div class="mini-presets">
+          <span class="presets-label">Try a price move</span>
+          <button type="button" class="btn btn-sm" id="btn-price-down">−10% Price Cut</button>
+          <button type="button" class="btn btn-sm" id="btn-price-up">+10% Price Hike</button>
+          <button type="button" class="btn btn-sm btn-ghost" data-jump="0">Tune elasticity on bench ↑</button>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-box"><small>Demand Elasticity |Ed|</small><strong id="el-ed">1.40</strong></div>
+          <div class="kpi-box" id="el-type-box"><small>Buyer Sensitivity</small><strong id="el-type">Elastic</strong></div>
+          <div class="kpi-box"><small>Predicted Units / mo</small><strong id="el-q">4,000</strong></div>
+          <div class="kpi-box" id="el-rev-box"><small>Total Revenue (P × Q)</small><strong id="el-rev">$48,000</strong></div>
+        </div>
+        <svg id="el-svg" viewBox="0 0 880 250" style="width:100%; height:auto; display:block; background:var(--bg); border:1px solid var(--border); border-radius:8px;" role="img" aria-label="Demand curve and total revenue area">
+          <line x1="70" y1="26" x2="70" y2="210" stroke="var(--border-strong)" stroke-width="1.3" />
+          <line x1="70" y1="210" x2="840" y2="210" stroke="var(--border-strong)" stroke-width="1.3" />
+          <rect id="el-rev-rect" x="70" y="100" width="240" height="110" fill="var(--rev)" opacity="0.18" stroke="var(--rev)" stroke-dasharray="4 3" />
+          <path id="el-curve" d="M 90 50 L 800 190" fill="none" stroke="var(--accent)" stroke-width="3" />
+          <circle id="el-dot" cx="310" cy="100" r="7" fill="var(--accent)" stroke="var(--surface)" stroke-width="2" />
+          <text id="el-dot-lbl" x="322" y="96" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="var(--ink)">Current P/Q</text>
+          <text x="62" y="34" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="var(--muted)">$24</text>
+          <text x="62" y="213" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="var(--muted)">$0</text>
+          <text x="455" y="236" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="var(--muted)">UNIT DEMAND (Q) — SHADED AREA = TOTAL REVENUE</text>
+        </svg>
+        <div class="alert-box" id="el-alert" aria-live="polite"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="font-size:1.08rem; margin-bottom:0.4rem;">Guess: Elastic or Inelastic?</h3>
+          <p style="font-size:0.88rem; color:var(--muted); margin-bottom:0.75rem;">Click any everyday good to see how strongly buyers react to a price hike.</p>
+          <div class="tx-list" id="good-list"></div>
+          <div class="tx-detail" id="good-detail">Select a product above to check its typical demand elasticity.</div>
+        </div>
+        <div class="card">
+          <h3 style="font-size:1.08rem; margin-bottom:0.4rem;">The Total Revenue Test</h3>
+          <table class="data-table">
+            <thead><tr><th>When you…</th><th>Elastic (|Ed| &gt; 1)</th><th>Inelastic (|Ed| &lt; 1)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Raise price ↑</strong></td><td>Total Revenue <strong>falls ↓</strong><br /><span style="color:var(--muted); font-size:0.82rem;">Buyers flee to substitutes.</span></td><td>Total Revenue <strong>rises ↑</strong><br /><span style="color:var(--muted); font-size:0.82rem;">Buyers stay put.</span></td></tr>
+              <tr><td><strong>Cut price ↓</strong></td><td>Total Revenue <strong>rises ↑</strong><br /><span style="color:var(--muted); font-size:0.82rem;">Volume surges faster than cut.</span></td><td>Total Revenue <strong>falls ↓</strong><br /><span style="color:var(--muted); font-size:0.82rem;">Same buyers pay less!</span></td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:0.86rem; color:var(--muted); margin-top:0.8rem;"><strong>Crucial caveat:</strong> Revenue rising does <em>not</em> always mean Profit rises—check Contribution Margin too!</p>
+        </div>
+      </div>
+    </section>
+    <div class="chapter-nav">
+      <button type="button" class="btn" data-jump="0">← Previous: Pricing Bench</button>
+      <button type="button" class="btn btn-primary" data-jump="2">Next: Markup &amp; Goals →</button>
+    </div>
+  </section>
+
+  <!-- CHAPTER 03: MARKUP VS. MARGIN + TARGET PROFIT PLANNER -->
+  <section class="panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+    <section class="section-block" aria-labelledby="mm-heading">
+      <header class="section-head">
+        <h2 id="mm-heading">Markup vs. Margin — and Target Profit</h2>
+        <p>One of the costliest rookie mistakes in business: assuming a <strong>50% markup</strong> creates a <strong>50% gross margin</strong>. Test the exact gap and plan your monthly profit target below.</p>
+      </header>
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="font-size:1.1rem; margin-bottom:0.65rem;">Markup vs. Margin Converter</h3>
+          <div class="deck-2">
+            <div class="ctrl-box">
+              <label for="sl-mm-cost"><span>Product Cost</span><span class="ctrl-val risk" id="mm-cost-val">$8.00</span></label>
+              <input type="range" id="sl-mm-cost" min="2" max="40" step="1" value="8" />
+            </div>
+            <div class="ctrl-box">
+              <label for="sl-mm-pct"><span>Markup % on Cost</span><span class="ctrl-val warn" id="mm-pct-val">50%</span></label>
+              <input type="range" id="sl-mm-pct" min="10" max="200" step="5" value="50" />
+            </div>
+          </div>
+          <div class="kpi-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+            <div class="kpi-box"><small>Selling Price</small><strong id="mm-price">$12.00</strong></div>
+            <div class="kpi-box is-good"><small>Gross Margin %</small><strong id="mm-margin">33.3%</strong></div>
+          </div>
+          <div class="bar-rows">
+            <div class="bar-row"><span>Markup % (profit ÷ cost)</span><div class="bar-track"><div class="bar-fill warn" id="mm-bar-markup" style="width:50%"></div></div><span class="bar-val" id="mm-lbl-markup">50.0%</span></div>
+            <div class="bar-row"><span>Margin % (profit ÷ price)</span><div class="bar-track"><div class="bar-fill" id="mm-bar-margin" style="width:33%"></div></div><span class="bar-val" id="mm-lbl-margin">33.3%</span></div>
+          </div>
+          <div class="alert-box is-warn" id="mm-note"></div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:1.1rem; margin-bottom:0.65rem;">Target Profit Planner</h3>
+          <div class="ctrl-box" style="margin-bottom:0.85rem;">
+            <label for="sl-goal"><span>Monthly Profit Goal</span><span class="ctrl-val" id="goal-val">$15,000</span></label>
+            <input type="range" id="sl-goal" min="0" max="40000" step="1000" value="15000" />
+            <div class="ctrl-hint">Uses live Fixed Costs &amp; Contribution Margin from Chapter 01.</div>
+          </div>
+          <div class="kpi-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+            <div class="kpi-box"><small>Units Needed</small><strong id="goal-units">4,715</strong></div>
+            <div class="kpi-box"><small>Revenue Needed</small><strong id="goal-rev">$56,571</strong></div>
+          </div>
+          <div class="alert-box" id="goal-lev-note"></div>
+        </div>
+      </div>
+    </section>
+    <div class="chapter-nav">
+      <button type="button" class="btn" data-jump="1">← Previous: Elasticity Lab</button>
+      <button type="button" class="btn btn-primary" data-jump="3">Next: Discount Danger →</button>
+    </div>
+  </section>
+
+  <!-- CHAPTER 04: DISCOUNT DANGER LAB -->
+  <section class="panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+    <section class="section-block" aria-labelledby="disc-heading">
+      <header class="section-head">
+        <h2 id="disc-heading">Discount danger: the hidden volume bill</h2>
+        <p>Every dollar you shave off price comes <strong>100% straight out of Gross Profit</strong>. See how many extra units you must sell just to keep the exact same profit dollars after offering a sale.</p>
+      </header>
+      <div class="card">
+        <div class="deck-2">
+          <div class="ctrl-box">
+            <label for="sl-d-margin"><span>Current Gross Margin %</span><span class="ctrl-val" id="d-margin-val">40%</span></label>
+            <input type="range" id="sl-d-margin" min="15" max="80" step="5" value="40" />
+            <div class="ctrl-hint">Share of normal price left after variable unit cost.</div>
+          </div>
+          <div class="ctrl-box">
+            <label for="sl-d-cut"><span>Discount Offered %</span><span class="ctrl-val risk" id="d-cut-val">20%</span></label>
+            <input type="range" id="sl-d-cut" min="5" max="45" step="5" value="20" />
+            <div class="ctrl-hint">Price cut offered to customers (try 20% at a 40% margin!).</div>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box"><small>New Margin %</small><strong id="d-new-m">25.0%</strong></div>
+          <div class="kpi-box is-bad" id="d-req-box"><small>Extra Volume Needed</small><strong id="d-req">+100%</strong></div>
+          <div class="kpi-box"><small>Units Needed (vs. 100)</small><strong id="d-units">200</strong></div>
+          <div class="kpi-box"><small>Profit If Volume Flat</small><strong id="d-flat">−50%</strong></div>
+        </div>
+
+        <div class="bar-rows" id="d-bars"></div>
+        <div class="alert-box is-risk" id="d-alert" aria-live="polite"></div>
+      </div>
+    </section>
+    <div class="chapter-nav">
+      <button type="button" class="btn" data-jump="2">← Previous: Markup &amp; Goals</button>
+      <button type="button" class="btn btn-primary" data-jump="4">Next: Pricing Playbook →</button>
+    </div>
+  </section>
+
+  <!-- CHAPTER 05: PRICING PLAYBOOK -->
+  <section class="panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" hidden>
+    <section class="section-block" aria-labelledby="pb-heading">
+      <header class="section-head">
+        <h2 id="pb-heading">Pricing playbook: make the call</h2>
+        <p>Apply break-even, elasticity, and margin math to four realistic small-business pricing dilemmas.</p>
+      </header>
+      <div class="card">
+        <div class="mgr-top">
+          <div class="mgr-tabs" id="pb-tabs" role="group" aria-label="Pricing dilemmas"></div>
+          <span class="mgr-progress" id="pb-progress">0 / 4 dilemmas solved</span>
+        </div>
+        <div class="mgr-panel" id="pb-panel" aria-live="polite"></div>
+      </div>
+    </section>
+    <div class="chapter-nav">
+      <button type="button" class="btn" data-jump="3">← Previous: Discount Danger</button>
+      <button type="button" class="btn btn-primary" data-jump="5">Next: Mastery Check →</button>
+    </div>
+  </section>
+
+  <!-- CHAPTER 06: MASTERY CHECK -->
+  <section class="panel" role="tabpanel" id="panel-5" aria-labelledby="tab-5" hidden>
+    <section class="section-block" aria-labelledby="quiz-heading">
+      <header class="section-head">
+        <h2 id="quiz-heading">Mastery check</h2>
+        <p>Six exam-style questions testing break-even volume, markup vs. margin, elasticity, discounting, and operating leverage.</p>
+      </header>
+      <div class="quiz-summary" aria-live="polite">
+        <span id="quiz-score-txt"><strong>0 / 6</strong> answered · Pick an option on each question below.</span>
+        <button type="button" class="btn btn-sm btn-ghost" id="btn-quiz-reset">Reset answers</button>
+      </div>
+      <div class="scenario-grid" id="scenario-container"></div>
+    </section>
+    <div class="chapter-nav">
+      <button type="button" class="btn" data-jump="4">← Previous: Pricing Playbook</button>
+      <button type="button" class="btn" data-jump="0">Back to Chapter 01: Pricing Bench ↑</button>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <span>Anatomy of Pricing, Elasticity &amp; Break-Even · Self-Contained Module</span>
+  <span>Constant-elasticity demand anchored at $12 / 4,000 units · Illustrative Harbor Roasters coffee-bag economics.</span>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var TOTAL_TABS = 6;
+  var BASE_P = 12;
+  var BASE_Q = 4000;
+
+  var PARTS = [
+    { num: "01", title: "Unit Price & Demand (P, Q)", desc: "What customers pay per bag (<strong>P</strong>) directly controls both revenue slope and unit volume (<strong>Q</strong>). Raising price shrinks unit volume—how fast depends on <strong>elasticity (|Ed|)</strong>." },
+    { num: "02", title: "Variable Cost per Unit (VC)", desc: "Costs that scale one-for-one with every unit sold—beans, bag, label, shipping. The slope of the <strong>Total Cost line</strong> equals VC." },
+    { num: "03", title: "Fixed Costs (FC Floor)", desc: "Overhead you owe even if you sell zero bags—rent, salaried staff, insurance, and equipment leases. It anchors the <strong>starting height</strong> of Total Cost." },
+    { num: "04", title: "Contribution Margin (CM)", desc: "<strong>Price minus Variable Cost</strong>. This is what each bag “contributes” toward paying off Fixed Costs first—and becoming profit after break-even." },
+    { num: "05", title: "Break-Even Point (BEP)", desc: "Where <strong>Total Revenue crosses Total Cost</strong> (profit = $0). Formula: <strong>Fixed Costs ÷ Contribution Margin per unit</strong>. Below BEP sits the red Loss Zone." },
+    { num: "06", title: "Monthly Operating Profit", desc: "The vertical gap between Revenue and Total Cost at current demand. Note: even high revenue produces a <strong>loss</strong> if you sit left of the break-even dot." }
+  ];
+
+  var PRESETS = {
+    coffee: {
+      p: 12, vc: 5, fc: 18000, ed: 1.4,
+      note: "<strong>Specialty Coffee Bag:</strong> Balanced local brand (CM = $7.00/bag, moderate elasticity 1.4). Profitable right now at 4,000 bags/mo."
+    },
+    inelastic: {
+      p: 16, vc: 4, fc: 22000, ed: 0.4,
+      note: "<strong>Essential / Inelastic (|Ed| = 0.4):</strong> Few substitutes and high switching costs give strong pricing power. Raising price lifts <em>both</em> revenue and profit!"
+    },
+    elastic: {
+      p: 10.5, vc: 6, fc: 14000, ed: 2.2,
+      note: "<strong>Commodity / Elastic (|Ed| = 2.2):</strong> Buyers jump to cheaper rivals instantly. Trying to hike price sharply erases volume and profit."
+    },
+    leverage: {
+      p: 13, vc: 2.5, fc: 34000, ed: 1.2,
+      note: "<strong>High-Fixed Café / SaaS:</strong> Huge fixed overhead ($34k) with tiny variable cost ($2.50). Painful losses below break-even—explosive profit scaling once past it!"
+    }
+  };
+
+  var GOODS = [
+    { name: "Prescription insulin", elastic: false, tag: "INELASTIC", why: "Life-essential with no close substitute—buyers cannot stop purchasing even when prices rise." },
+    { name: "A specific brand of bottled soda", elastic: true, tag: "ELASTIC", why: "Dozens of near-identical substitutes sit inches away on the same shelf—a small hike pushes shoppers away." },
+    { name: "Gasoline for this week’s commute", elastic: false, tag: "INELASTIC", why: "In the short run, workers still must get to jobs and school; elasticity rises only over years as people change cars." },
+    { name: "Movie theater tickets on Tuesday night", elastic: true, tag: "ELASTIC", why: "Non-essential entertainment with abundant substitutes (streaming, dining, sports)—very sensitive to price." },
+    { name: "Table salt", elastic: false, tag: "INELASTIC", why: "Tiny share of household budgets with no direct substitute—even doubling the price barely changes how much people buy." },
+    { name: "Mid-range vacation flights", elastic: true, tag: "ELASTIC", why: "Discretionary travel where buyers easily compare routes, delay trips, or drive instead." }
+  ];
+
+  var PB_CASES = [
+    {
+      id: "costplus", label: "Cost-Plus Trap",
+      q: "Your wholesale bag costs $8 to produce. You want a “50% gross margin,” so a teammate suggests adding 50% ($4) to charge $12. What is your call?",
+      options: [
+        { text: "Approve $12—a 50% markup is identical to a 50% margin.", tier: "risk", why: "Wrong! $4 profit on a $12 price is only 33.3% margin—leaving you far short of your 50% goal.", imp: [72, 34, 48] },
+        { text: "Price at $16 (Cost ÷ (1 − 0.50)) so you actually earn an $8 / 50% gross margin, then verify demand elasticity.", tier: "best", why: "Dividing cost by (1 − target margin) gets the math right—then checking elasticity keeps buyers from fleeing.", imp: [84, 88, 82] },
+        { text: "Charge $8 to match cost and hope volume creates profit later.", tier: "risk", why: "Zero contribution margin means every unit sold adds $0 toward rent and payroll!", imp: [68, 12, 30] }
+      ]
+    },
+    {
+      id: "pricewar", label: "Price War",
+      q: "A rival roaster slashes its 12-oz bag price by 20%. Your gross margin is 40%. Should you immediately match their 20% cut?",
+      options: [
+        { text: "Yes—cut 20% across the board immediately so you never lose a single customer.", tier: "risk", why: "At a 40% margin, cutting 20% requires DOUBLE (+100%) unit volume just to earn the same gross profit!", imp: [64, 24, 30] },
+        { text: "Hold list price on core bags, differentiate on freshness/subscription perks, and test targeted bundles.", tier: "best", why: "Preserving margin while lowering buyer price sensitivity protects profit and keeps brand value intact.", imp: [82, 86, 90] },
+        { text: "Double your prices overnight out of spite.", tier: "warn", why: "With a cheaper rival advertising heavily, an extreme hike triggers steep defection.", imp: [36, 44, 28] }
+      ]
+    },
+    {
+      id: "slowday", label: "Slow Tuesday",
+      q: "Your café’s rent and salaried staff (fixed costs) are already paid every Tuesday afternoon, leaving half your tables empty. A local book club asks for a $4 coffee + pastry deal (variable cost $2.20).",
+      options: [
+        { text: "Refuse—the menu price is normally $8, so $4 loses money.", tier: "warn", why: "Sunk fixed costs are already owed! Turning down $1.80 of positive contribution margin leaves free money on the table.", imp: [42, 46, 72] },
+        { text: "Accept with clear off-peak rules (Tue 2–4 PM only) so you capture $1.80/person toward fixed costs without discounting peak hours.", tier: "best", why: "Price fencing segments elastic off-peak demand while protecting full margins on busy mornings.", imp: [78, 82, 84] },
+        { text: "Drop the $4 menu price permanently for every customer all week.", tier: "risk", why: "Cannibalizes full-paying morning commuters and crashes average contribution margin.", imp: [66, 26, 38] }
+      ]
+    },
+    {
+      id: "premium", label: "Premium Tier",
+      q: "Half your customers barely flinch at price (inelastic), while the other half hunts deals (elastic). How do you grow profit most cleanly?",
+      options: [
+        { text: "Introduce Good / Better / Best tiers (standard bag, single-origin reserve, gift bundle) to serve both groups.", tier: "best", why: "Tiered pricing captures higher willingness-to-pay without driving budget shoppers away.", imp: [90, 92, 88] },
+        { text: "Force every single customer onto one ultra-low discount price.", tier: "risk", why: "Leaves massive willingness-to-pay uncaptured from loyal premium customers.", imp: [62, 34, 42] },
+        { text: "Raise the standard bag price 50% and drop all affordable options.", tier: "warn", why: "Gains margin per bag but risks losing half your customer base and volume scale.", imp: [54, 62, 46] }
+      ]
+    }
+  ];
+
+  var SCENARIOS = [
+    {
+      tag: "Q1 · Break-Even Formula",
+      q: "A shop has $24,000 in monthly fixed costs, sells mugs for $20, and pays $8 variable cost per mug. How many mugs must it sell to break even?",
+      choices: ["1,200 mugs", "2,000 mugs", "3,000 mugs", "4,000 mugs"],
+      answer: 1,
+      explain: "Contribution margin per mug = $20 − $8 = $12. Break-even units = $24,000 ÷ $12 = 2,000 mugs."
+    },
+    {
+      tag: "Q2 · Markup vs. Margin",
+      q: "An item costs $10 wholesale. You mark it up 50% and sell it for $15. What is your Gross Margin %?",
+      choices: ["50.0%", "33.3%", "66.7%", "25.0%"],
+      answer: 1,
+      explain: "Margin divides profit by SELLING PRICE ($5 ÷ $15 = 33.3%), not cost ($5 ÷ $10 = 50% markup)."
+    },
+    {
+      tag: "Q3 · Total Revenue Test",
+      q: "Demand for your artisanal cookies is elastic (|Ed| = 1.8). If you raise price by 10%, what happens to Total Revenue?",
+      choices: [
+        "Total Revenue rises by 10%",
+        "Total Revenue falls because unit volume drops ~18%",
+        "Total Revenue stays identical",
+        "Fixed costs disappear automatically"
+      ],
+      answer: 1,
+      explain: "With elastic demand (|Ed| > 1), quantity falls proportionally faster than price rises—so P × Q shrinks."
+    },
+    {
+      tag: "Q4 · Inelastic Pricing Power",
+      q: "Which product is most likely to have INELASTIC demand (|Ed| < 1)?",
+      choices: [
+        "A specific brand of orange juice with six cheaper rivals nearby",
+        "Emergency roof repair during a winter storm",
+        "Mid-week matinee movie tickets",
+        "Designer sunglasses"
+      ],
+      answer: 1,
+      explain: "Urgent necessity with few immediate substitutes makes buyers far less price-sensitive."
+    },
+    {
+      tag: "Q5 · Discount Volume Trap",
+      q: "Your business runs on a 40% gross margin and you run a 20% off sale. How much more unit volume do you need just to earn the same gross profit dollars?",
+      choices: ["+20% more units", "+40% more units", "+100% (double) the units", "+10% more units"],
+      answer: 2,
+      explain: "Cutting 20% from a 40% margin halves your profit per unit (40% → 20%), so you must sell TWICE as many units!"
+    },
+    {
+      tag: "Q6 · Operating Leverage",
+      q: "Two gyms earn the same profit today, but Gym A has huge fixed rent and tiny variable costs. If memberships jump 15%, whose profit climbs faster?",
+      choices: [
+        "Gym A (higher operating leverage)",
+        "Gym B (higher variable cost per member)",
+        "Both climb by the exact same dollar amount",
+        "Neither changes profit"
+      ],
+      answer: 0,
+      explain: "Once fixed costs are covered, every extra dollar of high contribution margin flows almost straight to Gym A’s bottom line."
+    }
+  ];
+
+  var state = {
+    theme: "light", size: "100%", space: "standard", motion: "standard",
+    labels: true, activeTab: 0, visited: { 0: true }, activePart: 0,
+    preset: "coffee", p: 12, vc: 5, fc: 18000, ed: 1.4,
+    goodIdx: null,
+    mmCost: 8, mmPct: 50, goal: 15000,
+    dMargin: 40, dCut: 20,
+    pbIdx: 0, pbPicks: {},
+    quiz: {}
+  };
+
+  function fmt$(v) { return (v < 0 ? "−" : "") + "$" + Math.abs(Math.round(v)).toLocaleString("en-US"); }
+  function fmt$2(v) { return (v < 0 ? "−" : "") + "$" + Math.abs(v).toFixed(2); }
+  function fmtK(v) { return (v < 0 ? "−" : "") + "$" + (Math.abs(v) / 1000).toFixed(Math.abs(v) % 1000 === 0 ? 0 : 1) + "k"; }
+  function setText(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
+
+  function computeModel() {
+    var q = Math.round(BASE_Q * Math.pow(state.p / BASE_P, -state.ed));
+    q = Math.max(200, Math.min(12000, q));
+    var cm = state.p - state.vc;
+    var cmRatio = state.p > 0 ? cm / state.p : 0;
+    var rev = state.p * q;
+    var tc = state.fc + state.vc * q;
+    var profit = rev - tc;
+    var bep = cm > 0 ? Math.ceil(state.fc / cm) : Infinity;
+    var bepRev = isFinite(bep) ? bep * state.p : Infinity;
+    var mosUnits = isFinite(bep) ? q - bep : -q;
+    var mosPct = (isFinite(bep) && q > 0) ? (mosUnits / q) * 100 : -100;
+    return { q: q, cm: cm, cmRatio: cmRatio, rev: rev, tc: tc, profit: profit, bep: bep, bepRev: bepRev, mosUnits: mosUnits, mosPct: mosPct };
+  }
+
+  function applyPrefs() {
+    var html = document.documentElement;
+    html.setAttribute("data-theme", state.theme);
+    html.setAttribute("data-spacing", state.space);
+    html.setAttribute("data-motion", state.motion);
+    html.style.fontSize = state.size;
+    var q = document.getElementById("btn-theme-quick");
+    if (q) q.textContent = "Theme: " + (state.theme === "dark" ? "Dark" : "Light");
+    document.querySelectorAll("button[data-theme]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-theme") === state.theme)); });
+    document.querySelectorAll("button[data-size]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-size") === state.size)); });
+    document.querySelectorAll("button[data-space]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-space") === state.space)); });
+    document.querySelectorAll("button[data-motion]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-motion") === state.motion)); });
+  }
+
+  function setTab(idx, scrollTop) {
+    idx = Math.max(0, Math.min(TOTAL_TABS - 1, idx));
+    state.activeTab = idx;
+    state.visited[idx] = true;
+    for (var i = 0; i < TOTAL_TABS; i++) {
+      var tb = document.getElementById("tab-" + i), pn = document.getElementById("panel-" + i);
+      if (tb) { tb.setAttribute("aria-selected", String(i === idx)); tb.classList.toggle("is-visited", Boolean(state.visited[i])); }
+      if (pn) pn.hidden = (i !== idx);
+    }
+    setText("chapter-meta", "Chapter " + (idx + 1) + " of " + TOTAL_TABS + " · Self-contained interactive lesson");
+    var pf = document.getElementById("progress-fill");
+    if (pf) pf.style.width = (((idx + 1) / TOTAL_TABS) * 100).toFixed(2) + "%";
+    if (scrollTop) {
+      var target = document.querySelector(".tablist-wrap");
+      if (target && target.scrollIntoView) target.scrollIntoView({ behavior: state.motion === "reduced" ? "auto" : "smooth", block: "start" });
+    }
+  }
+
+  function renderBench() {
+    var m = computeModel();
+
+    // Sliders sync
+    document.getElementById("sl-price").value = String(state.p);
+    document.getElementById("sl-vc").value = String(state.vc);
+    document.getElementById("sl-fc").value = String(state.fc);
+    document.getElementById("sl-ed").value = String(state.ed);
+    setText("val-price", fmt$2(state.p));
+    setText("val-vc", fmt$2(state.vc));
+    setText("val-fc", fmtK(state.fc));
+    setText("val-ed", state.ed.toFixed(2));
+
+    // Chart scaling (x: 92..680, y: 318..54)
+    var x0 = 92, x1 = 680, y0 = 318, y1 = 54, w = x1 - x0, h = y0 - y1;
+    var maxQ = Math.max(6000, Math.ceil(Math.max(m.q * 1.35, isFinite(m.bep) ? m.bep * 1.45 : 6000) / 1000) * 1000);
+    var maxY = Math.max(40000, Math.ceil(Math.max(state.p * maxQ, state.fc + state.vc * maxQ) / 10000) * 10000);
+
+    function sx(qVal) { return x0 + (Math.max(0, Math.min(maxQ, qVal)) / maxQ) * w; }
+    function sy(yVal) { return y0 - (Math.max(0, Math.min(maxY, yVal)) / maxY) * h; }
+
+    var trLine = document.getElementById("svg-tr-line");
+    var tcLine = document.getElementById("svg-tc-line");
+    var fcLine = document.getElementById("svg-fc-line");
+    if (trLine) { trLine.setAttribute("x1", x0); trLine.setAttribute("y1", y0); trLine.setAttribute("x2", x1); trLine.setAttribute("y2", sy(state.p * maxQ).toFixed(1)); }
+    if (tcLine) { tcLine.setAttribute("x1", x0); tcLine.setAttribute("y1", sy(state.fc).toFixed(1)); tcLine.setAttribute("x2", x1); tcLine.setAttribute("y2", sy(state.fc + state.vc * maxQ).toFixed(1)); }
+    if (fcLine) { fcLine.setAttribute("y1", sy(state.fc).toFixed(1)); fcLine.setAttribute("y2", sy(state.fc).toFixed(1)); }
+
+    setText("svg-x-title", "UNITS SOLD PER MONTH (0 → " + maxQ.toLocaleString("en-US") + ")");
+    setText("svg-x-mid", Math.round(maxQ / 2).toLocaleString("en-US"));
+    setText("svg-x-max", maxQ.toLocaleString("en-US"));
+    setText("svg-y-max", fmtK(maxY));
+    setText("svg-y-mid", fmtK(maxY / 2));
+
+    // Loss & Profit polygons
+    var lossPoly = document.getElementById("svg-loss-poly");
+    var profPoly = document.getElementById("svg-prof-poly");
+    var bepDot = document.getElementById("svg-bep-dot");
+    var bepRing = document.getElementById("svg-bep-ring");
+    var bepDrop = document.getElementById("svg-bep-drop");
+    var bepLbl = document.getElementById("svg-bep-lbl");
+
+    if (isFinite(m.bep) && m.bep <= maxQ) {
+      var bx = sx(m.bep), by = sy(m.bepRev);
+      if (lossPoly) lossPoly.setAttribute("points", x0 + "," + sy(state.fc).toFixed(1) + " " + x0 + "," + y0 + " " + bx.toFixed(1) + "," + by.toFixed(1));
+      if (profPoly) profPoly.setAttribute("points", bx.toFixed(1) + "," + by.toFixed(1) + " " + x1 + "," + sy(state.p * maxQ).toFixed(1) + " " + x1 + "," + sy(state.fc + state.vc * maxQ).toFixed(1));
+      if (bepDot) { bepDot.setAttribute("cx", bx.toFixed(1)); bepDot.setAttribute("cy", by.toFixed(1)); bepDot.setAttribute("opacity", "1"); }
+      if (bepRing) { bepRing.setAttribute("cx", bx.toFixed(1)); bepRing.setAttribute("cy", by.toFixed(1)); }
+      if (bepDrop) { bepDrop.setAttribute("x1", bx.toFixed(1)); bepDrop.setAttribute("x2", bx.toFixed(1)); bepDrop.setAttribute("y1", by.toFixed(1)); bepDrop.setAttribute("opacity", "1"); }
+      if (bepLbl) { bepLbl.setAttribute("x", Math.min(x1 - 28, Math.max(x0 + 28, bx)).toFixed(1)); bepLbl.setAttribute("y", Math.max(y1 + 14, by - 14).toFixed(1)); bepLbl.textContent = "BEP " + m.bep.toLocaleString("en-US"); bepLbl.setAttribute("opacity", "1"); }
+    } else {
+      if (lossPoly) lossPoly.setAttribute("points", x0 + "," + sy(state.fc).toFixed(1) + " " + x0 + "," + y0 + " " + x1 + "," + sy(state.p * maxQ).toFixed(1) + " " + x1 + "," + sy(state.fc + state.vc * maxQ).toFixed(1));
+      if (profPoly) profPoly.setAttribute("points", "92,318 92,318 92,318");
+      if (bepDot) bepDot.setAttribute("opacity", "0");
+      if (bepDrop) bepDrop.setAttribute("opacity", "0");
+      if (bepLbl) bepLbl.setAttribute("opacity", "0");
+    }
+
+    // Current demand drop & dots
+    var cx = sx(m.q), cty = sy(m.rev), ccy = sy(m.tc);
+    var curDrop = document.getElementById("svg-cur-drop");
+    var trDot = document.getElementById("svg-cur-tr-dot");
+    var tcDot = document.getElementById("svg-cur-tc-dot");
+    if (curDrop) { curDrop.setAttribute("x1", cx.toFixed(1)); curDrop.setAttribute("x2", cx.toFixed(1)); curDrop.setAttribute("y1", Math.min(cty, ccy).toFixed(1)); }
+    if (trDot) { trDot.setAttribute("cx", cx.toFixed(1)); trDot.setAttribute("cy", cty.toFixed(1)); }
+    if (tcDot) { tcDot.setAttribute("cx", cx.toFixed(1)); tcDot.setAttribute("cy", ccy.toFixed(1)); }
+
+    // Right cards
+    setText("svg-c0", fmt$2(state.p) + " · " + m.q.toLocaleString("en-US") + " units");
+    setText("svg-c1", fmt$2(state.vc) + " per unit");
+    setText("svg-c2", fmt$(state.fc) + " overhead");
+    setText("svg-c3", fmt$2(m.cm) + " / unit (" + (m.cmRatio * 100).toFixed(1) + "%)");
+    setText("svg-c5-val", (m.profit >= 0 ? "+" : "") + fmt$(m.profit));
+    setText("svg-c5-lbl", m.profit >= 0 ? "06 · MONTHLY PROFIT" : "06 · MONTHLY LOSS");
+    var pBox = document.getElementById("svg-prof-box");
+    if (pBox) { pBox.setAttribute("fill", m.profit >= 0 ? "var(--accent-soft)" : "var(--risk-soft)"); pBox.setAttribute("stroke", m.profit >= 0 ? "var(--accent)" : "var(--risk)"); }
+    var pVal = document.getElementById("svg-c5-val");
+    if (pVal) pVal.setAttribute("fill", m.profit >= 0 ? "var(--accent)" : "var(--risk)");
+
+    // Bottom banner
+    setText("svg-be-banner", isFinite(m.bep)
+      ? "BEP = " + fmt$(state.fc) + " ÷ " + fmt$2(m.cm) + " = " + m.bep.toLocaleString("en-US") + " units (" + fmt$(m.bepRev) + " rev)  ·  Margin of Safety: " + (m.mosUnits >= 0 ? "+" : "") + m.mosUnits.toLocaleString("en-US") + " units (" + (m.mosPct >= 0 ? "+" : "") + m.mosPct.toFixed(1) + "%)"
+      : "No break-even possible! Price (" + fmt$2(state.p) + ") must exceed Variable Cost (" + fmt$2(state.vc) + ").");
+
+    // Identity strip
+    setText("id-cm", fmt$2(m.cm));
+    setText("id-rev", fmt$(m.rev));
+    setText("id-tc", fmt$(m.tc));
+    var st = document.getElementById("id-status");
+    if (st) {
+      if (m.cm <= 0) { st.className = "id-pill bad"; st.textContent = "Losing money on every unit"; }
+      else if (m.profit >= 0) { st.className = "id-pill ok"; st.textContent = "Profitable · Above BEP"; }
+      else { st.className = "id-pill bad"; st.textContent = "Loss Zone · Below BEP"; }
+    }
+
+    // Active part readout
+    var metrics = [
+      [fmt$2(state.p), m.q.toLocaleString("en-US") + " units/mo"],
+      [fmt$2(state.vc), "variable cost/unit"],
+      [fmt$(state.fc), "fixed costs/mo"],
+      [fmt$2(m.cm), (m.cmRatio * 100).toFixed(1) + "% CM ratio"],
+      [isFinite(m.bep) ? m.bep.toLocaleString("en-US") : "N/A", "break-even units"],
+      [(m.profit >= 0 ? "+" : "") + fmt$(m.profit), "monthly operating profit"]
+    ];
+    var mp = metrics[state.activePart] || metrics[0];
+    setText("active-part-metric", mp[0]);
+    setText("active-part-sub", mp[1]);
+
+    document.querySelectorAll("button[data-preset]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-preset") === state.preset));
+    });
+
+    renderElasticityLab();
+    renderTargetProfit();
+  }
+
+  function setActivePart(idx) {
+    idx = (idx + PARTS.length) % PARTS.length;
+    state.activePart = idx;
+    var p = PARTS[idx];
+    setText("active-part-num", p.num);
+    setText("active-part-title", p.title);
+    var body = document.getElementById("active-part-body");
+    if (body) body.innerHTML = p.desc;
+    for (var i = 0; i < PARTS.length; i++) {
+      var n = document.getElementById("svg-part-" + i);
+      if (n) n.classList.toggle("is-active", i === idx);
+    }
+    document.querySelectorAll(".parts-item").forEach(function (li) {
+      li.classList.toggle("is-active", Number(li.getAttribute("data-part-row")) === idx);
+    });
+    renderBench();
+  }
+
+  function renderPartsList() {
+    var ol = document.getElementById("parts-list");
+    if (!ol) return;
+    ol.innerHTML = PARTS.map(function (p, i) {
+      return '<li class="parts-item' + (i === state.activePart ? " is-active" : "") + '" data-part-row="' + i + '" tabindex="0" role="button">' +
+        '<span class="part-num">' + p.num + '</span><span class="part-name">' + p.title + '</span><p class="part-desc">' + p.desc + '</p></li>';
+    }).join("");
+  }
+
+  function loadPreset(key) {
+    var pr = PRESETS[key]; if (!pr) return;
+    state.preset = key; state.p = pr.p; state.vc = pr.vc; state.fc = pr.fc; state.ed = pr.ed;
+    var note = document.getElementById("preset-note");
+    if (note) note.innerHTML = pr.note;
+    renderBench();
+  }
+
+  /* Chapter 02: Elasticity Lab */
+  function renderElasticityLab() {
+    var m = computeModel();
+    setText("el-ed", state.ed.toFixed(2));
+    var isEl = state.ed > 1.05, isUnit = state.ed >= 0.95 && state.ed <= 1.05;
+    setText("el-type", isEl ? "Elastic" : (isUnit ? "Unit Elastic" : "Inelastic"));
+    document.getElementById("el-type-box").className = "kpi-box " + (isEl ? "is-warn" : "is-good");
+    setText("el-q", m.q.toLocaleString("en-US"));
+    setText("el-rev", fmt$(m.rev));
+
+    // Demand curve SVG (x: 70..840 for Q=0..10000, y: 210..26 for P=0..24)
+    var maxQ = 10000, pts = [];
+    for (var p = 4; p <= 24; p += 1) {
+      var q = Math.min(maxQ, BASE_Q * Math.pow(p / BASE_P, -state.ed));
+      var px = 70 + (q / maxQ) * 770;
+      var py = 210 - (p / 24) * 184;
+      pts.push((p === 4 ? "M " : "L ") + px.toFixed(1) + " " + py.toFixed(1));
+    }
+    var curve = document.getElementById("el-curve");
+    if (curve) curve.setAttribute("d", pts.join(" "));
+    var cx = 70 + (Math.min(maxQ, m.q) / maxQ) * 770;
+    var cy = 210 - (state.p / 24) * 184;
+    var rect = document.getElementById("el-rev-rect");
+    if (rect) { rect.setAttribute("y", cy.toFixed(1)); rect.setAttribute("width", Math.max(4, cx - 70).toFixed(1)); rect.setAttribute("height", Math.max(4, 210 - cy).toFixed(1)); }
+    var dot = document.getElementById("el-dot"), lbl = document.getElementById("el-dot-lbl");
+    if (dot) { dot.setAttribute("cx", cx.toFixed(1)); dot.setAttribute("cy", cy.toFixed(1)); }
+    if (lbl) { lbl.setAttribute("x", Math.min(720, cx + 12).toFixed(1)); lbl.setAttribute("y", Math.max(38, cy - 8).toFixed(1)); lbl.textContent = fmt$2(state.p) + " × " + m.q.toLocaleString("en-US"); }
+
+    var alert = document.getElementById("el-alert");
+    if (alert) {
+      if (isEl) {
+        alert.className = "alert-box is-warn";
+        alert.innerHTML = "<strong>Elastic zone (|Ed| = " + state.ed.toFixed(1) + "):</strong> Raising price lowers Total Revenue because buyers switch away faster than your price increases. Press <strong>+10% Price Hike</strong> above to watch revenue shrink—and check Profit on Chapter 01 too.";
+      } else if (isUnit) {
+        alert.className = "alert-box";
+        alert.innerHTML = "<strong>Unit elastic (|Ed| ≈ 1.0):</strong> A small price shift leaves Total Revenue roughly unchanged—though higher prices still raise Profit by trimming variable costs on fewer units!";
+      } else {
+        alert.className = "alert-box";
+        alert.innerHTML = "<strong>Inelastic zone (|Ed| = " + state.ed.toFixed(1) + "):</strong> Strong pricing power! Pressing <strong>+10% Price Hike</strong> raises <em>both</em> Total Revenue and Profit because loyal buyers keep purchasing.";
+      }
+    }
+  }
+
+  function renderGoods() {
+    var list = document.getElementById("good-list"), det = document.getElementById("good-detail");
+    if (!list || !det) return;
+    list.innerHTML = GOODS.map(function (g, i) {
+      var picked = state.goodIdx === i;
+      var cls = "tx-btn" + (picked ? (g.elastic ? " is-in" : " is-out") : "");
+      return '<button type="button" class="' + cls + '" data-good="' + i + '" aria-pressed="' + picked + '"><span>' + g.name + '</span><span class="tx-tag">' + (picked ? g.tag : "Check →") + '</span></button>';
+    }).join("");
+    if (state.goodIdx !== null) {
+      var cur = GOODS[state.goodIdx];
+      det.innerHTML = "<strong>" + cur.name + " (" + cur.tag + "):</strong> " + cur.why;
+    }
+  }
+
+  /* Chapter 03: Markup vs Margin + Target Profit */
+  function renderMarkupMargin() {
+    var price = state.mmCost * (1 + state.mmPct / 100);
+    var gp = price - state.mmCost;
+    var margin = (gp / price) * 100;
+    setText("mm-cost-val", fmt$2(state.mmCost));
+    setText("mm-pct-val", state.mmPct + "%");
+    setText("mm-price", fmt$2(price));
+    setText("mm-margin", margin.toFixed(1) + "%");
+    setText("mm-lbl-markup", state.mmPct.toFixed(1) + "%");
+    setText("mm-lbl-margin", margin.toFixed(1) + "%");
+    document.getElementById("mm-bar-markup").style.width = Math.min(100, state.mmPct / 2) + "%";
+    document.getElementById("mm-bar-margin").style.width = Math.min(100, margin / 2) + "%";
+    var note = document.getElementById("mm-note");
+    if (note) {
+      var reqMarkup = (state.mmPct / Math.max(1, 100 - state.mmPct)) * 100;
+      note.innerHTML = "<strong>Markup ≠ Margin:</strong> Marking up " + fmt$2(state.mmCost) + " by <strong>" + state.mmPct + "%</strong> gives a <strong>" + margin.toFixed(1) + "%</strong> margin (not " + state.mmPct + "%!)." +
+        (state.mmPct < 90 ? " To actually earn a <strong>" + state.mmPct + "%</strong> gross margin, you would need a <strong>" + reqMarkup.toFixed(0) + "% markup</strong>." : "");
+    }
+  }
+
+  function renderTargetProfit() {
+    var m = computeModel();
+    setText("goal-val", fmt$(state.goal));
+    if (m.cm <= 0) {
+      setText("goal-units", "Impossible");
+      setText("goal-rev", "N/A");
+      document.getElementById("goal-lev-note").innerHTML = "<strong>Fix unit economics first:</strong> Price must exceed Variable Cost before any volume can reach your goal.";
+      return;
+    }
+    var units = Math.ceil((state.fc + state.goal) / m.cm);
+    var rev = units * state.p;
+    setText("goal-units", units.toLocaleString("en-US"));
+    setText("goal-rev", fmt$(rev));
+    var plus10 = Math.round(m.cm * (m.q * 0.1));
+    document.getElementById("goal-lev-note").innerHTML = "<strong>Operating leverage tip:</strong> At your active Contribution Margin (<strong>" + fmt$2(m.cm) + "/unit</strong>), every extra <strong>+10% unit sales</strong> adds <strong>+" + fmt$(plus10) + "</strong> straight to monthly profit.";
+  }
+
+  /* Chapter 04: Discount Danger */
+  function renderDiscount() {
+    var m = state.dMargin, cut = state.dCut;
+    setText("d-margin-val", m + "%");
+    setText("d-cut-val", cut + "%");
+    var newGP = m - cut;
+    var newMarginPct = (newGP / (100 - cut)) * 100;
+    var impossible = newGP <= 0;
+    var reqExtra = impossible ? Infinity : (cut / newGP) * 100;
+    var unitsNeeded = impossible ? Infinity : Math.round(100 + reqExtra);
+    var flatChange = ((newGP - m) / m) * 100;
+
+    setText("d-new-m", impossible ? "≤ 0%" : newMarginPct.toFixed(1) + "%");
+    setText("d-req", impossible ? "∞ (Loss!)" : "+" + Math.round(reqExtra) + "%");
+    setText("d-units", impossible ? "Never" : String(unitsNeeded));
+    setText("d-flat", Math.round(flatChange) + "%");
+
+    var bars = document.getElementById("d-bars");
+    if (bars) {
+      var scaleU = impossible ? 300 : Math.max(220, unitsNeeded);
+      bars.innerHTML =
+        '<div class="bar-row"><span>Original volume (100 units)</span><div class="bar-track"><div class="bar-fill" style="width:' + Math.round((100 / scaleU) * 100) + '%"></div></div><span class="bar-val">100 units</span></div>' +
+        '<div class="bar-row"><span>Volume needed to match profit</span><div class="bar-track"><div class="bar-fill risk" style="width:' + (impossible ? 100 : Math.round((unitsNeeded / scaleU) * 100)) + '%"></div></div><span class="bar-val">' + (impossible ? "Impossible" : unitsNeeded + " units") + '</span></div>' +
+        '<div class="bar-row"><span>Profit dollars if sales stay flat</span><div class="bar-track"><div class="bar-fill warn" style="width:' + Math.max(0, Math.round((newGP / m) * 100)) + '%"></div></div><span class="bar-val">' + (impossible ? "≤ $0" : Math.round((newGP / m) * 100) + "% left") + '</span></div>';
+    }
+    var alert = document.getElementById("d-alert");
+    if (alert) {
+      alert.className = "alert-box " + (impossible || reqExtra >= 60 ? "is-risk" : "is-warn");
+      alert.innerHTML = impossible
+        ? "<strong>Selling below cost!</strong> A <strong>" + cut + "%</strong> discount completely wipes out a <strong>" + m + "%</strong> gross margin. Every unit you sell destroys cash."
+        : "<strong>The discount math:</strong> Offering <strong>" + cut + "% off</strong> at a <strong>" + m + "%</strong> margin forces you to sell <strong>+" + Math.round(reqExtra) + "% more units (" + unitsNeeded + " instead of 100)</strong> just to end up with the <em>exact same profit dollars</em>.";
+    }
+  }
+
+  /* Chapter 05: Playbook */
+  function impCls(v) { return v >= 70 ? "" : (v >= 45 ? " mid" : " low"); }
+  function renderPlaybook() {
+    var tabs = document.getElementById("pb-tabs"), panel = document.getElementById("pb-panel");
+    if (!tabs || !panel) return;
+    tabs.innerHTML = PB_CASES.map(function (c, i) {
+      return '<button type="button" class="btn btn-sm" data-pb-tab="' + i + '" aria-pressed="' + (state.pbIdx === i) + '">' + c.label + '</button>';
+    }).join("");
+    setText("pb-progress", Object.keys(state.pbPicks).length + " / " + PB_CASES.length + " dilemmas solved");
+    var cur = PB_CASES[state.pbIdx], picked = state.pbPicks[cur.id];
+    var choicesHtml = cur.options.map(function (opt, idx) {
+      var cls = "mgr-choice";
+      if (picked !== undefined) {
+        if (idx === picked) cls += " is-" + opt.tier;
+        else if (opt.tier === "best") cls += " is-best";
+      }
+      return '<button type="button" class="' + cls + '" data-pb-pick="' + idx + '" aria-pressed="' + (picked === idx) + '"><span class="mgr-key">' + String.fromCharCode(65 + idx) + '</span><span>' + opt.text + '</span></button>';
+    }).join("");
+    var fbHtml = "";
+    if (picked !== undefined && cur.options[picked]) {
+      var ch = cur.options[picked];
+      fbHtml = '<div class="mgr-fb"><div class="mgr-fb-head ' + ch.tier + '">' + (ch.tier === "best" ? "Strong pricing call" : (ch.tier === "warn" ? "Tradeoff alert" : "Margin trap")) + '</div><p style="margin:0;">' + ch.why + '</p>' +
+        '<div class="mgr-imp-grid">' +
+          '<div class="mgr-imp-item"><div class="mgr-imp-lbl"><span>Revenue</span><span>' + ch.imp[0] + '/100</span></div><div class="mgr-imp-track"><div class="mgr-imp-bar' + impCls(ch.imp[0]) + '" style="width:' + ch.imp[0] + '%"></div></div></div>' +
+          '<div class="mgr-imp-item"><div class="mgr-imp-lbl"><span>Gross Profit</span><span>' + ch.imp[1] + '/100</span></div><div class="mgr-imp-track"><div class="mgr-imp-bar' + impCls(ch.imp[1]) + '" style="width:' + ch.imp[1] + '%"></div></div></div>' +
+          '<div class="mgr-imp-item"><div class="mgr-imp-lbl"><span>Brand Power</span><span>' + ch.imp[2] + '/100</span></div><div class="mgr-imp-track"><div class="mgr-imp-bar' + impCls(ch.imp[2]) + '" style="width:' + ch.imp[2] + '%"></div></div></div>' +
+        '</div></div>';
+    }
+    panel.innerHTML = '<p class="mgr-q">' + cur.q + '</p><div class="mgr-choices">' + choicesHtml + '</div>' + fbHtml;
+  }
+
+  /* Chapter 06: Quiz */
+  function renderQuiz() {
+    var wrap = document.getElementById("scenario-container"); if (!wrap) return;
+    var answered = 0, correct = 0;
+    wrap.innerHTML = SCENARIOS.map(function (sc, qi) {
+      var picked = state.quiz[qi];
+      if (picked !== undefined) { answered++; if (picked === sc.answer) correct++; }
+      var opts = sc.choices.map(function (ch, ci) {
+        var cls = "choice-btn";
+        if (picked !== undefined) {
+          if (ci === sc.answer) cls += " is-correct";
+          else if (ci === picked) cls += " is-wrong";
+        }
+        return '<button type="button" class="' + cls + '" data-q="' + qi + '" data-c="' + ci + '" aria-pressed="' + (picked === ci) + '"><span class="choice-key">' + String.fromCharCode(65 + ci) + '</span><span>' + ch + '</span></button>';
+      }).join("");
+      var fb = picked !== undefined ? '<div class="feedback ' + (picked === sc.answer ? "ok" : "err") + '"><strong>' + (picked === sc.answer ? "Correct." : "Not quite.") + '</strong> ' + sc.explain + '</div>' : "";
+      return '<div class="q-card"><fieldset><legend class="q-legend"><span class="q-tag">' + sc.tag + '</span>' + sc.q + '</legend><div class="choice-list">' + opts + '</div></fieldset>' + fb + '</div>';
+    }).join("");
+    var scEl = document.getElementById("quiz-score-txt");
+    if (scEl) {
+      scEl.innerHTML = answered === 0
+        ? "<strong>0 / " + SCENARIOS.length + "</strong> answered · Pick an option on each question below."
+        : "<strong>" + correct + " / " + answered + "</strong> correct (" + answered + " of " + SCENARIOS.length + " answered)" + (answered === SCENARIOS.length ? " — Mastery check complete." : ".");
+    }
+  }
+
+  /* Events */
+  document.addEventListener("click", function (ev) {
+    var t = ev.target; if (!t || typeof t.closest !== "function") return;
+
+    if (t.closest("#btn-theme-quick")) { state.theme = state.theme === "dark" ? "light" : "dark"; applyPrefs(); return; }
+    if (t.closest("#btn-access-toggle")) {
+      var p = document.getElementById("access-panel"), b = document.getElementById("btn-access-toggle");
+      var open = p.hidden; p.hidden = !open; b.setAttribute("aria-expanded", String(open)); return;
+    }
+    var th = t.closest("button[data-theme]"); if (th) { state.theme = th.getAttribute("data-theme"); applyPrefs(); return; }
+    var sz = t.closest("button[data-size]"); if (sz) { state.size = sz.getAttribute("data-size"); applyPrefs(); return; }
+    var sp = t.closest("button[data-space]"); if (sp) { state.space = sp.getAttribute("data-space"); applyPrefs(); return; }
+    var mo = t.closest("button[data-motion]"); if (mo) { state.motion = mo.getAttribute("data-motion"); applyPrefs(); return; }
+
+    var tb = t.closest("button[data-tab]"); if (tb) { setTab(Number(tb.getAttribute("data-tab")), false); return; }
+    var jb = t.closest("button[data-jump]"); if (jb) { setTab(Number(jb.getAttribute("data-jump")), true); return; }
+
+    if (t.closest("#btn-step-prev")) { setActivePart(state.activePart - 1); return; }
+    if (t.closest("#btn-step-next")) { setActivePart(state.activePart + 1); return; }
+    if (t.closest("#btn-toggle-labels")) {
+      state.labels = !state.labels;
+      var svg = document.getElementById("bench-svg"), lb = document.getElementById("btn-toggle-labels");
+      if (svg) svg.classList.toggle("labels-off", !state.labels);
+      if (lb) { lb.setAttribute("aria-pressed", String(state.labels)); lb.textContent = state.labels ? "labels on" : "labels off"; }
+      return;
+    }
+    if (t.closest("#btn-reset-bench")) { loadPreset("coffee"); setActivePart(0); return; }
+    if (t.closest("#btn-price-down")) { state.p = Math.max(4, Math.round(state.p * 0.9 * 2) / 2); state.preset = "custom"; renderBench(); return; }
+    if (t.closest("#btn-price-up")) { state.p = Math.min(24, Math.round(state.p * 1.1 * 2) / 2); state.preset = "custom"; renderBench(); return; }
+
+    var pr = t.closest("button[data-preset]"); if (pr) { loadPreset(pr.getAttribute("data-preset")); return; }
+    var sn = t.closest(".part-node"); if (sn) { setActivePart(Number(sn.getAttribute("data-part"))); return; }
+    var rw = t.closest(".parts-item"); if (rw) { setActivePart(Number(rw.getAttribute("data-part-row"))); return; }
+    var gd = t.closest("button[data-good]"); if (gd) { state.goodIdx = Number(gd.getAttribute("data-good")); renderGoods(); return; }
+    var pt = t.closest("button[data-pb-tab]"); if (pt) { state.pbIdx = Number(pt.getAttribute("data-pb-tab")); renderPlaybook(); return; }
+    var pp = t.closest("button[data-pb-pick]"); if (pp) { state.pbPicks[PB_CASES[state.pbIdx].id] = Number(pp.getAttribute("data-pb-pick")); renderPlaybook(); return; }
+    var qc = t.closest("button[data-q]"); if (qc) { state.quiz[Number(qc.getAttribute("data-q"))] = Number(qc.getAttribute("data-c")); renderQuiz(); return; }
+    if (t.closest("#btn-quiz-reset")) { state.quiz = {}; renderQuiz(); return; }
+  });
+
+  document.addEventListener("keydown", function (ev) {
+    var t = ev.target, tag = t && t.tagName ? t.tagName.toUpperCase() : "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (t && t.getAttribute && t.getAttribute("data-tab") !== null) {
+      var cur = Number(t.getAttribute("data-tab")), nxt = null;
+      if (ev.key === "ArrowRight") nxt = (cur + 1) % TOTAL_TABS;
+      else if (ev.key === "ArrowLeft") nxt = (cur - 1 + TOTAL_TABS) % TOTAL_TABS;
+      else if (ev.key === "Home") nxt = 0;
+      else if (ev.key === "End") nxt = TOTAL_TABS - 1;
+      if (nxt !== null) { ev.preventDefault(); setTab(nxt, false); var nb = document.getElementById("tab-" + nxt); if (nb) nb.focus(); return; }
+    }
+    if (state.activeTab === 0) {
+      if (ev.key === "ArrowRight") { ev.preventDefault(); setActivePart(state.activePart + 1); }
+      else if (ev.key === "ArrowLeft") { ev.preventDefault(); setActivePart(state.activePart - 1); }
+      else if (ev.key === "l" || ev.key === "L") {
+        state.labels = !state.labels;
+        var svg = document.getElementById("bench-svg"), lb = document.getElementById("btn-toggle-labels");
+        if (svg) svg.classList.toggle("labels-off", !state.labels);
+        if (lb) { lb.setAttribute("aria-pressed", String(state.labels)); lb.textContent = state.labels ? "labels on" : "labels off"; }
+      }
+      else if (ev.key === "r" || ev.key === "R") { loadPreset("coffee"); setActivePart(0); }
+      else if (/^[1-6]$/.test(ev.key)) { setActivePart(Number(ev.key) - 1); }
+    }
+  });
+
+  // Sliders
+  [["sl-price", "p"], ["sl-vc", "vc"], ["sl-fc", "fc"], ["sl-ed", "ed"]].forEach(function (pair) {
+    document.getElementById(pair[0]).addEventListener("input", function (e) { state[pair[1]] = Number(e.target.value); state.preset = "custom"; renderBench(); });
+  });
+  document.getElementById("sl-mm-cost").addEventListener("input", function (e) { state.mmCost = Number(e.target.value); renderMarkupMargin(); });
+  document.getElementById("sl-mm-pct").addEventListener("input", function (e) { state.mmPct = Number(e.target.value); renderMarkupMargin(); });
+  document.getElementById("sl-goal").addEventListener("input", function (e) { state.goal = Number(e.target.value); renderTargetProfit(); });
+  document.getElementById("sl-d-margin").addEventListener("input", function (e) { state.dMargin = Number(e.target.value); renderDiscount(); });
+  document.getElementById("sl-d-cut").addEventListener("input", function (e) { state.dCut = Number(e.target.value); renderDiscount(); });
+
+  // Init
+  applyPrefs();
+  renderPartsList();
+  loadPreset("coffee");
+  setActivePart(0);
+  renderGoods();
+  renderMarkupMargin();
+  renderDiscount();
+  renderPlaybook();
+  renderQuiz();
+  setTab(0, false);
+})();
+</script>
+</body>
+</html>
