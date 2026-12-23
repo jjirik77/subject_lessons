@@ -1,0 +1,1850 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-spacing="standard" data-motion="standard" style="font-size:100%">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Anatomy of the Three Financial Statements · Cash Flow vs. Profit</title>
+<meta name="description" content="An interactive standalone bench connecting the Income Statement, Balance Sheet, and Cash Flow Statement so you can see why profitable businesses can still run out of cash." />
+<meta property="og:title" content="Anatomy of the Three Financial Statements · Cash Flow vs. Profit" />
+<meta property="og:description" content="Post live business transactions and watch Net Income, Assets = Liabilities + Equity, and Ending Cash update together in real time." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>
+  :root {
+    --bg: #F3F4F0;
+    --surface: #FCFCFA;
+    --subtle: #E8EBE4;
+    --grid-dot: #C9CEC4;
+    --border: #C4CAC0;
+    --border-strong: #58635A;
+    --ink: #141916;
+    --muted: #45524B;
+    --bench-face: #FFFFFF;
+    --bench-side: #DFE3DA;
+    --bench-pipe: #D4D9CF;
+    --accent: #0E6245;
+    --accent-hover: #0A4B34;
+    --accent-soft: #E1F0EA;
+    --accent-btn: #0E6245;
+    --accent-btn-hover: #0A4B34;
+    --accent-btn-ink: #FFFFFF;
+    --bs: #244B73;
+    --bs-soft: #E5EDF6;
+    --cf: #87570F;
+    --cf-fill: #C68B2C;
+    --cf-soft: #F7EFDD;
+    --risk: #9E2E23;
+    --risk-soft: #FBEAE8;
+    --ok: #0E6245;
+    --ok-soft: #E1F0EA;
+    --err: #9E2E23;
+    --err-soft: #FBEAE8;
+    --focus: #0E6245;
+    --shadow-sm: 0 2px 8px rgba(20, 25, 22, 0.05);
+    --shadow-md: 0 12px 32px rgba(20, 25, 22, 0.08);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --line: 1.62;
+    --para-gap: 0.95rem;
+    --font-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --maxw: 1120px;
+  }
+
+  html[data-theme="dark"] {
+    --bg: #0D1110;
+    --surface: #141A18;
+    --subtle: #1B2320;
+    --grid-dot: #26312D;
+    --border: #2F3D38;
+    --border-strong: #82978E;
+    --ink: #EDF2EF;
+    --muted: #B2C3BC;
+    --bench-face: #1A221F;
+    --bench-side: #111715;
+    --bench-pipe: #283430;
+    --accent: #68D3A6;
+    --accent-hover: #8CE0BD;
+    --accent-soft: #133025;
+    --accent-btn: #0E6B4B;
+    --accent-btn-hover: #0B563C;
+    --accent-btn-ink: #FFFFFF;
+    --bs: #8CB8EB;
+    --bs-soft: #162638;
+    --cf: #EAB960;
+    --cf-fill: #D59B38;
+    --cf-soft: #312510;
+    --risk: #F3968B;
+    --risk-soft: #3A1A17;
+    --ok: #68D3A6;
+    --ok-soft: #133025;
+    --err: #F3968B;
+    --err-soft: #3A1A17;
+    --focus: #68D3A6;
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.42);
+  }
+
+  html[data-spacing="relaxed"] {
+    --line: 1.85;
+    --para-gap: 1.25rem;
+    letter-spacing: 0.015em;
+  }
+
+  html[data-motion="reduced"] *,
+  html[data-motion="reduced"] *::before,
+  html[data-motion="reduced"] *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html[data-motion="standard"] *,
+    html[data-motion="standard"] *::before,
+    html[data-motion="standard"] *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: var(--line);
+    min-height: 100vh;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    text-wrap: balance;
+    margin: 0;
+  }
+  h4 { font-family: var(--font-sans); font-weight: 700; margin: 0; color: var(--ink); }
+  p { margin: 0 0 var(--para-gap) 0; }
+  p:last-child { margin-bottom: 0; }
+
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+  .skip-link {
+    position: absolute; left: -9999px; top: 0;
+    background: var(--accent-btn); color: var(--accent-btn-ink);
+    padding: 0.8rem 1.2rem; font-weight: 700; z-index: 9999;
+    border-radius: 0 0 var(--radius-sm) 0;
+  }
+  .skip-link:focus { left: 0; outline: 3px solid var(--focus); outline-offset: 2px; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+  /* Top Bar */
+  .topbar { position: sticky; top: 0; z-index: 40; background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+  .topbar-inner { max-width: var(--maxw); margin: 0 auto; padding: 0.55rem 1.25rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.55rem; }
+  .topbar-actions { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+  .access-panel { border-top: 1px solid var(--border); background: var(--subtle); }
+  .access-panel[hidden] { display: none; }
+  .access-inner { max-width: var(--maxw); margin: 0 auto; padding: 0.85rem 1.25rem; display: flex; flex-wrap: wrap; gap: 0.9rem 1.4rem; align-items: center; }
+  .access-group { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+  .access-label { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-right: 0.25rem; }
+  .progress-wrap { height: 3px; background: var(--subtle); width: 100%; overflow: hidden; }
+  .progress-fill { height: 100%; width: 16.67%; background: var(--accent); transition: width 240ms ease; }
+
+  /* Buttons */
+  .btn {
+    appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+    min-height: 40px; padding: 0.45rem 0.9rem; border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
+    font-family: var(--font-sans); font-size: 0.88rem; font-weight: 600; line-height: 1.2; cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+  .btn:hover { background: var(--subtle); border-color: var(--ink); }
+  .btn-sm { min-height: 36px; padding: 0.35rem 0.72rem; font-size: 0.82rem; }
+  .btn-ghost { border-color: var(--border); background: transparent; }
+  .btn-primary { background: var(--accent-btn); border-color: var(--accent-btn); color: var(--accent-btn-ink); }
+  .btn-primary:hover { background: var(--accent-btn-hover); border-color: var(--accent-btn-hover); }
+  .btn[aria-pressed="true"] { background: var(--accent-btn); border-color: var(--accent-btn); color: var(--accent-btn-ink); }
+
+  /* Shell & Hero */
+  .shell { max-width: var(--maxw); margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  .hero { max-width: 74ch; margin-bottom: 1.55rem; }
+  .hero-kicker { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.55rem; }
+  .hero h1 { font-size: clamp(2.05rem, 4.1vw, 2.95rem); margin-bottom: 0.75rem; }
+  .hero-lead { font-size: 1.03rem; color: var(--muted); max-width: 64ch; }
+
+  /* Chapter Tabs */
+  .tablist-wrap { margin-bottom: 1.75rem; border-bottom: 1px solid var(--border); padding-bottom: 0.8rem; }
+  .tablist-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.6rem; font-size: 0.85rem; color: var(--muted); }
+  .tablist-meta strong { font-family: var(--font-mono); color: var(--accent); font-weight: 600; }
+  .tablist { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.45rem; }
+  .tab-btn {
+    position: relative; appearance: none; display: flex; flex-direction: column; align-items: flex-start; gap: 0.16rem;
+    min-height: 54px; padding: 0.55rem 0.7rem; border-radius: var(--radius-sm);
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+    font-family: var(--font-sans); font-size: 0.83rem; font-weight: 600; text-align: left; cursor: pointer;
+    line-height: 1.22; transition: background-color 140ms ease, border-color 140ms ease;
+  }
+  .tab-btn:hover { border-color: var(--accent); background: var(--subtle); }
+  .tab-btn[aria-selected="true"] { background: var(--accent-btn); border-color: var(--accent-btn); color: var(--accent-btn-ink); }
+  .tab-num { font-family: var(--font-mono); font-size: 0.72rem; opacity: 0.82; }
+  .tab-done { position: absolute; top: 0.48rem; right: 0.5rem; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); display: none; }
+  .tab-btn.is-visited .tab-done { display: block; }
+  .tab-btn[aria-selected="true"] .tab-done { background: var(--accent-btn-ink); opacity: 0.85; }
+
+  .panel { display: block; }
+  .panel[hidden] { display: none; }
+  .section-block { margin-bottom: 2.1rem; }
+  .section-head { margin-bottom: 1.05rem; max-width: 70ch; }
+  .section-head h2 { font-size: clamp(1.45rem, 2.6vw, 1.9rem); margin-bottom: 0.35rem; }
+  .section-head p { font-size: 0.96rem; color: var(--muted); }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 1.2rem 1.3rem; box-shadow: var(--shadow-sm); margin-bottom: 1.15rem;
+  }
+
+  /* Bench Frame */
+  .bench-card { background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius); box-shadow: var(--shadow-md); overflow: hidden; margin-bottom: 1.85rem; }
+  .bench-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem;
+    padding: 0.65rem 1rem; border-bottom: 1px solid var(--border); background: var(--subtle);
+    font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted);
+  }
+  .bench-fig { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+  .bench-fig strong { color: var(--ink); font-weight: 600; }
+  .bench-controls { display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
+
+  .bench-stage {
+    position: relative; padding: 1.15rem 1rem 0.9rem;
+    background-color: var(--bg);
+    background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+    background-size: 18px 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .bench-svg { display: block; width: 100%; height: auto; max-height: 410px; user-select: none; }
+  .part-node { cursor: pointer; outline: none; }
+  .part-node .part-plate { transition: filter 160ms ease, stroke 160ms ease; }
+  .part-node .part-ring { opacity: 0; transition: opacity 160ms ease; pointer-events: none; }
+  .part-node:hover .part-ring, .part-node:focus-visible .part-ring, .part-node.is-active .part-ring { opacity: 1; }
+  .part-node:hover .part-plate, .part-node.is-active .part-plate { filter: drop-shadow(0 6px 14px rgba(14, 98, 69, 0.18)); }
+  .bench-svg.labels-off .part-label-grp { opacity: 0; pointer-events: none; }
+  .part-label-grp { transition: opacity 160ms ease; }
+
+  @keyframes flowDash { from { stroke-dashoffset: 32; } to { stroke-dashoffset: 0; } }
+  .flow-stream { stroke-dasharray: 8 8; animation: flowDash 2.2s linear infinite; }
+
+  /* Step Inspection Strip */
+  .step-strip {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1rem; align-items: center;
+    padding: 0.95rem 1.2rem; background: var(--surface); border-bottom: 1px solid var(--border);
+  }
+  .step-index {
+    font-family: var(--font-mono); font-size: 0.95rem; font-weight: 700; color: var(--accent-btn-ink);
+    background: var(--accent-btn); padding: 0.35rem 0.65rem; border-radius: 6px; min-width: 2.8rem; text-align: center;
+  }
+  .step-copy h3 { font-size: 1.08rem; margin-bottom: 0.15rem; }
+  .step-copy p { font-size: 0.9rem; color: var(--muted); margin: 0; }
+  .step-metric { font-family: var(--font-mono); font-size: 0.98rem; font-weight: 600; color: var(--ink); text-align: right; white-space: nowrap; }
+  .step-metric small { display: block; font-size: 0.72rem; font-weight: 500; color: var(--muted); }
+
+  /* Presets & Transaction Posting Bar */
+  .presets-bar {
+    padding: 0.85rem 1.2rem; border-bottom: 1px solid var(--border); background: var(--subtle);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem;
+  }
+  .presets-label { font-family: var(--font-mono); font-size: 0.73rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-right: 0.25rem; }
+  .preset-note { width: 100%; font-size: 0.88rem; color: var(--ink); padding-top: 0.35rem; margin-top: 0.2rem; border-top: 1px dashed var(--border); }
+  .preset-note strong { color: var(--accent); }
+
+  .tx-deck { padding: 1rem 1.2rem; border-bottom: 1px solid var(--border); background: var(--surface); }
+  .tx-deck-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.65rem; }
+  .tx-deck-head h3 { font-size: 1rem; margin: 0; }
+  .tx-btn-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.45rem; }
+  .tx-post-btn {
+    appearance: none; text-align: left; font-family: var(--font-sans); cursor: pointer;
+    padding: 0.55rem 0.7rem; border-radius: var(--radius-sm); border: 1px solid var(--border);
+    background: var(--bg); color: var(--ink); transition: border-color 130ms ease, background-color 130ms ease;
+  }
+  .tx-post-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .tx-post-btn strong { display: block; font-size: 0.83rem; color: var(--ink); }
+  .tx-post-btn span { display: block; font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); margin-top: 0.1rem; }
+  .tx-toast {
+    margin-top: 0.65rem; padding: 0.55rem 0.85rem; border-radius: var(--radius-sm);
+    font-size: 0.86rem; background: var(--accent-soft); border: 1px solid var(--accent); color: var(--ink);
+  }
+  .tx-toast.is-warn { background: var(--risk-soft); border-color: var(--risk); }
+
+  /* Identity Strip */
+  .identity-strip {
+    padding: 0.85rem 1.2rem; background: var(--surface); border-bottom: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    font-family: var(--font-mono); font-size: 0.9rem;
+  }
+  .id-eq { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; font-weight: 600; }
+  .c-is { color: var(--accent); }
+  .c-bs { color: var(--bs); }
+  .c-cf { color: var(--cf); }
+  .c-risk { color: var(--risk); }
+  .id-gap {
+    padding: 0.25rem 0.6rem; border-radius: 6px; border: 1px solid var(--border);
+    background: var(--subtle); font-size: 0.82rem; font-weight: 600;
+  }
+  .id-gap.is-warn { background: var(--risk-soft); border-color: var(--risk); color: var(--risk); }
+  .id-gap.is-ok { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+
+  /* Live 3-Statement Ledger */
+  .ledger-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; padding: 1.05rem 1.2rem; background: var(--bg); }
+  .stmt-box {
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    background: var(--surface); overflow: hidden; display: flex; flex-direction: column;
+  }
+  .stmt-box.is-is { border-top: 4px solid var(--accent); }
+  .stmt-box.is-bs { border-top: 4px solid var(--bs); }
+  .stmt-box.is-cf { border-top: 4px solid var(--cf-fill); }
+  .stmt-head { padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--border); background: var(--subtle); }
+  .stmt-head strong { display: block; font-size: 0.9rem; color: var(--ink); }
+  .stmt-head small { display: block; font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .stmt-rows { padding: 0.5rem 0.8rem 0.65rem; display: grid; gap: 0.22rem; font-size: 0.83rem; flex: 1; }
+  .stmt-sub { font-family: var(--font-mono); font-size: 0.69rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-top: 0.35rem; }
+  .stmt-row { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
+  .stmt-row span:last-child { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-weight: 500; white-space: nowrap; }
+  .stmt-row.is-neg span:last-child { color: var(--risk); }
+  .stmt-row.is-total {
+    margin-top: 0.25rem; padding-top: 0.3rem; border-top: 1px solid var(--border);
+    font-weight: 700; font-size: 0.86rem; color: var(--ink);
+  }
+  .stmt-row.is-total span:last-child { font-weight: 700; }
+  .stmt-row.is-check {
+    margin-top: auto; padding-top: 0.35rem; border-top: 1px dashed var(--border-strong);
+    font-size: 0.78rem; color: var(--muted);
+  }
+
+  /* Parts List */
+  .parts-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--border); }
+  .parts-item {
+    display: grid; grid-template-columns: 3.1rem minmax(170px, 230px) minmax(0, 1fr);
+    gap: 0.6rem 1.1rem; align-items: baseline; padding: 0.88rem 0.65rem;
+    border-bottom: 1px solid var(--border); cursor: pointer; transition: background-color 140ms ease;
+  }
+  .parts-item:hover, .parts-item.is-active { background: var(--accent-soft); }
+  .part-num { font-family: var(--font-mono); font-size: 0.92rem; font-weight: 600; color: var(--accent); }
+  .part-name { font-family: var(--font-serif); font-size: 1.05rem; font-weight: 600; color: var(--ink); }
+  .part-desc { font-size: 0.91rem; color: var(--muted); margin: 0; }
+  .part-desc strong { color: var(--ink); }
+
+  /* Chapter 02: Profit vs Cash Stress Lab */
+  .deck-sliders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; margin-bottom: 1rem; }
+  .ctrl-box { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.8rem 0.95rem; background: var(--bg); }
+  .ctrl-box label { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.83rem; font-weight: 600; color: var(--ink); margin-bottom: 0.45rem; gap: 0.4rem; }
+  .ctrl-val { font-family: var(--font-mono); font-size: 0.9rem; font-weight: 700; color: var(--accent); }
+  .ctrl-box input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+  .ctrl-hint { font-size: 0.77rem; color: var(--muted); margin-top: 0.3rem; line-height: 1.38; }
+
+  .wf-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.65rem; margin-bottom: 1rem; }
+  .kpi-box { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.75rem 0.85rem; background: var(--surface); }
+  .kpi-box small { display: block; font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 0.2rem; }
+  .kpi-box strong { font-family: var(--font-mono); font-size: 1.25rem; color: var(--ink); }
+  .kpi-box.is-bad { background: var(--risk-soft); border-color: var(--risk); }
+  .kpi-box.is-bad strong { color: var(--risk); }
+  .kpi-box.is-good { background: var(--ok-soft); border-color: var(--ok); }
+  .kpi-box.is-good strong { color: var(--ok); }
+
+  .wf-bars { display: grid; gap: 0.55rem; }
+  .wf-row { display: grid; grid-template-columns: minmax(150px, 220px) minmax(0, 1fr) 92px; gap: 0.7rem; align-items: center; font-size: 0.85rem; }
+  .wf-track { height: 14px; border-radius: 7px; background: var(--subtle); border: 1px solid var(--border); overflow: hidden; }
+  .wf-fill { height: 100%; border-radius: 6px; transition: width 180ms ease; background: var(--accent); }
+  .wf-fill.neg { background: var(--risk); }
+  .wf-fill.cf { background: var(--cf-fill); }
+  .wf-fill.bs { background: var(--bs); }
+  .wf-val { font-family: var(--font-mono); font-size: 0.83rem; font-weight: 600; text-align: right; }
+
+  .alert-box {
+    margin-top: 0.9rem; padding: 0.78rem 0.95rem; border-radius: var(--radius-sm);
+    border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    background: var(--subtle); font-size: 0.89rem; line-height: 1.5;
+  }
+  .alert-box.is-risk { background: var(--risk-soft); border-color: var(--risk); border-left-color: var(--risk); }
+
+  /* Chapter 03: Transaction Sorter Game */
+  .sorter-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.65rem; padding: 0.7rem 0.95rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); margin-bottom: 1rem; font-size: 0.89rem; }
+  .sorter-meta strong { font-family: var(--font-mono); color: var(--accent); }
+  .sorter-grid { display: grid; gap: 0.85rem; }
+  .sorter-card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 1rem 1.1rem; }
+  .sorter-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem; margin-bottom: 0.65rem; }
+  .sorter-head h3 { font-size: 1rem; margin: 0; }
+  .sorter-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+  .sorter-col { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.6rem 0.7rem; background: var(--bg); }
+  .sorter-col-lbl { display: block; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+  .dir-group { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+  .dir-btn {
+    appearance: none; flex: 1 1 auto; min-height: 32px; padding: 0.25rem 0.45rem;
+    border-radius: 5px; border: 1px solid var(--border); background: var(--surface);
+    color: var(--ink); font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; cursor: pointer;
+  }
+  .dir-btn:hover { border-color: var(--accent); }
+  .dir-btn[aria-pressed="true"] { background: var(--accent-btn); border-color: var(--accent-btn); color: var(--accent-btn-ink); }
+  .dir-btn.is-right { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+  .dir-btn.is-wrong { background: var(--err-soft); border-color: var(--err); color: var(--err); }
+  .sorter-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.7rem; }
+  .sorter-fb { margin-top: 0.65rem; padding: 0.65rem 0.85rem; border-radius: var(--radius-sm); font-size: 0.86rem; background: var(--subtle); border: 1px solid var(--border); }
+  .sorter-fb.ok { background: var(--ok-soft); border-color: var(--ok); }
+  .sorter-fb.err { background: var(--err-soft); border-color: var(--err); }
+
+  /* Chapter 04: Ratios */
+  .ratio-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; margin-bottom: 1rem; }
+  .ratio-card {
+    appearance: none; text-align: left; font-family: var(--font-sans); cursor: pointer;
+    border: 1px solid var(--border); border-radius: var(--radius); padding: 0.9rem 1rem;
+    background: var(--surface); color: var(--ink); transition: border-color 140ms ease, box-shadow 140ms ease;
+  }
+  .ratio-card:hover { border-color: var(--accent); }
+  .ratio-card.is-active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+  .ratio-name { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; display: block; margin-bottom: 0.25rem; }
+  .ratio-val { font-family: var(--font-mono); font-size: 1.5rem; font-weight: 700; color: var(--ink); display: block; }
+  .ratio-status { display: inline-block; margin-top: 0.3rem; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; }
+  .ratio-status.good { color: var(--ok); }
+  .ratio-status.warn { color: var(--cf); }
+  .ratio-status.bad { color: var(--risk); }
+  .ratio-detail { border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius-sm); background: var(--surface); padding: 1rem 1.15rem; }
+
+  /* Chapter 05: CFO Playbook */
+  .mgr-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.6rem; margin-bottom: 0.8rem; }
+  .mgr-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .mgr-progress { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); }
+  .mgr-panel { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1.05rem 1.15rem; background: var(--bg); }
+  .mgr-q { font-weight: 600; font-size: 0.98rem; margin: 0 0 0.7rem; color: var(--ink); }
+  .mgr-choices { display: grid; gap: 0.45rem; }
+  .mgr-choice {
+    appearance: none; width: 100%; text-align: left; font-family: var(--font-sans); font-size: 0.9rem;
+    padding: 0.68rem 0.88rem; border-radius: var(--radius-sm); border: 1px solid var(--border);
+    background: var(--surface); color: var(--ink); cursor: pointer;
+    display: flex; align-items: flex-start; gap: 0.6rem; line-height: 1.44;
+  }
+  .mgr-choice:hover { border-color: var(--accent); background: var(--subtle); }
+  .mgr-choice.is-best { border-color: var(--ok); background: var(--ok-soft); }
+  .mgr-choice.is-warn { border-color: var(--cf); background: var(--cf-soft); }
+  .mgr-choice.is-risk { border-color: var(--err); background: var(--err-soft); }
+  .mgr-key { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; min-width: 1.5rem; height: 1.5rem; display: inline-flex; align-items: center; justify-content: center; border-radius: 4px; border: 1px solid var(--border); background: var(--bg); flex-shrink: 0; }
+  .mgr-fb { margin-top: 0.8rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); padding: 0.85rem 0.95rem; font-size: 0.89rem; }
+  .mgr-fb-head { font-weight: 700; margin-bottom: 0.25rem; }
+  .mgr-fb-head.best { color: var(--ok); }
+  .mgr-fb-head.warn { color: var(--cf); }
+  .mgr-fb-head.risk { color: var(--err); }
+  .mgr-imp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; margin-top: 0.65rem; }
+  .mgr-imp-item { border: 1px solid var(--border); border-radius: 6px; padding: 0.5rem 0.65rem; background: var(--bg); }
+  .mgr-imp-lbl { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); display: flex; justify-content: space-between; margin-bottom: 0.25rem; }
+  .mgr-imp-track { height: 7px; border-radius: 4px; background: var(--subtle); overflow: hidden; }
+  .mgr-imp-bar { height: 100%; border-radius: 4px; background: var(--accent); transition: width 180ms ease; }
+  .mgr-imp-bar.mid { background: var(--cf-fill); }
+  .mgr-imp-bar.low { background: var(--risk); }
+
+  /* Chapter 06: Mastery Quiz */
+  .quiz-summary { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.65rem; padding: 0.7rem 0.95rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); margin-bottom: 1rem; font-size: 0.9rem; }
+  .quiz-summary strong { font-family: var(--font-mono); color: var(--accent); }
+  .scenario-grid { display: grid; gap: 0.95rem; }
+  .q-card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 1.05rem 1.2rem; box-shadow: var(--shadow-sm); }
+  .q-card fieldset { border: 0; padding: 0; margin: 0; }
+  .q-legend { font-size: 1rem; font-weight: 600; color: var(--ink); margin-bottom: 0.75rem; line-height: 1.42; }
+  .q-tag { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 0.2rem; }
+  .choice-list { display: grid; gap: 0.42rem; }
+  .choice-btn {
+    appearance: none; width: 100%; text-align: left; font-family: var(--font-sans); font-size: 0.91rem;
+    padding: 0.62rem 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border);
+    background: var(--bg); color: var(--ink); cursor: pointer; display: flex; align-items: flex-start; gap: 0.6rem;
+  }
+  .choice-btn:hover { border-color: var(--accent); background: var(--subtle); }
+  .choice-btn.is-correct { background: var(--ok-soft); border-color: var(--ok); }
+  .choice-btn.is-wrong { background: var(--err-soft); border-color: var(--err); }
+  .choice-key { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; min-width: 1.45rem; height: 1.45rem; border-radius: 4px; border: 1px solid var(--border); background: var(--surface); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .feedback { margin-top: 0.7rem; padding: 0.65rem 0.85rem; border-radius: var(--radius-sm); font-size: 0.88rem; }
+  .feedback.ok { background: var(--ok-soft); border: 1px solid var(--ok); }
+  .feedback.err { background: var(--err-soft); border: 1px solid var(--err); }
+
+  /* Chapter Nav & Mini Presets & Data Table */
+  .mini-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; padding: 0.65rem 0.85rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); margin-bottom: 0.95rem; }
+  .chapter-nav { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.85rem; padding-top: 1.15rem; border-top: 1px solid var(--border); }
+  .data-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 0.9rem; }
+  .data-table th, .data-table td { text-align: left; padding: 0.62rem 0.72rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .data-table th { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); background: var(--subtle); }
+
+  /* Footer */
+  .site-footer { max-width: var(--maxw); margin: 0 auto; padding: 1.25rem; border-top: 1px solid var(--border); font-size: 0.84rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; }
+
+  /* Event Log */
+  .event-log { padding: 0.75rem 1.2rem; background: var(--surface); border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; }
+  .event-log strong { color: var(--ink); }
+
+  @media (max-width: 960px) {
+    .tablist { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .tx-btn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ledger-grid, .deck-sliders, .ratio-grid, .sorter-cols, .mgr-imp-grid { grid-template-columns: 1fr; }
+    .wf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .wf-row { grid-template-columns: 1fr 82px; }
+    .wf-row > span:first-child { grid-column: 1 / -1; }
+    .step-strip { grid-template-columns: auto minmax(0, 1fr); }
+    .step-metric { grid-column: 1 / -1; text-align: left; padding-top: 0.25rem; border-top: 1px solid var(--border); }
+    .parts-item { grid-template-columns: 2.5rem minmax(0, 1fr); }
+    .part-desc { grid-column: 2 / -1; }
+  }
+  @media (max-width: 600px) {
+    .tablist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tx-btn-grid, .wf-grid { grid-template-columns: 1fr; }
+    .shell { padding: 1.4rem 0.9rem 3rem; }
+  }
+  @media print {
+    .topbar, .tablist-wrap, .chapter-nav, .bench-controls, .presets-bar, .tx-deck { display: none !important; }
+    .panel[hidden] { display: block !important; }
+    body { background: #FFFFFF; color: #000000; }
+  }
+</style>
+<script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
+<body>
+<a class="skip-link" href="#main-content">Skip to interactive bench</a>
+
+<header class="topbar" role="banner">
+  <div class="topbar-inner">
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-sm btn-ghost" id="btn-theme-quick" aria-label="Toggle light and dark theme">Theme: Light</button>
+      <button type="button" class="btn btn-sm btn-ghost" id="btn-access-toggle" aria-expanded="false" aria-controls="access-panel">Display &amp; access</button>
+    </div>
+  </div>
+  <div class="access-panel" id="access-panel" hidden>
+    <div class="access-inner" role="region" aria-label="Display and reading preferences">
+      <div class="access-group">
+        <span class="access-label">Theme</span>
+        <button type="button" class="btn btn-sm" data-theme="light" aria-pressed="true">Light</button>
+        <button type="button" class="btn btn-sm" data-theme="dark" aria-pressed="false">Dark</button>
+      </div>
+      <div class="access-group">
+        <span class="access-label">Text size</span>
+        <button type="button" class="btn btn-sm" data-size="100%" aria-pressed="true">100%</button>
+        <button type="button" class="btn btn-sm" data-size="115%" aria-pressed="false">115%</button>
+        <button type="button" class="btn btn-sm" data-size="130%" aria-pressed="false">130%</button>
+      </div>
+      <div class="access-group">
+        <span class="access-label">Spacing</span>
+        <button type="button" class="btn btn-sm" data-space="standard" aria-pressed="true">Standard</button>
+        <button type="button" class="btn btn-sm" data-space="relaxed" aria-pressed="false">Relaxed</button>
+      </div>
+      <div class="access-group">
+        <span class="access-label">Motion</span>
+        <button type="button" class="btn btn-sm" data-motion="standard" aria-pressed="true">Standard</button>
+        <button type="button" class="btn btn-sm" data-motion="reduced" aria-pressed="false">Reduced</button>
+      </div>
+    </div>
+  </div>
+  <div class="progress-wrap" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+</header>
+
+<main id="main-content" class="shell">
+  <section class="hero" aria-labelledby="page-title">
+    <p class="hero-kicker">Business Fundamentals · Interactive Accounting Bench</p>
+    <h1 id="page-title">Anatomy of the Three Financial Statements</h1>
+    <p class="hero-lead"><strong>Profit is not cash.</strong> Post live transactions for <em>Harbor Roasters</em> and watch the Income Statement, Balance Sheet, and Cash Flow Statement stay locked together—discovering why growing businesses can look wildly profitable right before running out of money.</p>
+  </section>
+
+  <nav class="tablist-wrap" aria-label="Lesson chapters">
+    <div class="tablist-meta">
+      <span id="chapter-meta">Chapter 1 of 6 · Self-contained interactive lesson</span>
+      <span>Live ledger synced across chapters · <strong>100% offline</strong></span>
+    </div>
+    <div class="tablist" role="tablist" aria-label="Three Financial Statements chapters">
+      <button type="button" class="tab-btn is-visited" role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true" data-tab="0"><span class="tab-done" aria-hidden="true"></span><span class="tab-num">01</span><span>Statement Bench</span></button>
+      <button type="button" class="tab-btn" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false" data-tab="1"><span class="tab-done" aria-hidden="true"></span><span class="tab-num">02</span><span>Profit vs. Cash</span></button>
+      <button type="button" class="tab-btn" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" data-tab="2"><span class="tab-done" aria-hidden="true"></span><span class="tab-num">03</span><span>Transaction Sorter</span></button>
+      <button type="button" class="tab-btn" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" data-tab="3"><span class="tab-done" aria-hidden="true"></span><span class="tab-num">04</span><span>Reading Ratios</span></button>
+      <button type="button" class="tab-btn" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" data-tab="4"><span class="tab-done" aria-hidden="true"></span><span class="tab-num">05</span><span>CFO Playbook</span></button>
+      <button type="button" class="tab-btn" role="tab" id="tab-5" aria-controls="panel-5" aria-selected="false" data-tab="5"><span class="tab-done" aria-hidden="true"></span><span class="tab-num">06</span><span>Mastery Check</span></button>
+    </div>
+  </nav>
+
+  <!-- CHAPTER 01: INTERACTIVE STATEMENT BENCH -->
+  <section class="panel" role="tabpanel" id="panel-0" aria-labelledby="tab-0">
+    <section class="bench-card" aria-label="Interactive Three Financial Statements schematic bench">
+      <div class="bench-bar">
+        <div class="bench-fig">
+          <strong>Fig 1</strong>
+          <span>·</span>
+          <span>Harbor Roasters linked statements</span>
+          <span>·</span>
+          <span class="mono" style="font-size:0.74rem;">keys: ← → step · L labels · R reset</span>
+        </div>
+        <div class="bench-controls">
+          <button type="button" class="btn btn-sm btn-ghost" id="btn-step-prev" aria-label="Previous part">&larr;</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="btn-step-next" aria-label="Next part">&rarr;</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="btn-toggle-labels" aria-pressed="true">labels on</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="btn-undo-tx">undo</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="btn-reset-bench">reset</button>
+        </div>
+      </div>
+
+      <div class="bench-stage">
+        <svg id="bench-svg" class="bench-svg" viewBox="0 0 960 400" role="img" aria-labelledby="svg-title svg-desc">
+          <title id="svg-title">Interactive anatomy connecting the Income Statement, Balance Sheet, and Cash Flow Statement.</title>
+          <desc id="svg-desc">Six linked parts: 01 Income Statement, 02 Retained Earnings Link, 03 Balance Sheet, 04 Cash Flow Bridge, 05 Working Capital Loop, and 06 Cash Reconciliation confirming Cash Flow Ending Cash matches Balance Sheet Cash.</desc>
+
+          <rect x="18" y="16" width="924" height="368" rx="10" fill="none" stroke="var(--border)" stroke-dasharray="4 6" />
+
+          <!-- Static pipes -->
+          <path d="M 284 128 L 354 128" fill="none" stroke="var(--bench-pipe)" stroke-width="14" />
+          <path d="M 164 218 L 164 260 L 354 260" fill="none" stroke="var(--bench-pipe)" stroke-width="14" stroke-linejoin="round" />
+          <path d="M 596 260 L 664 260 L 664 210" fill="none" stroke="var(--bench-pipe)" stroke-width="14" stroke-linejoin="round" />
+          <path d="M 606 128 L 656 128" fill="none" stroke="var(--bench-pipe)" stroke-width="14" />
+          <path d="M 790 250 L 790 326 L 480 326 L 480 288" fill="none" stroke="var(--bench-pipe)" stroke-width="12" stroke-linejoin="round" />
+
+          <!-- Animated live links -->
+          <path class="flow-stream" d="M 284 128 L 354 128" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" />
+          <path class="flow-stream" d="M 164 218 L 164 260 L 354 260" fill="none" stroke="var(--cf-fill)" stroke-width="4" stroke-linecap="round" />
+          <path class="flow-stream" d="M 596 260 L 664 260 L 664 210" fill="none" stroke="var(--bs)" stroke-width="4" stroke-linecap="round" />
+          <path class="flow-stream" d="M 606 128 L 656 128" fill="none" stroke="var(--bs)" stroke-width="4" stroke-linecap="round" />
+          <path class="flow-stream" d="M 790 250 L 790 326 L 480 326 L 480 288" fill="none" stroke="var(--cf-fill)" stroke-width="3.5" stroke-linecap="round" />
+
+          <!-- PART 01: INCOME STATEMENT -->
+          <g class="part-node is-active" id="svg-part-0" data-part="0" role="button" tabindex="0" aria-label="Part 01: Income Statement">
+            <rect class="part-ring" x="42" y="54" width="248" height="168" rx="12" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="5 4" />
+            <rect class="part-plate" x="50" y="62" width="232" height="152" rx="9" fill="var(--bench-face)" stroke="var(--accent)" stroke-width="1.8" />
+            <rect x="50" y="62" width="232" height="28" rx="8" fill="var(--accent-soft)" />
+            <text x="64" y="81" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--accent)">INCOME STATEMENT · FLOW</text>
+            <text x="64" y="112" font-family="system-ui, sans-serif" font-size="11.5" fill="var(--muted)">Revenue</text>
+            <text x="268" y="112" text-anchor="end" font-family="ui-monospace, monospace" font-size="12.5" font-weight="600" fill="var(--ink)" id="svg-is-rev">$0</text>
+            <text x="64" y="134" font-family="system-ui, sans-serif" font-size="11.5" fill="var(--muted)">COGS + OpEx + Dep.</text>
+            <text x="268" y="134" text-anchor="end" font-family="ui-monospace, monospace" font-size="12.5" font-weight="600" fill="var(--risk)" id="svg-is-exp">−$0</text>
+            <line x1="64" y1="150" x2="268" y2="150" stroke="var(--border)" stroke-width="1" />
+            <text x="64" y="176" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="var(--ink)">Net Income</text>
+            <text x="268" y="178" text-anchor="end" font-family="ui-monospace, monospace" font-size="16" font-weight="700" fill="var(--accent)" id="svg-is-ni">$0</text>
+            <text x="64" y="198" font-family="ui-monospace, monospace" font-size="9.5" fill="var(--muted)">Records value earned, NOT cash</text>
+            <g class="part-label-grp">
+              <rect x="50" y="34" width="24" height="20" rx="4" fill="var(--accent-btn)" />
+              <text x="62" y="48" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--accent-btn-ink)">01</text>
+              <text x="81" y="48" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="var(--ink)">Profit (P&amp;L) Video</text>
+            </g>
+          </g>
+
+          <!-- PART 02: RETAINED EARNINGS LINK -->
+          <g class="part-node" id="svg-part-1" data-part="1" role="button" tabindex="0" aria-label="Part 02: Retained Earnings Bridge">
+            <rect class="part-ring" x="292" y="88" width="60" height="80" rx="10" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 4" />
+            <rect class="part-plate" x="296" y="96" width="52" height="64" rx="7" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4" />
+            <text x="322" y="122" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="var(--accent)">+NI</text>
+            <text x="322" y="138" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="var(--ink)">→ RE</text>
+            <g class="part-label-grp">
+              <rect x="309" y="68" width="26" height="19" rx="4" fill="var(--accent-btn)" />
+              <text x="322" y="81" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="var(--accent-btn-ink)">02</text>
+            </g>
+          </g>
+
+          <!-- PART 03: BALANCE SHEET -->
+          <g class="part-node" id="svg-part-2" data-part="2" role="button" tabindex="0" aria-label="Part 03: Balance Sheet">
+            <rect class="part-ring" x="650" y="54" width="264" height="198" rx="12" fill="none" stroke="var(--bs)" stroke-width="1.6" stroke-dasharray="5 4" />
+            <rect class="part-plate" x="658" y="62" width="248" height="182" rx="9" fill="var(--bench-face)" stroke="var(--bs)" stroke-width="1.8" />
+            <rect x="658" y="62" width="248" height="28" rx="8" fill="var(--bs-soft)" />
+            <text x="672" y="81" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--bs)">BALANCE SHEET · SNAPSHOT</text>
+            <text x="672" y="112" font-family="system-ui, sans-serif" font-size="11.5" fill="var(--muted)">Cash</text>
+            <text x="892" y="112" text-anchor="end" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="var(--cf)" id="svg-bs-cash">$0</text>
+            <text x="672" y="132" font-family="system-ui, sans-serif" font-size="11.5" fill="var(--muted)">AR + Inventory + Net Equip.</text>
+            <text x="892" y="132" text-anchor="end" font-family="ui-monospace, monospace" font-size="12" font-weight="600" fill="var(--ink)" id="svg-bs-other">$0</text>
+            <line x1="672" y1="146" x2="892" y2="146" stroke="var(--border)" stroke-width="1" />
+            <text x="672" y="168" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="var(--bs)">Total Assets</text>
+            <text x="892" y="168" text-anchor="end" font-family="ui-monospace, monospace" font-size="14.5" font-weight="700" fill="var(--bs)" id="svg-bs-a">$0</text>
+            <text x="672" y="196" font-family="system-ui, sans-serif" font-size="11.5" fill="var(--muted)">Liabilities (AP + Debt)</text>
+            <text x="892" y="196" text-anchor="end" font-family="ui-monospace, monospace" font-size="12" font-weight="600" fill="var(--ink)" id="svg-bs-l">$0</text>
+            <text x="672" y="216" font-family="system-ui, sans-serif" font-size="11.5" fill="var(--muted)">Equity (Capital + RE)</text>
+            <text x="892" y="216" text-anchor="end" font-family="ui-monospace, monospace" font-size="12" font-weight="600" fill="var(--ink)" id="svg-bs-e">$0</text>
+            <text x="672" y="234" font-family="ui-monospace, monospace" font-size="9.5" fill="var(--ok)" id="svg-bs-check">A ≡ L + E balanced</text>
+            <g class="part-label-grp">
+              <rect x="658" y="34" width="24" height="20" rx="4" fill="var(--bs)" />
+              <text x="670" y="48" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--surface)">03</text>
+              <text x="689" y="48" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="var(--ink)">Position Snapshot</text>
+            </g>
+          </g>
+
+          <!-- PART 04: CASH FLOW BRIDGE -->
+          <g class="part-node" id="svg-part-3" data-part="3" role="button" tabindex="0" aria-label="Part 04: Cash Flow Statement">
+            <rect class="part-ring" x="348" y="190" width="256" height="106" rx="12" fill="none" stroke="var(--cf-fill)" stroke-width="1.6" stroke-dasharray="5 4" />
+            <rect class="part-plate" x="356" y="198" width="240" height="90" rx="9" fill="var(--bench-face)" stroke="var(--cf-fill)" stroke-width="1.8" />
+            <rect x="356" y="198" width="240" height="25" rx="8" fill="var(--cf-soft)" />
+            <text x="370" y="215" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--cf)">CASH FLOW STATEMENT · FLOW</text>
+            <text x="370" y="242" font-family="ui-monospace, monospace" font-size="9.5" fill="var(--muted)">CFO/CFI/CFF</text>
+            <text x="584" y="242" text-anchor="end" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600" fill="var(--ink)" id="svg-cf-split">0 / 0 / 0</text>
+            <text x="370" y="268" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="var(--ink)">Ending Cash</text>
+            <text x="582" y="270" text-anchor="end" font-family="ui-monospace, monospace" font-size="15.5" font-weight="700" fill="var(--cf)" id="svg-cf-end">$0</text>
+            <g class="part-label-grp">
+              <rect x="356" y="170" width="24" height="20" rx="4" fill="var(--cf)" />
+              <text x="368" y="184" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--surface)">04</text>
+              <text x="387" y="184" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="var(--ink)">Cash Reality Check</text>
+            </g>
+          </g>
+
+          <!-- PART 05: WORKING CAPITAL LOOP -->
+          <g class="part-node" id="svg-part-4" data-part="4" role="button" tabindex="0" aria-label="Part 05: Working Capital Timing Gap">
+            <rect class="part-ring" x="350" y="76" width="260" height="84" rx="12" fill="none" stroke="var(--bs)" stroke-width="1.5" stroke-dasharray="5 4" />
+            <rect class="part-plate" x="358" y="84" width="244" height="68" rx="8" fill="var(--bench-face)" stroke="var(--border-strong)" stroke-width="1.4" />
+            <text x="480" y="106" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="var(--bs)">WORKING CAPITAL GAP</text>
+            <text x="480" y="128" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="var(--ink)" id="svg-wc-val">AR + Inv − AP = $0</text>
+            <text x="480" y="143" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="var(--muted)">Timing gap between Profit &amp; Cash</text>
+            <g class="part-label-grp">
+              <rect x="358" y="56" width="24" height="20" rx="4" fill="var(--bs)" />
+              <text x="370" y="70" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--surface)">05</text>
+              <text x="389" y="70" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="var(--ink)">Timing Trap</text>
+            </g>
+          </g>
+
+          <!-- PART 06: RECONCILIATION LOOP -->
+          <g class="part-node" id="svg-part-5" data-part="5" role="button" tabindex="0" aria-label="Part 06: Cash Reconciliation Check">
+            <rect class="part-ring" x="148" y="314" width="664" height="48" rx="11" fill="none" stroke="var(--cf-fill)" stroke-width="1.5" stroke-dasharray="5 4" />
+            <rect class="part-plate" x="156" y="320" width="648" height="36" rx="8" fill="var(--bench-face)" stroke="var(--cf-fill)" stroke-width="1.4" />
+            <text x="480" y="342" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="var(--cf)" id="svg-recon-txt">06 · Cash Tie-Out: Ending Cash ($0) === Balance Sheet Cash ($0)</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Active Part Strip -->
+      <div class="step-strip" aria-live="polite">
+        <span class="step-index" id="active-part-num">01</span>
+        <div class="step-copy">
+          <h3 id="active-part-title">Income Statement (P&amp;L)</h3>
+          <p id="active-part-body"></p>
+        </div>
+        <div class="step-metric">
+          <span id="active-part-metric">$0</span>
+          <small id="active-part-sub">Net Income</small>
+        </div>
+      </div>
+
+      <!-- Storyline Presets -->
+      <div class="presets-bar">
+        <span class="presets-label">Storylines</span>
+        <button type="button" class="btn btn-sm" data-preset="startup" aria-pressed="false">Day 1 Startup</button>
+        <button type="button" class="btn btn-sm" data-preset="healthy" aria-pressed="true">Healthy Month</button>
+        <button type="button" class="btn btn-sm" data-preset="broke" aria-pressed="false">Profitable &amp; Broke!</button>
+        <button type="button" class="btn btn-sm" data-preset="capex" aria-pressed="false">Equipment Upgrade</button>
+        <div class="preset-note" id="preset-note"></div>
+      </div>
+
+      <!-- Post Individual Transactions -->
+      <div class="tx-deck">
+        <div class="tx-deck-head">
+          <h3>Post a live transaction (watch all 3 statements move together)</h3>
+          <span class="mono" style="font-size:0.75rem; color:var(--muted);">Double-entry engine · Exact dollar balance</span>
+        </div>
+        <div class="tx-btn-grid">
+          <button type="button" class="tx-post-btn" data-post="cashSale"><strong>Cash Café Sale</strong><span>+$12k rev · −$4k inv</span></button>
+          <button type="button" class="tx-post-btn" data-post="creditSale"><strong>Wholesale Credit Sale</strong><span>+$15k AR · $0 cash!</span></button>
+          <button type="button" class="tx-post-btn" data-post="collectAR"><strong>Collect Customer AR</strong><span>+$15k cash · −$15k AR</span></button>
+          <button type="button" class="tx-post-btn" data-post="buyInvCredit"><strong>Buy Beans on Credit</strong><span>+$12k inv · +$12k AP</span></button>
+          <button type="button" class="tx-post-btn" data-post="payPayroll"><strong>Pay Payroll &amp; Rent</strong><span>−$8k cash · −$8k profit</span></button>
+          <button type="button" class="tx-post-btn" data-post="payAP"><strong>Pay Supplier Bill (AP)</strong><span>−$10k cash · −$10k AP</span></button>
+          <button type="button" class="tx-post-btn" data-post="buyEquip"><strong>Buy Roaster Machine</strong><span>−$20k CFI · +$20k asset</span></button>
+          <button type="button" class="tx-post-btn" data-post="depreciation"><strong>Record Depreciation</strong><span>+$2k exp · $0 cash!</span></button>
+          <button type="button" class="tx-post-btn" data-post="takeLoan"><strong>Take Bank Loan</strong><span>+$15k cash · +$15k debt</span></button>
+          <button type="button" class="tx-post-btn" data-post="repayLoan"><strong>Repay Loan Principal</strong><span>−$6k CFF · $0 expense</span></button>
+          <button type="button" class="tx-post-btn" data-post="ownerDraw"><strong>Owner Cash Draw</strong><span>−$4k cash · −$4k equity</span></button>
+          <button type="button" class="tx-post-btn" data-post="buyInvCash"><strong>Buy Beans with Cash</strong><span>+$10k inv · −$10k cash</span></button>
+        </div>
+        <div class="tx-toast" id="tx-toast" aria-live="polite">Click any transaction above to post it—or try the <strong>Profitable &amp; Broke!</strong> storyline.</div>
+      </div>
+
+      <!-- Identity Strip -->
+      <div class="identity-strip">
+        <div class="id-eq">
+          <span class="c-bs">Assets <strong id="eq-a">$0</strong></span>
+          <span>≡</span>
+          <span>Liabilities <strong id="eq-l">$0</strong></span>
+          <span>+</span>
+          <span>Equity <strong id="eq-e">$0</strong></span>
+        </div>
+        <div class="id-gap is-ok" id="profit-cash-gap">Profit vs. Cash gap: $0</div>
+      </div>
+
+      <!-- Live 3-Statement Mini Ledger -->
+      <div class="ledger-grid" aria-label="Live three financial statements">
+        <div class="stmt-box is-is">
+          <div class="stmt-head"><strong>Income Statement</strong><small>Period Flow · Earned vs. Incurred</small></div>
+          <div class="stmt-rows" id="ledger-is"></div>
+        </div>
+        <div class="stmt-box is-bs">
+          <div class="stmt-head"><strong>Balance Sheet</strong><small>Point-in-Time Snapshot · A ≡ L + E</small></div>
+          <div class="stmt-rows" id="ledger-bs"></div>
+        </div>
+        <div class="stmt-box is-cf">
+          <div class="stmt-head"><strong>Cash Flow Statement</strong><small>Period Flow · Indirect Method</small></div>
+          <div class="stmt-rows" id="ledger-cf"></div>
+        </div>
+      </div>
+
+      <div class="event-log">
+        <span>Last event: <strong id="last-event-txt">Loaded Healthy Month storyline</strong></span>
+        <span class="mono" id="event-count-txt">0 custom posts</span>
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="parts-heading">
+      <header class="section-head">
+        <h2 id="parts-heading">How the six parts lock together</h2>
+        <p>Click any row to inspect that link on the schematic above.</p>
+      </header>
+      <ol class="parts-list" id="parts-list"></ol>
+    </section>
+
+    <div class="chapter-nav">
+      <span style="font-size:0.85rem; color:var(--muted);">Chapter 1 of 6</span>
+      <button type="button" class="btn btn-primary" data-jump="1">Next: Profit vs. Cash →</button>
+    </div>
+  </section>
+
+  <!-- CHAPTER 02: PROFIT VS. CASH STRESS LAB -->
+  <section class="panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" hidden>
+    <section class="section-block" aria-labelledby="pvc-heading">
+      <header class="section-head">
+        <h2 id="pvc-heading">Why profitable businesses run out of cash</h2>
+        <p>In accrual accounting, revenue counts when earned—not when the check clears. Slide the wholesale payment terms and inventory build-up below to watch a profitable month turn into a cash crunch.</p>
+      </header>
+
+      <div class="card">
+        <div class="deck-sliders">
+          <div class="ctrl-box">
+            <label for="sl-rev"><span>Monthly Revenue</span><span class="ctrl-val" id="out-rev">$100k</span></label>
+            <input type="range" id="sl-rev" min="40" max="220" step="10" value="100" />
+            <div class="ctrl-hint">Higher sales can actually drain cash if customers pay slowly.</div>
+          </div>
+          <div class="ctrl-box">
+            <label for="sl-margin"><span>Gross Margin %</span><span class="ctrl-val" id="out-margin">55%</span></label>
+            <input type="range" id="sl-margin" min="25" max="75" step="5" value="55" />
+            <div class="ctrl-hint">Share of each sales dollar left after product cost (COGS).</div>
+          </div>
+          <div class="ctrl-box">
+            <label for="sl-fixed"><span>Fixed OpEx (Payroll/Rent)</span><span class="ctrl-val" id="out-fixed">$32k</span></label>
+            <input type="range" id="sl-fixed" min="15" max="60" step="1" value="32" />
+            <div class="ctrl-hint">Cash bills due every month regardless of customer timing.</div>
+          </div>
+          <div class="ctrl-box">
+            <label for="sl-credit"><span>Credit Sales Share (AR)</span><span class="ctrl-val" id="out-credit">60%</span></label>
+            <input type="range" id="sl-credit" min="0" max="100" step="5" value="60" />
+            <div class="ctrl-hint">Share of revenue invoiced on Net 30/60 terms instead of paid now.</div>
+          </div>
+          <div class="ctrl-box">
+            <label for="sl-inv"><span>Extra Inventory Stock-Up</span><span class="ctrl-val" id="out-inv">$14k</span></label>
+            <input type="range" id="sl-inv" min="0" max="45" step="2" value="14" />
+            <div class="ctrl-hint">Cash tied up on warehouse shelves before goods sell.</div>
+          </div>
+          <div class="ctrl-box">
+            <label for="sl-capex"><span>Equipment Purchase (CapEx)</span><span class="ctrl-val" id="out-capex">$12k</span></label>
+            <input type="range" id="sl-capex" min="0" max="40" step="2" value="12" />
+            <div class="ctrl-hint">Hits Cash immediately; spreads across Profit slowly via depreciation.</div>
+          </div>
+        </div>
+
+        <div class="wf-grid">
+          <div class="kpi-box is-good" id="kpi-ni-box"><small>Accrual Net Income</small><strong id="kpi-ni">$0</strong></div>
+          <div class="kpi-box" id="kpi-cfo-box"><small>Operating Cash Flow</small><strong id="kpi-cfo">$0</strong></div>
+          <div class="kpi-box" id="kpi-fcf-box"><small>Net Cash After CapEx</small><strong id="kpi-fcf">$0</strong></div>
+          <div class="kpi-box"><small>Profit → Cash Gap</small><strong id="kpi-gap">$0</strong></div>
+        </div>
+
+        <div class="wf-bars" id="wf-bars" aria-live="polite"></div>
+        <div class="alert-box" id="pvc-alert" aria-live="polite"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:1.1rem; margin-bottom:0.4rem;">Stock vs. Flow: the quick memory rule</h3>
+        <table class="data-table">
+          <thead><tr><th>Statement</th><th>Type</th><th>Question it answers</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Income Statement</strong></td><td>Flow (Video — period)</td><td>Did we sell goods for more than they cost to deliver?</td></tr>
+            <tr><td><strong>Cash Flow Statement</strong></td><td>Flow (Video — period)</td><td>Where did real dollars actually enter and leave the bank?</td></tr>
+            <tr><td><strong>Balance Sheet</strong></td><td>Stock (Photo — single day)</td><td>What do we own right now, and who has a claim on it?</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <div class="chapter-nav">
+      <button type="button" class="btn" data-jump="0">← Previous: Statement Bench</button>
+      <button type="button" class="btn btn-primary" data-jump="2">Next: Transaction Sorter →</button>
+    </div>
+  </section>
+
+  <!-- CHAPTER 03: TRANSACTION SORTER GAME -->
+  <section class="panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+    <section class="section-block" aria-labelledby="sort-heading">
+      <header class="section-head">
+        <h2 id="sort-heading">Transaction impact sorter</h2>
+        <p>Predict how each everyday event affects <strong>Net Income</strong>, <strong>Cash Flow</strong>, and <strong>Total Assets</strong>—then check your answers to lock in the non-obvious traps.</p>
+      </header>
+      <div class="sorter-meta" aria-live="polite">
+        <span id="sorter-score"><strong>0 / 8</strong> checked · Predict all 3 columns on any card and hit Check.</span>
+        <button type="button" class="btn btn-sm btn-ghost" id="btn-sorter-reset">Reset sorter</button>
+      </div>
+      <div class="sorter-grid" id="sorter-grid"></div>
+    </section>
+    <div class="chapter-nav">
+      <button type="button" class="btn" data-jump="1">← Previous: Profit vs. Cash</button>
+      <button type="button" class="btn btn-primary" data-jump="3">Next: Reading Ratios →</button>
+    </div>
+  </section>
+
+  <!-- CHAPTER 04: READING RATIOS (LIVE SYNCED) -->
+  <section class="panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+    <section class="section-block" aria-labelledby="ratio-heading">
+      <header class="section-head">
+        <h2 id="ratio-heading">Reading financial health ratios</h2>
+        <p>Raw dollars mislead without scale. Every ratio below pulls <strong>live</strong> from Harbor Roasters in Chapter 01—switch storylines to watch healthy numbers flip red.</p>
+      </header>
+      <div class="mini-presets" role="group" aria-label="Switch storyline for ratios">
+        <span class="presets-label">Compare storyline</span>
+        <button type="button" class="btn btn-sm" data-preset="startup" aria-pressed="false">Day 1 Startup</button>
+        <button type="button" class="btn btn-sm" data-preset="healthy" aria-pressed="true">Healthy Month</button>
+        <button type="button" class="btn btn-sm" data-preset="broke" aria-pressed="false">Profitable &amp; Broke!</button>
+        <button type="button" class="btn btn-sm" data-preset="capex" aria-pressed="false">Equipment Upgrade</button>
+      </div>
+      <div class="ratio-grid" id="ratio-grid"></div>
+      <div class="ratio-detail" id="ratio-detail" aria-live="polite"></div>
+    </section>
+    <div class="chapter-nav">
+      <button type="button" class="btn" data-jump="2">← Previous: Transaction Sorter</button>
+      <button type="button" class="btn btn-primary" data-jump="4">Next: CFO Playbook →</button>
+    </div>
+  </section>
+
+  <!-- CHAPTER 05: CFO PLAYBOOK -->
+  <section class="panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" hidden>
+    <section class="section-block" aria-labelledby="cfo-heading">
+      <header class="section-head">
+        <h2 id="cfo-heading">CFO playbook: make the call</h2>
+        <p>Real managers balance profit, cash, and solvency at the same time. Pick an option for each Harbor Roasters dilemma to see the tradeoff across all three statements.</p>
+      </header>
+      <div class="card">
+        <div class="mgr-top">
+          <div class="mgr-tabs" id="cfo-tabs" role="group" aria-label="CFO dilemmas"></div>
+          <span class="mgr-progress" id="cfo-progress">0 / 4 dilemmas solved</span>
+        </div>
+        <div class="mgr-panel" id="cfo-panel" aria-live="polite"></div>
+      </div>
+    </section>
+    <div class="chapter-nav">
+      <button type="button" class="btn" data-jump="3">← Previous: Reading Ratios</button>
+      <button type="button" class="btn btn-primary" data-jump="5">Next: Mastery Check →</button>
+    </div>
+  </section>
+
+  <!-- CHAPTER 06: MASTERY CHECK -->
+  <section class="panel" role="tabpanel" id="panel-5" aria-labelledby="tab-5" hidden>
+    <section class="section-block" aria-labelledby="quiz-heading">
+      <header class="section-head">
+        <h2 id="quiz-heading">Mastery check</h2>
+        <p>Test the exact concepts students trip over most often on introductory business accounting exams.</p>
+      </header>
+      <div class="quiz-summary" aria-live="polite">
+        <span id="quiz-score-txt"><strong>0 / 6</strong> answered · Pick an option on each question below.</span>
+        <button type="button" class="btn btn-sm btn-ghost" id="btn-quiz-reset">Reset answers</button>
+      </div>
+      <div class="scenario-grid" id="scenario-container"></div>
+    </section>
+    <div class="chapter-nav">
+      <button type="button" class="btn" data-jump="4">← Previous: CFO Playbook</button>
+      <button type="button" class="btn" data-jump="0">Back to Chapter 01: Statement Bench ↑</button>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <span>Anatomy of the Three Financial Statements · Self-Contained Module</span>
+  <span>Illustrative Harbor Roasters ledger · Double-entry identities enforce A ≡ L + E and Ending Cash === Balance Sheet Cash.</span>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var TOTAL_TABS = 6;
+
+  var PARTS = [
+    { num: "01", title: "Income Statement (P&L)", desc: "A <strong>flow statement</strong> (video over a month or year). It records <strong>Revenue earned minus Expenses incurred</strong> to measure Net Income—even if customers haven’t paid cash yet." },
+    { num: "02", title: "Retained Earnings Link", desc: "Net Income doesn’t vanish at period end. Profit flows directly from the bottom of the Income Statement into <strong>Equity (Retained Earnings)</strong> on the Balance Sheet, minus any owner draws." },
+    { num: "03", title: "Balance Sheet (Snapshot)", desc: "A <strong>stock statement</strong> (photograph on one date). Every dollar of <strong>Assets</strong> the business owns must equal the claims of lenders (<strong>Liabilities</strong>) plus owners (<strong>Equity</strong>)." },
+    { num: "04", title: "Cash Flow Statement", desc: "A <strong>flow statement</strong> sorted into three buckets: <strong>Operating</strong> (day-to-day business), <strong>Investing</strong> (equipment), and <strong>Financing</strong> (loans &amp; owner equity)." },
+    { num: "05", title: "Working Capital Timing Gap", desc: "Accounts Receivable (<strong>AR</strong>), <strong>Inventory</strong>, and Accounts Payable (<strong>AP</strong>) explain why Profit and Cash diverge. Rising AR or Inventory eats cash even during record sales." },
+    { num: "06", title: "Cash Tie-Out Check", desc: "The golden reconciliation check: <strong>Ending Cash</strong> at the bottom of the Cash Flow Statement must <strong>always equal Cash</strong> at the top of the Balance Sheet." }
+  ];
+
+  function zeroLedger() {
+    return {
+      cash: 0, ar: 0, inv: 0, equip: 0, accumDep: 0,
+      ap: 0, debt: 0, contrib: 0, draws: 0,
+      rev: 0, cogs: 0, opex: 0, depExp: 0,
+      cfo: 0, cfi: 0, cff: 0
+    };
+  }
+
+  function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+  function calcDerived(l) {
+    var netEquip = l.equip - l.accumDep;
+    var netIncome = l.rev - l.cogs - l.opex - l.depExp;
+    var retained = netIncome - l.draws;
+    var totalAssets = l.cash + l.ar + l.inv + netEquip;
+    var totalLiab = l.ap + l.debt;
+    var totalEquity = l.contrib + retained;
+    var currAssets = l.cash + l.ar + l.inv;
+    var currLiab = l.ap;
+    var indirectCFO = netIncome + l.depExp - l.ar - l.inv + l.ap;
+    var endCash = l.cfo + l.cfi + l.cff;
+    var wc = l.ar + l.inv - l.ap;
+    return {
+      netEquip: netEquip, netIncome: netIncome, retained: retained,
+      totalAssets: totalAssets, totalLiab: totalLiab, totalEquity: totalEquity,
+      currAssets: currAssets, currLiab: currLiab,
+      indirectCFO: indirectCFO, endCash: endCash, wc: wc,
+      gap: endCash - netIncome
+    };
+  }
+
+  var TX_DEFS = {
+    cashSale: function (l) {
+      if (l.inv < 4000) return { err: "Need at least $4,000 in inventory before recording a café sale. Post “Buy Beans on Credit” first." };
+      l.cash += 12000; l.rev += 12000; l.inv -= 4000; l.cogs += 4000; l.cfo += 12000;
+      return { msg: "Cash Café Sale posted: Net Income +$8k, Cash +$12k (inventory dropped $4k)." };
+    },
+    creditSale: function (l) {
+      if (l.inv < 5000) return { err: "Need at least $5,000 in inventory to fulfill a wholesale order. Restock beans first." };
+      l.ar += 15000; l.rev += 15000; l.inv -= 5000; l.cogs += 5000;
+      return { msg: "Wholesale Credit Sale posted: Net Income +$10k, yet Cash moved $0 (sitting in Accounts Receivable!)." };
+    },
+    collectAR: function (l) {
+      if (l.ar <= 0) return { err: "No unpaid customer invoices (AR = $0) to collect right now." };
+      var amt = Math.min(15000, l.ar);
+      l.cash += amt; l.ar -= amt; l.cfo += amt;
+      return { msg: "Collected " + fmtK(amt) + " AR: Cash went up, AR went down, Revenue & Net Income moved $0." };
+    },
+    buyInvCredit: function (l) {
+      l.inv += 12000; l.ap += 12000;
+      return { msg: "Bought $12k beans on credit: Inventory +$12k, Accounts Payable +$12k, Cash $0." };
+    },
+    buyInvCash: function (l) {
+      l.inv += 10000; l.cash -= 10000; l.cfo -= 10000;
+      return { msg: "Bought $10k beans with cash: Inventory +$10k, Cash −$10k (asset swap—Net Income $0 until sold)." };
+    },
+    payPayroll: function (l) {
+      l.cash -= 8000; l.opex += 8000; l.cfo -= 8000;
+      return { msg: "Paid $8k payroll & rent: Cash −$8k (CFO) and Net Income −$8k." };
+    },
+    payAP: function (l) {
+      if (l.ap <= 0) return { err: "No unpaid supplier bills (AP = $0) to pay right now." };
+      var amt = Math.min(10000, l.ap);
+      l.cash -= amt; l.ap -= amt; l.cfo -= amt;
+      return { msg: "Paid " + fmtK(amt) + " supplier bill: Cash −" + fmtK(amt) + ", AP −" + fmtK(amt) + ", Net Income $0." };
+    },
+    buyEquip: function (l) {
+      l.cash -= 20000; l.equip += 20000; l.cfi -= 20000;
+      return { msg: "Bought $20k roaster: Cash −$20k (Investing), Equipment +$20k, Net Income $0 today." };
+    },
+    depreciation: function (l) {
+      if (l.equip - l.accumDep < 2000) return { err: "No depreciable equipment value remaining. Buy equipment first." };
+      l.depExp += 2000; l.accumDep += 2000;
+      return { msg: "Recorded $2k depreciation: Net Income −$2k, Net Equipment −$2k, Cash moved $0!" };
+    },
+    takeLoan: function (l) {
+      l.cash += 15000; l.debt += 15000; l.cff += 15000;
+      return { msg: "Took $15k bank loan: Cash +$15k (Financing), Debt +$15k, Revenue & Profit $0." };
+    },
+    repayLoan: function (l) {
+      if (l.debt <= 0) return { err: "No loan balance remaining (Debt = $0) to repay." };
+      var amt = Math.min(6000, l.debt);
+      l.cash -= amt; l.debt -= amt; l.cff -= amt;
+      return { msg: "Repaid " + fmtK(amt) + " loan principal: Cash −" + fmtK(amt) + " (Financing), Debt −" + fmtK(amt) + ", Expense $0." };
+    },
+    ownerDraw: function (l) {
+      l.cash -= 4000; l.draws += 4000; l.cff -= 4000;
+      return { msg: "Owner cash draw of $4k: Cash −$4k (Financing) and Equity −$4k, Net Income $0." };
+    }
+  };
+
+  var PRESETS = {
+    startup: {
+      note: "<strong>Day 1 Startup:</strong> Owner invests $30k cash and borrows $20k from the bank. Zero revenue and zero profit—yet Cash starts healthy at $50k.",
+      build: function () {
+        var l = zeroLedger();
+        l.cash = 50000; l.contrib = 30000; l.debt = 20000; l.cff = 50000;
+        return l;
+      }
+    },
+    healthy: {
+      note: "<strong>Healthy Month:</strong> Strong café &amp; wholesale sales, controlled receivables, and steady vendor terms leave both Net Income (<strong>+$22k</strong>) and Ending Cash (<strong>$52k</strong>) positive.",
+      build: function () {
+        var l = zeroLedger();
+        // Owner $30k + Loan $20k = $50k CFF
+        l.contrib = 30000; l.debt = 20000; l.cff = 50000;
+        // Buy $18k beans on credit (AP), sell $14k COGS ($4k inv left), pay $10k AP
+        l.inv = 4000; l.ap = 8000;
+        // Cash sales $36k (COGS $10k), Credit sales $16k (COGS $4k) -> AR $16k
+        l.rev = 52000; l.cogs = 14000; l.ar = 16000;
+        // Payroll/rent $14k, Depreciation $2k, Equip $10k
+        l.opex = 14000; l.depExp = 2000; l.equip = 10000; l.accumDep = 2000;
+        // Direct Cash: CFF +50k, CFI -10k, CFO = +36k (cash sales) -10k (AP paid) -14k (opex) = +12k -> Wait: check indirect!
+        // Indirect CFO = NI(22) + Dep(2) - AR(16) - Inv(4) + AP(8) = +12k! Ending Cash = 50 - 10 + 12 = $52k!
+        l.cfo = 12000; l.cfi = -10000; l.cash = 52000;
+        return l;
+      }
+    },
+    broke: {
+      note: "<strong>Profitable &amp; Broke!</strong> Classic BUS 101 warning: Net Income looks great at <strong>+$30k</strong>, yet unpaid wholesale invoices ($54k AR), inventory, and a $10k machine pushed Cash to <strong>−$6k (overdrawn!)</strong>.",
+      build: function () {
+        var l = zeroLedger();
+        // Owner invests $20k
+        l.contrib = 20000; l.cff = 20000;
+        // Bought $12k beans on credit + $18k cash ($30k total); sold $24k COGS -> $6k inv left
+        l.inv = 6000; l.ap = 12000;
+        // Rev $72k ($54k credit AR + $18k cash); Payroll/rent $16k; Machine $10k; Dep $2k
+        l.rev = 72000; l.cogs = 24000; l.ar = 54000; l.opex = 16000;
+        l.equip = 10000; l.depExp = 2000; l.accumDep = 2000;
+        // Indirect CFO = NI(30) + Dep(2) - AR(54) - Inv(6) + AP(12) = -16k; CFI = -10k; CFF = +20k; EndCash = -6k
+        l.cfo = -16000; l.cfi = -10000; l.cash = -6000;
+        return l;
+      }
+    },
+    capex: {
+      note: "<strong>Equipment Upgrade:</strong> Buying a $30k commercial roaster drains Cash under <strong>Investing (CFI)</strong> immediately, while Profit only sees the first <strong>$3k depreciation</strong> charge.",
+      build: function () {
+        var l = zeroLedger();
+        l.contrib = 35000; l.debt = 20000; l.cff = 55000;
+        l.equip = 30000; l.accumDep = 3000; l.depExp = 3000;
+        l.rev = 40000; l.cogs = 12000; l.opex = 13000; l.inv = 5000; l.ap = 5000; l.ar = 10000;
+        // NI = 40 - 12 - 13 - 3 = 12k
+        // Indirect CFO = 12 + 3 - 10 - 5 + 5 = +5k; CFI = -30k; CFF = +55k -> EndCash = +30k
+        l.cfo = 5000; l.cfi = -30000; l.cash = 30000;
+        return l;
+      }
+    }
+  };
+
+  var SORTER_ITEMS = [
+    { label: "1. Sell $15k of coffee beans on credit (Net 60)", post: "creditSale", ans: ["up", "none", "up"], why: "Revenue rises (+$10k net of $5k COGS), Cash is $0 until paid, and Total Assets rise (+$15k AR − $5k inventory = +$10k)." },
+    { label: "2. Collect $15k cash from an existing customer invoice (AR)", post: "collectAR", ans: ["none", "up", "none"], why: "Collecting AR is an asset swap: Cash goes up, AR goes down by the same amount. Revenue was already recorded earlier!" },
+    { label: "3. Record $2k depreciation on the coffee roaster", post: "depreciation", ans: ["down", "none", "down"], why: "Depreciation is a non-cash expense: Net Income drops $2k, Net Equipment drops $2k, and Cash doesn’t move a penny." },
+    { label: "4. Take out a $15k bank loan", post: "takeLoan", ans: ["none", "up", "up"], why: "Borrowing cash is NOT revenue! Cash (Financing inflow) and Liabilities both rise $15k; Profit is unchanged." },
+    { label: "5. Buy $10k of green coffee beans with cash", post: "buyInvCash", ans: ["none", "down", "none"], why: "Cash drops $10k (Operating outflow) while Inventory rises $10k. It only hits Net Income later as COGS when sold." },
+    { label: "6. Pay $8k monthly payroll and café rent", post: "payPayroll", ans: ["down", "down", "down"], why: "Operating expenses paid in cash reduce Net Income, Operating Cash Flow, and Cash (Total Assets) simultaneously." },
+    { label: "7. Repay $6k of bank loan principal", post: "repayLoan", ans: ["none", "down", "down"], why: "Paying down principal shrinks Cash (Financing outflow) and Debt on the Balance Sheet—it is NOT an Income Statement expense." },
+    { label: "8. Buy a $20k commercial roaster with cash", post: "buyEquip", ans: ["none", "down", "none"], why: "Cash drops $20k (Investing outflow) and Equipment rises $20k. Total Assets stay flat and Net Income is untouched today." }
+  ];
+
+  var RATIO_DEFS = [
+    {
+      id: "npm", name: "Net Profit Margin", formula: "Net Income ÷ Revenue",
+      healthy: "10% – 25%+",
+      why: "Shows how many cents of each sales dollar turn into accrual profit after COGS, payroll, rent, and depreciation.",
+      calc: function (l, d) {
+        if (l.rev <= 0) return { val: "N/A", tier: "warn", label: "No revenue yet" };
+        var r = (d.netIncome / l.rev) * 100;
+        return { val: r.toFixed(1) + "%", tier: r >= 15 ? "good" : (r >= 5 ? "warn" : "bad"), label: r >= 15 ? "Healthy margin" : (r >= 5 ? "Thin margin" : "Weak / loss") };
+      }
+    },
+    {
+      id: "curr", name: "Current Ratio", formula: "Current Assets ÷ Current Liabilities",
+      healthy: "1.5× – 2.5×",
+      why: "Tests whether assets turning into cash within a year (Cash + AR + Inventory) comfortably cover short-term vendor bills (AP).",
+      calc: function (l, d) {
+        if (d.currLiab <= 0) return { val: "No AP", tier: "good", label: "Zero short-term bills" };
+        var r = d.currAssets / d.currLiab;
+        return { val: r.toFixed(2) + "×", tier: r >= 1.5 ? "good" : (r >= 1.0 ? "warn" : "bad"), label: r >= 1.5 ? "Strong liquidity" : (r >= 1.0 ? "Tight cushion" : "Liquidity stress") };
+      }
+    },
+    {
+      id: "quick", name: "Quick Ratio", formula: "(Cash + AR) ÷ Current Liabilities",
+      healthy: "1.0× or higher",
+      why: "Stricter than Current Ratio because it excludes Inventory—useful when unsold stock can’t quickly pay Friday’s bills.",
+      calc: function (l, d) {
+        if (d.currLiab <= 0) return { val: "No AP", tier: "good", label: "Zero short-term bills" };
+        var r = (l.cash + l.ar) / d.currLiab;
+        return { val: r.toFixed(2) + "×", tier: r >= 1.2 ? "good" : (r >= 0.8 ? "warn" : "bad"), label: r >= 1.2 ? "Covers bills fast" : (r >= 0.8 ? "Watch AR speed" : "Shortfall risk") };
+      }
+    },
+    {
+      id: "de", name: "Debt-to-Equity", formula: "Total Liabilities ÷ Total Equity",
+      healthy: "Under 1.5×",
+      why: "Reveals how heavily the business relies on borrowed money versus owner funding. Higher leverage amplifies both gains and downturn risk.",
+      calc: function (l, d) {
+        if (d.totalEquity <= 0) return { val: "Neg Eq", tier: "bad", label: "Insolvent risk" };
+        var r = d.totalLiab / d.totalEquity;
+        return { val: r.toFixed(2) + "×", tier: r <= 1.0 ? "good" : (r <= 1.8 ? "warn" : "bad"), label: r <= 1.0 ? "Conservative debt" : (r <= 1.8 ? "Moderate leverage" : "Heavily leveraged") };
+      }
+    },
+    {
+      id: "gap", name: "Cash Conversion Gap", formula: "Operating Cash Flow − Net Income",
+      healthy: "Near $0 or positive",
+      why: "Spotlights earnings quality. A deeply negative gap warns that “profit” is stuck in unpaid invoices or unsold inventory.",
+      calc: function (l, d) {
+        var g = d.indirectCFO - d.netIncome;
+        return { val: fmtK(g), tier: g >= -5000 ? "good" : (g >= -25000 ? "warn" : "bad"), label: g >= -5000 ? "Cash backs profit" : (g >= -25000 ? "Working capital drag" : "Profit ≠ Cash alert!") };
+      }
+    },
+    {
+      id: "cash", name: "Ending Cash Cushion", formula: "CFO + CFI + CFF (= BS Cash)",
+      healthy: "Positive & growing",
+      why: "No matter what the Income Statement says, you cannot pay employees, landlords, or suppliers with Net Income—only Cash.",
+      calc: function (l) {
+        return { val: fmtK(l.cash), tier: l.cash >= 20000 ? "good" : (l.cash > 0 ? "warn" : "bad"), label: l.cash >= 20000 ? "Safe runway" : (l.cash > 0 ? "Thin buffer" : "Overdrawn!") };
+      }
+    }
+  ];
+
+  var CFO_CASES = [
+    {
+      id: "squeeze", label: "Cash Squeeze",
+      q: "Harbor Roasters shows +$30k Net Income this quarter, but $54k is stuck in unpaid Net 60 invoices and Cash just dipped to −$6k before payroll. What is the best executive call?",
+      options: [
+        { text: "Celebrate the record profit and buy a second delivery van on a short-term loan.", tier: "risk", why: "Profit doesn’t clear payroll checks. Adding debt payments while cash is negative accelerates a cash crisis.", imp: [92, 18, 15] },
+        { text: "Offer a 2% discount for immediate payment, tighten new credit terms, and pause non-essential spending.", tier: "best", why: "A small margin trade-off unlocks trapped AR cash immediately—turning paper profit back into real payroll money.", imp: [78, 92, 88] },
+        { text: "Cut coffee bean quality across the board to boost profit margin on paper.", tier: "warn", why: "Hurts brand loyalty and doesn’t actually speed up cash collection on existing unpaid invoices.", imp: [72, 42, 34] }
+      ]
+    },
+    {
+      id: "capex", label: "Growth vs. CapEx",
+      q: "A $30,000 automated roaster would cut labor costs by $10k/year for 6 years. Right now you have $34k total cash. How should you structure it?",
+      options: [
+        { text: "Pay $30k cash upfront and operate with just $4k left in the checking account.", tier: "risk", why: "Even a profitable investment can sink a company if buying it leaves zero emergency cash cushion.", imp: [86, 22, 26] },
+        { text: "Finance it with a 5-year fixed equipment loan while keeping your cash reserve intact.", tier: "best", why: "Loan payments (~$7k/yr) are smaller than the $10k/yr labor savings—so the machine pays for itself while preserving cash.", imp: [82, 86, 88] },
+        { text: "Reject all equipment upgrades forever so cash never leaves the account.", tier: "warn", why: "Safe in the short run, but higher operating costs slowly erode competitiveness and long-term cash flow.", imp: [44, 70, 52] }
+      ]
+    },
+    {
+      id: "vendor", label: "Vendor Terms",
+      q: "Your green-bean importer offers either Net 45 payment terms at standard pricing, or a 1% discount if you pay Cash on Delivery (COD).",
+      options: [
+        { text: "Pay COD every single shipment even when your bank balance is tight.", tier: "warn", why: "A 1% discount helps margin slightly, yet giving up 45 days of interest-free vendor credit drains working capital.", imp: [82, 46, 54] },
+        { text: "Take Net 45 while building your cash cushion, and only prepay when surplus cash sits idle.", tier: "best", why: "Free supplier credit (Accounts Payable) shrinks your working capital gap and protects liquidity through slow weeks.", imp: [78, 88, 86] },
+        { text: "Ignore invoices until day 90 without telling the vendor.", tier: "risk", why: "Temporarily holds cash, but ruins vendor trust and risks getting cut off right during peak season.", imp: [74, 58, 20] }
+      ]
+    },
+    {
+      id: "capital", label: "Raising Capital",
+      q: "You want $50k to open a second café location. You’re debating a 5-year bank loan versus giving an investor 30% ownership equity.",
+      options: [
+        { text: "Always pick the bank loan—interest is cheaper and you don’t share upside—even with unstable cash flows.", tier: "warn", why: "Fixed monthly loan payments are unforgiving if the new café takes longer than expected to break even.", imp: [76, 48, 38] },
+        { text: "Stress-test worst-case monthly cash flow first: use debt only if reliable cash covers payments with margin to spare.", tier: "best", why: "Great CFOs match funding to cash-flow predictability—debt when cash is steady, equity when risk is high.", imp: [84, 84, 92] },
+        { text: "Classify a bank loan as “Sales Revenue” so the launch looks profitable immediately.", tier: "risk", why: "Loans are Liabilities, never Revenue. Misclassifying borrowed money violates accounting rules and misleads decisions.", imp: [15, 25, 10] }
+      ]
+    }
+  ];
+
+  var SCENARIOS = [
+    {
+      tag: "Q1 · Stock vs. Flow",
+      q: "Which financial statement is a “photograph” of what a business owns and owes on a single date (like December 31)?",
+      choices: ["Income Statement", "Balance Sheet", "Cash Flow Statement", "Statement of Retained Earnings"],
+      answer: 1,
+      explain: "The Balance Sheet is a point-in-time snapshot (stock) showing Assets, Liabilities, and Equity as of one specific date."
+    },
+    {
+      tag: "Q2 · Profit vs. Cash",
+      q: "A bakery invoices a corporate client $20,000 for catering delivered today on Net 60 terms (food cost $6,000). How do today’s statements react?",
+      choices: [
+        "Net Income +$14k, Cash +$20k",
+        "Net Income +$14k, Operating Cash Flow $0 (until paid)",
+        "Net Income $0, Cash +$14k",
+        "Nothing changes on any statement until day 60"
+      ],
+      answer: 1,
+      explain: "Accrual accounting records the $14k profit when delivered, while Cash waits in Accounts Receivable until the client pays."
+    },
+    {
+      tag: "Q3 · Non-Cash Expense",
+      q: "A business records $5,000 of depreciation expense on its delivery van. What happens to Cash Flow from Operating Activities?",
+      choices: [
+        "Drops by $5,000",
+        "Increases by $5,000 directly as revenue",
+        "No cash actually leaves the bank account (it is added back to Net Income)",
+        "Increases Liabilities by $5,000"
+      ],
+      answer: 2,
+      explain: "The cash left when the van was originally bought (Investing). Depreciation spreads that cost over time with zero cash outflow today."
+    },
+    {
+      tag: "Q4 · Collecting AR",
+      q: "A customer finally pays a $10,000 invoice that was billed two months ago. What happens to Revenue today?",
+      choices: [
+        "Revenue increases by $10,000 today",
+        "Revenue does not change—it was already earned two months ago",
+        "Revenue decreases by $10,000",
+        "Expenses increase by $10,000"
+      ],
+      answer: 1,
+      explain: "Collecting AR converts one asset (AR) into another (Cash). Counting it as Revenue again would double-count the same sale."
+    },
+    {
+      tag: "Q5 · Borrowing Cash",
+      q: "A startup borrows $50,000 from a bank to fund growth. Where does that inflow appear on the Cash Flow Statement?",
+      choices: [
+        "Operating Activities (as Sales Revenue)",
+        "Investing Activities (as Equipment sold)",
+        "Financing Activities (and Liabilities rise $50k on the Balance Sheet)",
+        "It does not appear on the Cash Flow Statement"
+      ],
+      answer: 2,
+      explain: "Bank loans are financing inflows—not sales revenue—so Net Income is completely unchanged on the day the loan arrives."
+    },
+    {
+      tag: "Q6 · Working Capital Trap",
+      q: "How can a fast-growing company report $80,000 in Net Income and still miss Friday’s payroll?",
+      choices: [
+        "Because positive Net Income automatically lowers the bank balance",
+        "Cash is tied up in unpaid customer invoices (AR), new inventory, or equipment purchases",
+        "Because Revenue is never counted on the Balance Sheet",
+        "It is mathematically impossible for a profitable business to run out of cash"
+      ],
+      answer: 1,
+      explain: "Profitable bankruptcy happens when AR, inventory build-up, or equipment CapEx drain cash faster than customers actually pay."
+    }
+  ];
+
+  var state = {
+    theme: "light", size: "100%", space: "standard", motion: "standard",
+    labels: true, activeTab: 0, visited: { 0: true }, activePart: 0,
+    preset: "healthy", ledger: PRESETS.healthy.build(), history: [],
+    lastEvent: "Loaded Healthy Month storyline", customPosts: 0,
+    pvc: { rev: 100, margin: 55, fixed: 32, credit: 60, inv: 14, capex: 12 },
+    sorter: {}, sorterChecked: {},
+    activeRatio: "gap",
+    cfoIdx: 0, cfoPicks: {},
+    quiz: {}
+  };
+
+  function fmtK(val) {
+    var abs = Math.abs(Math.round(val));
+    var sign = val < 0 ? "−" : "";
+    return sign + "$" + abs.toLocaleString("en-US");
+  }
+  function fmtShort(val) {
+    var sign = val < 0 ? "−" : "";
+    var abs = Math.abs(val);
+    if (abs >= 1000) return sign + "$" + (abs / 1000).toFixed(abs % 1000 === 0 ? 0 : 1) + "k";
+    return sign + "$" + Math.round(abs);
+  }
+  function setText(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
+
+  function applyPrefs() {
+    var html = document.documentElement;
+    html.setAttribute("data-theme", state.theme);
+    html.setAttribute("data-spacing", state.space);
+    html.setAttribute("data-motion", state.motion);
+    html.style.fontSize = state.size;
+    var q = document.getElementById("btn-theme-quick");
+    if (q) q.textContent = "Theme: " + (state.theme === "dark" ? "Dark" : "Light");
+    document.querySelectorAll("button[data-theme]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-theme") === state.theme)); });
+    document.querySelectorAll("button[data-size]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-size") === state.size)); });
+    document.querySelectorAll("button[data-space]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-space") === state.space)); });
+    document.querySelectorAll("button[data-motion]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-motion") === state.motion)); });
+  }
+
+  function setTab(idx, scrollTop) {
+    idx = Math.max(0, Math.min(TOTAL_TABS - 1, idx));
+    state.activeTab = idx;
+    state.visited[idx] = true;
+    for (var i = 0; i < TOTAL_TABS; i++) {
+      var tb = document.getElementById("tab-" + i);
+      var pn = document.getElementById("panel-" + i);
+      if (tb) {
+        tb.setAttribute("aria-selected", String(i === idx));
+        tb.classList.toggle("is-visited", Boolean(state.visited[i]));
+      }
+      if (pn) pn.hidden = (i !== idx);
+    }
+    setText("chapter-meta", "Chapter " + (idx + 1) + " of " + TOTAL_TABS + " · Self-contained interactive lesson");
+    var pf = document.getElementById("progress-fill");
+    if (pf) pf.style.width = (((idx + 1) / TOTAL_TABS) * 100).toFixed(2) + "%";
+    if (scrollTop) {
+      var target = document.querySelector(".tablist-wrap");
+      if (target && target.scrollIntoView) target.scrollIntoView({ behavior: state.motion === "reduced" ? "auto" : "smooth", block: "start" });
+    }
+  }
+
+  function rowHtml(label, val, cls) {
+    return '<div class="stmt-row' + (cls ? " " + cls : "") + (val < 0 && !cls ? " is-neg" : "") + '"><span>' + label + '</span><span>' + fmtK(val) + '</span></div>';
+  }
+
+  function renderBench() {
+    var l = state.ledger;
+    var d = calcDerived(l);
+
+    // SVG live figures
+    setText("svg-is-rev", fmtShort(l.rev));
+    setText("svg-is-exp", "−" + fmtShort(l.cogs + l.opex + l.depExp).replace("−", ""));
+    setText("svg-is-ni", fmtShort(d.netIncome));
+    setText("svg-bs-cash", fmtShort(l.cash));
+    setText("svg-bs-other", fmtShort(l.ar + l.inv + d.netEquip));
+    setText("svg-bs-a", fmtShort(d.totalAssets));
+    setText("svg-bs-l", fmtShort(d.totalLiab));
+    setText("svg-bs-e", fmtShort(d.totalEquity));
+    setText("svg-bs-check", d.totalAssets === (d.totalLiab + d.totalEquity) ? "A ≡ L + E balanced ✓" : "Out of balance!");
+    setText("svg-cf-split", fmtShort(l.cfo) + "/" + fmtShort(l.cfi) + "/" + fmtShort(l.cff));
+    setText("svg-cf-end", fmtShort(d.endCash));
+    setText("svg-wc-val", "AR + Inv − AP = " + fmtShort(d.wc));
+    setText("svg-recon-txt", "06 · Cash Tie-Out: Ending Cash (" + fmtK(d.endCash) + ") === Balance Sheet Cash (" + fmtK(l.cash) + ")");
+
+    // Identity bar
+    setText("eq-a", fmtK(d.totalAssets));
+    setText("eq-l", fmtK(d.totalLiab));
+    setText("eq-e", fmtK(d.totalEquity));
+    var gapEl = document.getElementById("profit-cash-gap");
+    if (gapEl) {
+      var diff = d.indirectCFO - d.netIncome;
+      gapEl.textContent = "CFO vs. Profit gap: " + (diff > 0 ? "+" : "") + fmtK(diff);
+      gapEl.className = "id-gap " + (l.cash < 0 || diff < -20000 ? "is-warn" : "is-ok");
+    }
+
+    // Mini Ledgers
+    var isEl = document.getElementById("ledger-is");
+    if (isEl) {
+      isEl.innerHTML =
+        rowHtml("Revenue", l.rev) +
+        rowHtml("COGS", -l.cogs) +
+        rowHtml("Payroll & Rent (OpEx)", -l.opex) +
+        rowHtml("Depreciation (non-cash)", -l.depExp) +
+        rowHtml("Net Income", d.netIncome, "is-total" + (d.netIncome < 0 ? " is-neg" : ""));
+    }
+    var bsEl = document.getElementById("ledger-bs");
+    if (bsEl) {
+      bsEl.innerHTML =
+        '<div class="stmt-sub">Assets</div>' +
+        rowHtml("Cash", l.cash) +
+        rowHtml("Accounts Receivable", l.ar) +
+        rowHtml("Inventory", l.inv) +
+        rowHtml("Net Equipment", d.netEquip) +
+        rowHtml("Total Assets", d.totalAssets, "is-total") +
+        '<div class="stmt-sub">Liabilities &amp; Equity</div>' +
+        rowHtml("Accounts Payable", l.ap) +
+        rowHtml("Bank Loan Payable", l.debt) +
+        rowHtml("Owner Capital", l.contrib) +
+        rowHtml("Retained Earnings", d.retained) +
+        rowHtml("Total L + E", d.totalLiab + d.totalEquity, "is-total");
+    }
+    var cfEl = document.getElementById("ledger-cf");
+    if (cfEl) {
+      cfEl.innerHTML =
+        '<div class="stmt-sub">Operating (Indirect)</div>' +
+        rowHtml("Net Income", d.netIncome) +
+        rowHtml("+ Depreciation", l.depExp) +
+        rowHtml("− Δ Accounts Receivable", -l.ar) +
+        rowHtml("− Δ Inventory", -l.inv) +
+        rowHtml("+ Δ Accounts Payable", l.ap) +
+        rowHtml("Cash from Operations", d.indirectCFO, "is-total" + (d.indirectCFO < 0 ? " is-neg" : "")) +
+        '<div class="stmt-sub">Investing &amp; Financing</div>' +
+        rowHtml("Equipment (CFI)", l.cfi) +
+        rowHtml("Loans &amp; Owner (CFF)", l.cff) +
+        rowHtml("Ending Cash", d.endCash, "is-total" + (d.endCash < 0 ? " is-neg" : "")) +
+        '<div class="stmt-row is-check"><span>Matches BS Cash</span><span>' + (d.endCash === l.cash ? "✓ Exact" : "Check") + '</span></div>';
+    }
+
+    // Active part callout
+    var metrics = [
+      [fmtK(d.netIncome), "Net Income"],
+      [fmtK(d.retained), "Retained Earnings"],
+      [fmtK(d.totalAssets), "Total Assets"],
+      [fmtK(d.indirectCFO), "Operating Cash Flow"],
+      [fmtK(d.wc), "Working Capital"],
+      [fmtK(l.cash), "Ending Cash"]
+    ];
+    var mp = metrics[state.activePart] || metrics[0];
+    setText("active-part-metric", mp[0]);
+    setText("active-part-sub", mp[1]);
+
+    // Preset highlights
+    document.querySelectorAll("button[data-preset]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-preset") === state.preset));
+    });
+    setText("last-event-txt", state.lastEvent);
+    setText("event-count-txt", state.customPosts + " custom post" + (state.customPosts === 1 ? "" : "s"));
+    var undoBtn = document.getElementById("btn-undo-tx");
+    if (undoBtn) undoBtn.disabled = state.history.length === 0;
+
+    renderRatios();
+  }
+
+  function setActivePart(idx) {
+    idx = (idx + PARTS.length) % PARTS.length;
+    state.activePart = idx;
+    var p = PARTS[idx];
+    setText("active-part-num", p.num);
+    setText("active-part-title", p.title);
+    var body = document.getElementById("active-part-body");
+    if (body) body.innerHTML = p.desc;
+    for (var i = 0; i < PARTS.length; i++) {
+      var n = document.getElementById("svg-part-" + i);
+      if (n) n.classList.toggle("is-active", i === idx);
+    }
+    document.querySelectorAll(".parts-item").forEach(function (li) {
+      li.classList.toggle("is-active", Number(li.getAttribute("data-part-row")) === idx);
+    });
+    renderBench();
+  }
+
+  function renderPartsList() {
+    var ol = document.getElementById("parts-list");
+    if (!ol) return;
+    ol.innerHTML = PARTS.map(function (p, i) {
+      return '<li class="parts-item' + (i === state.activePart ? " is-active" : "") + '" data-part-row="' + i + '" tabindex="0" role="button">' +
+        '<span class="part-num">' + p.num + '</span>' +
+        '<span class="part-name">' + p.title + '</span>' +
+        '<p class="part-desc">' + p.desc + '</p></li>';
+    }).join("");
+  }
+
+  function loadPreset(key) {
+    var pr = PRESETS[key];
+    if (!pr) return;
+    state.preset = key;
+    state.ledger = pr.build();
+    state.history = [];
+    state.customPosts = 0;
+    state.lastEvent = "Loaded " + key + " storyline";
+    var note = document.getElementById("preset-note");
+    if (note) note.innerHTML = pr.note;
+    var toast = document.getElementById("tx-toast");
+    if (toast) {
+      toast.className = "tx-toast";
+      toast.innerHTML = "Storyline loaded. Try posting transactions below or inspect the 3 live statements.";
+    }
+    renderBench();
+  }
+
+  function postTx(key) {
+    var fn = TX_DEFS[key];
+    if (!fn) return;
+    var snapshot = clone(state.ledger);
+    var res = fn(state.ledger);
+    var toast = document.getElementById("tx-toast");
+    if (res.err) {
+      state.ledger = snapshot;
+      if (toast) { toast.className = "tx-toast is-warn"; toast.textContent = res.err; }
+      return;
+    }
+    state.history.push(snapshot);
+    state.preset = "custom";
+    state.customPosts += 1;
+    state.lastEvent = res.msg;
+    if (toast) { toast.className = "tx-toast"; toast.textContent = res.msg; }
+    renderBench();
+  }
+
+  /* Chapter 02: Profit vs Cash Lab */
+  function renderPvC() {
+    var p = state.pvc;
+    var rev = p.rev * 1000;
+    var cogs = Math.round(rev * (1 - p.margin / 100));
+    var fixed = p.fixed * 1000;
+    var dep = 3000;
+    var ni = rev - cogs - fixed - dep;
+    var arAdd = Math.round(rev * (p.credit / 100));
+    var invAdd = p.inv * 1000;
+    var apAdd = Math.round(invAdd * 0.3);
+    var cfo = ni + dep - arAdd - invAdd + apAdd;
+    var capex = p.capex * 1000;
+    var netCash = cfo - capex;
+    var gap = cfo - ni;
+
+    setText("out-rev", "$" + p.rev + "k");
+    setText("out-margin", p.margin + "%");
+    setText("out-fixed", "$" + p.fixed + "k");
+    setText("out-credit", p.credit + "%");
+    setText("out-inv", "$" + p.inv + "k");
+    setText("out-capex", "$" + p.capex + "k");
+
+    setText("kpi-ni", fmtK(ni));
+    setText("kpi-cfo", fmtK(cfo));
+    setText("kpi-fcf", fmtK(netCash));
+    setText("kpi-gap", (gap > 0 ? "+" : "") + fmtK(gap));
+
+    document.getElementById("kpi-ni-box").className = "kpi-box " + (ni >= 0 ? "is-good" : "is-bad");
+    document.getElementById("kpi-cfo-box").className = "kpi-box " + (cfo >= 0 ? "is-good" : "is-bad");
+    document.getElementById("kpi-fcf-box").className = "kpi-box " + (netCash >= 0 ? "is-good" : "is-bad");
+
+    var scale = Math.max(40000, Math.abs(ni), Math.abs(arAdd), Math.abs(cfo), Math.abs(netCash));
+    var rows = [
+      ["Accrual Net Income", ni, ni >= 0 ? "" : "neg"],
+      ["+ Non-cash Depreciation", dep, "cf"],
+      ["− Unpaid Invoices (AR)", -arAdd, "neg"],
+      ["− Extra Inventory Built", -invAdd, "neg"],
+      ["+ Vendor Credit (AP)", apAdd, "bs"],
+      ["= Operating Cash Flow", cfo, cfo >= 0 ? "cf" : "neg"],
+      ["− Equipment (CapEx)", -capex, "neg"],
+      ["= Net Cash Change", netCash, netCash >= 0 ? "" : "neg"]
+    ];
+    var wf = document.getElementById("wf-bars");
+    if (wf) {
+      wf.innerHTML = rows.map(function (r) {
+        var w = Math.min(100, Math.round((Math.abs(r[1]) / scale) * 100));
+        return '<div class="wf-row"><span>' + r[0] + '</span><div class="wf-track"><div class="wf-fill ' + r[2] + '" style="width:' + w + '%"></div></div><span class="wf-val">' + fmtK(r[1]) + '</span></div>';
+      }).join("");
+    }
+    var alertEl = document.getElementById("pvc-alert");
+    if (alertEl) {
+      if (ni > 0 && netCash < 0) {
+        alertEl.className = "alert-box is-risk";
+        alertEl.innerHTML = "<strong>Profitable Bankruptcy Alert:</strong> Net Income is <strong>" + fmtK(ni) + "</strong>, yet Net Cash dropped <strong>" + fmtK(netCash) + "</strong>. Growing credit sales and inventory faster than customers pay is the #1 reason profitable small firms run out of cash.";
+      } else if (ni > 0 && netCash >= 0) {
+        alertEl.className = "alert-box";
+        alertEl.innerHTML = "<strong>Healthy cash conversion:</strong> Profit (" + fmtK(ni) + ") is actually reaching the bank account (" + fmtK(netCash) + " net after CapEx).";
+      } else {
+        alertEl.className = "alert-box is-risk";
+        alertEl.innerHTML = "<strong>Operating loss:</strong> Fixed costs and COGS exceed Revenue right now—improve margin, raise volume, or trim overhead before adjusting payment terms.";
+      }
+    }
+  }
+
+  /* Chapter 03: Transaction Sorter */
+  function renderSorter() {
+    var wrap = document.getElementById("sorter-grid");
+    if (!wrap) return;
+    var checkedCount = 0, perfect = 0;
+    var dirs = [["up", "↑ Up"], ["down", "↓ Down"], ["none", "— None"]];
+    var cols = ["Net Income", "Cash Flow", "Total Assets"];
+
+    wrap.innerHTML = SORTER_ITEMS.map(function (item, idx) {
+      var picks = state.sorter[idx] || [null, null, null];
+      var checked = Boolean(state.sorterChecked[idx]);
+      var allRight = checked && picks.every(function (v, c) { return v === item.ans[c]; });
+      if (checked) { checkedCount++; if (allRight) perfect++; }
+
+      var colsHtml = cols.map(function (cLbl, ci) {
+        var btns = dirs.map(function (d) {
+          var cls = "dir-btn";
+          if (checked) {
+            if (d[0] === item.ans[ci]) cls += " is-right";
+            else if (picks[ci] === d[0]) cls += " is-wrong";
+          }
+          return '<button type="button" class="' + cls + '" data-sort-i="' + idx + '" data-sort-c="' + ci + '" data-sort-v="' + d[0] + '" aria-pressed="' + (!checked && picks[ci] === d[0]) + '">' + d[1] + '</button>';
+        }).join("");
+        return '<div class="sorter-col"><span class="sorter-col-lbl">' + cLbl + '</span><div class="dir-group">' + btns + '</div></div>';
+      }).join("");
+
+      var fb = checked
+        ? '<div class="sorter-fb ' + (allRight ? "ok" : "err") + '"><strong>' + (allRight ? "Exact match!" : "Review the highlighted impacts.") + '</strong> ' + item.why + '</div>'
+        : "";
+
+      return '<div class="sorter-card">' +
+        '<div class="sorter-head"><h3>' + item.label + '</h3><button type="button" class="btn btn-sm btn-ghost" data-try-bench="' + item.post + '">Try on Bench →</button></div>' +
+        '<div class="sorter-cols">' + colsHtml + '</div>' +
+        '<div class="sorter-actions"><button type="button" class="btn btn-sm btn-primary" data-sort-check="' + idx + '">Check impact</button></div>' +
+        fb + '</div>';
+    }).join("");
+
+    var sc = document.getElementById("sorter-score");
+    if (sc) {
+      sc.innerHTML = checkedCount === 0
+        ? "<strong>0 / " + SORTER_ITEMS.length + "</strong> checked · Predict all 3 columns on any card and hit Check."
+        : "<strong>" + perfect + " / " + checkedCount + "</strong> exact (" + checkedCount + " of " + SORTER_ITEMS.length + " checked).";
+    }
+  }
+
+  /* Chapter 04: Live Ratios */
+  function renderRatios() {
+    var grid = document.getElementById("ratio-grid");
+    var det = document.getElementById("ratio-detail");
+    if (!grid || !det) return;
+    var d = calcDerived(state.ledger);
+    grid.innerHTML = RATIO_DEFS.map(function (r) {
+      var res = r.calc(state.ledger, d);
+      return '<button type="button" class="ratio-card' + (state.activeRatio === r.id ? " is-active" : "") + '" data-ratio="' + r.id + '">' +
+        '<span class="ratio-name">' + r.name + '</span>' +
+        '<span class="ratio-val">' + res.val + '</span>' +
+        '<span class="ratio-status ' + res.tier + '">' + res.label + '</span></button>';
+    }).join("");
+
+    var cur = RATIO_DEFS.filter(function (r) { return r.id === state.activeRatio; })[0] || RATIO_DEFS[0];
+    var curRes = cur.calc(state.ledger, d);
+    det.innerHTML =
+      '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.5rem; margin-bottom:0.35rem;">' +
+        '<h3 style="font-size:1.1rem; margin:0;">' + cur.name + ' — <span class="mono" style="color:var(--accent);">' + curRes.val + '</span></h3>' +
+        '<span class="mono" style="font-size:0.8rem; color:var(--muted);">Healthy range: ' + cur.healthy + '</span>' +
+      '</div>' +
+      '<p style="font-size:0.9rem; margin:0 0 0.4rem;"><strong>Formula:</strong> <span class="mono">' + cur.formula + '</span></p>' +
+      '<p style="font-size:0.92rem; color:var(--muted); margin:0;">' + cur.why + '</p>';
+  }
+
+  /* Chapter 05: CFO Playbook */
+  function impCls(v) { return v >= 70 ? "" : (v >= 45 ? " mid" : " low"); }
+  function renderCFO() {
+    var tabs = document.getElementById("cfo-tabs");
+    var panel = document.getElementById("cfo-panel");
+    if (!tabs || !panel) return;
+    tabs.innerHTML = CFO_CASES.map(function (c, i) {
+      return '<button type="button" class="btn btn-sm" data-cfo-tab="' + i + '" aria-pressed="' + (state.cfoIdx === i) + '">' + c.label + '</button>';
+    }).join("");
+    var solved = Object.keys(state.cfoPicks).length;
+    setText("cfo-progress", solved + " / " + CFO_CASES.length + " dilemmas solved");
+
+    var cur = CFO_CASES[state.cfoIdx];
+    var picked = state.cfoPicks[cur.id];
+    var choicesHtml = cur.options.map(function (opt, idx) {
+      var cls = "mgr-choice";
+      if (picked !== undefined) {
+        if (idx === picked) cls += " is-" + opt.tier;
+        else if (opt.tier === "best") cls += " is-best";
+      }
+      return '<button type="button" class="' + cls + '" data-cfo-pick="' + idx + '" aria-pressed="' + (picked === idx) + '">' +
+        '<span class="mgr-key">' + String.fromCharCode(65 + idx) + '</span><span>' + opt.text + '</span></button>';
+    }).join("");
+
+    var fbHtml = "";
+    if (picked !== undefined && cur.options[picked]) {
+      var ch = cur.options[picked];
+      var lbl = ch.tier === "best" ? "Strong CFO call" : (ch.tier === "warn" ? "Tradeoff alert" : "High-risk decision");
+      fbHtml = '<div class="mgr-fb"><div class="mgr-fb-head ' + ch.tier + '">' + lbl + '</div>' +
+        '<p style="margin:0;">' + ch.why + '</p>' +
+        '<div class="mgr-imp-grid">' +
+          '<div class="mgr-imp-item"><div class="mgr-imp-lbl"><span>Net Profit</span><span>' + ch.imp[0] + '/100</span></div><div class="mgr-imp-track"><div class="mgr-imp-bar' + impCls(ch.imp[0]) + '" style="width:' + ch.imp[0] + '%"></div></div></div>' +
+          '<div class="mgr-imp-item"><div class="mgr-imp-lbl"><span>Cash on Hand</span><span>' + ch.imp[1] + '/100</span></div><div class="mgr-imp-track"><div class="mgr-imp-bar' + impCls(ch.imp[1]) + '" style="width:' + ch.imp[1] + '%"></div></div></div>' +
+          '<div class="mgr-imp-item"><div class="mgr-imp-lbl"><span>Solvency / Risk</span><span>' + ch.imp[2] + '/100</span></div><div class="mgr-imp-track"><div class="mgr-imp-bar' + impCls(ch.imp[2]) + '" style="width:' + ch.imp[2] + '%"></div></div></div>' +
+        '</div></div>';
+    }
+    panel.innerHTML = '<p class="mgr-q">' + cur.q + '</p><div class="mgr-choices">' + choicesHtml + '</div>' + fbHtml;
+  }
+
+  /* Chapter 06: Quiz */
+  function renderQuiz() {
+    var wrap = document.getElementById("scenario-container");
+    if (!wrap) return;
+    var answered = 0, correct = 0;
+    wrap.innerHTML = SCENARIOS.map(function (sc, qi) {
+      var picked = state.quiz[qi];
+      if (picked !== undefined) { answered++; if (picked === sc.answer) correct++; }
+      var opts = sc.choices.map(function (ch, ci) {
+        var cls = "choice-btn";
+        if (picked !== undefined) {
+          if (ci === sc.answer) cls += " is-correct";
+          else if (ci === picked) cls += " is-wrong";
+        }
+        return '<button type="button" class="' + cls + '" data-q="' + qi + '" data-c="' + ci + '" aria-pressed="' + (picked === ci) + '"><span class="choice-key">' + String.fromCharCode(65 + ci) + '</span><span>' + ch + '</span></button>';
+      }).join("");
+      var fb = picked !== undefined
+        ? '<div class="feedback ' + (picked === sc.answer ? "ok" : "err") + '"><strong>' + (picked === sc.answer ? "Correct." : "Not quite.") + '</strong> ' + sc.explain + '</div>'
+        : "";
+      return '<div class="q-card"><fieldset><legend class="q-legend"><span class="q-tag">' + sc.tag + '</span>' + sc.q + '</legend><div class="choice-list">' + opts + '</div></fieldset>' + fb + '</div>';
+    }).join("");
+    var scEl = document.getElementById("quiz-score-txt");
+    if (scEl) {
+      scEl.innerHTML = answered === 0
+        ? "<strong>0 / " + SCENARIOS.length + "</strong> answered · Pick an option on each question below."
+        : "<strong>" + correct + " / " + answered + "</strong> correct (" + answered + " of " + SCENARIOS.length + " answered)" + (answered === SCENARIOS.length ? " — Mastery check complete." : ".");
+    }
+  }
+
+  /* Events */
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    if (!t || typeof t.closest !== "function") return;
+
+    if (t.closest("#btn-theme-quick")) { state.theme = state.theme === "dark" ? "light" : "dark"; applyPrefs(); return; }
+    if (t.closest("#btn-access-toggle")) {
+      var p = document.getElementById("access-panel"), b = document.getElementById("btn-access-toggle");
+      var open = p.hidden; p.hidden = !open; b.setAttribute("aria-expanded", String(open)); return;
+    }
+    var th = t.closest("button[data-theme]"); if (th) { state.theme = th.getAttribute("data-theme"); applyPrefs(); return; }
+    var sz = t.closest("button[data-size]"); if (sz) { state.size = sz.getAttribute("data-size"); applyPrefs(); return; }
+    var sp = t.closest("button[data-space]"); if (sp) { state.space = sp.getAttribute("data-space"); applyPrefs(); return; }
+    var mo = t.closest("button[data-motion]"); if (mo) { state.motion = mo.getAttribute("data-motion"); applyPrefs(); return; }
+
+    var tb = t.closest("button[data-tab]"); if (tb) { setTab(Number(tb.getAttribute("data-tab")), false); return; }
+    var jb = t.closest("button[data-jump]"); if (jb) { setTab(Number(jb.getAttribute("data-jump")), true); return; }
+
+    if (t.closest("#btn-step-prev")) { setActivePart(state.activePart - 1); return; }
+    if (t.closest("#btn-step-next")) { setActivePart(state.activePart + 1); return; }
+    if (t.closest("#btn-toggle-labels")) {
+      state.labels = !state.labels;
+      var svg = document.getElementById("bench-svg"), lb = document.getElementById("btn-toggle-labels");
+      if (svg) svg.classList.toggle("labels-off", !state.labels);
+      if (lb) { lb.setAttribute("aria-pressed", String(state.labels)); lb.textContent = state.labels ? "labels on" : "labels off"; }
+      return;
+    }
+    if (t.closest("#btn-undo-tx") && state.history.length > 0) {
+      state.ledger = state.history.pop();
+      state.customPosts = Math.max(0, state.customPosts - 1);
+      state.lastEvent = "Undid last transaction";
+      renderBench(); return;
+    }
+    if (t.closest("#btn-reset-bench")) { loadPreset("healthy"); setActivePart(0); return; }
+
+    var pr = t.closest("button[data-preset]"); if (pr) { loadPreset(pr.getAttribute("data-preset")); return; }
+    var po = t.closest("button[data-post]"); if (po) { postTx(po.getAttribute("data-post")); return; }
+    var tryB = t.closest("button[data-try-bench]");
+    if (tryB) { setTab(0, true); postTx(tryB.getAttribute("data-try-bench")); return; }
+
+    var sn = t.closest(".part-node"); if (sn) { setActivePart(Number(sn.getAttribute("data-part"))); return; }
+    var rw = t.closest(".parts-item"); if (rw) { setActivePart(Number(rw.getAttribute("data-part-row"))); return; }
+
+    var sb = t.closest("button[data-sort-i]");
+    if (sb) {
+      var si = Number(sb.getAttribute("data-sort-i")), sc = Number(sb.getAttribute("data-sort-c"));
+      if (!state.sorter[si]) state.sorter[si] = [null, null, null];
+      state.sorter[si][sc] = sb.getAttribute("data-sort-v");
+      delete state.sorterChecked[si];
+      renderSorter(); return;
+    }
+    var sch = t.closest("button[data-sort-check]");
+    if (sch) { state.sorterChecked[Number(sch.getAttribute("data-sort-check"))] = true; renderSorter(); return; }
+    if (t.closest("#btn-sorter-reset")) { state.sorter = {}; state.sorterChecked = {}; renderSorter(); return; }
+
+    var rc = t.closest("button[data-ratio]"); if (rc) { state.activeRatio = rc.getAttribute("data-ratio"); renderRatios(); return; }
+    var ct = t.closest("button[data-cfo-tab]"); if (ct) { state.cfoIdx = Number(ct.getAttribute("data-cfo-tab")); renderCFO(); return; }
+    var cp = t.closest("button[data-cfo-pick]");
+    if (cp) { state.cfoPicks[CFO_CASES[state.cfoIdx].id] = Number(cp.getAttribute("data-cfo-pick")); renderCFO(); return; }
+
+    var qc = t.closest("button[data-q]");
+    if (qc) { state.quiz[Number(qc.getAttribute("data-q"))] = Number(qc.getAttribute("data-c")); renderQuiz(); return; }
+    if (t.closest("#btn-quiz-reset")) { state.quiz = {}; renderQuiz(); return; }
+  });
+
+  document.addEventListener("keydown", function (ev) {
+    var t = ev.target;
+    var tag = t && t.tagName ? t.tagName.toUpperCase() : "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (t && t.getAttribute && t.getAttribute("data-tab") !== null) {
+      var cur = Number(t.getAttribute("data-tab")), nxt = null;
+      if (ev.key === "ArrowRight") nxt = (cur + 1) % TOTAL_TABS;
+      else if (ev.key === "ArrowLeft") nxt = (cur - 1 + TOTAL_TABS) % TOTAL_TABS;
+      else if (ev.key === "Home") nxt = 0;
+      else if (ev.key === "End") nxt = TOTAL_TABS - 1;
+      if (nxt !== null) { ev.preventDefault(); setTab(nxt, false); var nb = document.getElementById("tab-" + nxt); if (nb) nb.focus(); return; }
+    }
+    if (state.activeTab === 0) {
+      if (ev.key === "ArrowRight") { ev.preventDefault(); setActivePart(state.activePart + 1); }
+      else if (ev.key === "ArrowLeft") { ev.preventDefault(); setActivePart(state.activePart - 1); }
+      else if (ev.key === "l" || ev.key === "L") {
+        state.labels = !state.labels;
+        var svg = document.getElementById("bench-svg"), lb = document.getElementById("btn-toggle-labels");
+        if (svg) svg.classList.toggle("labels-off", !state.labels);
+        if (lb) { lb.setAttribute("aria-pressed", String(state.labels)); lb.textContent = state.labels ? "labels on" : "labels off"; }
+      }
+      else if (ev.key === "r" || ev.key === "R") { loadPreset("healthy"); setActivePart(0); }
+      else if (/^[1-6]$/.test(ev.key)) { setActivePart(Number(ev.key) - 1); }
+    }
+  });
+
+  // Chapter 02 Sliders
+  [["sl-rev", "rev"], ["sl-margin", "margin"], ["sl-fixed", "fixed"], ["sl-credit", "credit"], ["sl-inv", "inv"], ["sl-capex", "capex"]].forEach(function (pair) {
+    var el = document.getElementById(pair[0]);
+    if (el) el.addEventListener("input", function (e) { state.pvc[pair[1]] = Number(e.target.value); renderPvC(); });
+  });
+
+  // Init
+  applyPrefs();
+  renderPartsList();
+  loadPreset("healthy");
+  setActivePart(0);
+  renderPvC();
+  renderSorter();
+  renderCFO();
+  renderQuiz();
+  setTab(0, false);
+})();
+</script>
+</body>
+</html>
