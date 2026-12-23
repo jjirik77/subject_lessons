@@ -444,28 +444,278 @@
   .feedback.err strong { color: var(--err); }
   .feedback[hidden] { display: none; }
 
+  /* SME Deepening Blocks */
+  .sme-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 0.75rem; }
+  .sme-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 1.25rem 1.35rem; box-shadow: var(--shadow-sm);
+  }
+  .sme-card h3 { font-size: 1.12rem; margin-bottom: 0.45rem; }
+  .sme-sub { font-size: 0.9rem; color: var(--muted); margin-bottom: 0.85rem; }
+
+  .tx-list { display: grid; gap: 0.45rem; }
+  .tx-btn {
+    appearance: none; width: 100%; text-align: left;
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    min-height: 44px; padding: 0.58rem 0.85rem; border-radius: var(--radius-sm);
+    border: 1px solid var(--border); background: var(--bg); color: var(--ink);
+    font-family: var(--font-sans); font-size: 0.9rem; font-weight: 500; cursor: pointer;
+  }
+  .tx-btn:hover { background: var(--subtle); border-color: var(--accent); }
+  .tx-btn.is-in { background: var(--ok-soft); border-color: var(--ok); }
+  .tx-btn.is-out { background: var(--err-soft); border-color: var(--err); }
+  .tx-tag {
+    font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600;
+    letter-spacing: 0.03em; white-space: nowrap; flex-shrink: 0;
+  }
+  .tx-btn.is-in .tx-tag { color: var(--ok); }
+  .tx-btn.is-out .tx-tag { color: var(--err); }
+  .tx-detail {
+    margin-top: 0.75rem; padding: 0.75rem 0.9rem; border-radius: var(--radius-sm);
+    background: var(--subtle); border: 1px solid var(--border); font-size: 0.88rem; line-height: 1.5;
+  }
+
+  .pipe-compare { display: grid; gap: 0.65rem; margin-top: 0.5rem; }
+  .pipe-box {
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 0.78rem 0.95rem; background: var(--bg);
+  }
+  .pipe-box.is-m2 { border-color: var(--accent); background: var(--accent-soft); }
+  .pipe-box-head {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem;
+    font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; margin-bottom: 0.25rem;
+  }
+  .pipe-box p { font-size: 0.86rem; color: var(--ink); margin: 0; line-height: 1.45; }
+
+  .driver-tabs, .mgr-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+  .driver-panel {
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 1rem 1.1rem; background: var(--bg);
+  }
+  .driver-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem;
+    margin-bottom: 0.45rem;
+  }
+  .driver-badge {
+    font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600;
+    color: var(--brass); background: var(--brass-soft); padding: 0.2rem 0.55rem;
+    border-radius: 5px; border: 1px solid var(--border);
+  }
+  .lag-lab {
+    margin-top: 1.15rem; padding-top: 1.15rem; border-top: 1px solid var(--border);
+  }
+  .lag-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.65rem;
+    margin-bottom: 0.85rem;
+  }
+  .lag-head h3 { font-size: 1.1rem; margin: 0; }
+  .lag-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+  .lag-scrub {
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    background: var(--bg); padding: 0.85rem 1rem; margin-bottom: 0.9rem;
+  }
+  .lag-scrub-top {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem;
+    margin-bottom: 0.45rem; font-size: 0.88rem; font-weight: 600;
+  }
+  .lag-month-badge {
+    font-family: var(--font-mono); font-size: 0.86rem; font-weight: 700; color: var(--accent);
+  }
+  .lag-scrub input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+  .lag-ticks {
+    display: flex; justify-content: space-between; margin-top: 0.2rem;
+    font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted);
+  }
+  .lag-bars { display: grid; gap: 0.6rem; margin-bottom: 0.85rem; }
+  .lag-meter {
+    display: grid; grid-template-columns: minmax(150px, 210px) minmax(0, 1fr) 72px;
+    gap: 0.7rem; align-items: center; font-size: 0.85rem;
+  }
+  .lag-meter-lbl strong { display: block; color: var(--ink); font-size: 0.86rem; }
+  .lag-meter-lbl small { color: var(--muted); font-size: 0.76rem; }
+  .lag-track {
+    height: 14px; border-radius: 7px; background: var(--subtle);
+    border: 1px solid var(--border); overflow: hidden;
+  }
+  .lag-fill { height: 100%; width: 0%; transition: width 180ms ease; border-radius: 6px; }
+  .lag-fill.mkt { background: var(--brass-fill); }
+  .lag-fill.out { background: var(--output); }
+  .lag-fill.prc { background: var(--price); }
+  .lag-val { font-family: var(--font-mono); font-size: 0.82rem; font-weight: 600; text-align: right; color: var(--ink); }
+  .lag-callout {
+    border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    border-radius: var(--radius-sm); background: var(--subtle);
+    padding: 0.72rem 0.9rem; font-size: 0.88rem; line-height: 1.5; margin-bottom: 0.85rem;
+  }
+  .lag-callout strong { color: var(--accent); }
+  .lag-strip {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.65rem;
+  }
+  .lag-step {
+    appearance: none; text-align: left; font-family: var(--font-sans); cursor: pointer;
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 0.75rem 0.85rem; background: var(--subtle); color: var(--ink);
+    transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+  }
+  .lag-step:hover { border-color: var(--accent); }
+  .lag-step.is-active {
+    background: var(--surface); border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+  }
+  .lag-step .lag-time {
+    font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600;
+    color: var(--accent); margin-bottom: 0.25rem; display: block;
+  }
+  .lag-step strong { display: block; font-size: 0.92rem; margin-bottom: 0.2rem; }
+  .lag-step span { font-size: 0.83rem; color: var(--muted); line-height: 1.42; display: block; }
+
+  .sticky-note {
+    margin-top: 0.85rem; padding: 0.7rem 0.95rem; border-radius: var(--radius-sm);
+    background: var(--output-soft); border: 1px solid var(--output); font-size: 0.88rem; line-height: 1.48;
+  }
+  .sticky-note strong { color: var(--output); }
+  .sticky-note[hidden] { display: none; }
+
+  .mini-presets {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem;
+    padding: 0.65rem 0.85rem; border: 1px solid var(--border);
+    border-radius: var(--radius-sm); background: var(--bg); margin-bottom: 0.95rem;
+  }
+  .mini-presets .presets-label { margin-right: 0.25rem; }
+
+  .mgr-top {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.6rem;
+    margin-bottom: 0.8rem;
+  }
+  .mgr-progress { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); }
+  .mgr-panel {
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 1.05rem 1.15rem; background: var(--bg);
+  }
+  .mgr-regime {
+    font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600;
+    color: var(--accent); margin-bottom: 0.35rem; display: block;
+  }
+  .mgr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-top: 0.65rem; }
+  .mgr-box {
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 0.75rem 0.9rem; background: var(--surface); font-size: 0.88rem;
+  }
+  .mgr-box strong { display: block; margin-bottom: 0.2rem; font-size: 0.8rem; color: var(--muted); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; }
+
+  .mgr-sim {
+    margin-top: 0.95rem; padding-top: 0.95rem; border-top: 1px solid var(--border);
+  }
+  .mgr-sim-q { font-weight: 600; font-size: 0.95rem; margin: 0 0 0.65rem; color: var(--ink); }
+  .mgr-choices { display: grid; gap: 0.45rem; }
+  .mgr-choice {
+    appearance: none; width: 100%; text-align: left; font-family: var(--font-sans); font-size: 0.89rem;
+    padding: 0.65rem 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border);
+    background: var(--surface); color: var(--ink); cursor: pointer;
+    display: flex; align-items: flex-start; gap: 0.6rem; line-height: 1.42;
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+  .mgr-choice:hover { border-color: var(--accent); background: var(--subtle); }
+  .mgr-choice.is-best { border-color: var(--ok); background: var(--ok-soft); }
+  .mgr-choice.is-warn { border-color: var(--brass); background: var(--brass-soft); }
+  .mgr-choice.is-risk { border-color: var(--err); background: var(--err-soft); }
+  .mgr-choice-key {
+    font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700;
+    min-width: 1.45rem; height: 1.45rem; display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 4px; border: 1px solid var(--border); background: var(--bg); color: var(--ink); flex-shrink: 0;
+  }
+  .mgr-feedback {
+    margin-top: 0.75rem; border: 1px solid var(--border); border-radius: var(--radius-sm);
+    background: var(--surface); padding: 0.85rem 0.95rem; font-size: 0.88rem;
+  }
+  .mgr-feedback-head { font-weight: 700; margin-bottom: 0.3rem; }
+  .mgr-feedback-head.best { color: var(--ok); }
+  .mgr-feedback-head.warn { color: var(--brass); }
+  .mgr-feedback-head.risk { color: var(--err); }
+  .mgr-impact-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; margin-top: 0.65rem;
+  }
+  .mgr-imp-item {
+    border: 1px solid var(--border); border-radius: 6px; padding: 0.5rem 0.65rem; background: var(--bg);
+  }
+  .mgr-imp-lbl {
+    font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted);
+    display: flex; justify-content: space-between; margin-bottom: 0.25rem;
+  }
+  .mgr-imp-track { height: 7px; border-radius: 4px; background: var(--subtle); overflow: hidden; }
+  .mgr-imp-bar { height: 100%; border-radius: 4px; background: var(--accent); transition: width 180ms ease; }
+  .mgr-imp-bar.mid { background: var(--brass-fill); }
+  .mgr-imp-bar.low { background: var(--price); }
+
+  /* Progress Bar & Chapter Card Tabs (matches Computer Vision) */
+  .progress-wrap { height: 3px; background: var(--subtle); width: 100%; overflow: hidden; }
+  .progress-fill { height: 100%; width: 16.67%; background: var(--accent); transition: width 240ms ease; }
+
+  .tablist-wrap { margin-bottom: 1.75rem; border-bottom: 1px solid var(--border); padding-bottom: 0.8rem; }
+  .tablist-meta {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;
+    margin-bottom: 0.6rem; font-size: 0.85rem; color: var(--muted);
+  }
+  .tablist-meta strong { font-family: var(--font-mono); color: var(--accent); font-weight: 600; }
+  .tablist { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.45rem; }
+  .tab-btn {
+    position: relative; appearance: none; display: flex; flex-direction: column; align-items: flex-start; gap: 0.16rem;
+    min-height: 54px; padding: 0.55rem 0.7rem; border-radius: var(--radius-sm);
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+    font-family: var(--font-sans); font-size: 0.83rem; font-weight: 600; text-align: left; cursor: pointer;
+    line-height: 1.22; transition: background-color 140ms ease, border-color 140ms ease;
+  }
+  .tab-btn:hover { border-color: var(--accent); background: var(--subtle); }
+  .tab-btn[aria-selected="true"] { background: var(--accent-btn); border-color: var(--accent-btn); color: var(--accent-btn-ink); }
+  .tab-num { font-family: var(--font-mono); font-size: 0.72rem; opacity: 0.82; }
+  .tab-done {
+    position: absolute; top: 0.48rem; right: 0.5rem; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--ok); display: none;
+  }
+  .tab-btn.is-visited .tab-done { display: block; }
+  .tab-btn[aria-selected="true"] .tab-done { background: var(--accent-btn-ink); opacity: 0.85; }
+
+  .panel { display: block; }
+  .panel[hidden] { display: none; }
+  .chapter-nav {
+    display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+    margin-top: 1.85rem; padding-top: 1.15rem; border-top: 1px solid var(--border);
+  }
+  .quiz-summary {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.65rem;
+    padding: 0.7rem 0.95rem; border: 1px solid var(--border); border-radius: var(--radius-sm);
+    background: var(--surface); margin-bottom: 1rem; font-size: 0.9rem;
+  }
+  .quiz-summary strong { font-family: var(--font-mono); color: var(--accent); }
+
   /* Footer */
   .site-footer { max-width: var(--maxw); margin: 0 auto; padding: 1.25rem; border-top: 1px solid var(--border); font-size: 0.84rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; }
 
   /* Responsive */
   @media (max-width: 900px) {
+    .tablist { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .deck { grid-template-columns: 1fr; }
+    .sme-grid-2, .lag-strip, .mgr-grid, .mgr-impact-grid { grid-template-columns: 1fr; }
+    .lag-meter { grid-template-columns: 1fr 62px; }
+    .lag-meter-lbl { grid-column: 1 / -1; }
     .step-strip { grid-template-columns: auto minmax(0, 1fr); }
     .step-metric { grid-column: 1 / -1; text-align: left; padding-top: 0.25rem; border-top: 1px solid var(--border); }
     .parts-item { grid-template-columns: 2.5rem minmax(0, 1fr); }
     .part-desc { grid-column: 2 / -1; }
   }
   @media (max-width: 600px) {
+    .tablist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .shell { padding: 1.4rem 0.9rem 3rem; }
     .bench-bar { padding: 0.65rem 0.8rem; }
     .deck, .identity-strip, .presets-bar { padding-left: 0.95rem; padding-right: 0.95rem; }
   }
   @media print {
-    .topbar, .bench-controls, .presets-bar { display: none !important; }
+    .topbar, .tablist-wrap, .chapter-nav, .bench-controls, .presets-bar, .lag-controls { display: none !important; }
+    .panel[hidden] { display: block !important; }
     body { background: #FFFFFF; color: #000000; }
   }
 </style>
-<script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
+</head>
 <body>
 <a class="skip-link" href="#bench-main">Skip to interactive bench</a>
 
@@ -501,6 +751,7 @@
       </div>
     </div>
   </div>
+  <div class="progress-wrap" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
 </header>
 
 <main id="bench-main" class="shell">
@@ -510,6 +761,23 @@
     <p class="hero-lead">Velocity doesn’t drive the economy by itself—and <strong>MV ≡ PY</strong> is an accounting identity, not a one-way machine. Inspect how money stock, turnover, capacity limits, and circular income flow keep both sides balanced.</p>
   </section>
 
+  <nav class="tablist-wrap" aria-label="Lesson chapters">
+    <div class="tablist-meta">
+      <span id="chapter-meta">Chapter 1 of 6 · Self-contained interactive lesson</span>
+      <span>Live bench synced across chapters · <strong>100% offline</strong></span>
+    </div>
+    <div class="tablist" role="tablist" aria-label="Velocity of Money chapters">
+      <button type="button" class="tab-btn is-visited" role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true" data-tab="0"><span class="tab-done" aria-hidden="true"></span><span class="tab-num">01</span><span>MV ≡ PY Bench</span></button>
+      <button type="button" class="tab-btn" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false" data-tab="1"><span class="tab-done" aria-hidden="true"></span><span class="tab-num">02</span><span>Balance &amp; Identity</span></button>
+      <button type="button" class="tab-btn" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" data-tab="2"><span class="tab-done" aria-hidden="true"></span><span class="tab-num">03</span><span>M &amp; V Traps</span></button>
+      <button type="button" class="tab-btn" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" data-tab="3"><span class="tab-done" aria-hidden="true"></span><span class="tab-num">04</span><span>Drivers &amp; Lag Lab</span></button>
+      <button type="button" class="tab-btn" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" data-tab="4"><span class="tab-done" aria-hidden="true"></span><span class="tab-num">05</span><span>Manager’s Playbook</span></button>
+      <button type="button" class="tab-btn" role="tab" id="tab-5" aria-controls="panel-5" aria-selected="false" data-tab="5"><span class="tab-done" aria-hidden="true"></span><span class="tab-num">06</span><span>Mastery Check</span></button>
+    </div>
+  </nav>
+
+  <!-- CHAPTER 01: INTERACTIVE BENCH & PARTS -->
+  <section class="panel" role="tabpanel" id="panel-0" aria-labelledby="tab-0">
   <!-- THE INTERACTIVE BENCH -->
   <section class="bench-card" aria-label="Interactive Equation of Exchange schematic bench">
     <div class="bench-bar">
@@ -581,12 +849,12 @@
           <line x1="66" y1="178" x2="76" y2="178" stroke="var(--border-strong)" stroke-width="1" />
           <line x1="66" y1="206" x2="76" y2="206" stroke="var(--border-strong)" stroke-width="1" />
           <!-- Readout -->
-          <text x="122" y="114" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="var(--muted)" id="svg-m-agg-lbl">M2 STOCK</text>
-          <text x="122" y="220" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="16.5" font-weight="600" fill="var(--accent-btn-ink)" id="svg-m-val">$21.5T</text>
+          <text x="122" y="114" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="600" fill="var(--muted)" id="svg-m-agg-lbl">M2 STOCK</text>
+          <text x="122" y="220" text-anchor="middle" font-family="ui-monospace, monospace" font-size="16.5" font-weight="600" fill="var(--accent-btn-ink)" id="svg-m-val">$21.5T</text>
           <g class="part-label-grp">
             <rect x="58" y="64" width="24" height="20" rx="4" fill="var(--accent-btn)" />
-            <text x="70" y="78" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--accent-btn-ink)">01</text>
-            <text x="89" y="78" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="700" fill="var(--ink)">Money Stock (M)</text>
+            <text x="70" y="78" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600" fill="var(--accent-btn-ink)">01</text>
+            <text x="89" y="78" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="var(--ink)">Money Stock (M)</text>
           </g>
         </g>
 
@@ -604,11 +872,11 @@
             <line x1="291" y1="170" x2="339" y2="170" stroke="var(--brass)" stroke-width="3" stroke-linecap="round" />
             <circle cx="315" cy="170" r="6" fill="var(--brass-fill)" stroke="var(--ink)" stroke-width="1" />
           </g>
-          <text x="315" y="226" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="600" fill="var(--brass)" id="svg-v-val">V = 1.37×</text>
+          <text x="315" y="226" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13.5" font-weight="600" fill="var(--brass)" id="svg-v-val">V = 1.37×</text>
           <g class="part-label-grp">
             <rect x="252" y="80" width="24" height="20" rx="4" fill="var(--brass)" />
-            <text x="264" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--surface)">02</text>
-            <text x="283" y="94" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="700" fill="var(--ink)">Velocity (V)</text>
+            <text x="264" y="94" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600" fill="var(--surface)">02</text>
+            <text x="283" y="94" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="var(--ink)">Velocity (V)</text>
           </g>
         </g>
 
@@ -616,13 +884,13 @@
         <g class="part-node" id="svg-part-2" data-part="2" role="button" tabindex="0" aria-label="Part 03: Nominal Spending Flow M times V">
           <rect class="part-ring" x="422" y="124" width="112" height="104" rx="12" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5 4" />
           <rect class="part-plate" x="428" y="132" width="100" height="86" rx="8" fill="var(--bench-face)" stroke="var(--border-strong)" stroke-width="1.4" />
-          <text x="478" y="156" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--muted)">ANNUAL FLOW</text>
-          <text x="478" y="182" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="16" font-weight="600" fill="var(--accent)" id="svg-mv-val">$29.5T</text>
-          <text x="478" y="202" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">M × V ≡ P × Y</text>
+          <text x="478" y="156" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="600" fill="var(--muted)">ANNUAL FLOW</text>
+          <text x="478" y="182" text-anchor="middle" font-family="ui-monospace, monospace" font-size="16" font-weight="600" fill="var(--accent)" id="svg-mv-val">$29.5T</text>
+          <text x="478" y="202" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="var(--muted)">M × V ≡ P × Y</text>
           <g class="part-label-grp">
             <rect x="428" y="102" width="24" height="20" rx="4" fill="var(--accent-btn)" />
-            <text x="440" y="116" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--accent-btn-ink)">03</text>
-            <text x="459" y="116" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="700" fill="var(--ink)">Nominal Flow</text>
+            <text x="440" y="116" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600" fill="var(--accent-btn-ink)">03</text>
+            <text x="459" y="116" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="var(--ink)">Nominal Flow</text>
           </g>
         </g>
 
@@ -633,12 +901,12 @@
           <!-- Rotating vane showing P vs Y bias -->
           <circle cx="598" cy="175" r="10" fill="var(--subtle)" stroke="var(--border-strong)" stroke-width="1.5" />
           <line id="svg-valve-vane" x1="598" y1="175" x2="642" y2="190" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" />
-          <text x="625" y="140" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--price)" id="svg-alpha-p">70% P</text>
-          <text x="625" y="216" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--output)" id="svg-alpha-y">30% Y</text>
+          <text x="625" y="140" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="600" fill="var(--price)" id="svg-alpha-p">70% P</text>
+          <text x="625" y="216" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="600" fill="var(--output)" id="svg-alpha-y">30% Y</text>
           <g class="part-label-grp">
             <rect x="560" y="84" width="24" height="20" rx="4" fill="var(--ink)" />
-            <text x="572" y="98" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--surface)">04</text>
-            <text x="591" y="98" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="700" fill="var(--ink)">P / Y Valve</text>
+            <text x="572" y="98" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600" fill="var(--surface)">04</text>
+            <text x="591" y="98" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="var(--ink)">P / Y Valve</text>
           </g>
         </g>
 
@@ -646,15 +914,15 @@
         <g class="part-node" id="svg-part-4" data-part="4" role="button" tabindex="0" aria-label="Part 05: Price Level P">
           <rect class="part-ring" x="728" y="56" width="160" height="96" rx="12" fill="none" stroke="var(--price)" stroke-width="1.5" stroke-dasharray="5 4" />
           <rect class="part-plate" x="738" y="64" width="142" height="80" rx="8" fill="var(--bench-face)" stroke="var(--price)" stroke-width="1.6" />
-          <text x="752" y="86" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--price)">PRICE LEVEL (P)</text>
-          <text x="752" y="112" font-family="IBM Plex Mono, monospace" font-size="18" font-weight="600" fill="var(--ink)" id="svg-p-val">1.00×</text>
-          <text x="866" y="112" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="var(--price)" id="svg-p-delta">0.0%</text>
+          <text x="752" y="86" font-family="ui-monospace, monospace" font-size="10" font-weight="600" fill="var(--price)">PRICE LEVEL (P)</text>
+          <text x="752" y="112" font-family="ui-monospace, monospace" font-size="18" font-weight="600" fill="var(--ink)" id="svg-p-val">1.00×</text>
+          <text x="866" y="112" text-anchor="end" font-family="ui-monospace, monospace" font-size="11" font-weight="600" fill="var(--price)" id="svg-p-delta">0.0%</text>
           <rect x="752" y="122" width="114" height="10" rx="4" fill="var(--price-soft)" />
           <rect id="svg-p-bar" x="752" y="122" width="57" height="10" rx="4" fill="var(--price)" />
           <g class="part-label-grp">
             <rect x="738" y="34" width="24" height="20" rx="4" fill="var(--price)" />
-            <text x="750" y="48" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--surface)">05</text>
-            <text x="769" y="48" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="700" fill="var(--ink)">Prices (Inflation)</text>
+            <text x="750" y="48" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600" fill="var(--surface)">05</text>
+            <text x="769" y="48" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="var(--ink)">Prices (Inflation)</text>
           </g>
         </g>
 
@@ -662,15 +930,15 @@
         <g class="part-node" id="svg-part-5" data-part="5" role="button" tabindex="0" aria-label="Part 06: Real Output Y">
           <rect class="part-ring" x="728" y="198" width="160" height="96" rx="12" fill="none" stroke="var(--output)" stroke-width="1.5" stroke-dasharray="5 4" />
           <rect class="part-plate" x="738" y="206" width="142" height="80" rx="8" fill="var(--bench-face)" stroke="var(--output)" stroke-width="1.6" />
-          <text x="752" y="228" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--output)">REAL OUTPUT (Y / Q)</text>
-          <text x="752" y="254" font-family="IBM Plex Mono, monospace" font-size="18" font-weight="600" fill="var(--ink)" id="svg-y-val">$29.5T</text>
-          <text x="866" y="254" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="var(--output)" id="svg-y-delta">0.0%</text>
+          <text x="752" y="228" font-family="ui-monospace, monospace" font-size="10" font-weight="600" fill="var(--output)">REAL OUTPUT (Y / Q)</text>
+          <text x="752" y="254" font-family="ui-monospace, monospace" font-size="18" font-weight="600" fill="var(--ink)" id="svg-y-val">$29.5T</text>
+          <text x="866" y="254" text-anchor="end" font-family="ui-monospace, monospace" font-size="11" font-weight="600" fill="var(--output)" id="svg-y-delta">0.0%</text>
           <rect x="752" y="264" width="114" height="10" rx="4" fill="var(--output-soft)" />
           <rect id="svg-y-bar" x="752" y="264" width="57" height="10" rx="4" fill="var(--output)" />
           <g class="part-label-grp">
             <rect x="738" y="176" width="24" height="20" rx="4" fill="var(--output)" />
-            <text x="750" y="190" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--surface)">06</text>
-            <text x="769" y="190" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="700" fill="var(--ink)">Real Output (GDP)</text>
+            <text x="750" y="190" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600" fill="var(--surface)">06</text>
+            <text x="769" y="190" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="var(--ink)">Real Output (GDP)</text>
           </g>
         </g>
 
@@ -678,7 +946,7 @@
         <g class="part-node" id="svg-part-6" data-part="6" role="button" tabindex="0" aria-label="Part 07: Circular Return Loop">
           <rect class="part-ring" x="192" y="344" width="576" height="48" rx="11" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5 4" />
           <rect class="part-plate" x="200" y="350" width="560" height="36" rx="7" fill="var(--bench-face)" stroke="var(--border-strong)" stroke-width="1.2" />
-          <text x="480" y="372" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="var(--ink)">07 · Circular Return: spending becomes wages, profits &amp; bank deposits</text>
+          <text x="480" y="372" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="var(--ink)">07 · Circular Return: spending becomes wages, profits &amp; bank deposits</text>
         </g>
       </svg>
     </div>
@@ -757,12 +1025,26 @@
     <ol class="parts-list" id="parts-list"></ol>
   </section>
 
-  <!-- THE BALANCE NOW -->
+  <div class="chapter-nav">
+    <span style="font-size:0.85rem; color:var(--muted);">Chapter 1 of 6</span>
+    <button type="button" class="btn btn-primary" data-jump="1">Next: Balance &amp; Identity →</button>
+  </div>
+  </section><!-- /panel-0 -->
+
+  <!-- CHAPTER 02: THE BALANCE NOW -->
+  <section class="panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" hidden>
   <section class="section-block" aria-labelledby="balance-heading">
     <header class="section-head">
       <h2 id="balance-heading">The balance now</h2>
       <p>How much of any change in total spending (M × V) shows up as inflation (P) versus real economic output (Y) depends on unused capacity—not arithmetic alone.</p>
     </header>
+    <div class="mini-presets" role="group" aria-label="Quick regime selector">
+      <span class="presets-label">Compare regime</span>
+      <button type="button" class="btn btn-sm" data-preset="baseline" aria-pressed="true">Current M2</button>
+      <button type="button" class="btn btn-sm" data-preset="y2020" aria-pressed="false">2020 Lockdown Shock</button>
+      <button type="button" class="btn btn-sm" data-preset="y2022" aria-pressed="false">2022 Inflation Surge</button>
+      <button type="button" class="btn btn-sm btn-ghost" data-jump="0">Open full bench ↑</button>
+    </div>
     <div class="balance-card">
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:0.5rem;">
         <h3 style="font-size:1.2rem;">Capacity Valve Allocation</h3>
@@ -775,6 +1057,9 @@
       <div class="split-legend">
         <span><span class="dot-swatch" style="background:var(--price)"></span>To Prices (P · Inflation): <strong id="leg-p">70%</strong></span>
         <span><span class="dot-swatch" style="background:var(--output)"></span>To Real Output (Y · Goods &amp; Services): <strong id="leg-y">30%</strong></span>
+      </div>
+      <div class="sticky-note" id="sticky-note" hidden>
+        <strong>Downward sticky prices active:</strong> Nominal spending (<span class="mono">M × V</span>) is below the baseline. Because wages, leases, and menu prices resist dropping quickly, most of a downturn hits <strong>real output (Y) and jobs</strong> rather than pushing prices down proportionally.
       </div>
 
       <table class="data-table" aria-label="Accounting identity versus Quantity Theory of Money">
@@ -796,15 +1081,177 @@
       </table>
     </div>
   </section>
+  <div class="chapter-nav">
+    <button type="button" class="btn" data-jump="0">← Previous: MV ≡ PY Bench</button>
+    <button type="button" class="btn btn-primary" data-jump="2">Next: M &amp; V Traps →</button>
+  </div>
+  </section><!-- /panel-1 -->
 
-  <!-- SCENARIO CHALLENGES -->
+  <!-- CHAPTER 03: COMMON TRAPS -->
+  <section class="panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+  <section class="section-block" aria-labelledby="traps-heading">
+    <header class="section-head">
+      <h2 id="traps-heading">Common traps: what M &amp; V leave out</h2>
+      <p>Two distinctions clear up most headlines about “money printing” and velocity.</p>
+    </header>
+    <div class="sme-grid-2">
+      <div class="sme-card">
+        <h3>Income Velocity (PY ÷ M) vs. Transactions (PT ÷ M)</h3>
+        <p class="sme-sub">Click any transaction to check whether it counts in <strong>P × Y</strong> (Nominal GDP) and therefore inside standard U.S. velocity.</p>
+        <div class="tx-list" id="tx-list"></div>
+        <div class="tx-detail" id="tx-detail">Select a transaction above to see why it is included or excluded from <span class="mono">PY ÷ M</span>.</div>
+      </div>
+      <div class="sme-card">
+        <h3>Bank Reserves vs. Spendable M2</h3>
+        <p class="sme-sub">Central bank balance-sheet expansion (“QE”) does <strong>not</strong> automatically add dollars to household checking accounts.</p>
+        <div class="pipe-compare">
+          <div class="pipe-box">
+            <div class="pipe-box-head"><span>Central Bank Reserves</span><span style="color:var(--muted);">trapped inside banking system</span></div>
+            <p>Electronic balances banks hold at the Federal Reserve. You cannot buy groceries, pay rent, or make payroll directly with bank reserves—so reserves alone rarely push <span class="mono">M × V</span> up.</p>
+          </div>
+          <div class="pipe-box is-m2">
+            <div class="pipe-box-head"><span style="color:var(--accent);">M2 Spendable Money</span><span style="color:var(--accent);">reaches real checkout counters</span></div>
+            <p>Cash, checking, savings, and retail money funds held by households and firms. M2 grows when commercial banks issue new loans or when government spending lands directly in private accounts.</p>
+          </div>
+          <div class="pipe-box">
+            <div class="pipe-box-head"><span>Historical proof</span><span style="color:var(--muted);">2008–2015 vs. 2020–2022</span></div>
+            <p><strong>2008–2015:</strong> QE flooded bank reserves while household lending stayed cautious—inflation stayed near 2%. <strong>2020–2022:</strong> Direct checks and loans lifted M2 ~25% while supply stayed tight—prices jumped.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="chapter-nav">
+    <button type="button" class="btn" data-jump="1">← Previous: Balance &amp; Identity</button>
+    <button type="button" class="btn btn-primary" data-jump="3">Next: Drivers &amp; Lag Lab →</button>
+  </div>
+  </section><!-- /panel-2 -->
+
+  <!-- CHAPTER 04: WHY VELOCITY MOVES + INTERACTIVE LAG LAB -->
+  <section class="panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+  <section class="section-block" aria-labelledby="drivers-heading">
+    <header class="section-head">
+      <h2 id="drivers-heading">Why velocity moves — and why effects lag</h2>
+      <p>Velocity (<span class="mono">V</span>) isn’t a dial economists set directly; it shifts with incentives, confidence, and technology. And changes ripple through the economy slowly.</p>
+    </header>
+    <div class="sme-card">
+      <div class="driver-tabs" id="driver-tabs" role="group" aria-label="Velocity drivers"></div>
+      <div class="driver-panel" id="driver-panel" aria-live="polite"></div>
+
+      <div class="lag-lab" aria-labelledby="lag-lab-title">
+        <div class="lag-head">
+          <h3 id="lag-lab-title">Interactive Policy Transmission &amp; Lag Lab</h3>
+          <div class="lag-controls">
+            <button type="button" class="btn btn-sm" data-lag-mode="stimulus" aria-pressed="true">Stimulus (+M / cut)</button>
+            <button type="button" class="btn btn-sm" data-lag-mode="tightening" aria-pressed="false">Tightening (−M / hike)</button>
+            <button type="button" class="btn btn-sm btn-primary" id="btn-lag-play">Play 24-month wave</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="btn-lag-reset">Reset</button>
+          </div>
+        </div>
+
+        <div class="lag-scrub">
+          <div class="lag-scrub-top">
+            <label for="slider-lag">Elapsed time since policy shift</label>
+            <span class="lag-month-badge" id="lag-month-val">Month 0 · Shock begins</span>
+          </div>
+          <input type="range" id="slider-lag" min="0" max="24" step="1" value="0" />
+          <div class="lag-ticks" aria-hidden="true">
+            <span>M0</span><span>M3</span><span>M6</span><span>M9</span><span>M12</span><span>M15</span><span>M18</span><span>M21</span><span>M24</span>
+          </div>
+        </div>
+
+        <div class="lag-bars" aria-live="polite">
+          <div class="lag-meter">
+            <div class="lag-meter-lbl"><strong>Financial Markets &amp; Rates</strong><small>Bonds, mortgages, stocks</small></div>
+            <div class="lag-track"><div class="lag-fill mkt" id="lag-bar-mkt"></div></div>
+            <span class="lag-val" id="lag-val-mkt">0%</span>
+          </div>
+          <div class="lag-meter">
+            <div class="lag-meter-lbl"><strong>Orders &amp; Real Output (Y)</strong><small>Loans, hiring, inventory</small></div>
+            <div class="lag-track"><div class="lag-fill out" id="lag-bar-out"></div></div>
+            <span class="lag-val" id="lag-val-out">0%</span>
+          </div>
+          <div class="lag-meter">
+            <div class="lag-meter-lbl"><strong>Wages &amp; Final Prices (P)</strong><small>Leases, salaries, store tags</small></div>
+            <div class="lag-track"><div class="lag-fill prc" id="lag-bar-prc"></div></div>
+            <span class="lag-val" id="lag-val-prc">0%</span>
+          </div>
+        </div>
+
+        <div class="lag-callout" id="lag-callout" aria-live="polite"></div>
+
+        <div class="lag-strip" role="group" aria-label="Jump to policy lag phase">
+          <button type="button" class="lag-step" data-lag-jump="2" id="lag-step-0">
+            <span class="lag-time">Months 0–3</span>
+            <strong>Financial markets reprice</strong>
+            <span>Bond yields, mortgage quotes, and stock prices react quickly—long before store price tags move.</span>
+          </button>
+          <button type="button" class="lag-step" data-lag-jump="6" id="lag-step-1">
+            <span class="lag-time">Months 3–9</span>
+            <strong>Orders &amp; borrowing shift</strong>
+            <span>Firms pause or expand hiring, equipment loans, and inventory restocking as financing costs settle in.</span>
+          </button>
+          <button type="button" class="lag-step" data-lag-jump="15" id="lag-step-2">
+            <span class="lag-time">Months 9–18+</span>
+            <strong>Wages &amp; final prices adjust</strong>
+            <span>Long leases, annual wage cycles, and supplier contracts slowly reset—why inflation lags money changes.</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="chapter-nav">
+    <button type="button" class="btn" data-jump="2">← Previous: M &amp; V Traps</button>
+    <button type="button" class="btn btn-primary" data-jump="4">Next: Manager’s Playbook →</button>
+  </div>
+  </section><!-- /panel-3 -->
+
+  <!-- CHAPTER 05: MANAGER'S PLAYBOOK (INTERACTIVE BUS 101 SIMULATOR) -->
+  <section class="panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" hidden>
+  <section class="section-block" aria-labelledby="mgr-heading">
+    <header class="section-head">
+      <h2 id="mgr-heading">Manager’s playbook: so what for BUS 101?</h2>
+      <p>Switch macro regimes below (synced live with Chapter 01’s bench), pick a business area, and test your executive call to see the impact on cash flow, margins, and risk.</p>
+    </header>
+    <div class="mini-presets" role="group" aria-label="Switch macroeconomic regime">
+      <span class="presets-label">Active regime</span>
+      <button type="button" class="btn btn-sm" data-preset="y2020" aria-pressed="false">2020 Contraction</button>
+      <button type="button" class="btn btn-sm" data-preset="baseline" aria-pressed="true">Balanced / Current M2</button>
+      <button type="button" class="btn btn-sm" data-preset="y2022" aria-pressed="false">2022 Inflation Surge</button>
+      <button type="button" class="btn btn-sm btn-ghost" data-jump="0">Tune on bench ↑</button>
+    </div>
+    <div class="sme-card">
+      <div class="mgr-top">
+        <div class="mgr-tabs" id="mgr-tabs" role="group" aria-label="Business decision areas" style="margin-bottom:0;"></div>
+        <span class="mgr-progress" id="mgr-progress">0 / 4 decisions tested in this regime</span>
+      </div>
+      <div class="mgr-panel" id="mgr-panel" aria-live="polite"></div>
+    </div>
+  </section>
+  <div class="chapter-nav">
+    <button type="button" class="btn" data-jump="3">← Previous: Drivers &amp; Lag Lab</button>
+    <button type="button" class="btn btn-primary" data-jump="5">Next: Mastery Check →</button>
+  </div>
+  </section><!-- /panel-4 -->
+
+  <!-- CHAPTER 06: SCENARIO CHALLENGES -->
+  <section class="panel" role="tabpanel" id="panel-5" aria-labelledby="tab-5" hidden>
   <section class="section-block" aria-labelledby="quiz-heading">
     <header class="section-head">
       <h2 id="quiz-heading">Test your intuition</h2>
-      <p>Use the bench above to check each scenario—especially the <strong>M1 Pre/Post-May 2020</strong> presets and the <strong>Capacity</strong> slider.</p>
+      <p>Use the bench in Chapter 01 to check each scenario—especially the <strong>M1 Pre/Post-May 2020</strong> presets and the <strong>Capacity</strong> slider.</p>
     </header>
+    <div class="quiz-summary" aria-live="polite">
+      <span id="quiz-score-txt"><strong>0 / 5</strong> answered · Pick an option on each scenario card below.</span>
+      <button type="button" class="btn btn-sm btn-ghost" id="btn-quiz-reset">Reset answers</button>
+    </div>
     <div class="scenario-grid" id="scenario-container"></div>
   </section>
+  <div class="chapter-nav">
+    <button type="button" class="btn" data-jump="4">← Previous: Manager’s Playbook</button>
+    <button type="button" class="btn" data-jump="0">Back to Chapter 01: MV ≡ PY Bench ↑</button>
+  </div>
+  </section><!-- /panel-5 -->
 </main>
 
 <footer class="site-footer">
@@ -868,8 +1315,8 @@
       note: "<strong>2020 Lockdown Shock (M2):</strong> Money supply surged ~22% while velocity plunged ~19% as households saved and stayed home. Nominal GDP dipped slightly, keeping immediate inflation muted."
     },
     y2022: {
-      agg: "M2", m: 21.6, v: 1.20, cap: 85, baseMV: 21.456,
-      note: "<strong>2022 Inflation Surge (M2):</strong> Spending rebounded faster than supply-constrained real output could grow, pushing the P/Y valve sharply toward prices (+P inflation)."
+      agg: "M2", m: 21.6, v: 1.20, cap: 75, baseMV: 21.456,
+      note: "<strong>2022 Inflation Surge (M2, cumulative vs. 2019):</strong> Spending rebounded faster than supply-constrained real output could grow. With a 75/25 split, the model lands close to actual 2019–2022 cumulative U.S. prices (~+15%) and real output (~+5%)."
     },
     reclassPre: {
       agg: "M1", m: 4.0, v: 5.33, cap: 50, baseMV: 21.32,
@@ -917,7 +1364,101 @@
       ],
       answer: 1,
       explain: "Because V = Nominal GDP ÷ M, moving trillions of savings deposits into M1 jumped M overnight while keeping GDP unchanged—mechanically slashing reported M1 velocity."
+    },
+    {
+      tag: "Q4 · Income vs. Transactions",
+      q: "You buy $5,000 of existing company stock on a brokerage app from another investor. How does that trade affect Income Velocity (V = P × Y ÷ M)?",
+      choices: [
+        "It raises V directly because $5,000 changed hands",
+        "It does not count in P × Y, so income velocity ignores the resale trade (only broker fees count)",
+        "It lowers M2 automatically by $5,000",
+        "It counts twice because both buyer and seller see the trade"
+      ],
+      answer: 1,
+      explain: "Income velocity only counts newly produced final goods and services inside GDP. Asset resales, used goods, and intermediate supplies are part of broader transactions, not GDP."
+    },
+    {
+      tag: "Q5 · Reserves vs. M2",
+      q: "From 2008 to 2015, the Federal Reserve created trillions in bank reserves through quantitative easing, yet inflation stayed near 2%. Which explanation fits the Quantity Equation best?",
+      choices: [
+        "Inflation stopped responding to prices permanently",
+        "Banks held most new reserves at the Fed instead of turning them into loans and M2 spending, while M2 velocity fell",
+        "GDP shrank by half every year during that period",
+        "Bank reserves are identical to paper cash in shoppers' wallets"
+      ],
+      answer: 1,
+      explain: "Bank reserves sit inside the financial system until banks lend them into households' and firms' accounts (M2). Slow lending plus lower M2 velocity kept M × V calm."
     }
+  ];
+
+  var TX_ITEMS = [
+    {
+      label: "A newly brewed $6 coffee at a campus café",
+      included: true,
+      why: "It is a final good produced and sold today. Every dollar goes straight into nominal GDP (P × Y) and contributes to income velocity."
+    },
+    {
+      label: "Buying $2,000 of existing company stock",
+      included: false,
+      why: "Transferring ownership of existing stock creates no new good or service. Only the brokerage commission or advisory fee counts in GDP."
+    },
+    {
+      label: "A newly built family home sold by a builder",
+      included: true,
+      why: "New residential construction counts as final investment inside GDP—so the new build lifts P × Y (whereas reselling an older house does not)."
+    },
+    {
+      label: "Buying a used 2016 Honda Civic from a neighbor",
+      included: false,
+      why: "The car was already counted in 2016 GDP when it was built. Reselling used goods moves money around without adding new current output."
+    },
+    {
+      label: "Rolled steel sold to an automaker for new cars",
+      included: false,
+      why: "Steel used inside a car is an intermediate input. Counting both the steel and the finished car would double-count the same value inside GDP."
+    },
+    {
+      label: "A $45 haircut from a local barber",
+      included: true,
+      why: "Services produced and consumed today count as final output in GDP just like physical goods—turning over dollars directly inside the real economy."
+    }
+  ];
+
+  var DRIVERS = [
+    {
+      id: "rates",
+      label: "Interest Rates",
+      badge: "Opportunity cost of cash",
+      title: "Higher interest rates push velocity up",
+      body: "When savings accounts, CDs, and Treasury bills pay strong interest, keeping idle cash in a zero-interest checking account becomes expensive. Households and CFOs trim spare cash balances and move dollars faster—raising velocity (V). Near-zero rates do the opposite: holding cash feels almost free, so velocity slows.",
+      preset: "y2022",
+      presetLabel: "Load 2022 Inflation Surge"
+    },
+    {
+      id: "fear",
+      label: "Uncertainty & Fear",
+      badge: "Precautionary saving",
+      title: "Economic anxiety makes dollars sit still",
+      body: "During recessions, pandemics, or banking stress, families delay big purchases and companies hoard cash to protect payroll. Even if a central bank floods the economy with new money (higher M), velocity (V) drops sharply as money sits parked in deposits—cushioning short-run inflation until confidence returns.",
+      preset: "y2020",
+      presetLabel: "Load 2020 Lockdown Shock"
+    },
+    {
+      id: "tech",
+      label: "Payment Tech & Definitions",
+      badge: "Friction & accounting",
+      title: "Faster payments help—but definitions distort headlines",
+      body: "Instant transfers, tap-to-pay cards, and automated payroll reduce friction so the same dollar can settle bills more quickly. Yet long-run U.S. M2 velocity still fell after 2000 because low interest rates and higher household savings outweighed faster apps. And remember May 2020: moving savings accounts into M1 abruptly altered reported M1 velocity overnight.",
+      preset: "reclassPost",
+      presetLabel: "Load M1 After May 2020"
+    }
+  ];
+
+  var MGR_AREAS = [
+    { id: "debt", label: "Borrowing & Debt" },
+    { id: "pricing", label: "Pricing & Quotes" },
+    { id: "inventory", label: "Inventory & Supply" },
+    { id: "wages", label: "Hiring & Wages" }
   ];
 
   var state = {
@@ -926,6 +1467,8 @@
     space: "standard",
     motion: "standard",
     labels: true,
+    activeTab: 0,
+    visited: { 0: true },
     activePart: 0,
     preset: "baseline",
     agg: "M2",
@@ -933,8 +1476,44 @@
     v: 1.37,
     cap: 70,
     baseMV: 29.455,
+    txIdx: null,
+    driver: "rates",
+    lagMode: "stimulus",
+    lagMonth: 0,
+    mgrArea: "debt",
+    mgrPicks: {},
     quiz: {}
   };
+  var lagTimer = null;
+
+  var TOTAL_TABS = 6;
+  function setTab(idx, scrollTop) {
+    idx = Math.max(0, Math.min(TOTAL_TABS - 1, idx));
+    state.activeTab = idx;
+    state.visited[idx] = true;
+    for (var i = 0; i < TOTAL_TABS; i++) {
+      var tb = document.getElementById("tab-" + i);
+      var pn = document.getElementById("panel-" + i);
+      if (tb) {
+        tb.setAttribute("aria-selected", String(i === idx));
+        tb.classList.toggle("is-visited", Boolean(state.visited[i]));
+      }
+      if (pn) pn.hidden = (i !== idx);
+    }
+    var cm = document.getElementById("chapter-meta");
+    if (cm) cm.textContent = "Chapter " + (idx + 1) + " of " + TOTAL_TABS + " · Self-contained interactive lesson";
+    var pf = document.getElementById("progress-fill");
+    if (pf) pf.style.width = (((idx + 1) / TOTAL_TABS) * 100).toFixed(2) + "%";
+    if (idx !== 3) stopLagWave();
+    if (scrollTop && typeof window.scrollTo === "function") {
+      var topTarget = document.querySelector(".tablist-wrap");
+      if (topTarget && topTarget.scrollIntoView) {
+        topTarget.scrollIntoView({ behavior: state.motion === "reduced" ? "auto" : "smooth", block: "start" });
+      } else {
+        window.scrollTo(0, 0);
+      }
+    }
+  }
 
   function applyPrefs() {
     var html = document.documentElement;
@@ -1064,6 +1643,8 @@
       state.cap <= 35 ? "High slack — spending mostly lifts output"
       : state.cap >= 75 ? "Near full capacity — spending mostly lifts prices"
       : "Mixed capacity — spending lifts both P and Y");
+    var sn = document.getElementById("sticky-note");
+    if (sn) sn.hidden = !(res.dMV < -0.5);
 
     // Active part callout metric
     var metrics = [
@@ -1083,6 +1664,322 @@
     document.querySelectorAll("button[data-preset]").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.getAttribute("data-preset") === state.preset));
     });
+
+    // Keep BUS 101 Manager's Playbook synced live to bench state
+    renderManager();
+  }
+
+  function renderTxList() {
+    var wrap = document.getElementById("tx-list");
+    var det = document.getElementById("tx-detail");
+    if (!wrap || !det) return;
+    wrap.innerHTML = TX_ITEMS.map(function (item, i) {
+      var picked = state.txIdx === i;
+      var cls = "tx-btn" + (picked ? (item.included ? " is-in" : " is-out") : "");
+      var tag = picked ? (item.included ? "IN PY" : "EXCLUDED") : "Check →";
+      return '<button type="button" class="' + cls + '" data-tx="' + i + '" aria-pressed="' + picked + '"><span>' + item.label + '</span><span class="tx-tag">' + tag + '</span></button>';
+    }).join("");
+    if (state.txIdx !== null) {
+      var cur = TX_ITEMS[state.txIdx];
+      det.innerHTML = '<strong>' + (cur.included ? "Counted in Income Velocity (PY ÷ M):" : "Excluded from Income Velocity (PY ÷ M):") + '</strong> ' + cur.why;
+    }
+  }
+
+  function renderDrivers() {
+    var tabs = document.getElementById("driver-tabs");
+    var panel = document.getElementById("driver-panel");
+    if (!tabs || !panel) return;
+    tabs.innerHTML = DRIVERS.map(function (d) {
+      return '<button type="button" class="btn btn-sm" data-driver="' + d.id + '" aria-pressed="' + (state.driver === d.id) + '">' + d.label + '</button>';
+    }).join("");
+    var cur = DRIVERS.filter(function (d) { return d.id === state.driver; })[0] || DRIVERS[0];
+    panel.innerHTML =
+      '<div class="driver-head"><h3 style="font-size:1.08rem; margin:0;">' + cur.title + '</h3><span class="driver-badge">' + cur.badge + '</span></div>' +
+      '<p style="font-size:0.93rem; line-height:1.58; margin:0 0 0.85rem;">' + cur.body + '</p>' +
+      '<button type="button" class="btn btn-sm btn-primary" data-driver-preset="' + cur.preset + '">' + cur.presetLabel + ' ↑</button>';
+  }
+
+  function currentRegimeKey(res) {
+    if (res.dMV < -0.5) return "contraction";
+    if (state.cap >= 70 || res.dP >= 5) return "hot";
+    return "balanced";
+  }
+
+  var MGR_ADVICE = {
+    debt: {
+      contraction: { move: "Protect liquidity & refinance if rates fall", risk: "Do not drain cash to prepay low-rate debt during a downturn—survival depends on cash on hand, not just profit on paper." },
+      balanced:    { move: "Match loan length to asset life", risk: "Lock predictable fixed payments for equipment or leases while keeping a 3–6 month operating cash buffer." },
+      hot:         { move: "Favor fixed rates over variable lines", risk: "When capacity is tight and prices rise, central banks often lift rates to cool demand—floating-rate loans spike quickly." }
+    },
+    pricing: {
+      contraction: { move: "Target promos over permanent list-price cuts", risk: "Cutting permanent prices hurts brand anchor and forces much higher volume just to earn the same profit once demand returns." },
+      balanced:    { move: "Price on value, review quarterly", risk: "Steady capacity lets you adjust margins gradually and test small bundles without shocking repeat customers." },
+      hot:         { move: "Build clear escalation & review windows", risk: "If supplier costs climb faster than annual customer quotes, healthy-looking revenue can silently turn into negative cash flow." }
+    },
+    inventory: {
+      contraction: { move: "Trim slow-moving stock to free up cash", risk: "Excess inventory locks dollars inside boxes while sales slow down—forcing steep markdowns later." },
+      balanced:    { move: "Run lean reorder points with modest buffers", risk: "Avoid both stockouts and bloated warehouse rent by reordering from reliable lead-time averages." },
+      hot:         { move: "Secure backup suppliers & dual-source key inputs", risk: "When factories run near full capacity, single-source lead times double and rush freight erodes margins." }
+    },
+    wages: {
+      contraction: { move: "Cross-train & manage variable hours carefully", risk: "Laying off skilled staff saves cash now, but rehiring and retraining often costs far more during the rebound." },
+      balanced:    { move: "Tie raises to productivity & retention", risk: "Predictable inflation lets teams budget annual merit increases smoothly alongside modest output growth." },
+      hot:         { move: "Budget for retention before turnover hits", risk: "Tight labor markets push up replacement costs quickly; clear schedules and timely pay adjustments beat emergency recruiting." }
+    }
+  };
+
+  function logisticCurve(m, mid, steep) {
+    return 1 / (1 + Math.exp(-(m - mid) / steep));
+  }
+
+  function computeLag(month, mode) {
+    var sign = mode === "tightening" ? -1 : 1;
+    // Normalized cumulative response (0 -> ~100%)
+    var mkt = month === 0 ? 0 : Math.min(100, Math.round(100 * logisticCurve(month, 1.3, 0.7)));
+    var out = month === 0 ? 0 : Math.min(100, Math.round(100 * logisticCurve(month, 6.2, 1.9)));
+    var prc = month === 0 ? 0 : Math.min(100, Math.round(100 * logisticCurve(month, 14.5, 2.7)));
+    return { sign: sign, mkt: mkt, out: out, prc: prc };
+  }
+
+  function stopLagWave() {
+    if (lagTimer) {
+      clearInterval(lagTimer);
+      lagTimer = null;
+    }
+    var btn = document.getElementById("btn-lag-play");
+    if (btn) btn.textContent = "Play 24-month wave";
+  }
+
+  function renderLagLab() {
+    var sl = document.getElementById("slider-lag");
+    if (sl) sl.value = String(state.lagMonth);
+    document.querySelectorAll("button[data-lag-mode]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-lag-mode") === state.lagMode));
+    });
+
+    var res = computeLag(state.lagMonth, state.lagMode);
+    var prefix = state.lagMonth === 0 ? "" : (res.sign > 0 ? "+" : "−");
+    var mktEl = document.getElementById("lag-bar-mkt");
+    var outEl = document.getElementById("lag-bar-out");
+    var prcEl = document.getElementById("lag-bar-prc");
+    if (mktEl) mktEl.style.width = res.mkt + "%";
+    if (outEl) outEl.style.width = res.out + "%";
+    if (prcEl) prcEl.style.width = res.prc + "%";
+    setText("lag-val-mkt", prefix + res.mkt + "%");
+    setText("lag-val-out", prefix + res.out + "%");
+    setText("lag-val-prc", prefix + res.prc + "%");
+
+    var phaseIdx = state.lagMonth <= 3 ? 0 : (state.lagMonth <= 9 ? 1 : 2);
+    for (var i = 0; i < 3; i++) {
+      var st = document.getElementById("lag-step-" + i);
+      if (st) st.classList.toggle("is-active", i === phaseIdx);
+    }
+
+    var phaseLabel = state.lagMonth === 0
+      ? "Shock begins"
+      : state.lagMonth <= 3
+        ? "Phase 1 · Markets reprice"
+        : state.lagMonth <= 9
+          ? "Phase 2 · Real orders shift"
+          : "Phase 3 · Prices & wages catch up";
+    setText("lag-month-val", "Month " + state.lagMonth + " · " + phaseLabel);
+
+    var callout = document.getElementById("lag-callout");
+    if (callout) {
+      var isTight = state.lagMode === "tightening";
+      var msg;
+      if (state.lagMonth === 0) {
+        msg = "<strong>Month 0:</strong> The central bank announces a shift (" + (isTight ? "higher rates / slower M2" : "lower rates / faster M2") + "). Press <strong>Play 24-month wave</strong> or drag the slider to watch how fast each part of the economy reacts.";
+      } else if (state.lagMonth <= 3) {
+        msg = isTight
+          ? "<strong>Headline vs. pipeline:</strong> Mortgage quotes and bond yields already jumped (" + res.mkt + "% repriced), yet store inflation barely budged (" + res.prc + "%). This gap makes policy look “ineffective” at first."
+          : "<strong>Headline vs. pipeline:</strong> Stocks, bonds, and borrowing rates react quickly (" + res.mkt + "% repriced), while grocery prices still look calm (" + res.prc + "%). Early calm can hide pressure building in the pipeline.";
+      } else if (state.lagMonth <= 9) {
+        msg = isTight
+          ? "<strong>Mid-wave bite:</strong> Higher borrowing costs now slow home sales, equipment loans, and restocking (" + res.out + "% of output response). Raising rates aggressively purely because prices lag risks overshooting."
+          : "<strong>Mid-wave lift:</strong> Cheaper financing reaches hiring plans, construction, and orders (" + res.out + "% of output response). Capacity starts tightening before final price tags catch up.";
+      } else {
+        msg = isTight
+          ? "<strong>Full transmission:</strong> Annual wage resets, commercial leases, and supplier contracts finally cool (" + res.prc + "% of price response). Policy decisions made a year ago are peaking <em>today</em>."
+          : "<strong>Full transmission:</strong> Earlier stimulus has cycled through wages, rents, and contracts (" + res.prc + "% of price response). By the time inflation headlines peak, the original policy move may already be over a year old.";
+      }
+      callout.innerHTML = msg;
+    }
+  }
+
+  var MGR_CASES = {
+    debt: {
+      contraction: {
+        q: "Sales fell 15% and cash reserves are down to 2 months of payroll. Your low-rate loan still has 4 years left. What is your call?",
+        options: [
+          { text: "Use cash reserves to pay off the loan early and be “debt-free.”", tier: "risk", why: "Paying down cheap debt drains the exact cash buffer keeping payroll alive during a downturn.", imp: [18, 52, 22] },
+          { text: "Preserve cash, pause non-essential capex, and talk to your bank early about a backup credit line.", tier: "best", why: "In a contraction, liquidity buys survival. Securing flexibility early keeps the business running until demand recovers.", imp: [90, 62, 88] },
+          { text: "Keep spending identically and borrow on high-interest credit cards to wait it out.", tier: "warn", why: "It avoids immediate cuts, but expensive short-term debt erodes margins fast if the slowdown drags on.", imp: [55, 30, 38] }
+        ]
+      },
+      balanced: {
+        q: "You need a $180,000 delivery van fleet expected to last 7 years. How should you finance it?",
+        options: [
+          { text: "Finance with a 5–7 year fixed-rate loan while keeping your cash reserve intact.", tier: "best", why: "Matching asset life to loan term creates predictable payments without starving working capital.", imp: [82, 74, 86] },
+          { text: "Put the entire $180,000 on a 12-month variable line of credit.", tier: "risk", why: "Funding a long-lived asset with short-term floating debt creates refinancing and rate-spike risk.", imp: [38, 60, 30] },
+          { text: "Drain all cash on hand to buy the fleet outright.", tier: "warn", why: "Saves interest, but leaves zero cushion for unexpected repairs or slower customer payments.", imp: [28, 82, 42] }
+        ]
+      },
+      hot: {
+        q: "Inflation is climbing and factories are maxed out. Your bank offers a variable-rate loan at 6.5% or a fixed-rate loan at 7.2%. Which fits best?",
+        options: [
+          { text: "Take the cheaper 6.5% variable rate and assume rates will fall soon.", tier: "risk", why: "Tight capacity often triggers central bank rate hikes. A 2–3% jump in floating rates wipes out that initial discount.", imp: [42, 48, 28] },
+          { text: "Lock in the 7.2% fixed rate and keep prepayment flexibility if rates drop later.", tier: "best", why: "Paying a small premium caps your worst-case interest bill during an inflationary tightening cycle.", imp: [78, 72, 90] },
+          { text: "Delay all financing indefinitely and turn away profitable backorders.", tier: "warn", why: "Eliminates rate risk, but forfeits real revenue and lets competitors capture loyal customers.", imp: [70, 38, 60] }
+        ]
+      }
+    },
+    pricing: {
+      contraction: {
+        q: "Foot traffic dipped during a slowdown and competitors are discounting. How do you defend sales?",
+        options: [
+          { text: "Slash all menu/list prices permanently by 20%.", tier: "risk", why: "Permanent cuts reset what customers expect to pay and require far higher volume just to keep the same profit.", imp: [52, 24, 34] },
+          { text: "Keep list prices intact and offer targeted bundles or limited-time promos.", tier: "best", why: "Promotions move volume and protect cash flow today without permanently destroying brand margin anchors.", imp: [78, 72, 86] },
+          { text: "Raise prices 10% to make up for fewer customers.", tier: "warn", why: "Pushing prices up while households tighten budgets accelerates customer churn.", imp: [38, 46, 30] }
+        ]
+      },
+      balanced: {
+        q: "Your cost structure is steady and customers are satisfied. How should you manage pricing?",
+        options: [
+          { text: "Leave prices frozen for 5 years so nobody complains.", tier: "warn", why: "Even modest 2–3% inflation compounds quietly—freezing prices slowly erodes margin without you noticing.", imp: [58, 36, 52] },
+          { text: "Review margins quarterly and test small value-based upgrades or bundles.", tier: "best", why: "Steady demand lets you fine-tune tiers smoothly while rewarding customers with clear value.", imp: [84, 86, 84] },
+          { text: "Double prices overnight on your flagship item.", tier: "risk", why: "Shock hikes trigger abrupt defections and damage repeat customer trust.", imp: [35, 42, 25] }
+        ]
+      },
+      hot: {
+        q: "Supplier input costs jumped 12% this quarter, and a big client asks for a fixed 18-month quote. Your move?",
+        options: [
+          { text: "Sign the fixed 18-month price as-is to lock in the big logo.", tier: "risk", why: "In a hot economy, locking long sales prices while input costs float squeezes cash flow and margins fast.", imp: [32, 22, 24] },
+          { text: "Offer a 6-month quote or add a clear index-based escalation clause.", tier: "best", why: "Transparent review windows keep client trust while shielding your gross margin from continued price drift.", imp: [82, 84, 88] },
+          { text: "Refuse to quote any contract longer than 7 days.", tier: "warn", why: "Protects margin, but most commercial buyers will walk away for a supplier with workable terms.", imp: [48, 60, 50] }
+        ]
+      }
+    },
+    inventory: {
+      contraction: {
+        q: "Demand slowed and warehouse shelves now hold 5 months of slow-moving stock. What do you do?",
+        options: [
+          { text: "Run a clearance sale on slow SKUs and pause reorders until stock normalizes.", tier: "best", why: "Turning trapped boxes back into cash beats paying rent and insurance on items losing relevance.", imp: [88, 58, 84] },
+          { text: "Order even more inventory to keep bulk supplier discounts.", tier: "risk", why: "Chasing unit discounts while sales stall ties up desperately needed cash inside unsold stock.", imp: [20, 44, 24] },
+          { text: "Hold everything at full price and wait 2 years for demand to return.", tier: "warn", why: "Protects sticker margin on paper, but storage costs and obsolescence quietly drain cash.", imp: [34, 48, 42] }
+        ]
+      },
+      balanced: {
+        q: "Supplier lead times are reliable at 3 weeks. How do you size inventory?",
+        options: [
+          { text: "Keep zero buffer stock to look ultra-lean on a spreadsheet.", tier: "warn", why: "One delayed truck halts fulfillment and sends customers straight to competitors.", imp: [76, 52, 36] },
+          { text: "Use lean reorder points with a modest safety buffer on top-selling items.", tier: "best", why: "Balances fast customer fulfillment against healthy cash tied up in working capital.", imp: [84, 82, 86] },
+          { text: "Stock an entire year of inventory upfront.", tier: "risk", why: "Over-ordering drains cash and fills costly warehouse space with little extra upside.", imp: [28, 56, 38] }
+        ]
+      },
+      hot: {
+        q: "Factories are at 95% capacity and lead times just doubled from 3 to 6 weeks. What changes?",
+        options: [
+          { text: "Rely on your single cheapest overseas supplier and hope trucks arrive on time.", tier: "risk", why: "Near full capacity, single-source delays trigger stockouts, rush air-freight bills, and missed sales.", imp: [42, 32, 22] },
+          { text: "Qualify a backup supplier and modestly raise buffer stock on critical inputs.", tier: "best", why: "Dual-sourcing protects delivery commitments and keeps you from paying panic spot prices.", imp: [72, 76, 90] },
+          { text: "Cut all inventory buffers in half to free up cash.", tier: "warn", why: "Boosting short-term cash by gutting safety stock during tight supply invites lost revenue.", imp: [78, 42, 30] }
+        ]
+      }
+    },
+    wages: {
+      contraction: {
+        q: "Orders fell 15% for the next two quarters, and payroll is your largest monthly expense. What is the balanced call?",
+        options: [
+          { text: "Cross-train staff, reduce overtime, and trim variable hours first.", tier: "best", why: "Saves immediate cash while keeping skilled institutional knowledge ready for the recovery.", imp: [80, 70, 86] },
+          { text: "Immediately lay off 40% of your trained core team.", tier: "risk", why: "Cuts cash burn fast, but rehiring and retraining often costs far more when orders bounce back.", imp: [72, 50, 28] },
+          { text: "Keep paying full overtime despite idle shifts.", tier: "warn", why: "Maintains morale briefly, yet burns cash reserves rapidly with no revenue behind the hours.", imp: [24, 34, 36] }
+        ]
+      },
+      balanced: {
+        q: "Labor turnover is normal and revenue is growing steadily around 5%. How should you budget pay?",
+        options: [
+          { text: "Tie annual merit raises to productivity gains and retention goals.", tier: "best", why: "Keeps pay competitive and predictable while linking wage growth to output growth.", imp: [82, 80, 86] },
+          { text: "Cut starting wages to save 2% on payroll.", tier: "risk", why: "In a steady market, underpaying triggers churn, empty shifts, and higher recruiting costs.", imp: [68, 48, 32] },
+          { text: "Promise flat 15% across-the-board raises regardless of sales.", tier: "warn", why: "Exceeds productivity growth and squeezes operating margins unnecessarily.", imp: [42, 34, 58] }
+        ]
+      },
+      hot: {
+        q: "Unemployment is ultra-low and competitors are poaching your best technicians with signing bonuses. What is your move?",
+        options: [
+          { text: "Ignore market wages—tell staff they should be grateful for a job.", tier: "risk", why: "Losing key talent triggers expensive rush hiring, errors, and delayed customer orders.", imp: [66, 38, 22] },
+          { text: "Adjust pay proactively for critical roles, streamline scheduling, and invest in retention.", tier: "best", why: "Retaining trained staff costs less than emergency recruiting and protects output quality.", imp: [74, 72, 88] },
+          { text: "Double headcount immediately before orders are confirmed.", tier: "warn", why: "Over-hiring late in an inflationary cycle leaves heavy fixed payroll if rates cool demand.", imp: [34, 36, 40] }
+        ]
+      }
+    }
+  };
+
+  function impactClass(val) {
+    return val >= 70 ? "" : (val >= 45 ? " mid" : " low");
+  }
+
+  function renderManager() {
+    var tabs = document.getElementById("mgr-tabs");
+    var panel = document.getElementById("mgr-panel");
+    if (!tabs || !panel) return;
+    tabs.innerHTML = MGR_AREAS.map(function (a) {
+      return '<button type="button" class="btn btn-sm" data-mgr="' + a.id + '" aria-pressed="' + (state.mgrArea === a.id) + '">' + a.label + '</button>';
+    }).join("");
+    var res = computeModel();
+    var rk = currentRegimeKey(res);
+    var regimeName = rk === "contraction"
+      ? "Live bench signal: Demand contraction (ΔMV " + fmtPct(res.dMV) + ")"
+      : rk === "hot"
+        ? "Live bench signal: Tight capacity / inflation pressure (" + state.cap + "% → P · ΔP " + fmtPct(res.dP) + ")"
+        : "Live bench signal: Balanced expansion (" + state.cap + "% → P · ΔMV " + fmtPct(res.dMV) + ")";
+    var adv = (MGR_ADVICE[state.mgrArea] || MGR_ADVICE.debt)[rk];
+    var cs = (MGR_CASES[state.mgrArea] || MGR_CASES.debt)[rk];
+    var pickKey = rk + ":" + state.mgrArea;
+    var picked = state.mgrPicks[pickKey];
+
+    // Update regime tested counter
+    var tested = 0;
+    MGR_AREAS.forEach(function (a) {
+      if (state.mgrPicks[rk + ":" + a.id] !== undefined) tested++;
+    });
+    setText("mgr-progress", tested + " / 4 decisions tested in this regime");
+
+    var choicesHtml = cs.options.map(function (opt, idx) {
+      var cls = "mgr-choice";
+      if (picked !== undefined) {
+        if (idx === picked) cls += " is-" + opt.tier;
+        else if (opt.tier === "best") cls += " is-best";
+      }
+      return '<button type="button" class="' + cls + '" data-mgr-pick="' + idx + '" aria-pressed="' + (picked === idx) + '">' +
+        '<span class="mgr-choice-key">' + String.fromCharCode(65 + idx) + '</span>' +
+        '<span>' + opt.text + '</span></button>';
+    }).join("");
+
+    var fbHtml = "";
+    if (picked !== undefined && cs.options[picked]) {
+      var chosen = cs.options[picked];
+      var lbl = chosen.tier === "best" ? "Strong executive call" : (chosen.tier === "warn" ? "Tradeoff alert" : "High-risk move");
+      fbHtml = '<div class="mgr-feedback">' +
+        '<div class="mgr-feedback-head ' + chosen.tier + '">' + lbl + '</div>' +
+        '<p style="margin:0;">' + chosen.why + '</p>' +
+        '<div class="mgr-impact-grid">' +
+          '<div class="mgr-imp-item"><div class="mgr-imp-lbl"><span>Cash Flow</span><span>' + chosen.imp[0] + '/100</span></div><div class="mgr-imp-track"><div class="mgr-imp-bar' + impactClass(chosen.imp[0]) + '" style="width:' + chosen.imp[0] + '%"></div></div></div>' +
+          '<div class="mgr-imp-item"><div class="mgr-imp-lbl"><span>Margin</span><span>' + chosen.imp[1] + '/100</span></div><div class="mgr-imp-track"><div class="mgr-imp-bar' + impactClass(chosen.imp[1]) + '" style="width:' + chosen.imp[1] + '%"></div></div></div>' +
+          '<div class="mgr-imp-item"><div class="mgr-imp-lbl"><span>Resilience</span><span>' + chosen.imp[2] + '/100</span></div><div class="mgr-imp-track"><div class="mgr-imp-bar' + impactClass(chosen.imp[2]) + '" style="width:' + chosen.imp[2] + '%"></div></div></div>' +
+        '</div></div>';
+    }
+
+    panel.innerHTML =
+      '<span class="mgr-regime">' + regimeName + '</span>' +
+      '<div class="mgr-grid">' +
+        '<div class="mgr-box"><strong>Recommended move</strong>' + adv.move + '</div>' +
+        '<div class="mgr-box"><strong>Watch out for</strong>' + adv.risk + '</div>' +
+      '</div>' +
+      '<div class="mgr-sim">' +
+        '<p class="mgr-sim-q">Make the call: ' + cs.q + '</p>' +
+        '<div class="mgr-choices">' + choicesHtml + '</div>' +
+        fbHtml +
+      '</div>';
   }
 
   function setActivePart(idx) {
@@ -1119,8 +2016,13 @@
   function renderScenarios() {
     var wrap = document.getElementById("scenario-container");
     if (!wrap) return;
+    var answered = 0, correct = 0;
     wrap.innerHTML = SCENARIOS.map(function (sc, qi) {
       var picked = state.quiz[qi];
+      if (picked !== undefined) {
+        answered++;
+        if (picked === sc.answer) correct++;
+      }
       var html = '<div class="q-card"><fieldset><legend class="q-legend"><span class="q-tag">' + sc.tag + '</span>' + sc.q + '</legend><div class="choice-list">';
       sc.choices.forEach(function (ch, ci) {
         var cls = "choice-btn";
@@ -1138,6 +2040,12 @@
       html += '</div>';
       return html;
     }).join("");
+    var scoreEl = document.getElementById("quiz-score-txt");
+    if (scoreEl) {
+      scoreEl.innerHTML = answered === 0
+        ? "<strong>0 / " + SCENARIOS.length + "</strong> answered · Pick an option on each scenario card below."
+        : "<strong>" + correct + " / " + answered + "</strong> correct (" + answered + " of " + SCENARIOS.length + " answered)" + (answered === SCENARIOS.length ? " — Mastery check complete." : ".");
+    }
   }
 
   function applyPreset(key) {
@@ -1231,6 +2139,80 @@
     var row = t.closest(".parts-item");
     if (row) { setActivePart(Number(row.getAttribute("data-part-row"))); return; }
 
+    var tx = t.closest("button[data-tx]");
+    if (tx) { state.txIdx = Number(tx.getAttribute("data-tx")); renderTxList(); return; }
+
+    var dv = t.closest("button[data-driver]");
+    if (dv) { state.driver = dv.getAttribute("data-driver"); renderDrivers(); return; }
+
+    var tb = t.closest("button[data-tab]");
+    if (tb) { setTab(Number(tb.getAttribute("data-tab")), false); return; }
+
+    var jb = t.closest("button[data-jump]");
+    if (jb) { setTab(Number(jb.getAttribute("data-jump")), true); return; }
+
+    var dp = t.closest("button[data-driver-preset]");
+    if (dp) {
+      applyPreset(dp.getAttribute("data-driver-preset"));
+      setTab(0, true);
+      return;
+    }
+
+    var lm = t.closest("button[data-lag-mode]");
+    if (lm) { state.lagMode = lm.getAttribute("data-lag-mode"); renderLagLab(); return; }
+
+    var lj = t.closest("button[data-lag-jump]");
+    if (lj) {
+      stopLagWave();
+      state.lagMonth = Number(lj.getAttribute("data-lag-jump"));
+      renderLagLab();
+      return;
+    }
+
+    if (t.closest("#btn-lag-play")) {
+      if (lagTimer) {
+        stopLagWave();
+      } else {
+        if (state.lagMonth >= 24) state.lagMonth = 0;
+        renderLagLab();
+        var playBtn = document.getElementById("btn-lag-play");
+        if (playBtn) playBtn.textContent = "Pause wave";
+        var stepMs = state.motion === "reduced" ? 120 : 280;
+        lagTimer = setInterval(function () {
+          if (state.lagMonth >= 24) {
+            stopLagWave();
+            return;
+          }
+          state.lagMonth += 1;
+          renderLagLab();
+        }, stepMs);
+      }
+      return;
+    }
+    if (t.closest("#btn-lag-reset")) {
+      stopLagWave();
+      state.lagMonth = 0;
+      renderLagLab();
+      return;
+    }
+
+    var mg = t.closest("button[data-mgr]");
+    if (mg) { state.mgrArea = mg.getAttribute("data-mgr"); renderManager(); return; }
+
+    var mp = t.closest("button[data-mgr-pick]");
+    if (mp) {
+      var rk = currentRegimeKey(computeModel());
+      state.mgrPicks[rk + ":" + state.mgrArea] = Number(mp.getAttribute("data-mgr-pick"));
+      renderManager();
+      return;
+    }
+
+    if (t.closest("#btn-quiz-reset")) {
+      state.quiz = {};
+      renderScenarios();
+      return;
+    }
+
     var qc = t.closest("button[data-q]");
     if (qc) {
       state.quiz[Number(qc.getAttribute("data-q"))] = Number(qc.getAttribute("data-c"));
@@ -1264,17 +2246,35 @@
     var tag = t && t.tagName ? t.tagName.toUpperCase() : "";
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
 
+    if (t && t.getAttribute && t.getAttribute("data-tab") !== null) {
+      var curTab = Number(t.getAttribute("data-tab"));
+      var nextTab = null;
+      if (ev.key === "ArrowRight") nextTab = (curTab + 1) % TOTAL_TABS;
+      else if (ev.key === "ArrowLeft") nextTab = (curTab - 1 + TOTAL_TABS) % TOTAL_TABS;
+      else if (ev.key === "Home") nextTab = 0;
+      else if (ev.key === "End") nextTab = TOTAL_TABS - 1;
+      if (nextTab !== null) {
+        ev.preventDefault();
+        setTab(nextTab, false);
+        var nb = document.getElementById("tab-" + nextTab);
+        if (nb) nb.focus();
+        return;
+      }
+    }
+
     if ((ev.key === "Enter" || ev.key === " ") && t && t.matches && (t.matches(".part-node") || t.matches(".parts-item"))) {
       ev.preventDefault();
       var idx = t.getAttribute("data-part") || t.getAttribute("data-part-row");
       setActivePart(Number(idx));
       return;
     }
-    if (ev.key === "ArrowRight") { ev.preventDefault(); setActivePart(state.activePart + 1); }
-    else if (ev.key === "ArrowLeft") { ev.preventDefault(); setActivePart(state.activePart - 1); }
-    else if (ev.key === "l" || ev.key === "L") { toggleLabels(); }
-    else if (ev.key === "r" || ev.key === "R") { applyPreset("baseline"); setActivePart(0); }
-    else if (/^[1-7]$/.test(ev.key)) { setActivePart(Number(ev.key) - 1); }
+    if (state.activeTab === 0) {
+      if (ev.key === "ArrowRight") { ev.preventDefault(); setActivePart(state.activePart + 1); }
+      else if (ev.key === "ArrowLeft") { ev.preventDefault(); setActivePart(state.activePart - 1); }
+      else if (ev.key === "l" || ev.key === "L") { toggleLabels(); }
+      else if (ev.key === "r" || ev.key === "R") { applyPreset("baseline"); setActivePart(0); }
+      else if (/^[1-7]$/.test(ev.key)) { setActivePart(Number(ev.key) - 1); }
+    }
   });
 
   // Sliders
@@ -1293,12 +2293,24 @@
     state.preset = "custom";
     updateSim();
   });
+  var lagSlider = document.getElementById("slider-lag");
+  if (lagSlider) {
+    lagSlider.addEventListener("input", function (e) {
+      stopLagWave();
+      state.lagMonth = Number(e.target.value);
+      renderLagLab();
+    });
+  }
 
   // Init
   applyPrefs();
   renderPartsList();
+  renderTxList();
+  renderDrivers();
+  renderLagLab();
   renderScenarios();
   setActivePart(0);
+  setTab(0, false);
 })();
 </script>
 </body>
