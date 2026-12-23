@@ -9,9 +9,6 @@
 <meta property="og:description" content="An independent, interactive community college lesson exploring major theories of personality through applied cases and guided reflection." />
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root {
     --bg: #FAF7F8;
@@ -47,10 +44,10 @@
     --radius-sm: 9px;
     --line: 1.66;
     --para-gap: 1rem;
-    --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
-    --font-sans: "Public Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    --maxw: 1080px;
+    --font-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --maxw: 1120px;
   }
 
   html[data-theme="dark"] {
@@ -181,42 +178,14 @@
   .topbar-inner {
     max-width: var(--maxw);
     margin: 0 auto;
-    padding: 0.65rem 1.25rem;
+    padding: 0.55rem 1.25rem;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
+    justify-content: flex-end;
+    gap: 0.55rem;
   }
-  .brand {
-    display: flex;
-    align-items: baseline;
-    gap: 0.65rem;
-    min-width: 0;
-  }
-  .brand-code {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
-  .brand-title {
-    font-family: var(--font-serif);
-    font-size: 1.05rem;
-    font-weight: 600;
-    color: var(--ink);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .topbar-actions {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-  }
+  .topbar-actions { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
 
   /* Buttons */
   .btn {
@@ -289,11 +258,7 @@
     border-color: var(--btn-danger-hover);
   }
 
-  .btn-sm {
-    min-height: 40px;
-    padding: 0.42rem 0.85rem;
-    font-size: 0.86rem;
-  }
+  .btn-sm { min-height: 38px; padding: 0.38rem 0.78rem; font-size: 0.84rem; }
   .btn[aria-pressed="true"] {
     background: var(--accent-btn);
     border-color: var(--accent-btn);
@@ -354,10 +319,10 @@
   /* Monograph Hero */
   .hero {
     display: grid;
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     gap: 2rem;
     align-items: center;
-    padding-bottom: 2rem;
+    padding-bottom: 1.9rem;
     border-bottom: 1px solid var(--border);
     margin-bottom: 1.5rem;
   }
@@ -370,16 +335,8 @@
     color: var(--accent);
     margin-bottom: 0.65rem;
   }
-  .hero h1 {
-    font-size: clamp(2rem, 4.2vw, 3.15rem);
-    margin-bottom: 0.9rem;
-  }
-  .hero-lead {
-    font-size: 1.08rem;
-    color: var(--muted);
-    max-width: 54ch;
-    margin-bottom: 1.2rem;
-  }
+  .hero h1 { font-size: clamp(2.05rem, 4.2vw, 3.05rem); margin-bottom: 0.8rem; }
+  .hero-lead { font-size: 1.04rem; color: var(--muted); max-width: 54ch; margin-bottom: 1.1rem; }
   .hero-objective {
     font-size: 0.94rem;
     color: var(--ink);
@@ -390,14 +347,7 @@
     max-width: 54ch;
   }
   .hero-objective strong { color: var(--accent); }
-  .hero-media {
-    margin: 0;
-    border-radius: var(--radius);
-    overflow: hidden;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    box-shadow: var(--shadow-md);
-  }
+  .hero-media { margin: 0; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border-strong); background: var(--surface); box-shadow: var(--shadow-md); }
   .hero-media img {
     width: 100%;
     aspect-ratio: 16 / 9;
@@ -412,11 +362,7 @@
   }
 
   /* Chapter Tablist */
-  .tablist-wrap {
-    margin-bottom: 2rem;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 0.75rem;
-  }
+  .tablist-wrap { margin-bottom: 1.9rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem; }
   .tablist-meta {
     display: flex;
     justify-content: space-between;
@@ -437,25 +383,7 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0.5rem;
   }
-  .tab-btn {
-    appearance: none;
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    min-height: 46px;
-    padding: 0.55rem 0.8rem;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--ink);
-    font-family: var(--font-sans);
-    font-size: 0.88rem;
-    font-weight: 600;
-    text-align: left;
-    cursor: pointer;
-    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
-    line-height: 1.25;
-  }
+  .tab-btn { position: relative; appearance: none; display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; min-height: 54px; padding: 0.55rem 0.7rem; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface); color: var(--ink); font-family: var(--font-sans); font-size: 0.83rem; font-weight: 600; text-align: left; cursor: pointer; line-height: 1.22; transition: background-color 140ms ease, border-color 140ms ease; }
   .tab-btn:hover {
     border-color: var(--accent);
     background: var(--subtle);
@@ -465,20 +393,9 @@
     border-color: var(--accent-btn);
     color: var(--accent-btn-ink);
   }
-  .tab-num {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    font-weight: 600;
-    opacity: 0.82;
-    flex-shrink: 0;
-  }
-  .tab-done {
-    margin-left: auto;
-    font-size: 0.82rem;
-    font-weight: 700;
-    flex-shrink: 0;
-    color: var(--ok);
-  }
+  .tab-num { font-family: var(--font-mono); font-size: 0.72rem; opacity: 0.82; flex-shrink: 0; }
+  .tab-done { position: absolute; top: 0.48rem; right: 0.6rem; font-size: 0.8rem; font-weight: 700; color: var(--ok); }
+  .tab-btn[aria-selected="true"] .tab-done { color: var(--accent-btn-ink); }
   .tab-btn[aria-selected="true"] .tab-done { color: var(--accent-btn-ink); }
 
   /* Chapter Panel */
@@ -1013,18 +930,7 @@
   .inline-confirm[hidden] { display: none; }
 
   /* Footer */
-  .site-footer {
-    max-width: var(--maxw);
-    margin: 0 auto;
-    padding: 1.25rem;
-    border-top: 1px solid var(--border);
-    font-size: 0.85rem;
-    color: var(--muted);
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
+  .site-footer { max-width: var(--maxw); margin: 0 auto; padding: 1.25rem; border-top: 1px solid var(--border); font-size: 0.84rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; }
 
   /* Responsive */
   @media (max-width: 900px) {
@@ -1056,17 +962,14 @@
     .panel { display: block !important; page-break-inside: avoid; margin-bottom: 2rem; }
   }
 </style>
-</head>
+<script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
 <body>
 <a class="skip-link" href="#lesson-main">Skip to lesson content</a>
 
 <header class="topbar" role="banner">
   <div class="topbar-inner">
-    <div class="brand">
-      <span class="brand-code">PSYC 101</span>
-      <span class="brand-title">Personality Theories</span>
-    </div>
     <div class="topbar-actions">
+      <button type="button" class="btn btn-sm btn-ghost" id="btn-theme-quick">Theme: Light</button>
       <button type="button" class="btn btn-sm btn-ghost" id="btn-access-toggle" aria-expanded="false" aria-controls="access-panel">Display &amp; access</button>
     </div>
   </div>
@@ -1573,7 +1476,7 @@
 </main>
 
 <footer class="site-footer">
-  <span>PSYC 101 · Personality Theories · Independent Interactive Module</span>
+  <span>Personality Theories · Self-Contained Module</span>
   <span>Self-contained single HTML file · Progress saved locally in browser</span>
 </footer>
 
@@ -1891,6 +1794,8 @@
     document.querySelectorAll("button[data-motion]").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.getAttribute("data-motion") === state.motion));
     });
+    var qk = document.getElementById("btn-theme-quick");
+    if (qk) qk.textContent = "Theme: " + (state.theme === "dark" ? "Dark" : "Light");
   }
 
   /* ========= TABS & PROGRESS ========= */
@@ -2314,6 +2219,9 @@
   document.addEventListener("click", function (ev) {
     var t = ev.target;
     if (!t || typeof t.closest !== "function") return;
+
+    // Quick theme toggle
+    if (t.closest("#btn-theme-quick")) { state.theme = state.theme === "dark" ? "light" : "dark"; saveState(); applyPrefs(); return; }
 
     // Display & access panel toggle
     if (t.closest("#btn-access-toggle")) {
