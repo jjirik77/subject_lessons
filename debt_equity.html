@@ -1,0 +1,1872 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-spacing="standard" data-motion="standard" style="font-size:100%">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Anatomy of Business Entities &amp; Personal Liability</title>
+<meta name="description" content="A standalone interactive bench exploring Sole Proprietorships, General Partnerships, LLCs, S-Corps, and C-Corps — personal liability shields, piercing the corporate veil, double taxation vs. pass-through, and entity fit." />
+<meta property="og:title" content="Anatomy of Business Entities &amp; Personal Liability" />
+<meta property="og:description" content="Test lawsuits, pierce the corporate veil, compare pass-through vs. double taxation, and match the right legal structure to any startup." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>
+  :root {
+    --bg: #F3F4F0;
+    --surface: #FCFCFA;
+    --subtle: #E8EBE4;
+    --grid-dot: #C9CEC4;
+    --border: #C4CAC0;
+    --border-strong: #58635A;
+    --ink: #141916;
+    --muted: #45524B;
+    --bench-face: #FFFFFF;
+    --accent: #0E6245;
+    --accent-hover: #0A4B34;
+    --accent-soft: #E1F0EA;
+    --accent-btn: #0E6245;
+    --accent-btn-hover: #0A4B34;
+    --accent-btn-ink: #FFFFFF;
+    --dem: #244B73;
+    --dem-soft: #E5EDF6;
+    --warn: #87570F;
+    --warn-fill: #C68B2C;
+    --warn-soft: #F7EFDD;
+    --risk: #9E2E23;
+    --risk-soft: #FBEAE8;
+    --ok: #0E6245;
+    --ok-soft: #E1F0EA;
+    --err: #9E2E23;
+    --err-soft: #FBEAE8;
+    --focus: #0E6245;
+    --shadow-sm: 0 2px 8px rgba(20, 25, 22, 0.05);
+    --shadow-md: 0 12px 32px rgba(20, 25, 22, 0.08);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --line: 1.62;
+    --para-gap: 0.95rem;
+    --font-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --maxw: 1120px;
+  }
+
+  html[data-theme="dark"] {
+    --bg: #0D1110;
+    --surface: #141A18;
+    --subtle: #1B2320;
+    --grid-dot: #26312D;
+    --border: #2F3D38;
+    --border-strong: #82978E;
+    --ink: #EDF2EF;
+    --muted: #B2C3BC;
+    --bench-face: #1A221F;
+    --accent: #68D3A6;
+    --accent-hover: #8CE0BD;
+    --accent-soft: #133025;
+    --accent-btn: #0E6B4B;
+    --accent-btn-hover: #0B563C;
+    --accent-btn-ink: #FFFFFF;
+    --dem: #8CB8EB;
+    --dem-soft: #162638;
+    --warn: #EAB960;
+    --warn-fill: #D59B38;
+    --warn-soft: #312510;
+    --risk: #F3968B;
+    --risk-soft: #3A1A17;
+    --ok: #68D3A6;
+    --ok-soft: #133025;
+    --err: #F3968B;
+    --err-soft: #3A1A17;
+    --focus: #68D3A6;
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.42);
+  }
+
+  html[data-spacing="relaxed"] { --line: 1.85; --para-gap: 1.25rem; letter-spacing: 0.015em; }
+
+  html[data-motion="reduced"] *,
+  html[data-motion="reduced"] *::before,
+  html[data-motion="reduced"] *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html[data-motion="standard"] *,
+    html[data-motion="standard"] *::before,
+    html[data-motion="standard"] *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans);
+    line-height: var(--line); min-height: 100vh; text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-serif); font-weight: 600; line-height: 1.15;
+    letter-spacing: -0.015em; color: var(--ink); text-wrap: balance; margin: 0;
+  }
+  p { margin: 0 0 var(--para-gap) 0; }
+  p:last-child { margin-bottom: 0; }
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .skip-link {
+    position: absolute; left: -9999px; top: 0; background: var(--accent-btn); color: var(--accent-btn-ink);
+    padding: 0.8rem 1.2rem; font-weight: 700; z-index: 9999; border-radius: 0 0 var(--radius-sm) 0;
+  }
+  .skip-link:focus { left: 0; outline: 3px solid var(--focus); outline-offset: 2px; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+  /* Top Bar */
+  .topbar { position: sticky; top: 0; z-index: 40; background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+  .topbar-inner { max-width: var(--maxw); margin: 0 auto; padding: 0.55rem 1.25rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.55rem; }
+  .topbar-actions { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+  .access-panel { border-top: 1px solid var(--border); background: var(--subtle); }
+  .access-panel[hidden] { display: none; }
+  .access-inner { max-width: var(--maxw); margin: 0 auto; padding: 0.85rem 1.25rem; display: flex; flex-wrap: wrap; gap: 0.9rem 1.4rem; align-items: center; }
+  .access-group { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+  .access-label { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-right: 0.25rem; }
+  .progress-wrap { height: 3px; background: var(--subtle); width: 100%; overflow: hidden; }
+  .progress-fill { height: 100%; width: 16.67%; background: var(--accent); transition: width 240ms ease; }
+
+  /* Buttons */
+  .btn {
+    appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+    min-height: 40px; padding: 0.45rem 0.9rem; border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
+    font-family: var(--font-sans); font-size: 0.88rem; font-weight: 600; line-height: 1.2; cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease; white-space: nowrap;
+  }
+  .btn:hover { background: var(--subtle); border-color: var(--ink); }
+  .btn-sm { min-height: 36px; padding: 0.35rem 0.72rem; font-size: 0.82rem; }
+  .btn-ghost { border-color: var(--border); background: transparent; }
+  .btn-primary { background: var(--accent-btn); border-color: var(--accent-btn); color: var(--accent-btn-ink); }
+  .btn-primary:hover { background: var(--accent-btn-hover); border-color: var(--accent-btn-hover); }
+  .btn[aria-pressed="true"] { background: var(--accent-btn); border-color: var(--accent-btn); color: var(--accent-btn-ink); }
+  .btn-risk[aria-pressed="true"] { background: var(--risk); border-color: var(--risk); color: #FFFFFF; }
+
+  /* Shell & Hero */
+  .shell { max-width: var(--maxw); margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  .hero { max-width: 74ch; margin-bottom: 1.55rem; }
+  .hero-kicker { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.55rem; }
+  .hero h1 { font-size: clamp(2.05rem, 4.1vw, 2.95rem); margin-bottom: 0.75rem; }
+  .hero-lead { font-size: 1.03rem; color: var(--muted); max-width: 64ch; }
+
+  /* Chapter Tabs */
+  .tablist-wrap { margin-bottom: 1.75rem; border-bottom: 1px solid var(--border); padding-bottom: 0.8rem; }
+  .tablist-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.6rem; font-size: 0.85rem; color: var(--muted); }
+  .tablist { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.45rem; }
+  .tab-btn {
+    position: relative; appearance: none; display: flex; flex-direction: column; align-items: flex-start; gap: 0.16rem;
+    min-height: 54px; padding: 0.55rem 0.7rem; border-radius: var(--radius-sm);
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+    font-family: var(--font-sans); font-size: 0.83rem; font-weight: 600; text-align: left; cursor: pointer;
+    line-height: 1.22; transition: background-color 140ms ease, border-color 140ms ease;
+  }
+  .tab-btn:hover { border-color: var(--accent); background: var(--subtle); }
+  .tab-btn[aria-selected="true"] { background: var(--accent-btn); border-color: var(--accent-btn); color: var(--accent-btn-ink); }
+  .tab-num { font-family: var(--font-mono); font-size: 0.72rem; opacity: 0.82; }
+  .tab-done { position: absolute; top: 0.48rem; right: 0.5rem; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); display: none; }
+  .tab-btn.is-visited .tab-done { display: block; }
+  .tab-btn[aria-selected="true"] .tab-done { background: var(--accent-btn-ink); opacity: 0.85; }
+
+  .panel { display: block; }
+  .panel[hidden] { display: none; }
+  .section-block { margin-bottom: 2.1rem; }
+  .section-head { margin-bottom: 1.05rem; max-width: 72ch; }
+  .section-head h2 { font-size: clamp(1.45rem, 2.6vw, 1.9rem); margin-bottom: 0.35rem; }
+  .section-head p { font-size: 0.96rem; color: var(--muted); }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.2rem 1.3rem; box-shadow: var(--shadow-sm); margin-bottom: 1.15rem; }
+
+  /* Bench Frame */
+  .bench-card { background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius); box-shadow: var(--shadow-md); overflow: hidden; margin-bottom: 1.85rem; }
+  .bench-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem;
+    padding: 0.65rem 1rem; border-bottom: 1px solid var(--border); background: var(--subtle);
+    font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted);
+  }
+  .bench-fig { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+  .bench-fig strong { color: var(--ink); font-weight: 600; }
+  .bench-controls { display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
+  .bench-stage {
+    padding: 1.05rem 1rem 0.9rem; background-color: var(--bg);
+    background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+    background-size: 18px 18px; border-bottom: 1px solid var(--border);
+  }
+  .bench-svg { display: block; width: 100%; height: auto; max-height: 465px; user-select: none; }
+  .chart-frame {
+    width: 100%; height: auto; display: block; background: var(--bench-face);
+    border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-sm);
+  }
+  .part-node { cursor: pointer; outline: none; }
+  .part-ring { opacity: 0; transition: opacity 160ms ease; pointer-events: none; }
+  .part-node:hover .part-ring, .part-node:focus-visible .part-ring, .part-node.is-active .part-ring { opacity: 1; }
+  .svg-card-face { transition: fill 160ms ease, stroke 160ms ease; }
+  .part-node:hover .svg-card-face { stroke-width: 2; }
+  .part-node.is-active .svg-card-face { filter: url(#softShadow); }
+  .bench-svg.labels-off .part-label-grp { opacity: 0; pointer-events: none; }
+
+  /* Entity Switcher Bar */
+  .presets-bar { padding: 0.8rem 1.15rem; background: var(--subtle); border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+  .presets-bar.bottom { border-bottom: 0; border-top: 1px solid var(--border); }
+  .presets-label { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-right: 0.2rem; }
+  .preset-note { width: 100%; font-size: 0.88rem; color: var(--ink); padding-top: 0.35rem; margin-top: 0.2rem; border-top: 1px dashed var(--border); }
+  .preset-note strong { color: var(--accent); }
+
+  /* Step Inspection Strip */
+  .step-strip {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1rem; align-items: center;
+    padding: 0.95rem 1.2rem; background: var(--surface); border-bottom: 1px solid var(--border);
+  }
+  .step-index { font-family: var(--font-mono); font-size: 0.95rem; font-weight: 700; color: var(--accent-btn-ink); background: var(--accent-btn); padding: 0.35rem 0.65rem; border-radius: 6px; min-width: 2.8rem; text-align: center; }
+  .step-copy h3 { font-size: 1.08rem; margin-bottom: 0.15rem; }
+  .step-copy p { font-size: 0.9rem; color: var(--muted); margin: 0; }
+  .step-metric { font-family: var(--font-mono); font-size: 0.98rem; font-weight: 700; color: var(--ink); text-align: right; white-space: nowrap; }
+  .step-metric small { display: block; font-size: 0.72rem; font-weight: 500; color: var(--muted); }
+
+  /* Deck & Controls */
+  .deck { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; padding: 1rem 1.2rem; background: var(--surface); border-bottom: 1px solid var(--border); }
+  .deck-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; margin-bottom: 1rem; }
+  .ctrl-box { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.75rem 0.88rem; background: var(--bg); }
+  .ctrl-box label { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.82rem; font-weight: 600; color: var(--ink); margin-bottom: 0.4rem; gap: 0.4rem; }
+  .ctrl-val { font-family: var(--font-mono); font-size: 0.88rem; font-weight: 700; color: var(--accent); white-space: nowrap; }
+  .ctrl-val.dem { color: var(--dem); }
+  .ctrl-val.warn { color: var(--warn); }
+  .ctrl-val.risk { color: var(--risk); }
+  .ctrl-box input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+  .ctrl-hint { font-size: 0.76rem; color: var(--muted); margin-top: 0.28rem; line-height: 1.36; }
+
+  .risk-strip { padding: 0.75rem 1.2rem; background: var(--surface); border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.6rem; }
+  .identity-strip {
+    padding: 0.85rem 1.2rem; background: var(--surface);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.7rem;
+    font-family: var(--font-mono); font-size: 0.85rem;
+  }
+  .id-eq { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; font-weight: 600; }
+  .id-pill { padding: 0.22rem 0.62rem; border-radius: 6px; border: 1px solid var(--border); background: var(--subtle); font-size: 0.79rem; font-weight: 700; }
+  .id-pill.ok { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+  .id-pill.warn { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
+  .id-pill.bad { background: var(--risk-soft); border-color: var(--risk); color: var(--risk); }
+
+  /* KPI & Alerts */
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.65rem; margin-bottom: 1rem; }
+  .kpi-box { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.75rem 0.88rem; background: var(--bg); }
+  .kpi-box small { display: block; font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 0.18rem; }
+  .kpi-box strong { font-family: var(--font-mono); font-size: 1.18rem; color: var(--ink); }
+  .kpi-box span { display: block; font-size: 0.74rem; color: var(--muted); margin-top: 0.15rem; }
+  .kpi-box.is-good { background: var(--ok-soft); border-color: var(--ok); }
+  .kpi-box.is-good strong { color: var(--ok); }
+  .kpi-box.is-warn { background: var(--warn-soft); border-color: var(--warn); }
+  .kpi-box.is-warn strong { color: var(--warn); }
+  .kpi-box.is-bad { background: var(--risk-soft); border-color: var(--risk); }
+  .kpi-box.is-bad strong { color: var(--risk); }
+
+  .alert-box { margin-top: 0.9rem; padding: 0.8rem 0.98rem; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--subtle); font-size: 0.89rem; line-height: 1.5; }
+  .alert-box.is-good { background: var(--ok-soft); border-color: var(--ok); }
+  .alert-box.is-warn { background: var(--warn-soft); border-color: var(--warn); }
+  .alert-box.is-risk { background: var(--risk-soft); border-color: var(--risk); }
+
+  /* Parts List */
+  .parts-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--border); }
+  .parts-item {
+    display: grid; grid-template-columns: 3.1rem minmax(175px, 235px) minmax(0, 1fr);
+    gap: 0.6rem 1.1rem; align-items: baseline; padding: 0.88rem 0.65rem;
+    border-bottom: 1px solid var(--border); cursor: pointer; transition: background-color 140ms ease;
+  }
+  .parts-item:hover, .parts-item.is-active { background: var(--accent-soft); }
+  .part-num { font-family: var(--font-mono); font-size: 0.92rem; font-weight: 600; color: var(--accent); }
+  .part-name { font-family: var(--font-serif); font-size: 1.04rem; font-weight: 600; color: var(--ink); }
+  .part-desc { font-size: 0.91rem; color: var(--muted); margin: 0; }
+  .part-desc strong { color: var(--ink); }
+
+  /* Visual Compare & Sorter */
+  .visual-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; margin-bottom: 1.15rem; }
+  .vc-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.85rem 1rem; box-shadow: var(--shadow-sm); }
+  .vc-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; margin-bottom: 0.45rem; }
+  .vc-head h3 { font-size: 0.96rem; }
+  .vc-tag { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .vc-tag.ok { color: var(--accent); }
+  .vc-tag.risk { color: var(--risk); }
+  .vc-cap { font-size: 0.82rem; color: var(--muted); margin: 0.45rem 0 0; line-height: 1.42; }
+
+  .sorter-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.65rem; padding: 0.7rem 0.95rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); margin-bottom: 1rem; font-size: 0.89rem; }
+  .sorter-meta strong { font-family: var(--font-mono); color: var(--accent); }
+  .sorter-grid { display: grid; gap: 0.75rem; }
+  .sorter-card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 0.95rem 1.1rem; }
+  .sorter-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem; margin-bottom: 0.55rem; }
+  .sorter-head h3 { font-size: 0.98rem; margin: 0; }
+  .sorter-opts { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .sort-btn {
+    appearance: none; min-height: 36px; padding: 0.32rem 0.72rem; border-radius: 6px;
+    border: 1px solid var(--border); background: var(--bg); color: var(--ink);
+    font-family: var(--font-sans); font-size: 0.82rem; font-weight: 600; cursor: pointer;
+  }
+  .sort-btn:hover { border-color: var(--accent); }
+  .sort-btn.is-right { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+  .sort-btn.is-wrong { background: var(--err-soft); border-color: var(--err); color: var(--err); }
+  .sorter-fb { margin-top: 0.6rem; padding: 0.6rem 0.82rem; border-radius: var(--radius-sm); font-size: 0.86rem; }
+  .sorter-fb.ok { background: var(--ok-soft); border: 1px solid var(--ok); }
+  .sorter-fb.err { background: var(--err-soft); border: 1px solid var(--err); }
+
+  /* Entity Tax Comparison Bars */
+  .bar-list { display: grid; gap: 0.55rem; margin-top: 0.85rem; }
+  .bar-row { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.62rem 0.8rem; background: var(--bg); }
+  .bar-row.is-best { border-color: var(--ok); background: var(--ok-soft); }
+  .bar-lbl { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.4rem; font-size: 0.84rem; margin-bottom: 0.28rem; }
+  .bar-lbl strong { color: var(--ink); }
+  .bar-lbl .mono { color: var(--muted); font-size: 0.8rem; }
+  .bar-track { display: flex; height: 18px; border-radius: 5px; overflow: hidden; background: var(--subtle); border: 1px solid var(--border); }
+  .bar-seg { height: 100%; transition: width 220ms ease; }
+  .bar-seg.net { background: var(--accent); opacity: 0.88; }
+  .bar-seg.corp { background: var(--risk); opacity: 0.82; }
+  .bar-seg.fica { background: var(--warn-fill); opacity: 0.86; }
+  .bar-seg.inc { background: var(--dem); opacity: 0.78; }
+  .legend-row { display: flex; flex-wrap: wrap; gap: 0.6rem 1.1rem; font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); margin-top: 0.65rem; }
+  .legend-row span { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .lg-sq { display: inline-block; width: 11px; height: 11px; border-radius: 3px; }
+
+  /* Fit Finder Wizard */
+  .wiz-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; margin-bottom: 1rem; }
+  .wiz-result { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(240px, 1fr); gap: 1rem; align-items: stretch; margin-bottom: 1rem; }
+  .wiz-rec { border: 1px solid var(--ok); border-radius: var(--radius-sm); background: var(--ok-soft); padding: 1rem 1.15rem; display: flex; flex-direction: column; justify-content: center; }
+  .wiz-rec small { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ok); margin-bottom: 0.2rem; }
+  .wiz-rec h3 { font-size: 1.5rem; margin-bottom: 0.35rem; color: var(--ink); }
+  .wiz-rec p { font-size: 0.89rem; color: var(--ink); margin: 0; }
+
+  /* Playbook & Quiz */
+  .mini-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; padding: 0.65rem 0.85rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); margin-bottom: 0.95rem; }
+  .mgr-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.6rem; margin-bottom: 0.8rem; }
+  .mgr-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .mgr-progress { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); }
+  .mgr-panel { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1.05rem 1.15rem; background: var(--bg); }
+  .mgr-head-row { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 1rem; align-items: center; margin-bottom: 0.8rem; }
+  .mgr-mini-svg { width: 100%; height: auto; display: block; background: var(--bench-face); border: 1px solid var(--border); border-radius: 8px; }
+  .mgr-q { font-weight: 600; font-size: 0.98rem; margin: 0; color: var(--ink); }
+  .mgr-choices { display: grid; gap: 0.45rem; }
+  .mgr-choice {
+    appearance: none; width: 100%; text-align: left; font-family: var(--font-sans); font-size: 0.9rem;
+    padding: 0.68rem 0.88rem; border-radius: var(--radius-sm); border: 1px solid var(--border);
+    background: var(--surface); color: var(--ink); cursor: pointer;
+    display: flex; align-items: flex-start; gap: 0.6rem; line-height: 1.44;
+  }
+  .mgr-choice:hover { border-color: var(--accent); background: var(--subtle); }
+  .mgr-choice.is-best { border-color: var(--ok); background: var(--ok-soft); }
+  .mgr-choice.is-warn { border-color: var(--warn); background: var(--warn-soft); }
+  .mgr-choice.is-risk { border-color: var(--err); background: var(--err-soft); }
+  .mgr-key { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; min-width: 1.5rem; height: 1.5rem; display: inline-flex; align-items: center; justify-content: center; border-radius: 4px; border: 1px solid var(--border); background: var(--bg); flex-shrink: 0; }
+  .mgr-fb { margin-top: 0.8rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); padding: 0.85rem 0.95rem; font-size: 0.89rem; }
+  .mgr-fb-head { font-weight: 700; margin-bottom: 0.25rem; }
+  .mgr-fb-head.best { color: var(--ok); }
+  .mgr-fb-head.warn { color: var(--warn); }
+  .mgr-fb-head.risk { color: var(--err); }
+  .mgr-imp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; margin-top: 0.65rem; }
+  .mgr-imp-item { border: 1px solid var(--border); border-radius: 6px; padding: 0.5rem 0.65rem; background: var(--bg); }
+  .mgr-imp-lbl { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); display: flex; justify-content: space-between; margin-bottom: 0.25rem; }
+  .mgr-imp-track { height: 7px; border-radius: 4px; background: var(--subtle); overflow: hidden; }
+  .mgr-imp-bar { height: 100%; border-radius: 4px; background: var(--accent); transition: width 180ms ease; }
+  .mgr-imp-bar.mid { background: var(--warn-fill); }
+  .mgr-imp-bar.low { background: var(--risk); }
+
+  .quiz-summary { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.65rem; padding: 0.75rem 0.95rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); margin-bottom: 1rem; font-size: 0.9rem; }
+  .quiz-summary strong { font-family: var(--font-mono); color: var(--accent); }
+  .quiz-meter { width: 100%; height: 7px; border-radius: 4px; background: var(--subtle); overflow: hidden; margin-top: 0.25rem; }
+  .quiz-meter-fill { height: 100%; width: 0%; background: var(--accent); border-radius: 4px; transition: width 220ms ease; }
+  .scenario-grid { display: grid; gap: 0.95rem; }
+  .q-card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 1.05rem 1.2rem; box-shadow: var(--shadow-sm); }
+  .q-card fieldset { border: 0; padding: 0; margin: 0; }
+  .q-legend { font-size: 1rem; font-weight: 600; color: var(--ink); margin-bottom: 0.75rem; line-height: 1.42; }
+  .q-tag { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 0.2rem; }
+  .choice-list { display: grid; gap: 0.42rem; }
+  .choice-btn {
+    appearance: none; width: 100%; text-align: left; font-family: var(--font-sans); font-size: 0.91rem;
+    padding: 0.62rem 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border);
+    background: var(--bg); color: var(--ink); cursor: pointer; display: flex; align-items: flex-start; gap: 0.6rem;
+  }
+  .choice-btn:hover { border-color: var(--accent); background: var(--subtle); }
+  .choice-btn.is-correct { background: var(--ok-soft); border-color: var(--ok); }
+  .choice-btn.is-wrong { background: var(--err-soft); border-color: var(--err); }
+  .choice-key { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; min-width: 1.45rem; height: 1.45rem; border-radius: 4px; border: 1px solid var(--border); background: var(--surface); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .feedback { margin-top: 0.7rem; padding: 0.65rem 0.85rem; border-radius: var(--radius-sm); font-size: 0.88rem; }
+  .feedback.ok { background: var(--ok-soft); border: 1px solid var(--ok); }
+  .feedback.err { background: var(--err-soft); border: 1px solid var(--err); }
+
+  .table-wrap { overflow-x: auto; }
+  .data-table { width: 100%; border-collapse: collapse; font-size: 0.87rem; margin-top: 0.5rem; }
+  .data-table th, .data-table td { text-align: left; padding: 0.62rem 0.7rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .data-table th { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); background: var(--subtle); }
+  .data-table tr.is-hl td { background: var(--ok-soft); }
+
+  .chapter-nav { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.85rem; padding-top: 1.15rem; border-top: 1px solid var(--border); }
+  .site-footer { max-width: var(--maxw); margin: 0 auto; padding: 1.25rem; border-top: 1px solid var(--border); font-size: 0.84rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; }
+
+  @media (max-width: 960px) {
+    .tablist { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .deck, .deck-2, .wiz-grid, .wiz-result, .visual-compare, .mgr-imp-grid, .mgr-head-row { grid-template-columns: 1fr; }
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .step-strip { grid-template-columns: auto minmax(0, 1fr); }
+    .step-metric { grid-column: 1 / -1; text-align: left; padding-top: 0.25rem; border-top: 1px solid var(--border); }
+    .parts-item { grid-template-columns: 2.5rem minmax(0, 1fr); }
+    .part-desc { grid-column: 2 / -1; }
+  }
+  @media (max-width: 600px) {
+    .tablist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kpi-grid { grid-template-columns: 1fr; }
+    .shell { padding: 1.4rem 0.9rem 3rem; }
+  }
+  @media print {
+    .topbar, .tablist-wrap, .chapter-nav, .bench-controls, .presets-bar, .risk-strip { display: none !important; }
+    .panel[hidden] { display: block !important; }
+    body { background: #FFFFFF; color: #000000; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to interactive bench</a>
+
+<header class="topbar" role="banner">
+  <div class="topbar-inner">
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-sm btn-ghost" id="btn-theme-quick" aria-label="Toggle light and dark theme">Theme: Light</button>
+      <button type="button" class="btn btn-sm btn-ghost" id="btn-access-toggle" aria-expanded="false" aria-controls="access-panel">Display &amp; access</button>
+    </div>
+  </div>
+  <div class="access-panel" id="access-panel" hidden>
+    <div class="access-inner" role="region" aria-label="Display and reading preferences">
+      <div class="access-group">
+        <span class="access-label">Theme</span>
+        <button type="button" class="btn btn-sm" data-theme="light" aria-pressed="true">Light</button>
+        <button type="button" class="btn btn-sm" data-theme="dark" aria-pressed="false">Dark</button>
+      </div>
+      <div class="access-group">
+        <span class="access-label">Text size</span>
+        <button type="button" class="btn btn-sm" data-size="100%" aria-pressed="true">100%</button>
+        <button type="button" class="btn btn-sm" data-size="115%" aria-pressed="false">115%</button>
+        <button type="button" class="btn btn-sm" data-size="130%" aria-pressed="false">130%</button>
+      </div>
+      <div class="access-group">
+        <span class="access-label">Spacing</span>
+        <button type="button" class="btn btn-sm" data-space="standard" aria-pressed="true">Standard</button>
+        <button type="button" class="btn btn-sm" data-space="relaxed" aria-pressed="false">Relaxed</button>
+      </div>
+      <div class="access-group">
+        <span class="access-label">Motion</span>
+        <button type="button" class="btn btn-sm" data-motion="standard" aria-pressed="true">Standard</button>
+        <button type="button" class="btn btn-sm" data-motion="reduced" aria-pressed="false">Reduced</button>
+      </div>
+    </div>
+  </div>
+  <div class="progress-wrap" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+</header>
+
+<main id="main-content" class="shell">
+  <section class="hero" aria-labelledby="page-title">
+    <p class="hero-kicker">Business Fundamentals · Interactive Legal Bench</p>
+    <h1 id="page-title">Anatomy of Business Entities &amp; Personal Liability</h1>
+    <p class="hero-lead"><strong>Your legal structure is a firewall between business debt and your home.</strong> Switch <em>Harbor Roasters</em> between a Sole Proprietorship, Partnership, LLC, S-Corp, and C-Corp to fire real lawsuits at the shield, test how courts pierce the corporate veil, and trace every tax dollar.</p>
+  </section>
+
+  <nav class="tablist-wrap" aria-label="Lesson chapters">
+    <div class="tablist-meta">
+      <span id="chapter-meta">Chapter 1 of 6 · Self-contained interactive lesson</span>
+    </div>
+    <div class="tablist" role="tablist" aria-label="Business Entity and Liability chapters">
+      <button type="button" class="tab-btn is-visited" role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true" data-tab="0"><span class="tab-done" aria-hidden="true"></span><span class="tab-num">01</span><span>Entity Bench</span></button>
+      <button type="button" class="tab-btn" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false" data-tab="1"><span class="tab-done" aria-hidden="true"></span><span class="tab-num">02</span><span>Veil &amp; Lawsuits</span></button>
+      <button type="button" class="tab-btn" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" data-tab="2"><span class="tab-done" aria-hidden="true"></span><span class="tab-num">03</span><span>Tax Flows</span></button>
+      <button type="button" class="tab-btn" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" data-tab="3"><span class="tab-done" aria-hidden="true"></span><span class="tab-num">04</span><span>Entity Finder</span></button>
+      <button type="button" class="tab-btn" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" data-tab="4"><span class="tab-done" aria-hidden="true"></span><span class="tab-num">05</span><span>Founder Playbook</span></button>
+      <button type="button" class="tab-btn" role="tab" id="tab-5" aria-controls="panel-5" aria-selected="false" data-tab="5"><span class="tab-done" aria-hidden="true"></span><span class="tab-num">06</span><span>Mastery Check</span></button>
+    </div>
+  </nav>
+
+  <!-- CHAPTER 01: ENTITY BENCH -->
+  <section class="panel" role="tabpanel" id="panel-0" aria-labelledby="tab-0">
+    <section class="bench-card" aria-label="Interactive Business Entity and Personal Liability Shield schematic">
+      <div class="bench-bar">
+        <div class="bench-fig">
+          <strong>Fig 1</strong>
+          <span>·</span>
+          <span>Legal liability firewall cross-section</span>
+          <span>·</span>
+          <span class="mono" style="font-size:0.74rem;">keys: ← → step · L labels · R reset</span>
+        </div>
+        <div class="bench-controls">
+          <button type="button" class="btn btn-sm btn-ghost" id="btn-step-prev" aria-label="Previous part">&larr;</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="btn-step-next" aria-label="Next part">&rarr;</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="btn-toggle-labels" aria-pressed="true">labels on</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="btn-reset-bench">reset</button>
+        </div>
+      </div>
+
+      <div class="presets-bar" role="group" aria-label="Choose business entity structure">
+        <span class="presets-label">Entity</span>
+        <button type="button" class="btn btn-sm" data-entity="sole" aria-pressed="true">Sole Prop</button>
+        <button type="button" class="btn btn-sm" data-entity="gp" aria-pressed="false">General Partnership</button>
+        <button type="button" class="btn btn-sm" data-entity="llc" aria-pressed="false">LLC</button>
+        <button type="button" class="btn btn-sm" data-entity="scorp" aria-pressed="false">S-Corp</button>
+        <button type="button" class="btn btn-sm" data-entity="ccorp" aria-pressed="false">C-Corp</button>
+      </div>
+
+      <div class="bench-stage">
+        <svg id="bench-svg" class="bench-svg" viewBox="0 0 960 436" role="img" aria-labelledby="ent-svg-title ent-svg-desc">
+          <title id="ent-svg-title">Interactive Business Entity and Personal Liability Shield Diagram.</title>
+          <desc id="ent-svg-desc">Cross-section showing a lawsuit claim hitting business assets, encountering either no barrier, an intact limited liability shield, or a pierced corporate veil, and whether personal savings, home, and car are protected or exposed.</desc>
+          <defs>
+            <linearGradient id="bizGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--dem)" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="var(--dem)" stop-opacity="0.04" />
+            </linearGradient>
+            <linearGradient id="shieldGradOk" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.22" />
+              <stop offset="50%" stop-color="var(--accent)" stop-opacity="0.34" />
+              <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.22" />
+            </linearGradient>
+            <linearGradient id="shieldGradBad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="var(--risk)" stop-opacity="0.18" />
+              <stop offset="50%" stop-color="var(--risk)" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="var(--risk)" stop-opacity="0.18" />
+            </linearGradient>
+            <pattern id="riskHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+              <rect width="8" height="8" fill="var(--risk-soft)" />
+              <line x1="0" y1="0" x2="0" y2="8" stroke="var(--risk)" stroke-width="2" stroke-opacity="0.45" />
+            </pattern>
+            <filter id="softShadow" x="-15%" y="-15%" width="130%" height="140%">
+              <feDropShadow dx="0" dy="2" stdDeviation="2.8" flood-color="#000000" flood-opacity="0.14" />
+            </filter>
+            <marker id="arrRisk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--risk)" />
+            </marker>
+            <marker id="arrWarn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--warn-fill)" />
+            </marker>
+          </defs>
+
+          <!-- Outer drafting plate -->
+          <rect x="14" y="14" width="932" height="408" rx="12" fill="none" stroke="var(--border)" stroke-dasharray="4 6" />
+          <text x="42" y="34" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" letter-spacing="0.06em" fill="var(--muted)" id="svg-plate-hdr">SOLE PROPRIETORSHIP · UNLIMITED PERSONAL LIABILITY</text>
+          <text x="668" y="34" text-anchor="end" font-family="ui-monospace, monospace" font-size="9.5" fill="var(--muted)">Harbor Roasters case model</text>
+
+          <!-- Main cross-section canvas: x=36..668 (w=632) -->
+          <rect x="36" y="48" width="632" height="328" rx="8" fill="var(--bench-face)" stroke="var(--border-strong)" stroke-width="1.3" />
+
+          <!-- Incoming Claim / Lawsuit Banner -->
+          <g class="part-label-grp">
+            <rect x="56" y="62" width="154" height="72" rx="8" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.5" filter="url(#softShadow)" />
+            <!-- Gavel / alert icon -->
+            <path d="M74 84 L86 84 L80 73 Z" fill="var(--warn-fill)" />
+            <circle cx="80" cy="81" r="1.2" fill="#FFFFFF" />
+            <text x="92" y="83" font-family="ui-monospace, monospace" font-size="9.2" font-weight="700" fill="var(--warn)">LAWSUIT / DEBT</text>
+            <text x="72" y="106" font-family="ui-monospace, monospace" font-size="18" font-weight="700" fill="var(--ink)" id="svg-claim-amt">$350,000</text>
+            <text x="72" y="122" font-family="system-ui, sans-serif" font-size="9.8" fill="var(--muted)">creditor or injury claim</text>
+          </g>
+
+          <!-- Arrow from Lawsuit to Business Vault -->
+          <line x1="210" y1="98" x2="250" y2="98" stroke="var(--warn-fill)" stroke-width="3.2" marker-end="url(#arrWarn)" />
+
+          <!-- ZONE 1: BUSINESS ASSETS VAULT (x=256..646, y=60..146) -->
+          <g class="part-node is-active" id="svg-part-0" data-part="0" role="button" tabindex="0" aria-label="Part 01: Business Assets">
+            <rect class="part-ring" x="250" y="54" width="402" height="98" rx="11" fill="none" stroke="var(--dem)" stroke-width="2" stroke-dasharray="5 3" />
+            <rect class="svg-card-face" x="256" y="60" width="390" height="86" rx="8" fill="url(#bizGrad)" stroke="var(--dem)" stroke-width="1.6" />
+            <text x="274" y="80" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="var(--dem)">01 · BUSINESS ASSETS (ALWAYS HIT FIRST)</text>
+            <text x="274" y="100" font-family="ui-monospace, monospace" font-size="15.5" font-weight="700" fill="var(--ink)" id="svg-biz-amt">$150,000</text>
+            <text x="394" y="99" font-family="system-ui, sans-serif" font-size="10.2" fill="var(--muted)">roasters · cash · inventory · brand</text>
+            <!-- Business Drain Progress Bar -->
+            <rect x="274" y="114" width="354" height="16" rx="4" fill="var(--subtle)" stroke="var(--border)" />
+            <rect id="svg-biz-loss-bar" x="274" y="114" width="354" height="16" rx="4" fill="var(--warn-fill)" opacity="0.88" />
+            <text x="282" y="125.5" font-family="ui-monospace, monospace" font-size="8.8" font-weight="700" fill="#FFFFFF" id="svg-biz-bar-txt">BIZ WIPED OUT: $150,000</text>
+          </g>
+
+          <!-- Spillover Flow Arrow (between Business & Shield) -->
+          <g id="svg-spill-grp">
+            <line id="svg-spill-top" x1="451" y1="146" x2="451" y2="178" stroke="var(--risk)" stroke-width="4" marker-end="url(#arrRisk)" />
+            <rect id="svg-spill-pill" x="466" y="150" width="166" height="22" rx="5" fill="var(--risk-soft)" stroke="var(--risk)" stroke-width="1.2" />
+            <text id="svg-spill-txt" x="549" y="164.5" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--risk)">$200,000 UNPAID SPILL</text>
+          </g>
+
+          <!-- ZONE 2: THE LEGAL SHIELD / CORPORATE VEIL (y=182..230) -->
+          <g class="part-node" id="svg-part-1" data-part="1" role="button" tabindex="0" aria-label="Part 02: Limited Liability Shield">
+            <rect class="part-ring" x="52" y="177" width="600" height="58" rx="10" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 3" />
+            <rect id="svg-shield-bar" x="58" y="183" width="588" height="46" rx="8" fill="url(#shieldGradBad)" stroke="var(--risk)" stroke-width="2.2" stroke-dasharray="8 6" />
+            <!-- Shield / Crack Icon -->
+            <path id="svg-shield-icon" d="M84 195 L98 200 L98 210 C98 216 91 220 84 223 C77 220 70 216 70 210 L70 200 Z" fill="var(--risk)" opacity="0.9" />
+            <path id="svg-shield-crack" d="M320 183 L334 199 L322 208 L338 229" fill="none" stroke="var(--risk)" stroke-width="3" opacity="0" />
+            <text x="112" y="203" font-family="ui-monospace, monospace" font-size="11.2" font-weight="700" fill="var(--risk)" id="svg-shield-title">NO LIABILITY SHIELD · BUSINESS = YOU LEGALLY</text>
+            <text x="112" y="219" font-family="system-ui, sans-serif" font-size="10.2" fill="var(--ink)" id="svg-shield-sub">Unpaid claims pass straight through to your house, car, and savings.</text>
+          </g>
+
+          <!-- Breach / Stop Arrow below Shield -->
+          <g id="svg-breach-grp">
+            <line id="svg-breach-line" x1="451" y1="229" x2="451" y2="258" stroke="var(--risk)" stroke-width="4.5" marker-end="url(#arrRisk)" />
+            <text id="svg-stop-stamp" x="451" y="249" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="var(--ok)" opacity="0">BLOCKED BY SHIELD · $0 PERSONAL LOSS</text>
+          </g>
+
+          <!-- ZONE 3: PERSONAL ASSETS VAULT (x=58..646, y=262..362) -->
+          <g class="part-node" id="svg-part-2" data-part="2" role="button" tabindex="0" aria-label="Part 03: Owner Personal Assets">
+            <rect class="part-ring" x="52" y="256" width="600" height="112" rx="11" fill="none" stroke="var(--risk)" stroke-width="2" stroke-dasharray="5 3" id="svg-pers-ring" />
+            <rect id="svg-pers-bg" x="58" y="262" width="588" height="100" rx="8" fill="url(#riskHatch)" stroke="var(--risk)" stroke-width="1.8" />
+            <rect x="70" y="272" width="564" height="80" rx="6" fill="var(--surface)" opacity="0.93" />
+            <text x="86" y="292" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="var(--risk)" id="svg-pers-lbl">03 · OWNER PERSONAL ASSETS — EXPOSED ($300,000 AT RISK)</text>
+
+            <!-- 3 Mini Asset Icons: Home, Savings, Car -->
+            <g transform="translate(86, 302)">
+              <rect x="0" y="0" width="128" height="38" rx="6" fill="var(--bg)" stroke="var(--border)" />
+              <path d="M12 23 L22 14 L32 23 L32 30 L12 30 Z" fill="var(--dem)" opacity="0.82" />
+              <text x="40" y="18" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="var(--ink)">Family Home</text>
+              <text x="40" y="30" font-family="ui-monospace, monospace" font-size="9" fill="var(--muted)">$200k equity</text>
+            </g>
+            <g transform="translate(226, 302)">
+              <rect x="0" y="0" width="128" height="38" rx="6" fill="var(--bg)" stroke="var(--border)" />
+              <rect x="13" y="14" width="18" height="14" rx="2" fill="var(--accent)" opacity="0.85" />
+              <circle cx="22" cy="21" r="3" fill="var(--bench-face)" />
+              <text x="39" y="18" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="var(--ink)">Personal Cash</text>
+              <text x="39" y="30" font-family="ui-monospace, monospace" font-size="9" fill="var(--muted)">$75k savings</text>
+            </g>
+            <g transform="translate(366, 302)">
+              <rect x="0" y="0" width="114" height="38" rx="6" fill="var(--bg)" stroke="var(--border)" />
+              <rect x="12" y="19" width="22" height="9" rx="3" fill="var(--warn-fill)" />
+              <circle cx="17" cy="29" r="2.8" fill="var(--ink)" /><circle cx="29" cy="29" r="2.8" fill="var(--ink)" />
+              <text x="41" y="18" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="var(--ink)">Vehicle</text>
+              <text x="41" y="30" font-family="ui-monospace, monospace" font-size="9" fill="var(--muted)">$25k value</text>
+            </g>
+
+            <!-- Live Personal Loss Callout Box -->
+            <rect id="svg-pers-loss-box" x="492" y="298" width="130" height="46" rx="6" fill="var(--risk-soft)" stroke="var(--risk)" stroke-width="1.3" />
+            <text x="557" y="313" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.2" font-weight="700" fill="var(--risk)" id="svg-pers-loss-lbl">PERSONAL HIT</text>
+            <text x="557" y="334" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="var(--risk)" id="svg-pers-loss-amt">−$200,000</text>
+          </g>
+
+          <!-- Right-hand clickable anatomy cards (242px wide — spacious & editorial) -->
+          <text x="690" y="34" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" letter-spacing="0.06em" fill="var(--muted)">CLICK ANY ANATOMY CARD</text>
+
+          <g class="part-node is-active" data-part="0" role="button" tabindex="0" aria-label="Part 01: Business Assets">
+            <rect class="part-ring" x="683" y="43" width="252" height="50" rx="9" fill="none" stroke="var(--dem)" stroke-width="1.6" stroke-dasharray="4 3" />
+            <rect class="svg-card-face" x="688" y="48" width="242" height="40" rx="7" fill="var(--bench-face)" stroke="var(--dem)" stroke-width="1.3" />
+            <rect x="699" y="60" width="16" height="16" rx="3" fill="var(--dem)" opacity="0.82" />
+            <text x="723" y="65" font-family="ui-monospace, monospace" font-size="9.1" font-weight="700" fill="var(--dem)">01 · BUSINESS ASSETS</text>
+            <text x="723" y="80" font-family="ui-monospace, monospace" font-size="10.4" font-weight="600" fill="var(--ink)" id="svg-c0">$150k first in line</text>
+          </g>
+
+          <g class="part-node" data-part="1" role="button" tabindex="0" aria-label="Part 02: Legal Liability Shield">
+            <rect class="part-ring" x="683" y="98" width="252" height="50" rx="9" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 3" />
+            <rect class="svg-card-face" x="688" y="103" width="242" height="40" rx="7" fill="var(--bench-face)" stroke="var(--accent)" stroke-width="1.3" id="svg-c1-box" />
+            <path d="M707 115 L714 118 L714 124 C714 128 710.5 130.5 707 132 C703.5 130.5 700 128 700 124 L700 118 Z" fill="var(--risk)" id="svg-c1-ico" />
+            <text x="723" y="120" font-family="ui-monospace, monospace" font-size="9.1" font-weight="700" fill="var(--risk)" id="svg-c1-lbl">02 · LEGAL SHIELD</text>
+            <text x="723" y="135" font-family="ui-monospace, monospace" font-size="10.4" font-weight="600" fill="var(--ink)" id="svg-c1">None — direct risk</text>
+          </g>
+
+          <g class="part-node" data-part="2" role="button" tabindex="0" aria-label="Part 03: Personal Exposure">
+            <rect class="part-ring" x="683" y="153" width="252" height="50" rx="9" fill="none" stroke="var(--risk)" stroke-width="1.6" stroke-dasharray="4 3" />
+            <rect class="svg-card-face" x="688" y="158" width="242" height="40" rx="7" fill="var(--risk-soft)" stroke="var(--risk)" stroke-width="1.2" id="svg-c2-box" />
+            <path d="M700 183 L707 176 L714 183 L714 188 L700 188 Z" fill="var(--risk)" id="svg-c2-ico" />
+            <text x="723" y="175" font-family="ui-monospace, monospace" font-size="9.1" font-weight="700" fill="var(--risk)" id="svg-c2-lbl">03 · PERSONAL LOSS</text>
+            <text x="723" y="190" font-family="ui-monospace, monospace" font-size="10.4" font-weight="700" fill="var(--ink)" id="svg-c2">$200,000 exposed</text>
+          </g>
+
+          <g class="part-node" id="svg-part-3" data-part="3" role="button" tabindex="0" aria-label="Part 04: Tax Structure">
+            <rect class="part-ring" x="683" y="208" width="252" height="50" rx="9" fill="none" stroke="var(--warn)" stroke-width="1.6" stroke-dasharray="4 3" />
+            <rect class="svg-card-face" x="688" y="213" width="242" height="40" rx="7" fill="var(--bench-face)" stroke="var(--border-strong)" stroke-width="1.2" />
+            <circle cx="707" cy="233" r="7" fill="var(--warn-fill)" opacity="0.88" />
+            <text x="707" y="236" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">$</text>
+            <text x="723" y="230" font-family="ui-monospace, monospace" font-size="9.1" font-weight="700" fill="var(--warn)">04 · TAX MODEL</text>
+            <text x="723" y="245" font-family="ui-monospace, monospace" font-size="10.4" font-weight="600" fill="var(--ink)" id="svg-c3">Pass-through (SE tax)</text>
+          </g>
+
+          <g class="part-node" id="svg-part-4" data-part="4" role="button" tabindex="0" aria-label="Part 05: Raising Capital">
+            <rect class="part-ring" x="683" y="263" width="252" height="50" rx="9" fill="none" stroke="var(--dem)" stroke-width="1.6" stroke-dasharray="4 3" />
+            <rect class="svg-card-face" x="688" y="268" width="242" height="40" rx="7" fill="var(--dem-soft)" stroke="var(--dem)" stroke-width="1.2" />
+            <path d="M699 296 L705 289 L709 292 L715 283" fill="none" stroke="var(--dem)" stroke-width="2.2" stroke-linecap="round" />
+            <text x="723" y="285" font-family="ui-monospace, monospace" font-size="9.1" font-weight="700" fill="var(--dem)">05 · INVESTOR CAPITAL</text>
+            <text x="723" y="300" font-family="ui-monospace, monospace" font-size="10.4" font-weight="600" fill="var(--ink)" id="svg-c4">Personal loans only</text>
+          </g>
+
+          <g class="part-node" id="svg-part-5" data-part="5" role="button" tabindex="0" aria-label="Part 06: Governance and Cost">
+            <rect class="part-ring" x="683" y="318" width="252" height="50" rx="9" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 3" />
+            <rect class="svg-card-face" x="688" y="323" width="242" height="40" rx="7" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3" />
+            <rect x="700" y="334" width="14" height="17" rx="2" fill="none" stroke="var(--accent)" stroke-width="1.8" />
+            <line x1="703" y1="340" x2="711" y2="340" stroke="var(--accent)" stroke-width="1.5" />
+            <line x1="703" y1="345" x2="711" y2="345" stroke="var(--accent)" stroke-width="1.5" />
+            <text x="723" y="340" font-family="ui-monospace, monospace" font-size="9.1" font-weight="700" fill="var(--accent)">06 · PAPERWORK / COST</text>
+            <text x="723" y="355" font-family="ui-monospace, monospace" font-size="10.4" font-weight="600" fill="var(--ink)" id="svg-c5">Lowest · $0–$100</text>
+          </g>
+
+          <!-- Full-width Bottom Banner (894px wide!) -->
+          <rect x="36" y="388" width="894" height="24" rx="5" fill="var(--subtle)" stroke="var(--border)" />
+          <text x="483" y="403.5" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.3" font-weight="700" fill="var(--ink)" id="svg-eq-banner">Sole Prop · Claim $350,000  ·  Business Pays $150,000  ·  Owner Personal Hit: $200,000  ·  SHIELD: NONE</text>
+        </svg>
+      </div>
+
+      <!-- Active Part Strip -->
+      <div class="step-strip" aria-live="polite">
+        <span class="step-index" id="active-part-num">01</span>
+        <div class="step-copy">
+          <h3 id="active-part-title">Business Assets</h3>
+          <p id="active-part-body"></p>
+        </div>
+        <div class="step-metric">
+          <span id="active-part-metric">$150,000</span>
+          <small id="active-part-sub">absorbed first</small>
+        </div>
+      </div>
+
+      <!-- Sliders -->
+      <div class="deck">
+        <div class="ctrl-box">
+          <label for="sl-claim"><span>Lawsuit / Debt Claim</span><span class="ctrl-val risk" id="val-claim">$350,000</span></label>
+          <input type="range" id="sl-claim" min="0" max="550000" step="25000" value="350000" />
+          <div class="ctrl-hint">Customer injury, vendor debt, or contract dispute filed against the company.</div>
+        </div>
+        <div class="ctrl-box">
+          <label for="sl-assets"><span>Business Assets</span><span class="ctrl-val dem" id="val-assets">$150,000</span></label>
+          <input type="range" id="sl-assets" min="50000" max="400000" step="25000" value="150000" />
+          <div class="ctrl-hint">Cash, roasting equipment, inventory, and receivables owned inside the company.</div>
+        </div>
+        <div class="ctrl-box">
+          <label for="sl-profit"><span>Annual Pre-Tax Profit</span><span class="ctrl-val" id="val-profit">$180,000</span></label>
+          <input type="range" id="sl-profit" min="40000" max="400000" step="10000" value="180000" />
+          <div class="ctrl-hint">Synced directly with Chapter 03’s live Tax Flow diagram.</div>
+        </div>
+      </div>
+
+      <!-- Piercing the Veil Risk Toggles -->
+      <div class="risk-strip" role="group" aria-label="Veil-piercing risk triggers">
+        <span class="presets-label">Veil Breaches</span>
+        <button type="button" class="btn btn-sm btn-risk" id="tog-commingle" data-risk="commingle" aria-pressed="false">Commingled Funds</button>
+        <button type="button" class="btn btn-sm btn-risk" id="tog-guarantee" data-risk="guarantee" aria-pressed="false">Personal Loan Guarantee</button>
+        <button type="button" class="btn btn-sm btn-risk" id="tog-records" data-risk="records" aria-pressed="false">No Operating Records</button>
+        <span style="font-size:0.78rem; color:var(--muted); margin-left:auto;" id="risk-hint">Toggle any trigger to see how courts pierce LLC/Corp shields.</span>
+      </div>
+
+      <div class="identity-strip">
+        <div class="id-eq">
+          <span>Claim <strong id="id-claim">$350,000</strong></span>
+          <span>=</span>
+          <span style="color:var(--dem);">Biz <strong id="id-biz">$150,000</strong></span>
+          <span>+</span>
+          <span style="color:var(--risk);">Personal <strong id="id-pers">$200,000</strong></span>
+          <span>+</span>
+          <span style="color:var(--muted);">Unpaid <strong id="id-unpaid">$0</strong></span>
+        </div>
+        <span class="id-pill bad" id="id-status">No Shield · Personal Assets Exposed</span>
+      </div>
+
+      <div class="presets-bar bottom">
+        <span class="presets-label">Entity Note</span>
+        <div class="preset-note" id="entity-note" style="border-top:0; margin-top:0; padding-top:0;"></div>
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="parts-heading">
+      <header class="section-head">
+        <h2 id="parts-heading">The six entity anatomy pieces</h2>
+        <p>Click any row below to highlight that layer on the cross-section above.</p>
+      </header>
+      <ol class="parts-list" id="parts-list"></ol>
+    </section>
+
+    <div class="chapter-nav">
+      <span style="font-size:0.85rem; color:var(--muted);">Chapter 1 of 6</span>
+      <button type="button" class="btn btn-primary" data-jump="1">Next: Veil &amp; Lawsuits →</button>
+    </div>
+  </section>
+
+  <!-- CHAPTER 02: VEIL & LAWSUITS -->
+  <section class="panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" hidden>
+    <section class="section-block" aria-labelledby="vl-heading">
+      <header class="section-head">
+        <h2 id="vl-heading">Lawsuits &amp; piercing the corporate veil</h2>
+        <p>Forming an LLC or Corporation puts a wall between business liabilities and personal wealth—<strong>but only if you treat it like a separate legal person</strong>. Sloppy habits let judges smash right through the shield.</p>
+      </header>
+
+      <div class="visual-compare" aria-label="Visual comparison of intact corporate shield versus pierced corporate veil">
+        <div class="vc-card">
+          <div class="vc-head">
+            <h3>Shield Holds (Clean Separation)</h3>
+            <span class="vc-tag ok">Protected</span>
+          </div>
+          <svg class="chart-frame" viewBox="0 0 380 155" role="img" aria-label="Diagram showing separate bank accounts keeping the liability shield solid">
+            <rect x="28" y="20" width="132" height="58" rx="7" fill="var(--dem-soft)" stroke="var(--dem)" stroke-width="1.6" />
+            <text x="94" y="42" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.2" font-weight="700" fill="var(--dem)">LLC / CORP</text>
+            <text x="94" y="59" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="var(--ink)">Separate bank acct</text>
+            <rect x="220" y="20" width="132" height="58" rx="7" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6" />
+            <text x="286" y="42" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.2" font-weight="700" fill="var(--accent)">PERSONAL</text>
+            <text x="286" y="59" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="var(--ink)">Home &amp; savings</text>
+            <rect x="176" y="14" width="28" height="76" rx="5" fill="var(--accent)" />
+            <text x="190" y="56" text-anchor="middle" transform="rotate(-90 190 52)" font-family="ui-monospace, monospace" font-size="8.2" font-weight="700" fill="#FFFFFF">VEIL</text>
+            <rect x="28" y="102" width="324" height="34" rx="6" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.1" />
+            <text x="190" y="123" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.2" font-weight="700" fill="var(--ok)">Signed as "CEO, Harbor LLC" · Minutes kept · Insured</text>
+          </svg>
+          <p class="vc-cap">Courts respect limited liability when finances, contracts, and records stay clearly separate.</p>
+        </div>
+        <div class="vc-card">
+          <div class="vc-head">
+            <h3>Veil Pierced (Alter Ego Trap)</h3>
+            <span class="vc-tag risk">Personal Risk</span>
+          </div>
+          <svg class="chart-frame" viewBox="0 0 380 155" role="img" aria-label="Diagram showing commingled funds cracking the liability shield">
+            <rect x="28" y="20" width="132" height="58" rx="7" fill="var(--dem-soft)" stroke="var(--dem)" stroke-width="1.6" />
+            <text x="94" y="42" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.2" font-weight="700" fill="var(--dem)">LLC / CORP</text>
+            <text x="94" y="59" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="var(--ink)">Pays groceries</text>
+            <rect x="220" y="20" width="132" height="58" rx="7" fill="var(--risk-soft)" stroke="var(--risk)" stroke-width="1.6" />
+            <text x="286" y="42" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.2" font-weight="700" fill="var(--risk)">PERSONAL</text>
+            <text x="286" y="59" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="var(--ink)">Now exposed!</text>
+            <rect x="176" y="14" width="28" height="76" rx="5" fill="var(--risk)" opacity="0.26" stroke="var(--risk)" stroke-width="1.6" stroke-dasharray="4 3" />
+            <path d="M180 16 L196 36 L181 52 L198 70 L184 88" fill="none" stroke="var(--risk)" stroke-width="3" />
+            <line x1="150" y1="49" x2="226" y2="49" stroke="var(--risk)" stroke-width="2.5" stroke-dasharray="4 3" />
+            <rect x="28" y="102" width="324" height="34" rx="6" fill="var(--risk-soft)" stroke="var(--risk)" stroke-width="1.1" />
+            <text x="190" y="123" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.2" font-weight="700" fill="var(--risk)">Mixed cards · No records · Personal guarantee signed</text>
+          </svg>
+          <p class="vc-cap">If the owner uses the business as a personal piggy bank, a judge ignores the shield entirely.</p>
+        </div>
+      </div>
+
+      <!-- Live 5-Entity Lawsuit Waterfall Chart -->
+      <div class="card">
+        <div class="mini-presets">
+          <span class="presets-label">Compare Lawsuit Across All 5 Entities</span>
+          <button type="button" class="btn btn-sm" data-quick-claim="100000">$100k Claim</button>
+          <button type="button" class="btn btn-sm" data-quick-claim="350000">$350k Claim</button>
+          <button type="button" class="btn btn-sm" data-quick-claim="550000">$550k Claim</button>
+          <span style="margin-left:auto; font-family:var(--font-mono); font-size:0.78rem; color:var(--muted);" id="vl-ref">Biz Assets: $150,000 · Claim: $350,000</span>
+        </div>
+        <svg id="vl-svg" class="chart-frame" viewBox="0 0 880 264" role="img" aria-label="Comparison bar chart showing business loss, personal loss, and discharged amount for all five entity types"></svg>
+        <div class="legend-row">
+          <span><i class="lg-sq" style="background:var(--dem);"></i> Paid by Business Assets</span>
+          <span><i class="lg-sq" style="background:var(--risk);"></i> Owner Personal Loss (Shield Missing or Pierced)</span>
+          <span><i class="lg-sq" style="background:var(--border-strong);"></i> Unpaid / Discharged by Liability Shield</span>
+        </div>
+      </div>
+
+      <header class="section-head" style="margin-top:1.5rem;">
+        <h2 style="font-size:1.38rem;">Veil Check: Does the shield hold or break?</h2>
+        <p>Classify all 8 real-world owner actions. Watch out for exceptions like personal guarantees and payroll taxes!</p>
+      </header>
+      <div class="sorter-meta" aria-live="polite">
+        <span id="vc-score"><strong>0 / 8</strong> classified · Click <strong>Shield Holds</strong> or <strong>Personal Exposure</strong>.</span>
+        <button type="button" class="btn btn-sm btn-ghost" id="btn-vc-reset">Reset sorter</button>
+      </div>
+      <div class="sorter-grid" id="vc-grid"></div>
+    </section>
+    <div class="chapter-nav">
+      <button type="button" class="btn" data-jump="0">← Previous: Entity Bench</button>
+      <button type="button" class="btn btn-primary" data-jump="2">Next: Tax Flows →</button>
+    </div>
+  </section>
+
+  <!-- CHAPTER 03: TAX FLOWS -->
+  <section class="panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+    <section class="section-block" aria-labelledby="tax-heading">
+      <header class="section-head">
+        <h2 id="tax-heading">Pass-through vs. double taxation</h2>
+        <p>Trace how profit flows to the owner’s pocket. Most small businesses use <strong>pass-through</strong> taxation (taxed once on your personal return), while C-Corps pay tax <strong>twice</strong>—once as a company, then again on dividends.</p>
+      </header>
+
+      <div class="card">
+        <div class="deck-2">
+          <div class="ctrl-box">
+            <label for="sl-tax-profit"><span>Business Profit Before Taxes</span><span class="ctrl-val" id="val-tax-profit">$180,000</span></label>
+            <input type="range" id="sl-tax-profit" min="40000" max="400000" step="10000" value="180000" />
+            <div class="ctrl-hint">Profit left after paying rent, staff, beans, and operating expenses.</div>
+          </div>
+          <div class="ctrl-box">
+            <label for="sl-scorp-sal"><span>S-Corp Reasonable Salary</span><span class="ctrl-val dem" id="val-scorp-sal">$80,000</span></label>
+            <input type="range" id="sl-scorp-sal" min="40000" max="160000" step="10000" value="80000" />
+            <div class="ctrl-hint">Payroll tax applies only to salary—not the remaining S-Corp profit distribution.</div>
+          </div>
+        </div>
+
+        <div class="mini-presets">
+          <span class="presets-label">Owner Tax Bracket</span>
+          <button type="button" class="btn btn-sm" data-bracket="0.12" aria-pressed="false">12%</button>
+          <button type="button" class="btn btn-sm" data-bracket="0.22" aria-pressed="false">22%</button>
+          <button type="button" class="btn btn-sm" data-bracket="0.24" aria-pressed="true">24%</button>
+          <button type="button" class="btn btn-sm" data-bracket="0.32" aria-pressed="false">32%</button>
+          <span style="margin-left:auto; font-family:var(--font-mono); font-size:0.75rem; color:var(--muted);">C-Corp: 21% flat + 15% dividend</span>
+        </div>
+
+        <!-- Live Tax Pipeline Flow Diagram -->
+        <svg id="tax-svg" class="chart-frame" viewBox="0 0 880 248" role="img" aria-label="Flowchart comparing single pass-through taxation with C-Corp double taxation"></svg>
+
+        <div class="kpi-grid" style="margin-top:1rem;">
+          <div class="kpi-box"><small>Sole Prop / LLC Net</small><strong id="tk-llc">$109,260</strong><span id="tk-llc-rate">39.3% eff. tax</span></div>
+          <div class="kpi-box is-good"><small>S-Corp Take-Home</small><strong id="tk-scorp">$124,560</strong><span id="tk-scorp-rate">30.8% eff. tax</span></div>
+          <div class="kpi-box is-bad"><small>C-Corp Take-Home</small><strong id="tk-ccorp">$120,870</strong><span id="tk-ccorp-rate">32.9% eff. tax</span></div>
+          <div class="kpi-box is-warn"><small>Best Tax Savings</small><strong id="tk-save">$15,300</strong><span id="tk-save-who">S-Corp vs. Sole/LLC</span></div>
+        </div>
+
+        <div class="bar-list" id="tax-bars"></div>
+        <div class="legend-row">
+          <span><i class="lg-sq" style="background:var(--accent);"></i> Take-Home Cash</span>
+          <span><i class="lg-sq" style="background:var(--dem);"></i> Personal Income / Dividend Tax</span>
+          <span><i class="lg-sq" style="background:var(--warn-fill);"></i> Self-Emp / Payroll Tax (15.3%)</span>
+          <span><i class="lg-sq" style="background:var(--risk);"></i> Corporate Tax (21%)</span>
+        </div>
+
+        <div class="alert-box" style="margin-top:0.9rem;">
+          <strong>Simplified classroom model:</strong> Assumes 100% of profit is distributed to one owner, flat marginal rate selected above, <strong>15.3%</strong> SE/FICA tax on sole/LLC profit (or S-Corp salary only; payroll caps omitted for clarity), and <strong>21%</strong> C-Corp tax plus <strong>15%</strong> qualified dividend tax on what remains. Actual filings include deductions, QBI, state taxes, and Social Security wage caps.
+        </div>
+      </div>
+    </section>
+    <div class="chapter-nav">
+      <button type="button" class="btn" data-jump="1">← Previous: Veil &amp; Lawsuits</button>
+      <button type="button" class="btn btn-primary" data-jump="3">Next: Entity Finder →</button>
+    </div>
+  </section>
+
+  <!-- CHAPTER 04: ENTITY FINDER & MATRIX -->
+  <section class="panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+    <section class="section-block" aria-labelledby="wiz-heading">
+      <header class="section-head">
+        <h2 id="wiz-heading">Which business entity fits best?</h2>
+        <p>Answer four quick questions about your business to rank all five structures live—then inspect the full side-by-side comparison table below.</p>
+      </header>
+
+      <div class="card">
+        <div class="wiz-grid">
+          <div class="ctrl-box">
+            <label><span>1. Number of Owners</span></label>
+            <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm" data-w-own="solo" aria-pressed="true">Just Me</button>
+              <button type="button" class="btn btn-sm" data-w-own="multi" aria-pressed="false">2+ Founders</button>
+            </div>
+          </div>
+          <div class="ctrl-box">
+            <label><span>2. Lawsuit / Debt Risk</span></label>
+            <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm" data-w-risk="low" aria-pressed="false">Low Risk</button>
+              <button type="button" class="btn btn-sm" data-w-risk="high" aria-pressed="true">Moderate / High</button>
+            </div>
+          </div>
+          <div class="ctrl-box">
+            <label><span>3. Investor Funding Plan</span></label>
+            <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm" data-w-cap="boot" aria-pressed="true">Self-Funded / Loan</button>
+              <button type="button" class="btn btn-sm" data-w-cap="vc" aria-pressed="false">Raise VC / IPO</button>
+            </div>
+          </div>
+          <div class="ctrl-box">
+            <label><span>4. Annual Profit Level</span></label>
+            <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm" data-w-prof="low" aria-pressed="true">Under $80k</button>
+              <button type="button" class="btn btn-sm" data-w-prof="high" aria-pressed="false">$120k+ / yr</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="wiz-result">
+          <div class="wiz-rec" aria-live="polite">
+            <small>Top Recommended Structure</small>
+            <h3 id="wiz-top-name">Limited Liability Company (LLC)</h3>
+            <p id="wiz-top-why">Protects your personal assets with minimal paperwork and flexible single-level pass-through taxation.</p>
+            <div style="margin-top:0.75rem;">
+              <button type="button" class="btn btn-sm btn-primary" id="btn-wiz-load">Open on Entity Bench →</button>
+            </div>
+          </div>
+          <svg id="wiz-svg" class="chart-frame" viewBox="0 0 360 198" role="img" aria-label="Fit score bar chart across all five business entity types"></svg>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table" id="entity-table">
+            <thead>
+              <tr><th>Structure</th><th>Personal Liability</th><th>Taxation</th><th>VC / Stock Ready?</th><th>Admin Cost</th><th>Best For</th></tr>
+            </thead>
+            <tbody id="entity-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <div class="chapter-nav">
+      <button type="button" class="btn" data-jump="2">← Previous: Tax Flows</button>
+      <button type="button" class="btn btn-primary" data-jump="4">Next: Founder Playbook →</button>
+    </div>
+  </section>
+
+  <!-- CHAPTER 05: FOUNDER PLAYBOOK -->
+  <section class="panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" hidden>
+    <section class="section-block" aria-labelledby="pb-heading">
+      <header class="section-head">
+        <h2 id="pb-heading">Founder playbook: pick the right structure</h2>
+        <p>Four real-world entity crossroads—choose the sharpest legal move and compare Liability Protection, Tax Efficiency, and Growth Readiness.</p>
+      </header>
+      <div class="card">
+        <div class="mgr-top">
+          <div class="mgr-tabs" id="pb-tabs" role="group" aria-label="Founder entity dilemmas"></div>
+          <span class="mgr-progress" id="pb-progress">0 / 4 dilemmas solved</span>
+        </div>
+        <div class="mgr-panel" id="pb-panel" aria-live="polite"></div>
+      </div>
+    </section>
+    <div class="chapter-nav">
+      <button type="button" class="btn" data-jump="3">← Previous: Entity Finder</button>
+      <button type="button" class="btn btn-primary" data-jump="5">Next: Mastery Check →</button>
+    </div>
+  </section>
+
+  <!-- CHAPTER 06: MASTERY CHECK -->
+  <section class="panel" role="tabpanel" id="panel-5" aria-labelledby="tab-5" hidden>
+    <section class="section-block" aria-labelledby="quiz-heading">
+      <header class="section-head">
+        <h2 id="quiz-heading">Mastery check</h2>
+        <p>Six exam-ready questions covering personal liability, general partnerships, piercing the corporate veil, double taxation, S-Corp salary splits, and C-Corp funding.</p>
+      </header>
+      <div class="quiz-summary" aria-live="polite">
+        <div style="flex:1 1 280px;">
+          <span id="quiz-score-txt"><strong>0 / 6</strong> answered · Pick an option on each question below.</span>
+          <div class="quiz-meter" aria-hidden="true"><div class="quiz-meter-fill" id="quiz-meter-fill"></div></div>
+        </div>
+        <button type="button" class="btn btn-sm btn-ghost" id="btn-quiz-reset">Reset answers</button>
+      </div>
+      <div class="scenario-grid" id="scenario-container"></div>
+    </section>
+    <div class="chapter-nav">
+      <button type="button" class="btn" data-jump="4">← Previous: Founder Playbook</button>
+      <button type="button" class="btn" data-jump="0">Back to Chapter 01: Entity Bench ↑</button>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <span>Anatomy of Business Entities &amp; Personal Liability · Self-Contained Module</span>
+  <span>Educational legal/tax comparison · Not legal or tax advice · Verify state rules before filing.</span>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var TOTAL_TABS = 6;
+  var PERSONAL_ASSETS = 300000;
+
+  var ENTITIES = {
+    sole: {
+      id: "sole", name: "Sole Proprietorship", short: "Sole Prop",
+      shield: false,
+      taxLbl: "Pass-through (SE tax)", capLbl: "Personal loans only", costLbl: "Lowest · $0–$100",
+      vc: "No", admin: "Minimal", best: "Low-risk solo tests & side hustles",
+      note: "<strong>Sole Proprietorship:</strong> Fastest and cheapest to start—no state filing needed. Tradeoff: zero legal separation between you and the business, so creditors can pursue your house, car, and savings."
+    },
+    gp: {
+      id: "gp", name: "General Partnership", short: "General Partnership",
+      shield: false,
+      taxLbl: "Pass-through (SE tax)", capLbl: "Partner savings / loans", costLbl: "Low · Agreement only",
+      vc: "No", admin: "Low", best: "Rarely ideal without liability limits",
+      note: "<strong>General Partnership:</strong> Default when two+ people run a business together without registering. Danger: <strong>joint and several liability</strong>—you can be sued personally for a <em>partner’s</em> mistake!"
+    },
+    llc: {
+      id: "llc", name: "Limited Liability Company (LLC)", short: "LLC",
+      shield: true,
+      taxLbl: "Pass-through (flexible)", capLbl: "Members / bank loans", costLbl: "Moderate · $50–$500/yr",
+      vc: "Rare", admin: "Low–Medium", best: "Small businesses & real estate",
+      note: "<strong>LLC:</strong> Combines strong limited liability protection with simple pass-through taxes and flexible ownership rules. Keep a separate bank account and operating agreement so the shield holds!"
+    },
+    scorp: {
+      id: "scorp", name: "S-Corporation", short: "S-Corp",
+      shield: true,
+      taxLbl: "Pass-through + salary", capLbl: "≤100 US owners max", costLbl: "Medium · Payroll filings",
+      vc: "No", admin: "Medium–High", best: "Profitable owner-operated firms",
+      note: "<strong>S-Corp:</strong> Still a pass-through entity (no double tax!), yet lets active owners split income into a reasonable salary + profit distributions to trim payroll/SE taxes. Strict ownership limits apply."
+    },
+    ccorp: {
+      id: "ccorp", name: "C-Corporation", short: "C-Corp",
+      shield: true,
+      taxLbl: "Double tax (21% + 15%)", capLbl: "VC / Stock / IPO ready", costLbl: "High · Board & filings",
+      vc: "Yes", admin: "High", best: "High-growth startups raising VC",
+      note: "<strong>C-Corp:</strong> Separate legal & taxable entity—unlimited global shareholders, preferred stock for venture capital, and clean IPO path. Tradeoff: corporate profits distributed as dividends get taxed <strong>twice</strong>."
+    }
+  };
+  var ENTITY_ORDER = ["sole", "gp", "llc", "scorp", "ccorp"];
+
+  var PARTS = [
+    { num: "01", title: "Business Assets", desc: "Cash, roasting equipment, inventory, and receivables owned inside the company. <strong>Every entity exposes business assets first</strong> when a lawsuit or unpaid debt arrives." },
+    { num: "02", title: "Legal Liability Shield (Corporate Veil)", desc: "The invisible legal boundary separating company obligations from personal wealth. <strong>Sole Props &amp; General Partnerships have none</strong>; LLCs &amp; Corporations build one—unless pierced." },
+    { num: "03", title: "Owner Personal Assets", desc: "Your family home, personal checking account, retirement cushion, and car. When limited liability holds, personal loss stops at <strong>$0 beyond what you invested</strong>." },
+    { num: "04", title: "Tax Model", desc: "<strong>Pass-through entities</strong> report profit once on the owner’s personal return. <strong>C-Corps</strong> pay 21% corporate tax first, then owners pay tax again on dividends (double taxation)." },
+    { num: "05", title: "Raising Investor Capital", desc: "Venture capital funds almost always demand a <strong>Delaware C-Corp</strong> because they can issue multiple stock classes (preferred vs. common) with unlimited shareholders." },
+    { num: "06", title: "Governance, Paperwork & Cost", desc: "Stronger shields require stricter upkeep—separate bank accounts, annual state reports, operating agreements, or formal corporate board minutes." }
+  ];
+
+  var VC_ITEMS = [
+    { text: "1. Your LLC gets sued for $400k, has $100k in the bank, and you kept separate books & insurance.", ans: "holds", entity: "llc", why: "Textbook limited liability: the LLC pays $100k and closes; personal assets stay protected." },
+    { text: "2. You buy groceries and personal vacations every week using your LLC business debit card.", ans: "pierced", entity: "llc", why: "Commingling funds is the #1 way judges pierce the corporate veil under the alter-ego doctrine." },
+    { text: "3. You sign a bank loan “individually as personal guarantor” for your S-Corp’s espresso machine.", ans: "pierced", entity: "scorp", why: "A personal guarantee contractually waives your shield for that specific loan!" },
+    { text: "4. Your C-Corp fails to pay $60k in employee federal payroll taxes withheld from paychecks.", ans: "pierced", entity: "ccorp", why: "Federal law holds responsible officers personally liable for unpaid trust-fund payroll taxes." },
+    { text: "5. A customer slips at your General Partnership café; your partner left water on the floor.", ans: "pierced", entity: "gp", why: "General Partnerships have no shield AND carry joint-and-several liability for a partner’s negligence." },
+    { text: "6. Your C-Corp defaults on a commercial lease signed solely in the corporation’s name.", ans: "holds", entity: "ccorp", why: "With no personal guarantee and clean corporate records, only company assets answer for the lease." },
+    { text: "7. You never file annual reports, keep zero records, and underfund your LLC intentionally.", ans: "pierced", entity: "llc", why: "Ignoring formalities and thin capitalization invite courts to disregard the entity’s separate status." },
+    { text: "8. A software bug in your properly run LLC causes a client to lose $250k in revenue.", ans: "holds", entity: "llc", why: "Ordinary contract/product liabilities stay trapped inside the LLC (assuming you didn’t act fraudulently)." }
+  ];
+
+  var PB_CASES = [
+    {
+      id: "solo", label: "Freelance Side-Hustle",
+      q: "You’re testing a weekend design side-hustle with $2,000 in expected revenue and tiny liability risk. Which start makes sense?",
+      options: [
+        { text: "Immediately form a Delaware C-Corp with a board of directors and corporate bylaws.", tier: "risk", why: "Massive overkill! Heavy legal fees, corporate filings, and double-tax complexity drain a tiny side-hustle.", imp: [82, 22, 48] },
+        { text: "Start simple as a Sole Prop (or low-cost single-member LLC once contracts grow) with separate bookkeeping.", tier: "best", why: "Matches compliance cost to actual risk—test demand first, then add the LLC shield as revenue scales.", imp: [78, 92, 86] },
+        { text: "Never track income or expenses because it’s “just a side-hustle.”", tier: "warn", why: "Sloppy books hurt at tax time and break liability protection later if you upgrade to an LLC.", imp: [30, 38, 25] }
+      ]
+    },
+    {
+      id: "vc", label: "Raising $1M VC",
+      q: "Two founders built an AI logistics tool and a venture capital firm wants to invest $1M for 20% preferred equity.",
+      options: [
+        { text: "Incorporate as a C-Corp so you can issue preferred stock, option pools, and take institutional investors.", tier: "best", why: "VCs overwhelmingly require C-Corps (usually Delaware) because preferred shares & tax pass-through exclusions block LLC/S-Corp deals.", imp: [94, 78, 98] },
+        { text: "Stay a General Partnership on a handshake to save $300 in filing fees.", tier: "risk", why: "No VC will invest in unlimited personal liability and informal ownership splits.", imp: [18, 40, 12] },
+        { text: "Elect S-Corp status and try to issue two classes of preferred stock to the VC fund.", tier: "risk", why: "Illegal under S-Corp rules! S-Corps allow only ONE class of stock and cannot have institutional funds as owners.", imp: [72, 30, 18] }
+      ]
+    },
+    {
+      id: "pair", label: "Two Friends Café",
+      q: "You and a friend are splitting $80k to open a neighborhood bakery with ovens, leases, and walk-in foot traffic.",
+      options: [
+        { text: "Skip filing and run as a General Partnership to stay informal.", tier: "risk", why: "Huge danger: either partner can bind the other to debt or expose both homes to a customer injury lawsuit.", imp: [16, 62, 38] },
+        { text: "Form a multi-member LLC with a written Operating Agreement defining splits, roles, and buyout rules.", tier: "best", why: "Shields both founders’ personal wealth, keeps pass-through tax simplicity, and prevents messy co-founder fights.", imp: [90, 88, 84] },
+        { text: "Put the entire business in only one friend’s name with nothing written down.", tier: "warn", why: "Creates total imbalance—one friend bears 100% of legal risk while the other has zero legal equity proof.", imp: [36, 48, 22] }
+      ]
+    },
+    {
+      id: "scorp", label: "$180k Profit Studio",
+      q: "Your solo marketing consultancy reliably earns $180,000/yr in profit. You don’t want outside VC investors.",
+      options: [
+        { text: "Keep paying 15.3% self-employment tax on every single dollar of $180k forever.", tier: "warn", why: "Safe and simple, yet leaves thousands of dollars on the table each year compared to an S-Corp election.", imp: [82, 46, 70] },
+        { text: "Keep your LLC shield and elect S-Corp taxation—paying yourself a fair salary plus distributions.", tier: "best", why: "Preserves limited liability and pass-through status while legitimately lowering payroll/SE tax on the profit share.", imp: [90, 94, 86] },
+        { text: "Pay yourself a $0 salary and take all $180,000 as tax-free distributions.", tier: "risk", why: "Audit trigger! Tax authorities require active S-Corp owners to take a reasonable W-2 wage before distributions.", imp: [45, 22, 18] }
+      ]
+    }
+  ];
+
+  var SCENARIOS = [
+    {
+      tag: "Q1 · Limited Liability",
+      q: "What does “limited liability” mean for an owner of an LLC or Corporation?",
+      choices: [
+        "The company never has to pay its bills or taxes",
+        "Owners can generally lose only what they invested in the business—personal assets stay shielded",
+        "The government guarantees the startup will be profitable",
+        "Employees cannot sue the business for injuries"
+      ],
+      answer: 1,
+      explain: "Limited liability caps an owner’s ordinary business loss at their investment, protecting personal homes and savings."
+    },
+    {
+      tag: "Q2 · General Partnership Trap",
+      q: "Two friends open a store with no state filing. Partner A signs a disastrous contract and causes an injury. Who can creditors pursue?",
+      choices: [
+        "Only Partner A—Partner B is shielded",
+        "Neither partner personally",
+        "BOTH partners personally (joint and several liability)",
+        "Only the landlord"
+      ],
+      answer: 2,
+      explain: "Unregistered co-owners default to a General Partnership, where each partner can be held personally liable for the entire debt."
+    },
+    {
+      tag: "Q3 · Piercing the Corporate Veil",
+      q: "Which habit is MOST likely to cause a court to pierce an LLC’s corporate veil?",
+      choices: [
+        "Buying commercial liability insurance",
+        "Opening a dedicated business checking account",
+        "Regularly paying personal rent and groceries straight from the business account",
+        "Signing leases in the LLC’s official legal name"
+      ],
+      answer: 2,
+      explain: "Commingling personal and business money blurs the boundary, signaling the LLC is merely an “alter ego” of the owner."
+    },
+    {
+      tag: "Q4 · Double Taxation",
+      q: "Why is a C-Corporation said to face “double taxation”?",
+      choices: [
+        "It pays twice the normal sales tax rate",
+        "Profits are taxed at the corporate level AND again on shareholders’ personal returns when paid as dividends",
+        "Every employee gets taxed twice on their paycheck",
+        "It must file taxes in two different states"
+      ],
+      answer: 1,
+      explain: "A C-Corp is a separate taxpayer (21% federal rate), and distributed after-tax dividends are taxed again at the shareholder level."
+    },
+    {
+      tag: "Q5 · S-Corp Advantage",
+      q: "Why might a profitable $180k solo LLC owner elect to be taxed as an S-Corp?",
+      choices: [
+        "To raise money from 500 foreign venture capital funds",
+        "To avoid filing any tax returns ever again",
+        "To split earnings between a reasonable W-2 salary and distributions, trimming payroll/self-employment taxes",
+        "To double the amount of personal liability protection"
+      ],
+      answer: 2,
+      explain: "Only the reasonable salary portion of S-Corp income faces 15.3% payroll tax; remaining profit distributions avoid it."
+    },
+    {
+      tag: "Q6 · Venture Capital Fit",
+      q: "Which structure is the standard choice for a tech startup planning to raise institutional VC funding and issue stock options?",
+      choices: [
+        "Sole Proprietorship",
+        "General Partnership",
+        "S-Corporation",
+        "C-Corporation"
+      ],
+      answer: 3,
+      explain: "C-Corps allow unlimited shareholders, institutional investors, preferred stock classes, and a clean path to an IPO."
+    }
+  ];
+
+  var state = {
+    theme: "light", size: "100%", space: "standard", motion: "standard",
+    labels: true, activeTab: 0, visited: { 0: true }, activePart: 0,
+    entity: "sole", claim: 350000, assets: 150000, profit: 180000,
+    risks: { commingle: false, guarantee: false, records: false },
+    vcPicks: {},
+    scorpSal: 80000, bracket: 0.24,
+    wiz: { own: "solo", risk: "high", cap: "boot", prof: "low" },
+    pbIdx: 0, pbPicks: {},
+    quiz: {}
+  };
+
+  function fmt$(v) { return (v < 0 ? "−" : "") + "$" + Math.abs(Math.round(v)).toLocaleString("en-US"); }
+  function fmtK(v) { return "$" + Math.round(v / 1000) + "k"; }
+  function setText(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
+
+  function calcLiability(entityKey, claim, bizAssets, risks) {
+    var ent = ENTITIES[entityKey];
+    var bizPaid = Math.min(claim, bizAssets);
+    var excess = Math.max(0, claim - bizAssets);
+    var anyRisk = Boolean(risks && (risks.commingle || risks.guarantee || risks.records));
+    var hasShield = ent.shield;
+    var pierced = hasShield && anyRisk;
+    var exposed = !hasShield || pierced;
+    var persPaid = exposed ? Math.min(excess, PERSONAL_ASSETS) : 0;
+    var unpaid = Math.max(0, excess - persPaid);
+    var status = !hasShield ? "none" : (pierced ? "pierced" : "intact");
+    return { ent: ent, bizPaid: bizPaid, excess: excess, persPaid: persPaid, unpaid: unpaid, status: status };
+  }
+
+  function calcTaxes(profit, bracket, scorpSal) {
+    var sal = Math.min(profit, Math.max(0, scorpSal));
+    // Simplified classroom formulas — transparent & exact
+    var soleFica = Math.round(profit * 0.153);
+    var soleInc = Math.round(profit * bracket);
+    var soleNet = profit - soleFica - soleInc;
+
+    var scFica = Math.round(sal * 0.153);
+    var scInc = Math.round(profit * bracket);
+    var scNet = profit - scFica - scInc;
+
+    var cCorpTax = Math.round(profit * 0.21);
+    var cAfterCorp = profit - cCorpTax;
+    var cDivTax = Math.round(cAfterCorp * 0.15);
+    var cNet = cAfterCorp - cDivTax;
+
+    return {
+      sole: { net: soleNet, corp: 0, fica: soleFica, inc: soleInc, eff: ((profit - soleNet) / profit) * 100 },
+      scorp: { net: scNet, corp: 0, fica: scFica, inc: scInc, eff: ((profit - scNet) / profit) * 100 },
+      ccorp: { net: cNet, corp: cCorpTax, fica: 0, inc: cDivTax, eff: ((profit - cNet) / profit) * 100 }
+    };
+  }
+
+  function applyPrefs() {
+    var html = document.documentElement;
+    html.setAttribute("data-theme", state.theme);
+    html.setAttribute("data-spacing", state.space);
+    html.setAttribute("data-motion", state.motion);
+    html.style.fontSize = state.size;
+    var q = document.getElementById("btn-theme-quick");
+    if (q) q.textContent = "Theme: " + (state.theme === "dark" ? "Dark" : "Light");
+    document.querySelectorAll("button[data-theme]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-theme") === state.theme)); });
+    document.querySelectorAll("button[data-size]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-size") === state.size)); });
+    document.querySelectorAll("button[data-space]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-space") === state.space)); });
+    document.querySelectorAll("button[data-motion]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-motion") === state.motion)); });
+  }
+
+  function setTab(idx, scrollTop) {
+    idx = Math.max(0, Math.min(TOTAL_TABS - 1, idx));
+    state.activeTab = idx;
+    state.visited[idx] = true;
+    for (var i = 0; i < TOTAL_TABS; i++) {
+      var tb = document.getElementById("tab-" + i), pn = document.getElementById("panel-" + i);
+      if (tb) { tb.setAttribute("aria-selected", String(i === idx)); tb.classList.toggle("is-visited", Boolean(state.visited[i])); }
+      if (pn) pn.hidden = (i !== idx);
+    }
+    setText("chapter-meta", "Chapter " + (idx + 1) + " of " + TOTAL_TABS + " · Self-contained interactive lesson");
+    var pf = document.getElementById("progress-fill");
+    if (pf) pf.style.width = (((idx + 1) / TOTAL_TABS) * 100).toFixed(2) + "%";
+    if (scrollTop) {
+      var target = document.querySelector(".tablist-wrap");
+      if (target && target.scrollIntoView) target.scrollIntoView({ behavior: state.motion === "reduced" ? "auto" : "smooth", block: "start" });
+    }
+  }
+
+  function renderBench() {
+    var r = calcLiability(state.entity, state.claim, state.assets, state.risks);
+    var ent = r.ent;
+    var okShield = r.status === "intact";
+
+    document.getElementById("sl-claim").value = String(state.claim);
+    document.getElementById("sl-assets").value = String(state.assets);
+    document.getElementById("sl-profit").value = String(state.profit);
+    setText("val-claim", fmt$(state.claim));
+    setText("val-assets", fmt$(state.assets));
+    setText("val-profit", fmt$(state.profit));
+
+    document.querySelectorAll("button[data-entity]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-entity") === state.entity));
+    });
+    document.querySelectorAll("button[data-risk]").forEach(function (b) {
+      var k = b.getAttribute("data-risk");
+      b.setAttribute("aria-pressed", String(Boolean(state.risks[k])));
+    });
+
+    setText("svg-plate-hdr", ent.name.toUpperCase() + " · " + (r.status === "intact" ? "LIMITED LIABILITY SHIELD INTACT" : (r.status === "pierced" ? "CORPORATE VEIL PIERCED!" : "UNLIMITED PERSONAL LIABILITY")));
+    setText("svg-claim-amt", fmt$(state.claim));
+    setText("svg-biz-amt", fmt$(state.assets));
+
+    var bizPct = state.assets > 0 ? Math.min(1, r.bizPaid / state.assets) : 0;
+    var bBar = document.getElementById("svg-biz-loss-bar");
+    if (bBar) bBar.setAttribute("width", String(Math.round(354 * bizPct)));
+    setText("svg-biz-bar-txt", r.bizPaid === 0 ? "NO DAMAGE: $0" : (r.bizPaid >= state.assets ? "BIZ WIPED OUT: " + fmt$(r.bizPaid) : "BIZ PAYS: " + fmt$(r.bizPaid)));
+
+    // Spillover section
+    var spGrp = document.getElementById("svg-spill-grp");
+    if (spGrp) spGrp.setAttribute("opacity", r.excess > 0 ? "1" : "0.25");
+    var spPill = document.getElementById("svg-spill-pill"), spTxt = document.getElementById("svg-spill-txt");
+    if (spPill && spTxt) {
+      if (r.excess > 0) {
+        spPill.setAttribute("fill", "var(--risk-soft)"); spPill.setAttribute("stroke", "var(--risk)");
+        spTxt.setAttribute("fill", "var(--risk)"); spTxt.textContent = fmt$(r.excess) + " EXCEEDS BIZ";
+      } else {
+        spPill.setAttribute("fill", "var(--ok-soft)"); spPill.setAttribute("stroke", "var(--ok)");
+        spTxt.setAttribute("fill", "var(--ok)"); spTxt.textContent = "COVERED BY BIZ ($0 OVER)";
+      }
+    }
+
+    // Shield wall
+    var shBar = document.getElementById("svg-shield-bar"), shIco = document.getElementById("svg-shield-icon"), shCrack = document.getElementById("svg-shield-crack");
+    var shTitle = document.getElementById("svg-shield-title"), shSub = document.getElementById("svg-shield-sub");
+    if (r.status === "intact") {
+      shBar.setAttribute("fill", "url(#shieldGradOk)"); shBar.setAttribute("stroke", "var(--accent)"); shBar.setAttribute("stroke-dasharray", "0");
+      shIco.setAttribute("fill", "var(--accent)"); shCrack.setAttribute("opacity", "0");
+      shTitle.setAttribute("fill", "var(--accent)"); shTitle.textContent = "LIMITED LIABILITY SHIELD · INTACT & ENFORCED";
+      shSub.textContent = "Business liabilities stop here—personal home, car, and savings stay walled off.";
+    } else if (r.status === "pierced") {
+      shBar.setAttribute("fill", "url(#shieldGradBad)"); shBar.setAttribute("stroke", "var(--risk)"); shBar.setAttribute("stroke-dasharray", "10 5");
+      shIco.setAttribute("fill", "var(--risk)"); shCrack.setAttribute("opacity", "1");
+      shTitle.setAttribute("fill", "var(--risk)"); shTitle.textContent = "SHIELD PIERCED · VEIL BREACH TRIGGERED";
+      var reasons = [];
+      if (state.risks.commingle) reasons.push("commingled funds");
+      if (state.risks.guarantee) reasons.push("personal guarantee");
+      if (state.risks.records) reasons.push("no records");
+      shSub.textContent = "Breach: " + reasons.join(" + ") + " — court ignores the barrier!";
+    } else {
+      shBar.setAttribute("fill", "url(#shieldGradBad)"); shBar.setAttribute("stroke", "var(--risk)"); shBar.setAttribute("stroke-dasharray", "8 6");
+      shIco.setAttribute("fill", "var(--risk)"); shCrack.setAttribute("opacity", "0");
+      shTitle.setAttribute("fill", "var(--risk)"); shTitle.textContent = "NO LIABILITY SHIELD · BUSINESS = YOU LEGALLY";
+      shSub.textContent = ent.id === "gp" ? "Joint & several risk: either partner’s mistake hits both personal vaults." : "Unpaid claims pass straight through to your house, car, and savings.";
+    }
+
+    // Breach / Stop arrow
+    var brLine = document.getElementById("svg-breach-line"), stopSt = document.getElementById("svg-stop-stamp");
+    if (r.persPaid > 0) {
+      brLine.setAttribute("opacity", "1"); stopSt.setAttribute("opacity", "0");
+    } else if (r.status === "intact" && r.excess > 0) {
+      brLine.setAttribute("opacity", "0"); stopSt.setAttribute("opacity", "1");
+      stopSt.textContent = "BLOCKED BY SHIELD · " + fmt$(r.unpaid) + " STOPPED";
+    } else {
+      brLine.setAttribute("opacity", "0"); stopSt.setAttribute("opacity", "0");
+    }
+
+    // Personal Vault
+    var pBg = document.getElementById("svg-pers-bg"), pLbl = document.getElementById("svg-pers-lbl");
+    var pBox = document.getElementById("svg-pers-loss-box"), pLL = document.getElementById("svg-pers-loss-lbl"), pLA = document.getElementById("svg-pers-loss-amt");
+    var pRing = document.getElementById("svg-pers-ring");
+    if (okShield) {
+      pBg.setAttribute("fill", "var(--accent-soft)"); pBg.setAttribute("stroke", "var(--accent)");
+      pRing.setAttribute("stroke", "var(--accent)");
+      pLbl.setAttribute("fill", "var(--accent)"); pLbl.textContent = "03 · OWNER PERSONAL ASSETS — PROTECTED ($0 AT RISK)";
+      pBox.setAttribute("fill", "var(--ok-soft)"); pBox.setAttribute("stroke", "var(--ok)");
+      pLL.setAttribute("fill", "var(--ok)"); pLL.textContent = "PERSONAL HIT";
+      pLA.setAttribute("fill", "var(--ok)"); pLA.textContent = "$0";
+    } else {
+      pBg.setAttribute("fill", "url(#riskHatch)"); pBg.setAttribute("stroke", "var(--risk)");
+      pRing.setAttribute("stroke", "var(--risk)");
+      pLbl.setAttribute("fill", "var(--risk)"); pLbl.textContent = "03 · OWNER PERSONAL ASSETS — EXPOSED ($300,000 AT RISK)";
+      pBox.setAttribute("fill", "var(--risk-soft)"); pBox.setAttribute("stroke", "var(--risk)");
+      pLL.setAttribute("fill", "var(--risk)"); pLL.textContent = "PERSONAL HIT";
+      pLA.setAttribute("fill", "var(--risk)"); pLA.textContent = r.persPaid > 0 ? "−" + fmt$(r.persPaid) : "$0 (for now)";
+    }
+
+    // Right cards
+    setText("svg-c0", fmtK(state.assets) + " first in line");
+    var c1Box = document.getElementById("svg-c1-box"), c1Ico = document.getElementById("svg-c1-ico"), c1Lbl = document.getElementById("svg-c1-lbl");
+    c1Box.setAttribute("stroke", okShield ? "var(--accent)" : "var(--risk)");
+    c1Ico.setAttribute("fill", okShield ? "var(--accent)" : "var(--risk)");
+    c1Lbl.setAttribute("fill", okShield ? "var(--accent)" : "var(--risk)");
+    setText("svg-c1", okShield ? "Intact — protected" : (r.status === "pierced" ? "PIERCED by breach!" : "None — direct risk"));
+
+    var c2Box = document.getElementById("svg-c2-box"), c2Ico = document.getElementById("svg-c2-ico"), c2Lbl = document.getElementById("svg-c2-lbl");
+    c2Box.setAttribute("fill", okShield ? "var(--ok-soft)" : "var(--risk-soft)");
+    c2Box.setAttribute("stroke", okShield ? "var(--ok)" : "var(--risk)");
+    c2Ico.setAttribute("fill", okShield ? "var(--ok)" : "var(--risk)");
+    c2Lbl.setAttribute("fill", okShield ? "var(--ok)" : "var(--risk)");
+    setText("svg-c2", okShield ? "$0 personal hit" : (r.persPaid > 0 ? fmt$(r.persPaid) + " lost!" : "$300k exposed"));
+    setText("svg-c3", ent.taxLbl);
+    setText("svg-c4", ent.capLbl);
+    setText("svg-c5", ent.costLbl);
+
+    setText("svg-eq-banner", ent.short + " · Claim " + fmt$(state.claim) + "  ·  Business Pays " + fmt$(r.bizPaid) + "  ·  Personal Hit: " + fmt$(r.persPaid) + "  ·  SHIELD: " + (okShield ? "INTACT" : (r.status === "pierced" ? "PIERCED" : "NONE")));
+
+    // Identity bar
+    setText("id-claim", fmt$(state.claim));
+    setText("id-biz", fmt$(r.bizPaid));
+    setText("id-pers", fmt$(r.persPaid));
+    setText("id-unpaid", fmt$(r.unpaid));
+    var st = document.getElementById("id-status");
+    if (okShield) { st.className = "id-pill ok"; st.textContent = "Shield Intact · Personal Wealth Safe"; }
+    else if (r.status === "pierced") { st.className = "id-pill bad"; st.textContent = "Veil Pierced · Personal Assets Exposed"; }
+    else { st.className = "id-pill bad"; st.textContent = "No Shield · Unlimited Liability"; }
+
+    document.getElementById("entity-note").innerHTML = ent.note;
+    setText("risk-hint", ent.shield ? "Toggle any trigger to see how courts pierce LLC/Corp shields." : "Sole Prop & GP have no shield to pierce — switch to LLC/Corp to test veil breaches.");
+
+    var metrics = [
+      [fmt$(r.bizPaid), "business pays"],
+      [okShield ? "INTACT" : (r.status === "pierced" ? "PIERCED" : "NONE"), "shield status"],
+      [fmt$(r.persPaid), "personal hit"],
+      [ent.id === "ccorp" ? "2× Tax" : "1× Tax", ent.taxLbl],
+      [ent.vc, "VC / IPO ready"],
+      [ent.admin, "paperwork load"]
+    ];
+    var mp = metrics[state.activePart] || metrics[0];
+    setText("active-part-metric", mp[0]);
+    setText("active-part-sub", mp[1]);
+
+    renderLawsuitWaterfall();
+    renderTaxes();
+  }
+
+  function setActivePart(idx) {
+    idx = (idx + PARTS.length) % PARTS.length;
+    state.activePart = idx;
+    var p = PARTS[idx];
+    setText("active-part-num", p.num);
+    setText("active-part-title", p.title);
+    document.getElementById("active-part-body").innerHTML = p.desc;
+    document.querySelectorAll(".part-node").forEach(function (n) {
+      n.classList.toggle("is-active", Number(n.getAttribute("data-part")) === idx);
+    });
+    document.querySelectorAll(".parts-item").forEach(function (li) {
+      li.classList.toggle("is-active", Number(li.getAttribute("data-part-row")) === idx);
+    });
+    renderBench();
+  }
+
+  function renderPartsList() {
+    document.getElementById("parts-list").innerHTML = PARTS.map(function (p, i) {
+      return '<li class="parts-item' + (i === state.activePart ? " is-active" : "") + '" data-part-row="' + i + '" tabindex="0" role="button">' +
+        '<span class="part-num">' + p.num + '</span><span class="part-name">' + p.title + '</span><p class="part-desc">' + p.desc + '</p></li>';
+    }).join("");
+  }
+
+  /* Chapter 02: Lawsuit Waterfall + Veil Sorter */
+  function renderLawsuitWaterfall() {
+    var svg = document.getElementById("vl-svg");
+    if (!svg) return;
+    setText("vl-ref", "Biz Assets: " + fmt$(state.assets) + " · Claim: " + fmt$(state.claim));
+    var maxClaim = Math.max(100000, state.claim);
+    var chartX = 186, chartW = 540;
+    var rows = ENTITY_ORDER.map(function (k, idx) {
+      var r = calcLiability(k, state.claim, state.assets, state.risks);
+      var y = 38 + idx * 42;
+      var wBiz = Math.round((r.bizPaid / maxClaim) * chartW);
+      var wPers = Math.round((r.persPaid / maxClaim) * chartW);
+      var wUnp = Math.round((r.unpaid / maxClaim) * chartW);
+      var lblRight = r.persPaid > 0 ? "Personal −" + fmtK(r.persPaid) : (r.unpaid > 0 ? fmtK(r.unpaid) + " blocked" : "Covered by biz");
+      var lblCol = r.persPaid > 0 ? "var(--risk)" : "var(--ok)";
+      var hl = k === state.entity ? '<rect x="14" y="' + (y - 6) + '" width="852" height="34" rx="6" fill="var(--subtle)" opacity="0.65"/>' : '';
+      return hl +
+        '<text x="26" y="' + (y + 15) + '" font-family="system-ui, sans-serif" font-size="11.5" font-weight="' + (k === state.entity ? "700" : "600") + '" fill="var(--ink)">' + r.ent.short + '</text>' +
+        '<rect x="' + chartX + '" y="' + y + '" width="' + chartW + '" height="22" rx="4" fill="var(--subtle)" stroke="var(--border)" stroke-width="0.7"/>' +
+        (wBiz > 0 ? '<rect x="' + chartX + '" y="' + y + '" width="' + wBiz + '" height="22" fill="var(--dem)" opacity="0.86"/>' : '') +
+        (wPers > 0 ? '<rect x="' + (chartX + wBiz) + '" y="' + y + '" width="' + wPers + '" height="22" fill="var(--risk)" opacity="0.9"/>' : '') +
+        (wUnp > 0 ? '<rect x="' + (chartX + wBiz + wPers) + '" y="' + y + '" width="' + wUnp + '" height="22" fill="var(--border-strong)" opacity="0.45"/>' : '') +
+        '<text x="' + (chartX + chartW + 12) + '" y="' + (y + 15) + '" font-family="ui-monospace, monospace" font-size="10.2" font-weight="700" fill="' + lblCol + '">' + lblRight + '</text>';
+    }).join("");
+    svg.innerHTML =
+      '<text x="26" y="21" font-family="ui-monospace, monospace" font-size="9.2" font-weight="700" fill="var(--muted)">ENTITY TYPE</text>' +
+      '<text x="' + chartX + '" y="21" font-family="ui-monospace, monospace" font-size="9.2" font-weight="700" fill="var(--muted)">HOW ' + fmt$(state.claim) + ' CLAIM GETS ABSORBED</text>' +
+      '<text x="860" y="21" text-anchor="end" font-family="ui-monospace, monospace" font-size="9.2" font-weight="700" fill="var(--muted)">OUTCOME</text>' +
+      rows +
+      '<text x="440" y="254" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="var(--muted)">(Respects any Veil Breach toggles turned on in Chapter 01)</text>';
+  }
+
+  function renderVCSorter() {
+    var done = 0, right = 0;
+    document.getElementById("vc-grid").innerHTML = VC_ITEMS.map(function (it, i) {
+      var pick = state.vcPicks[i];
+      if (pick !== undefined) { done++; if (pick === it.ans) right++; }
+      var btns = [["holds", "Shield Holds"], ["pierced", "Personal Exposure"]].map(function (o) {
+        var cls = "sort-btn";
+        if (pick !== undefined) {
+          if (o[0] === it.ans) cls += " is-right";
+          else if (o[0] === pick) cls += " is-wrong";
+        }
+        return '<button type="button" class="' + cls + '" data-vc-i="' + i + '" data-vc-v="' + o[0] + '">' + o[1] + '</button>';
+      }).join("");
+      var fb = pick !== undefined ? '<div class="sorter-fb ' + (pick === it.ans ? "ok" : "err") + '"><strong>' + (pick === it.ans ? "Correct!" : "Not quite.") + '</strong> ' + it.why + '</div>' : "";
+      return '<div class="sorter-card"><div class="sorter-head"><h3>' + it.text + '</h3><button type="button" class="btn btn-sm btn-ghost" data-vc-try="' + it.entity + '">Try Entity →</button></div><div class="sorter-opts">' + btns + '</div>' + fb + '</div>';
+    }).join("");
+    document.getElementById("vc-score").innerHTML = done === 0
+      ? "<strong>0 / " + VC_ITEMS.length + "</strong> classified · Click <strong>Shield Holds</strong> or <strong>Personal Exposure</strong>."
+      : "<strong>" + right + " / " + done + "</strong> correct (" + done + " of " + VC_ITEMS.length + " checked).";
+  }
+
+  /* Chapter 03: Tax Flows */
+  function renderTaxes() {
+    var tx = calcTaxes(state.profit, state.bracket, state.scorpSal);
+    document.getElementById("sl-tax-profit").value = String(state.profit);
+    document.getElementById("sl-scorp-sal").value = String(state.scorpSal);
+    setText("val-tax-profit", fmt$(state.profit));
+    setText("val-scorp-sal", fmt$(Math.min(state.profit, state.scorpSal)));
+    document.querySelectorAll("button[data-bracket]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(Math.abs(Number(b.getAttribute("data-bracket")) - state.bracket) < 0.001));
+    });
+
+    setText("tk-llc", fmt$(tx.sole.net));
+    setText("tk-llc-rate", tx.sole.eff.toFixed(1) + "% eff. tax");
+    setText("tk-scorp", fmt$(tx.scorp.net));
+    setText("tk-scorp-rate", tx.scorp.eff.toFixed(1) + "% eff. tax");
+    setText("tk-ccorp", fmt$(tx.ccorp.net));
+    setText("tk-ccorp-rate", tx.ccorp.eff.toFixed(1) + "% eff. tax");
+
+    var bestDiff = Math.max(tx.scorp.net, tx.ccorp.net) - tx.sole.net;
+    var bestName = tx.scorp.net >= tx.ccorp.net ? "S-Corp" : "C-Corp";
+    setText("tk-save", fmt$(Math.max(0, bestDiff)));
+    setText("tk-save-who", bestDiff > 0 ? bestName + " vs. Sole/LLC" : "Equal at this profit");
+
+    // Pipeline SVG comparing Pass-Through vs C-Corp Double Taxation
+    var tSvg = document.getElementById("tax-svg");
+    if (tSvg) {
+      var cAfter = state.profit - tx.ccorp.corp;
+      tSvg.innerHTML =
+        '<defs><marker id="txArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1.5 L8.5 5 L0 8.5z" fill="var(--muted)"/></marker></defs>' +
+        // Row 1: Pass-Through (Single Tax)
+        '<text x="24" y="30" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="var(--accent)">PATH A · PASS-THROUGH (SOLE PROP / LLC / S-CORP) — TAXED ONCE</text>' +
+        '<rect x="24" y="40" width="166" height="58" rx="8" fill="var(--dem-soft)" stroke="var(--dem)" stroke-width="1.3"/>' +
+        '<text x="107" y="61" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.6" font-weight="700" fill="var(--dem)">PRE-TAX PROFIT</text>' +
+        '<text x="107" y="82" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="var(--ink)">' + fmt$(state.profit) + '</text>' +
+        '<line x1="190" y1="69" x2="226" y2="69" stroke="var(--muted)" stroke-width="2" marker-end="url(#txArr)"/>' +
+        '<rect x="232" y="40" width="166" height="58" rx="8" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.3" stroke-dasharray="4 3"/>' +
+        '<text x="315" y="61" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.6" font-weight="700" fill="var(--ok)">CORPORATE TAX</text>' +
+        '<text x="315" y="82" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="var(--ok)">$0 (skipped!)</text>' +
+        '<line x1="398" y1="69" x2="434" y2="69" stroke="var(--muted)" stroke-width="2" marker-end="url(#txArr)"/>' +
+        '<rect x="440" y="40" width="194" height="58" rx="8" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.3"/>' +
+        '<text x="537" y="61" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.6" font-weight="700" fill="var(--warn)">OWNER RETURN TAX (S-CORP)</text>' +
+        '<text x="537" y="82" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="var(--warn)">−' + fmt$(tx.scorp.fica + tx.scorp.inc) + '</text>' +
+        '<line x1="634" y1="69" x2="670" y2="69" stroke="var(--muted)" stroke-width="2" marker-end="url(#txArr)"/>' +
+        '<rect x="676" y="40" width="180" height="58" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>' +
+        '<text x="766" y="61" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.6" font-weight="700" fill="var(--accent)">TAKE-HOME (S-CORP)</text>' +
+        '<text x="766" y="82" text-anchor="middle" font-family="ui-monospace, monospace" font-size="15" font-weight="700" fill="var(--accent)">' + fmt$(tx.scorp.net) + '</text>' +
+        // Divider
+        '<line x1="24" y1="118" x2="856" y2="118" stroke="var(--border)" stroke-dasharray="4 4"/>' +
+        // Row 2: C-Corp (Double Tax)
+        '<text x="24" y="143" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="var(--risk)">PATH B · C-CORPORATION — TAXED TWICE (CORPORATE + DIVIDEND)</text>' +
+        '<rect x="24" y="153" width="166" height="58" rx="8" fill="var(--dem-soft)" stroke="var(--dem)" stroke-width="1.3"/>' +
+        '<text x="107" y="174" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.6" font-weight="700" fill="var(--dem)">PRE-TAX PROFIT</text>' +
+        '<text x="107" y="195" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="var(--ink)">' + fmt$(state.profit) + '</text>' +
+        '<line x1="190" y1="182" x2="226" y2="182" stroke="var(--muted)" stroke-width="2" marker-end="url(#txArr)"/>' +
+        '<rect x="232" y="153" width="166" height="58" rx="8" fill="var(--risk-soft)" stroke="var(--risk)" stroke-width="1.4"/>' +
+        '<text x="315" y="174" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.6" font-weight="700" fill="var(--risk)">1ST TAX: 21% CORP</text>' +
+        '<text x="315" y="195" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="var(--risk)">−' + fmt$(tx.ccorp.corp) + '</text>' +
+        '<line x1="398" y1="182" x2="434" y2="182" stroke="var(--muted)" stroke-width="2" marker-end="url(#txArr)"/>' +
+        '<rect x="440" y="153" width="194" height="58" rx="8" fill="var(--risk-soft)" stroke="var(--risk)" stroke-width="1.4"/>' +
+        '<text x="537" y="174" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.6" font-weight="700" fill="var(--risk)">2ND TAX: 15% DIVIDEND</text>' +
+        '<text x="537" y="195" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="var(--risk)">−' + fmt$(tx.ccorp.inc) + '</text>' +
+        '<line x1="634" y1="182" x2="670" y2="182" stroke="var(--muted)" stroke-width="2" marker-end="url(#txArr)"/>' +
+        '<rect x="676" y="153" width="180" height="58" rx="8" fill="var(--subtle)" stroke="var(--border-strong)" stroke-width="1.5"/>' +
+        '<text x="766" y="174" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.6" font-weight="700" fill="var(--muted)">TAKE-HOME (C-CORP)</text>' +
+        '<text x="766" y="195" text-anchor="middle" font-family="ui-monospace, monospace" font-size="15" font-weight="700" fill="var(--ink)">' + fmt$(tx.ccorp.net) + '</text>' +
+        '<text x="440" y="234" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="var(--muted)">Remaining after 21% C-Corp tax before dividends: ' + fmt$(cAfter) + '  ·  Personal bracket slider: ' + Math.round(state.bracket * 100) + '%</text>';
+    }
+
+    var rows = [
+      { label: "Sole Prop / General Partnership / Default LLC", data: tx.sole },
+      { label: "LLC with S-Corp Election (Salary " + fmt$(Math.min(state.profit, state.scorpSal)) + ")", data: tx.scorp },
+      { label: "C-Corporation (100% paid out as dividends)", data: tx.ccorp }
+    ];
+    var topNet = Math.max(tx.sole.net, tx.scorp.net, tx.ccorp.net);
+    document.getElementById("tax-bars").innerHTML = rows.map(function (rw) {
+      var d = rw.data, isBest = d.net === topNet;
+      var pNet = (d.net / state.profit) * 100;
+      var pCorp = (d.corp / state.profit) * 100;
+      var pFica = (d.fica / state.profit) * 100;
+      var pInc = Math.max(0, 100 - pNet - pCorp - pFica);
+      return '<div class="bar-row' + (isBest ? " is-best" : "") + '">' +
+        '<div class="bar-lbl"><strong>' + rw.label + (isBest ? " · Highest Net" : "") + '</strong><span class="mono">' + fmt$(d.net) + ' net (' + d.eff.toFixed(1) + '% total tax)</span></div>' +
+        '<div class="bar-track">' +
+          '<div class="bar-seg net" style="width:' + pNet.toFixed(1) + '%"></div>' +
+          '<div class="bar-seg inc" style="width:' + pInc.toFixed(1) + '%"></div>' +
+          '<div class="bar-seg fica" style="width:' + pFica.toFixed(1) + '%"></div>' +
+          '<div class="bar-seg corp" style="width:' + pCorp.toFixed(1) + '%"></div>' +
+        '</div></div>';
+    }).join("");
+  }
+
+  /* Chapter 04: Entity Finder Wizard & Comparison Table */
+  function scoreEntities(w) {
+    var scores = { sole: 48, gp: 24, llc: 64, scorp: 52, ccorp: 34 };
+    if (w.own === "solo") { scores.sole += 20; scores.gp -= 24; scores.llc += 8; scores.scorp += 6; }
+    else { scores.sole -= 42; scores.gp += 14; scores.llc += 14; scores.scorp += 10; scores.ccorp += 12; }
+    if (w.risk === "high") { scores.sole -= 34; scores.gp -= 32; scores.llc += 16; scores.scorp += 14; scores.ccorp += 14; }
+    else { scores.sole += 18; }
+    if (w.cap === "vc") { scores.sole -= 35; scores.gp -= 35; scores.llc -= 16; scores.scorp -= 28; scores.ccorp += 56; }
+    else { scores.llc += 6; scores.scorp += 6; scores.ccorp -= 18; }
+    if (w.prof === "high") { scores.scorp += 20; scores.llc -= 8; scores.ccorp += 6; scores.sole -= 16; }
+    else { scores.scorp -= 18; scores.ccorp -= 10; scores.sole += 10; }
+    ENTITY_ORDER.forEach(function (k) { scores[k] = Math.max(8, Math.min(98, scores[k])); });
+    return scores;
+  }
+
+  var WIZ_WHY = {
+    sole: "Lowest cost and zero state paperwork make a Sole Proprietorship practical for low-risk solo tests before profits climb.",
+    gp: "Unregistered co-ownership works only briefly—consider upgrading to a multi-member LLC to eliminate joint personal liability.",
+    llc: "An LLC gives you strong personal liability protection, simple pass-through taxes, and minimal upkeep without corporate formalities.",
+    scorp: "At higher steady profits without outside VC investors, an S-Corp saves substantial payroll tax while keeping limited liability intact.",
+    ccorp: "Institutional venture capital, preferred stock classes, and unlimited global shareholders make a C-Corp the gold standard."
+  };
+
+  function renderFinder() {
+    var w = state.wiz;
+    document.querySelectorAll("button[data-w-own]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-w-own") === w.own)); });
+    document.querySelectorAll("button[data-w-risk]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-w-risk") === w.risk)); });
+    document.querySelectorAll("button[data-w-cap]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-w-cap") === w.cap)); });
+    document.querySelectorAll("button[data-w-prof]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-w-prof") === w.prof)); });
+
+    var sc = scoreEntities(w);
+    var bestKey = ENTITY_ORDER.reduce(function (a, b) { return sc[b] > sc[a] ? b : a; }, "llc");
+    state.wizBest = bestKey;
+    setText("wiz-top-name", ENTITIES[bestKey].name);
+    setText("wiz-top-why", WIZ_WHY[bestKey]);
+
+    var svg = document.getElementById("wiz-svg");
+    if (svg) {
+      svg.innerHTML = ENTITY_ORDER.map(function (k, i) {
+        var y = 20 + i * 34, val = sc[k], bw = Math.round((val / 100) * 186);
+        var isTop = k === bestKey;
+        return '<text x="14" y="' + (y + 15) + '" font-family="system-ui, sans-serif" font-size="10.2" font-weight="' + (isTop ? "700" : "600") + '" fill="var(--ink)">' + ENTITIES[k].short + '</text>' +
+          '<rect x="132" y="' + (y + 3) + '" width="186" height="16" rx="4" fill="var(--subtle)"/>' +
+          '<rect x="132" y="' + (y + 3) + '" width="' + bw + '" height="16" rx="4" fill="' + (isTop ? "var(--accent)" : "var(--dem)") + '" opacity="' + (isTop ? "0.95" : "0.52") + '"/>' +
+          '<text x="348" y="' + (y + 15) + '" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="' + (isTop ? "var(--accent)" : "var(--muted)") + '">' + val + '</text>';
+      }).join("");
+    }
+
+    document.getElementById("entity-tbody").innerHTML = ENTITY_ORDER.map(function (k) {
+      var e = ENTITIES[k];
+      return '<tr class="' + (k === bestKey ? "is-hl" : "") + '">' +
+        '<td><strong>' + e.name + '</strong></td>' +
+        '<td>' + (e.shield ? '<span style="color:var(--ok);font-weight:700;">Protected</span>' : '<span style="color:var(--risk);font-weight:700;">Unlimited Risk</span>') + '</td>' +
+        '<td>' + e.taxLbl + '</td>' +
+        '<td>' + e.vc + '</td>' +
+        '<td>' + e.costLbl + '</td>' +
+        '<td>' + e.best + '</td></tr>';
+    }).join("");
+  }
+
+  /* Chapter 05: Playbook */
+  function pbMiniSvg(id) {
+    var head = '<svg class="mgr-mini-svg" viewBox="0 0 210 112" role="img" aria-label="Founder scenario visual">';
+    if (id === "solo") {
+      return head +
+        '<rect x="26" y="20" width="158" height="62" rx="8" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.5"/>' +
+        '<circle cx="105" cy="43" r="10" fill="var(--ok)" opacity="0.85"/>' +
+        '<path d="M84 72 C84 58 126 58 126 72" fill="var(--ok)" opacity="0.85"/>' +
+        '<text x="105" y="102" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.6" font-weight="700" fill="var(--accent)">LOW RISK · $2K TEST</text></svg>';
+    }
+    if (id === "vc") {
+      return head +
+        '<rect x="24" y="58" width="28" height="28" rx="3" fill="var(--dem)" opacity="0.5"/>' +
+        '<rect x="64" y="42" width="28" height="44" rx="3" fill="var(--dem)" opacity="0.72"/>' +
+        '<rect x="104" y="26" width="28" height="60" rx="3" fill="var(--accent)" opacity="0.88"/>' +
+        '<rect x="144" y="16" width="38" height="70" rx="4" fill="var(--warn-fill)" opacity="0.9"/>' +
+        '<text x="163" y="54" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="#FFFFFF">VC</text>' +
+        '<text x="105" y="103" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.6" font-weight="700" fill="var(--warn)">$1M PREFERRED EQUITY</text></svg>';
+    }
+    if (id === "pair") {
+      return head +
+        '<circle cx="66" cy="42" r="12" fill="var(--dem)" opacity="0.85"/>' +
+        '<circle cx="144" cy="42" r="12" fill="var(--accent)" opacity="0.85"/>' +
+        '<rect x="92" y="24" width="26" height="44" rx="5" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.8"/>' +
+        '<path d="M105 34 L112 37 L112 45 C112 50 108 53 105 55 C102 53 98 50 98 45 L98 37 Z" fill="var(--ok)"/>' +
+        '<line x1="78" y1="42" x2="92" y2="42" stroke="var(--border-strong)" stroke-width="1.5"/>' +
+        '<line x1="118" y1="42" x2="132" y2="42" stroke="var(--border-strong)" stroke-width="1.5"/>' +
+        '<text x="105" y="100" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.6" font-weight="700" fill="var(--ok)">2 FOUNDERS · SHARED RISK</text></svg>';
+    }
+    return head +
+      '<rect x="26" y="24" width="70" height="54" rx="6" fill="var(--dem-soft)" stroke="var(--dem)" stroke-width="1.4"/>' +
+      '<text x="61" y="47" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--dem)">W-2</text>' +
+      '<text x="61" y="63" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.5" fill="var(--ink)">15.3% tax</text>' +
+      '<rect x="114" y="24" width="70" height="54" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>' +
+      '<text x="149" y="47" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--accent)">PROFIT</text>' +
+      '<text x="149" y="63" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.5" fill="var(--ok)">0% SE tax</text>' +
+      '<text x="105" y="101" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.6" font-weight="700" fill="var(--accent)">S-CORP SALARY SPLIT</text></svg>';
+  }
+
+  function impCls(v) { return v >= 70 ? "" : (v >= 45 ? " mid" : " low"); }
+  function renderPlaybook() {
+    document.getElementById("pb-tabs").innerHTML = PB_CASES.map(function (c, i) {
+      return '<button type="button" class="btn btn-sm" data-pb-tab="' + i + '" aria-pressed="' + (state.pbIdx === i) + '">' + c.label + '</button>';
+    }).join("");
+    setText("pb-progress", Object.keys(state.pbPicks).length + " / " + PB_CASES.length + " dilemmas solved");
+    var cur = PB_CASES[state.pbIdx], picked = state.pbPicks[cur.id];
+    var choicesHtml = cur.options.map(function (opt, idx) {
+      var cls = "mgr-choice";
+      if (picked !== undefined) {
+        if (idx === picked) cls += " is-" + opt.tier;
+        else if (opt.tier === "best") cls += " is-best";
+      }
+      return '<button type="button" class="' + cls + '" data-pb-pick="' + idx + '" aria-pressed="' + (picked === idx) + '"><span class="mgr-key">' + String.fromCharCode(65 + idx) + '</span><span>' + opt.text + '</span></button>';
+    }).join("");
+    var fbHtml = "";
+    if (picked !== undefined && cur.options[picked]) {
+      var ch = cur.options[picked];
+      fbHtml = '<div class="mgr-fb"><div class="mgr-fb-head ' + ch.tier + '">' + (ch.tier === "best" ? "Strong legal call" : (ch.tier === "warn" ? "Tradeoff alert" : "Entity trap")) + '</div><p style="margin:0;">' + ch.why + '</p>' +
+        '<div class="mgr-imp-grid">' +
+          '<div class="mgr-imp-item"><div class="mgr-imp-lbl"><span>Liability Shield</span><span>' + ch.imp[0] + '/100</span></div><div class="mgr-imp-track"><div class="mgr-imp-bar' + impCls(ch.imp[0]) + '" style="width:' + ch.imp[0] + '%"></div></div></div>' +
+          '<div class="mgr-imp-item"><div class="mgr-imp-lbl"><span>Tax Efficiency</span><span>' + ch.imp[1] + '/100</span></div><div class="mgr-imp-track"><div class="mgr-imp-bar' + impCls(ch.imp[1]) + '" style="width:' + ch.imp[1] + '%"></div></div></div>' +
+          '<div class="mgr-imp-item"><div class="mgr-imp-lbl"><span>Growth Ready</span><span>' + ch.imp[2] + '/100</span></div><div class="mgr-imp-track"><div class="mgr-imp-bar' + impCls(ch.imp[2]) + '" style="width:' + ch.imp[2] + '%"></div></div></div>' +
+        '</div></div>';
+    }
+    document.getElementById("pb-panel").innerHTML = '<div class="mgr-head-row"><p class="mgr-q">' + cur.q + '</p>' + pbMiniSvg(cur.id) + '</div><div class="mgr-choices">' + choicesHtml + '</div>' + fbHtml;
+  }
+
+  /* Chapter 06: Quiz */
+  function renderQuiz() {
+    var answered = 0, correct = 0;
+    document.getElementById("scenario-container").innerHTML = SCENARIOS.map(function (sc, qi) {
+      var picked = state.quiz[qi];
+      if (picked !== undefined) { answered++; if (picked === sc.answer) correct++; }
+      var opts = sc.choices.map(function (ch, ci) {
+        var cls = "choice-btn";
+        if (picked !== undefined) {
+          if (ci === sc.answer) cls += " is-correct";
+          else if (ci === picked) cls += " is-wrong";
+        }
+        return '<button type="button" class="' + cls + '" data-q="' + qi + '" data-c="' + ci + '" aria-pressed="' + (picked === ci) + '"><span class="choice-key">' + String.fromCharCode(65 + ci) + '</span><span>' + ch + '</span></button>';
+      }).join("");
+      var fb = picked !== undefined ? '<div class="feedback ' + (picked === sc.answer ? "ok" : "err") + '"><strong>' + (picked === sc.answer ? "Correct." : "Not quite.") + '</strong> ' + sc.explain + '</div>' : "";
+      return '<div class="q-card"><fieldset><legend class="q-legend"><span class="q-tag">' + sc.tag + '</span>' + sc.q + '</legend><div class="choice-list">' + opts + '</div></fieldset>' + fb + '</div>';
+    }).join("");
+    document.getElementById("quiz-score-txt").innerHTML = answered === 0
+      ? "<strong>0 / " + SCENARIOS.length + "</strong> answered · Pick an option on each question below."
+      : "<strong>" + correct + " / " + answered + "</strong> correct (" + answered + " of " + SCENARIOS.length + " answered)" + (answered === SCENARIOS.length ? " — Mastery check complete." : ".");
+    var mf = document.getElementById("quiz-meter-fill");
+    if (mf) mf.style.width = ((correct / SCENARIOS.length) * 100).toFixed(1) + "%";
+  }
+
+  /* Events */
+  document.addEventListener("click", function (ev) {
+    var t = ev.target; if (!t || typeof t.closest !== "function") return;
+
+    if (t.closest("#btn-theme-quick")) { state.theme = state.theme === "dark" ? "light" : "dark"; applyPrefs(); return; }
+    if (t.closest("#btn-access-toggle")) {
+      var p = document.getElementById("access-panel"), b = document.getElementById("btn-access-toggle");
+      var open = p.hidden; p.hidden = !open; b.setAttribute("aria-expanded", String(open)); return;
+    }
+    var th = t.closest("button[data-theme]"); if (th) { state.theme = th.getAttribute("data-theme"); applyPrefs(); return; }
+    var sz = t.closest("button[data-size]"); if (sz) { state.size = sz.getAttribute("data-size"); applyPrefs(); return; }
+    var sp = t.closest("button[data-space]"); if (sp) { state.space = sp.getAttribute("data-space"); applyPrefs(); return; }
+    var mo = t.closest("button[data-motion]"); if (mo) { state.motion = mo.getAttribute("data-motion"); applyPrefs(); return; }
+
+    var tb = t.closest("button[data-tab]"); if (tb) { setTab(Number(tb.getAttribute("data-tab")), false); return; }
+    var jb = t.closest("button[data-jump]"); if (jb) { setTab(Number(jb.getAttribute("data-jump")), true); return; }
+
+    if (t.closest("#btn-step-prev")) { setActivePart(state.activePart - 1); return; }
+    if (t.closest("#btn-step-next")) { setActivePart(state.activePart + 1); return; }
+    if (t.closest("#btn-toggle-labels")) {
+      state.labels = !state.labels;
+      document.getElementById("bench-svg").classList.toggle("labels-off", !state.labels);
+      var lb = document.getElementById("btn-toggle-labels"); lb.setAttribute("aria-pressed", String(state.labels)); lb.textContent = state.labels ? "labels on" : "labels off";
+      return;
+    }
+    if (t.closest("#btn-reset-bench")) {
+      state.entity = "sole"; state.claim = 350000; state.assets = 150000; state.profit = 180000;
+      state.risks = { commingle: false, guarantee: false, records: false };
+      setActivePart(0); return;
+    }
+
+    var en = t.closest("button[data-entity]"); if (en) { state.entity = en.getAttribute("data-entity"); renderBench(); return; }
+    var rk = t.closest("button[data-risk]"); if (rk) { var rKey = rk.getAttribute("data-risk"); state.risks[rKey] = !state.risks[rKey]; renderBench(); return; }
+    var sn = t.closest(".part-node"); if (sn) { setActivePart(Number(sn.getAttribute("data-part"))); return; }
+    var rw = t.closest(".parts-item"); if (rw) { setActivePart(Number(rw.getAttribute("data-part-row"))); return; }
+
+    var qcClaim = t.closest("button[data-quick-claim]"); if (qcClaim) { state.claim = Number(qcClaim.getAttribute("data-quick-claim")); renderBench(); return; }
+    var vci = t.closest("button[data-vc-i]"); if (vci) { state.vcPicks[Number(vci.getAttribute("data-vc-i"))] = vci.getAttribute("data-vc-v"); renderVCSorter(); return; }
+    var vct = t.closest("button[data-vc-try]"); if (vct) { state.entity = vct.getAttribute("data-vc-try"); renderBench(); setTab(0, true); return; }
+    if (t.closest("#btn-vc-reset")) { state.vcPicks = {}; renderVCSorter(); return; }
+
+    var br = t.closest("button[data-bracket]"); if (br) { state.bracket = Number(br.getAttribute("data-bracket")); renderTaxes(); return; }
+
+    var wo = t.closest("button[data-w-own]"); if (wo) { state.wiz.own = wo.getAttribute("data-w-own"); renderFinder(); return; }
+    var wr = t.closest("button[data-w-risk]"); if (wr) { state.wiz.risk = wr.getAttribute("data-w-risk"); renderFinder(); return; }
+    var wc = t.closest("button[data-w-cap]"); if (wc) { state.wiz.cap = wc.getAttribute("data-w-cap"); renderFinder(); return; }
+    var wp = t.closest("button[data-w-prof]"); if (wp) { state.wiz.prof = wp.getAttribute("data-w-prof"); renderFinder(); return; }
+    if (t.closest("#btn-wiz-load")) { if (state.wizBest) { state.entity = state.wizBest; renderBench(); setTab(0, true); } return; }
+
+    var pt = t.closest("button[data-pb-tab]"); if (pt) { state.pbIdx = Number(pt.getAttribute("data-pb-tab")); renderPlaybook(); return; }
+    var pp = t.closest("button[data-pb-pick]"); if (pp) { state.pbPicks[PB_CASES[state.pbIdx].id] = Number(pp.getAttribute("data-pb-pick")); renderPlaybook(); return; }
+    var qc = t.closest("button[data-q]"); if (qc) { state.quiz[Number(qc.getAttribute("data-q"))] = Number(qc.getAttribute("data-c")); renderQuiz(); return; }
+    if (t.closest("#btn-quiz-reset")) { state.quiz = {}; renderQuiz(); return; }
+  });
+
+  document.addEventListener("keydown", function (ev) {
+    var t = ev.target, tag = t && t.tagName ? t.tagName.toUpperCase() : "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (t && t.getAttribute && t.getAttribute("data-tab") !== null) {
+      var cur = Number(t.getAttribute("data-tab")), nxt = null;
+      if (ev.key === "ArrowRight") nxt = (cur + 1) % TOTAL_TABS;
+      else if (ev.key === "ArrowLeft") nxt = (cur - 1 + TOTAL_TABS) % TOTAL_TABS;
+      else if (ev.key === "Home") nxt = 0;
+      else if (ev.key === "End") nxt = TOTAL_TABS - 1;
+      if (nxt !== null) { ev.preventDefault(); setTab(nxt, false); var nb = document.getElementById("tab-" + nxt); if (nb) nb.focus(); return; }
+    }
+    if (state.activeTab === 0) {
+      if (ev.key === "ArrowRight") { ev.preventDefault(); setActivePart(state.activePart + 1); }
+      else if (ev.key === "ArrowLeft") { ev.preventDefault(); setActivePart(state.activePart - 1); }
+      else if (ev.key === "l" || ev.key === "L") {
+        state.labels = !state.labels;
+        document.getElementById("bench-svg").classList.toggle("labels-off", !state.labels);
+        var lb = document.getElementById("btn-toggle-labels"); lb.setAttribute("aria-pressed", String(state.labels)); lb.textContent = state.labels ? "labels on" : "labels off";
+      }
+      else if (ev.key === "r" || ev.key === "R") {
+        state.entity = "sole"; state.claim = 350000; state.assets = 150000; state.profit = 180000;
+        state.risks = { commingle: false, guarantee: false, records: false };
+        setActivePart(0);
+      }
+      else if (/^[1-6]$/.test(ev.key)) { setActivePart(Number(ev.key) - 1); }
+    }
+  });
+
+  // Sliders
+  document.getElementById("sl-claim").addEventListener("input", function (e) { state.claim = Number(e.target.value); renderBench(); });
+  document.getElementById("sl-assets").addEventListener("input", function (e) { state.assets = Number(e.target.value); renderBench(); });
+  document.getElementById("sl-profit").addEventListener("input", function (e) { state.profit = Number(e.target.value); renderBench(); });
+  document.getElementById("sl-tax-profit").addEventListener("input", function (e) { state.profit = Number(e.target.value); renderBench(); });
+  document.getElementById("sl-scorp-sal").addEventListener("input", function (e) { state.scorpSal = Number(e.target.value); renderTaxes(); });
+
+  // Init
+  applyPrefs();
+  renderPartsList();
+  setActivePart(0);
+  renderVCSorter();
+  renderFinder();
+  renderPlaybook();
+  renderQuiz();
+  setTab(0, false);
+})();
+</script>
+</body>
+</html>
