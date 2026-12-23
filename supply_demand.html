@@ -1,0 +1,2117 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-spacing="standard" data-motion="standard" style="font-size:100%">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Anatomy of Supply, Demand &amp; Market Equilibrium</title>
+<meta name="description" content="A standalone interactive bench exploring supply and demand curves, equilibrium price, surpluses, shortages, shift vs. movement along the curve, price ceilings and floors, deadweight loss, and simultaneous double shifts." />
+<meta property="og:title" content="Anatomy of Supply, Demand &amp; Market Equilibrium" />
+<meta property="og:description" content="Shift supply and demand, test price controls, and watch equilibrium, consumer/producer surplus, and deadweight loss update live." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>
+  :root {
+    --bg: #F3F4F0;
+    --surface: #FCFCFA;
+    --subtle: #E8EBE4;
+    --grid-dot: #C9CEC4;
+    --border: #C4CAC0;
+    --border-strong: #58635A;
+    --ink: #141916;
+    --muted: #45524B;
+    --bench-face: #FFFFFF;
+    --accent: #0E6245;
+    --accent-hover: #0A4B34;
+    --accent-soft: #E1F0EA;
+    --accent-btn: #0E6245;
+    --accent-btn-hover: #0A4B34;
+    --accent-btn-ink: #FFFFFF;
+    --dem: #244B73;
+    --dem-soft: #E5EDF6;
+    --warn: #87570F;
+    --warn-fill: #C68B2C;
+    --warn-soft: #F7EFDD;
+    --risk: #9E2E23;
+    --risk-soft: #FBEAE8;
+    --ok: #0E6245;
+    --ok-soft: #E1F0EA;
+    --err: #9E2E23;
+    --err-soft: #FBEAE8;
+    --focus: #0E6245;
+    --shadow-sm: 0 2px 8px rgba(20, 25, 22, 0.05);
+    --shadow-md: 0 12px 32px rgba(20, 25, 22, 0.08);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --line: 1.62;
+    --para-gap: 0.95rem;
+    --font-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --maxw: 1120px;
+  }
+
+  html[data-theme="dark"] {
+    --bg: #0D1110;
+    --surface: #141A18;
+    --subtle: #1B2320;
+    --grid-dot: #26312D;
+    --border: #2F3D38;
+    --border-strong: #82978E;
+    --ink: #EDF2EF;
+    --muted: #B2C3BC;
+    --bench-face: #1A221F;
+    --accent: #68D3A6;
+    --accent-hover: #8CE0BD;
+    --accent-soft: #133025;
+    --accent-btn: #0E6B4B;
+    --accent-btn-hover: #0B563C;
+    --accent-btn-ink: #FFFFFF;
+    --dem: #8CB8EB;
+    --dem-soft: #162638;
+    --warn: #EAB960;
+    --warn-fill: #D59B38;
+    --warn-soft: #312510;
+    --risk: #F3968B;
+    --risk-soft: #3A1A17;
+    --ok: #68D3A6;
+    --ok-soft: #133025;
+    --err: #F3968B;
+    --err-soft: #3A1A17;
+    --focus: #68D3A6;
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.42);
+  }
+
+  html[data-spacing="relaxed"] { --line: 1.85; --para-gap: 1.25rem; letter-spacing: 0.015em; }
+
+  html[data-motion="reduced"] *,
+  html[data-motion="reduced"] *::before,
+  html[data-motion="reduced"] *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html[data-motion="standard"] *,
+    html[data-motion="standard"] *::before,
+    html[data-motion="standard"] *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans);
+    line-height: var(--line); min-height: 100vh; text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-serif); font-weight: 600; line-height: 1.15;
+    letter-spacing: -0.015em; color: var(--ink); text-wrap: balance; margin: 0;
+  }
+  p { margin: 0 0 var(--para-gap) 0; }
+  p:last-child { margin-bottom: 0; }
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .skip-link {
+    position: absolute; left: -9999px; top: 0; background: var(--accent-btn); color: var(--accent-btn-ink);
+    padding: 0.8rem 1.2rem; font-weight: 700; z-index: 9999; border-radius: 0 0 var(--radius-sm) 0;
+  }
+  .skip-link:focus { left: 0; outline: 3px solid var(--focus); outline-offset: 2px; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+  /* Top Bar */
+  .topbar { position: sticky; top: 0; z-index: 40; background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+  .topbar-inner { max-width: var(--maxw); margin: 0 auto; padding: 0.55rem 1.25rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.55rem; }
+  .topbar-actions { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+  .access-panel { border-top: 1px solid var(--border); background: var(--subtle); }
+  .access-panel[hidden] { display: none; }
+  .access-inner { max-width: var(--maxw); margin: 0 auto; padding: 0.85rem 1.25rem; display: flex; flex-wrap: wrap; gap: 0.9rem 1.4rem; align-items: center; }
+  .access-group { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+  .access-label { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-right: 0.25rem; }
+  .progress-wrap { height: 3px; background: var(--subtle); width: 100%; overflow: hidden; }
+  .progress-fill { height: 100%; width: 16.67%; background: var(--accent); transition: width 240ms ease; }
+
+  /* Buttons */
+  .btn {
+    appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+    min-height: 40px; padding: 0.45rem 0.9rem; border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
+    font-family: var(--font-sans); font-size: 0.88rem; font-weight: 600; line-height: 1.2; cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+  .btn:hover { background: var(--subtle); border-color: var(--ink); }
+  .btn-sm { min-height: 36px; padding: 0.35rem 0.72rem; font-size: 0.82rem; }
+  .btn-ghost { border-color: var(--border); background: transparent; }
+  .btn-primary { background: var(--accent-btn); border-color: var(--accent-btn); color: var(--accent-btn-ink); }
+  .btn-primary:hover { background: var(--accent-btn-hover); border-color: var(--accent-btn-hover); }
+  .btn[aria-pressed="true"] { background: var(--accent-btn); border-color: var(--accent-btn); color: var(--accent-btn-ink); }
+
+  /* Shell & Hero */
+  .shell { max-width: var(--maxw); margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  .hero { max-width: 74ch; margin-bottom: 1.55rem; }
+  .hero-kicker { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.55rem; }
+  .hero h1 { font-size: clamp(2.05rem, 4.1vw, 2.95rem); margin-bottom: 0.75rem; }
+  .hero-lead { font-size: 1.03rem; color: var(--muted); max-width: 64ch; }
+
+  /* Chapter Tabs */
+  .tablist-wrap { margin-bottom: 1.75rem; border-bottom: 1px solid var(--border); padding-bottom: 0.8rem; }
+  .tablist-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.6rem; font-size: 0.85rem; color: var(--muted); }
+  .tablist { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.45rem; }
+  .tab-btn {
+    position: relative; appearance: none; display: flex; flex-direction: column; align-items: flex-start; gap: 0.16rem;
+    min-height: 54px; padding: 0.55rem 0.7rem; border-radius: var(--radius-sm);
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+    font-family: var(--font-sans); font-size: 0.83rem; font-weight: 600; text-align: left; cursor: pointer;
+    line-height: 1.22; transition: background-color 140ms ease, border-color 140ms ease;
+  }
+  .tab-btn:hover { border-color: var(--accent); background: var(--subtle); }
+  .tab-btn[aria-selected="true"] { background: var(--accent-btn); border-color: var(--accent-btn); color: var(--accent-btn-ink); }
+  .tab-num { font-family: var(--font-mono); font-size: 0.72rem; opacity: 0.82; }
+  .tab-done { position: absolute; top: 0.48rem; right: 0.5rem; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); display: none; }
+  .tab-btn.is-visited .tab-done { display: block; }
+  .tab-btn[aria-selected="true"] .tab-done { background: var(--accent-btn-ink); opacity: 0.85; }
+
+  .panel { display: block; }
+  .panel[hidden] { display: none; }
+  .section-block { margin-bottom: 2.1rem; }
+  .section-head { margin-bottom: 1.05rem; max-width: 70ch; }
+  .section-head h2 { font-size: clamp(1.45rem, 2.6vw, 1.9rem); margin-bottom: 0.35rem; }
+  .section-head p { font-size: 0.96rem; color: var(--muted); }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.2rem 1.3rem; box-shadow: var(--shadow-sm); margin-bottom: 1.15rem; }
+
+  /* Bench Frame */
+  .bench-card { background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius); box-shadow: var(--shadow-md); overflow: hidden; margin-bottom: 1.85rem; }
+  .bench-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem;
+    padding: 0.65rem 1rem; border-bottom: 1px solid var(--border); background: var(--subtle);
+    font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted);
+  }
+  .bench-fig { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+  .bench-fig strong { color: var(--ink); font-weight: 600; }
+  .bench-controls { display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
+  .bench-stage {
+    padding: 1.05rem 1rem 0.9rem; background-color: var(--bg);
+    background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+    background-size: 18px 18px; border-bottom: 1px solid var(--border);
+  }
+  .bench-svg { display: block; width: 100%; height: auto; max-height: 465px; user-select: none; }
+  .part-node { cursor: pointer; outline: none; }
+  .part-ring { opacity: 0; transition: opacity 160ms ease; pointer-events: none; }
+  .part-node:hover .part-ring, .part-node:focus-visible .part-ring, .part-node.is-active .part-ring { opacity: 1; }
+  .bench-svg.labels-off .part-label-grp { opacity: 0; pointer-events: none; }
+  .anim-geo { transition: opacity 180ms ease; }
+  .svg-card-face { transition: fill 160ms ease, stroke 160ms ease; }
+  .part-node:hover .svg-card-face { stroke-width: 2; }
+  .part-node.is-active .svg-card-face { filter: url(#softShadow); }
+  .chart-frame {
+    width: 100%; height: auto; display: block; background: var(--bench-face);
+    border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-sm);
+  }
+  .chart-legend {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.1rem;
+    font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted);
+    padding: 0.45rem 0.85rem; border-top: 1px solid var(--border); background: var(--subtle);
+  }
+  .chart-legend span { display: inline-flex; align-items: center; gap: 0.38rem; }
+  .lg-sw { display: inline-block; width: 14px; height: 4px; border-radius: 2px; }
+  .lg-sq { display: inline-block; width: 11px; height: 11px; border-radius: 3px; }
+
+  /* Step Inspection Strip */
+  .step-strip {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1rem; align-items: center;
+    padding: 0.95rem 1.2rem; background: var(--surface); border-bottom: 1px solid var(--border);
+  }
+  .step-index { font-family: var(--font-mono); font-size: 0.95rem; font-weight: 700; color: var(--accent-btn-ink); background: var(--accent-btn); padding: 0.35rem 0.65rem; border-radius: 6px; min-width: 2.8rem; text-align: center; }
+  .step-copy h3 { font-size: 1.08rem; margin-bottom: 0.15rem; }
+  .step-copy p { font-size: 0.9rem; color: var(--muted); margin: 0; }
+  .step-metric { font-family: var(--font-mono); font-size: 0.98rem; font-weight: 600; color: var(--ink); text-align: right; white-space: nowrap; }
+  .step-metric small { display: block; font-size: 0.72rem; font-weight: 500; color: var(--muted); }
+
+  /* Deck & Controls */
+  .deck { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; padding: 1rem 1.2rem; background: var(--surface); border-bottom: 1px solid var(--border); }
+  .deck-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; margin-bottom: 1rem; }
+  .ctrl-box { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.75rem 0.88rem; background: var(--bg); }
+  .ctrl-box label { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.82rem; font-weight: 600; color: var(--ink); margin-bottom: 0.4rem; gap: 0.4rem; }
+  .ctrl-val { font-family: var(--font-mono); font-size: 0.88rem; font-weight: 700; color: var(--accent); white-space: nowrap; }
+  .ctrl-val.dem { color: var(--dem); }
+  .ctrl-val.warn { color: var(--warn); }
+  .ctrl-val.risk { color: var(--risk); }
+  .ctrl-box input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+  .ctrl-hint { font-size: 0.76rem; color: var(--muted); margin-top: 0.28rem; line-height: 1.36; }
+
+  .identity-strip {
+    padding: 0.85rem 1.2rem; background: var(--surface); border-bottom: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.7rem;
+    font-family: var(--font-mono); font-size: 0.86rem;
+  }
+  .id-eq { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; font-weight: 600; }
+  .id-pill { padding: 0.22rem 0.6rem; border-radius: 6px; border: 1px solid var(--border); background: var(--subtle); font-size: 0.8rem; font-weight: 700; }
+  .id-pill.ok { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+  .id-pill.warn { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
+  .id-pill.bad { background: var(--risk-soft); border-color: var(--risk); color: var(--risk); }
+
+  .presets-bar { padding: 0.85rem 1.2rem; background: var(--subtle); display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+  .presets-label { font-family: var(--font-mono); font-size: 0.73rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-right: 0.25rem; }
+  .preset-note { width: 100%; font-size: 0.88rem; color: var(--ink); padding-top: 0.35rem; margin-top: 0.2rem; border-top: 1px dashed var(--border); }
+  .preset-note strong { color: var(--accent); }
+
+  /* KPI & Alerts */
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.65rem; margin-bottom: 1rem; }
+  .kpi-box { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.75rem 0.88rem; background: var(--bg); }
+  .kpi-box small { display: block; font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 0.18rem; }
+  .kpi-box strong { font-family: var(--font-mono); font-size: 1.22rem; color: var(--ink); }
+  .kpi-box.is-good { background: var(--ok-soft); border-color: var(--ok); }
+  .kpi-box.is-good strong { color: var(--ok); }
+  .kpi-box.is-warn { background: var(--warn-soft); border-color: var(--warn); }
+  .kpi-box.is-warn strong { color: var(--warn); }
+  .kpi-box.is-bad { background: var(--risk-soft); border-color: var(--risk); }
+  .kpi-box.is-bad strong { color: var(--risk); }
+
+  .alert-box { margin-top: 0.9rem; padding: 0.78rem 0.95rem; border-radius: var(--radius-sm); border: 1px solid var(--border); border-left: 4px solid var(--accent); background: var(--subtle); font-size: 0.89rem; line-height: 1.5; }
+  .alert-box.is-warn { background: var(--warn-soft); border-color: var(--warn); border-left-color: var(--warn); }
+  .alert-box.is-risk { background: var(--risk-soft); border-color: var(--risk); border-left-color: var(--risk); }
+
+  /* Parts List */
+  .parts-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--border); }
+  .parts-item {
+    display: grid; grid-template-columns: 3.1rem minmax(170px, 230px) minmax(0, 1fr);
+    gap: 0.6rem 1.1rem; align-items: baseline; padding: 0.88rem 0.65rem;
+    border-bottom: 1px solid var(--border); cursor: pointer; transition: background-color 140ms ease;
+  }
+  .parts-item:hover, .parts-item.is-active { background: var(--accent-soft); }
+  .part-num { font-family: var(--font-mono); font-size: 0.92rem; font-weight: 600; color: var(--accent); }
+  .part-name { font-family: var(--font-serif); font-size: 1.05rem; font-weight: 600; color: var(--ink); }
+  .part-desc { font-size: 0.91rem; color: var(--muted); margin: 0; }
+  .part-desc strong { color: var(--ink); }
+
+  /* Chapter 02: Shift vs Slide Sorter */
+  .sorter-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.65rem; padding: 0.7rem 0.95rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); margin-bottom: 1rem; font-size: 0.89rem; }
+  .sorter-meta strong { font-family: var(--font-mono); color: var(--accent); }
+  .sorter-grid { display: grid; gap: 0.75rem; }
+  .sorter-card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 0.95rem 1.1rem; }
+  .sorter-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem; margin-bottom: 0.55rem; }
+  .sorter-head h3 { font-size: 0.98rem; margin: 0; }
+  .sorter-opts { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .sort-btn {
+    appearance: none; min-height: 34px; padding: 0.3rem 0.65rem; border-radius: 6px;
+    border: 1px solid var(--border); background: var(--bg); color: var(--ink);
+    font-family: var(--font-sans); font-size: 0.82rem; font-weight: 600; cursor: pointer;
+  }
+  .sort-btn:hover { border-color: var(--accent); }
+  .sort-btn.is-right { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+  .sort-btn.is-wrong { background: var(--err-soft); border-color: var(--err); color: var(--err); }
+  .sorter-fb { margin-top: 0.6rem; padding: 0.6rem 0.82rem; border-radius: var(--radius-sm); font-size: 0.86rem; }
+  .sorter-fb.ok { background: var(--ok-soft); border: 1px solid var(--ok); }
+  .sorter-fb.err { background: var(--err-soft); border: 1px solid var(--err); }
+  .visual-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; margin-bottom: 1.15rem; }
+  .vc-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.85rem 1rem; box-shadow: var(--shadow-sm); }
+  .vc-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; margin-bottom: 0.45rem; }
+  .vc-head h3 { font-size: 0.96rem; }
+  .vc-tag { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .vc-tag.dem { color: var(--dem); }
+  .vc-tag.ok { color: var(--accent); }
+  .vc-cap { font-size: 0.82rem; color: var(--muted); margin: 0.45rem 0 0; line-height: 1.42; }
+
+  /* Chapter 03: Surplus Comparison Bar */
+  .surplus-compare { margin-top: 0.85rem; padding: 0.8rem 0.95rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); }
+  .sc-row { margin-bottom: 0.55rem; }
+  .sc-row:last-child { margin-bottom: 0; }
+  .sc-lbl { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--font-mono); font-size: 0.76rem; color: var(--muted); margin-bottom: 0.24rem; gap: 0.5rem; }
+  .sc-lbl strong { color: var(--ink); }
+  .sc-track { display: flex; height: 18px; border-radius: 5px; overflow: hidden; background: var(--subtle); border: 1px solid var(--border); }
+  .sc-seg { height: 100%; transition: width 220ms ease; }
+  .sc-seg.cs { background: var(--dem); opacity: 0.85; }
+  .sc-seg.ps { background: var(--accent); opacity: 0.85; }
+  .sc-seg.dwl { background: repeating-linear-gradient(-45deg, var(--risk), var(--risk) 5px, transparent 5px, transparent 9px); background-color: var(--risk-soft); border-left: 1px solid var(--risk); }
+
+  /* Chapter 04: Double Shifts */
+  .ds-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; margin-bottom: 1rem; }
+  .ds-outcome {
+    border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg);
+    padding: 0.95rem 1.05rem; text-align: center;
+  }
+  .ds-outcome small { display: block; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 0.25rem; }
+  .ds-outcome strong { font-family: var(--font-mono); font-size: 1.55rem; color: var(--ink); display: block; }
+  .ds-outcome span { font-size: 0.84rem; color: var(--muted); }
+  .ds-outcome.is-certain { background: var(--ok-soft); border-color: var(--ok); }
+  .ds-outcome.is-certain strong { color: var(--ok); }
+  .ds-outcome.is-ambig { background: var(--warn-soft); border-color: var(--warn); }
+  .ds-outcome.is-ambig strong { color: var(--warn); }
+  .ds-visual-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(240px, 1fr); gap: 0.95rem; margin-bottom: 1rem; align-items: stretch; }
+  .ds-matrix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; height: 100%; }
+  .ds-cell {
+    appearance: none; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg);
+    padding: 0.7rem 0.75rem; text-align: left; cursor: pointer; display: flex; flex-direction: column;
+    justify-content: space-between; gap: 0.28rem; color: var(--ink); font-family: var(--font-sans);
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+  .ds-cell:hover { border-color: var(--accent); background: var(--subtle); }
+  .ds-cell[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+  .ds-cell-hd { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: var(--ink); }
+  .ds-cell-res { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); line-height: 1.4; }
+  .ds-cell-res strong { color: var(--ok); }
+  .ds-cell-res em { font-style: normal; color: var(--warn); font-weight: 600; }
+
+  /* Playbook & Quiz */
+  .mini-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; padding: 0.65rem 0.85rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); margin-bottom: 0.95rem; }
+  .mgr-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.6rem; margin-bottom: 0.8rem; }
+  .mgr-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .mgr-progress { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); }
+  .mgr-panel { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1.05rem 1.15rem; background: var(--bg); }
+  .mgr-head-row { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 1rem; align-items: center; margin-bottom: 0.8rem; }
+  .mgr-mini-svg { width: 100%; height: auto; display: block; background: var(--bench-face); border: 1px solid var(--border); border-radius: 8px; }
+  .mgr-q { font-weight: 600; font-size: 0.98rem; margin: 0; color: var(--ink); }
+  .mgr-choices { display: grid; gap: 0.45rem; }
+  .mgr-choice {
+    appearance: none; width: 100%; text-align: left; font-family: var(--font-sans); font-size: 0.9rem;
+    padding: 0.68rem 0.88rem; border-radius: var(--radius-sm); border: 1px solid var(--border);
+    background: var(--surface); color: var(--ink); cursor: pointer;
+    display: flex; align-items: flex-start; gap: 0.6rem; line-height: 1.44;
+  }
+  .mgr-choice:hover { border-color: var(--accent); background: var(--subtle); }
+  .mgr-choice.is-best { border-color: var(--ok); background: var(--ok-soft); }
+  .mgr-choice.is-warn { border-color: var(--warn); background: var(--warn-soft); }
+  .mgr-choice.is-risk { border-color: var(--err); background: var(--err-soft); }
+  .mgr-key { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; min-width: 1.5rem; height: 1.5rem; display: inline-flex; align-items: center; justify-content: center; border-radius: 4px; border: 1px solid var(--border); background: var(--bg); flex-shrink: 0; }
+  .mgr-fb { margin-top: 0.8rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); padding: 0.85rem 0.95rem; font-size: 0.89rem; }
+  .mgr-fb-head { font-weight: 700; margin-bottom: 0.25rem; }
+  .mgr-fb-head.best { color: var(--ok); }
+  .mgr-fb-head.warn { color: var(--warn); }
+  .mgr-fb-head.risk { color: var(--err); }
+  .mgr-imp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; margin-top: 0.65rem; }
+  .mgr-imp-item { border: 1px solid var(--border); border-radius: 6px; padding: 0.5rem 0.65rem; background: var(--bg); }
+  .mgr-imp-lbl { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); display: flex; justify-content: space-between; margin-bottom: 0.25rem; }
+  .mgr-imp-track { height: 7px; border-radius: 4px; background: var(--subtle); overflow: hidden; }
+  .mgr-imp-bar { height: 100%; border-radius: 4px; background: var(--accent); transition: width 180ms ease; }
+  .mgr-imp-bar.mid { background: var(--warn-fill); }
+  .mgr-imp-bar.low { background: var(--risk); }
+
+  .quiz-summary { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.65rem; padding: 0.75rem 0.95rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); margin-bottom: 1rem; font-size: 0.9rem; }
+  .quiz-summary strong { font-family: var(--font-mono); color: var(--accent); }
+  .quiz-meter { width: 100%; height: 7px; border-radius: 4px; background: var(--subtle); overflow: hidden; margin-top: 0.25rem; }
+  .quiz-meter-fill { height: 100%; width: 0%; background: var(--accent); border-radius: 4px; transition: width 220ms ease; }
+  .scenario-grid { display: grid; gap: 0.95rem; }
+  .q-card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 1.05rem 1.2rem; box-shadow: var(--shadow-sm); }
+  .q-card fieldset { border: 0; padding: 0; margin: 0; }
+  .q-legend { font-size: 1rem; font-weight: 600; color: var(--ink); margin-bottom: 0.75rem; line-height: 1.42; }
+  .q-tag { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 0.2rem; }
+  .choice-list { display: grid; gap: 0.42rem; }
+  .choice-btn {
+    appearance: none; width: 100%; text-align: left; font-family: var(--font-sans); font-size: 0.91rem;
+    padding: 0.62rem 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border);
+    background: var(--bg); color: var(--ink); cursor: pointer; display: flex; align-items: flex-start; gap: 0.6rem;
+  }
+  .choice-btn:hover { border-color: var(--accent); background: var(--subtle); }
+  .choice-btn.is-correct { background: var(--ok-soft); border-color: var(--ok); }
+  .choice-btn.is-wrong { background: var(--err-soft); border-color: var(--err); }
+  .choice-key { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; min-width: 1.45rem; height: 1.45rem; border-radius: 4px; border: 1px solid var(--border); background: var(--surface); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .feedback { margin-top: 0.7rem; padding: 0.65rem 0.85rem; border-radius: var(--radius-sm); font-size: 0.88rem; }
+  .feedback.ok { background: var(--ok-soft); border: 1px solid var(--ok); }
+  .feedback.err { background: var(--err-soft); border: 1px solid var(--err); }
+
+  .data-table { width: 100%; border-collapse: collapse; font-size: 0.89rem; margin-top: 0.8rem; }
+  .data-table th, .data-table td { text-align: left; padding: 0.6rem 0.7rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .data-table th { font-family: var(--font-mono); font-size: 0.73rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); background: var(--subtle); }
+  .chapter-nav { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.85rem; padding-top: 1.15rem; border-top: 1px solid var(--border); }
+  .site-footer { max-width: var(--maxw); margin: 0 auto; padding: 1.25rem; border-top: 1px solid var(--border); font-size: 0.84rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; }
+
+  @media (max-width: 960px) {
+    .tablist { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .deck, .deck-2, .ds-grid, .mgr-imp-grid, .visual-compare, .ds-visual-grid, .mgr-head-row { grid-template-columns: 1fr; }
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .step-strip { grid-template-columns: auto minmax(0, 1fr); }
+    .step-metric { grid-column: 1 / -1; text-align: left; padding-top: 0.25rem; border-top: 1px solid var(--border); }
+    .parts-item { grid-template-columns: 2.5rem minmax(0, 1fr); }
+    .part-desc { grid-column: 2 / -1; }
+  }
+  @media (max-width: 600px) {
+    .tablist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kpi-grid { grid-template-columns: 1fr; }
+    .shell { padding: 1.4rem 0.9rem 3rem; }
+  }
+  @media print {
+    .topbar, .tablist-wrap, .chapter-nav, .bench-controls, .presets-bar { display: none !important; }
+    .panel[hidden] { display: block !important; }
+    body { background: #FFFFFF; color: #000000; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to interactive bench</a>
+
+<header class="topbar" role="banner">
+  <div class="topbar-inner">
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-sm btn-ghost" id="btn-theme-quick" aria-label="Toggle light and dark theme">Theme: Light</button>
+      <button type="button" class="btn btn-sm btn-ghost" id="btn-access-toggle" aria-expanded="false" aria-controls="access-panel">Display &amp; access</button>
+    </div>
+  </div>
+  <div class="access-panel" id="access-panel" hidden>
+    <div class="access-inner" role="region" aria-label="Display and reading preferences">
+      <div class="access-group">
+        <span class="access-label">Theme</span>
+        <button type="button" class="btn btn-sm" data-theme="light" aria-pressed="true">Light</button>
+        <button type="button" class="btn btn-sm" data-theme="dark" aria-pressed="false">Dark</button>
+      </div>
+      <div class="access-group">
+        <span class="access-label">Text size</span>
+        <button type="button" class="btn btn-sm" data-size="100%" aria-pressed="true">100%</button>
+        <button type="button" class="btn btn-sm" data-size="115%" aria-pressed="false">115%</button>
+        <button type="button" class="btn btn-sm" data-size="130%" aria-pressed="false">130%</button>
+      </div>
+      <div class="access-group">
+        <span class="access-label">Spacing</span>
+        <button type="button" class="btn btn-sm" data-space="standard" aria-pressed="true">Standard</button>
+        <button type="button" class="btn btn-sm" data-space="relaxed" aria-pressed="false">Relaxed</button>
+      </div>
+      <div class="access-group">
+        <span class="access-label">Motion</span>
+        <button type="button" class="btn btn-sm" data-motion="standard" aria-pressed="true">Standard</button>
+        <button type="button" class="btn btn-sm" data-motion="reduced" aria-pressed="false">Reduced</button>
+      </div>
+    </div>
+  </div>
+  <div class="progress-wrap" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+</header>
+
+<main id="main-content" class="shell">
+  <section class="hero" aria-labelledby="page-title">
+    <p class="hero-kicker">Business Fundamentals · Interactive Market Bench</p>
+    <h1 id="page-title">Anatomy of Supply, Demand &amp; Market Equilibrium</h1>
+    <p class="hero-lead"><strong>Prices aren’t picked in a vacuum.</strong> Shift buyer demand and producer supply for <em>Harbor Roasters</em> coffee bags to see equilibrium price move, watch shortages and surpluses self-correct, and test what happens when price controls block the market.</p>
+  </section>
+
+  <nav class="tablist-wrap" aria-label="Lesson chapters">
+    <div class="tablist-meta">
+      <span id="chapter-meta">Chapter 1 of 6 · Self-contained interactive lesson</span>
+    </div>
+    <div class="tablist" role="tablist" aria-label="Supply, Demand and Equilibrium chapters">
+      <button type="button" class="tab-btn is-visited" role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true" data-tab="0"><span class="tab-done" aria-hidden="true"></span><span class="tab-num">01</span><span>Market Bench</span></button>
+      <button type="button" class="tab-btn" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false" data-tab="1"><span class="tab-done" aria-hidden="true"></span><span class="tab-num">02</span><span>Shift vs. Slide</span></button>
+      <button type="button" class="tab-btn" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" data-tab="2"><span class="tab-done" aria-hidden="true"></span><span class="tab-num">03</span><span>Controls &amp; DWL</span></button>
+      <button type="button" class="tab-btn" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" data-tab="3"><span class="tab-done" aria-hidden="true"></span><span class="tab-num">04</span><span>Double Shifts</span></button>
+      <button type="button" class="tab-btn" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" data-tab="4"><span class="tab-done" aria-hidden="true"></span><span class="tab-num">05</span><span>Market Playbook</span></button>
+      <button type="button" class="tab-btn" role="tab" id="tab-5" aria-controls="panel-5" aria-selected="false" data-tab="5"><span class="tab-done" aria-hidden="true"></span><span class="tab-num">06</span><span>Mastery Check</span></button>
+    </div>
+  </nav>
+
+  <!-- CHAPTER 01: MARKET BENCH -->
+  <section class="panel" role="tabpanel" id="panel-0" aria-labelledby="tab-0">
+    <section class="bench-card" aria-label="Interactive Supply and Demand schematic bench">
+      <div class="bench-bar">
+        <div class="bench-fig">
+          <strong>Fig 1</strong>
+          <span>·</span>
+          <span>Coffee-bag market equilibrium chart</span>
+          <span>·</span>
+          <span class="mono" style="font-size:0.74rem;">keys: ← → step · L labels · R reset</span>
+        </div>
+        <div class="bench-controls">
+          <button type="button" class="btn btn-sm btn-ghost" id="btn-snap-eq">snap to E*</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="btn-step-prev" aria-label="Previous part">&larr;</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="btn-step-next" aria-label="Next part">&rarr;</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="btn-toggle-labels" aria-pressed="true">labels on</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="btn-reset-bench">reset</button>
+        </div>
+      </div>
+
+      <div class="bench-stage">
+        <svg id="bench-svg" class="bench-svg" viewBox="0 0 960 436" role="img" aria-labelledby="sd-svg-title sd-svg-desc">
+          <title id="sd-svg-title">Interactive Supply and Demand Market Equilibrium Chart.</title>
+          <desc id="sd-svg-desc">Plot showing Demand and Supply curves, ghost baseline curves, live shift arrows, shaded Consumer and Producer Surplus triangles with gradients, Equilibrium point E* with axis tags, and optional market price line displaying surplus or shortage.</desc>
+          <defs>
+            <linearGradient id="csGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--dem)" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="var(--dem)" stop-opacity="0.06" />
+            </linearGradient>
+            <linearGradient id="psGrad" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.06" />
+            </linearGradient>
+            <pattern id="gapHatchWarn" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="8" stroke="var(--warn-fill)" stroke-width="2" stroke-opacity="0.32" />
+            </pattern>
+            <pattern id="gapHatchRisk" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+              <line x1="0" y1="0" x2="0" y2="8" stroke="var(--risk)" stroke-width="2" stroke-opacity="0.30" />
+            </pattern>
+            <filter id="softShadow" x="-15%" y="-15%" width="130%" height="140%">
+              <feDropShadow dx="0" dy="2" stdDeviation="2.8" flood-color="#000000" flood-opacity="0.14" />
+            </filter>
+            <marker id="arrDem" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--dem)" />
+            </marker>
+            <marker id="arrSup" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--accent)" />
+            </marker>
+            <clipPath id="benchClip">
+              <rect x="104" y="48" width="564" height="292" rx="4" />
+            </clipPath>
+          </defs>
+
+          <!-- Outer plate frame -->
+          <rect x="14" y="14" width="932" height="408" rx="12" fill="none" stroke="var(--border)" stroke-dasharray="4 6" />
+          <text x="104" y="34" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" letter-spacing="0.06em" fill="var(--muted)">HARBOR ROASTERS · MONTHLY COFFEE-BAG MARKET</text>
+          <text x="668" y="34" text-anchor="end" font-family="ui-monospace, monospace" font-size="9.5" fill="var(--muted)">slope: ±$2.00 per 1,000 bags</text>
+
+          <!-- Plot area: x=104..668 (w=564, Q=0..10000), y=48..340 (h=292, P=0..28) -->
+          <rect x="104" y="48" width="564" height="292" rx="5" fill="var(--bench-face)" stroke="var(--border-strong)" stroke-width="1.3" />
+
+          <!-- Subtle coordinate grid -->
+          <g stroke="var(--border)" stroke-width="0.65" opacity="0.65">
+            <line x1="104" y1="121" x2="668" y2="121" stroke-dasharray="3 4" />
+            <line x1="104" y1="194" x2="668" y2="194" stroke-dasharray="3 4" />
+            <line x1="104" y1="267" x2="668" y2="267" stroke-dasharray="3 4" />
+            <line x1="245" y1="48" x2="245" y2="340" stroke-dasharray="3 4" />
+            <line x1="386" y1="48" x2="386" y2="340" stroke-dasharray="3 4" />
+            <line x1="527" y1="48" x2="527" y2="340" stroke-dasharray="3 4" />
+          </g>
+          <!-- Minor axis ticks -->
+          <g stroke="var(--border-strong)" stroke-width="1">
+            <line x1="98" y1="48" x2="104" y2="48" /><line x1="100" y1="84.5" x2="104" y2="84.5" />
+            <line x1="98" y1="121" x2="104" y2="121" /><line x1="100" y1="157.5" x2="104" y2="157.5" />
+            <line x1="98" y1="194" x2="104" y2="194" /><line x1="100" y1="230.5" x2="104" y2="230.5" />
+            <line x1="98" y1="267" x2="104" y2="267" /><line x1="100" y1="303.5" x2="104" y2="303.5" />
+            <line x1="98" y1="340" x2="104" y2="340" />
+            <line x1="104" y1="340" x2="104" y2="346" /><line x1="174.5" y1="340" x2="174.5" y2="344" />
+            <line x1="245" y1="340" x2="245" y2="346" /><line x1="315.5" y1="340" x2="315.5" y2="344" />
+            <line x1="386" y1="340" x2="386" y2="346" /><line x1="456.5" y1="340" x2="456.5" y2="344" />
+            <line x1="527" y1="340" x2="527" y2="346" /><line x1="597.5" y1="340" x2="597.5" y2="344" />
+            <line x1="668" y1="340" x2="668" y2="346" />
+          </g>
+
+          <!-- Clipped plot content -->
+          <g clip-path="url(#benchClip)">
+            <!-- Shaded Consumer & Producer Surplus -->
+            <polygon id="svg-cs-poly" points="104,131 329.6,214.9 104,214.9" fill="url(#csGrad)" />
+            <polygon id="svg-ps-poly" points="104,298.3 329.6,214.9 104,214.9" fill="url(#psGrad)" />
+
+            <!-- Area tags inside surplus triangles -->
+            <g class="part-label-grp" opacity="0.88">
+              <text id="svg-cs-tag" x="150" y="190" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="var(--dem)">CS</text>
+              <text id="svg-ps-tag" x="150" y="246" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="var(--accent)">PS</text>
+            </g>
+
+            <!-- Hatched Surplus/Shortage zone -->
+            <polygon id="svg-gap-zone" points="0,0 0,0 0,0" fill="url(#gapHatchRisk)" opacity="0" />
+
+            <!-- Ghost baseline curves (D0, S0) -->
+            <line x1="104" y1="131.4" x2="668" y2="340" stroke="var(--dem)" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.34" />
+            <line x1="104" y1="298.3" x2="668" y2="89.7" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.34" />
+            <g class="part-label-grp" opacity="0.58">
+              <text id="svg-d0-tag" x="628" y="317" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--dem)">D₀</text>
+              <text id="svg-s0-tag" x="628" y="114" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--accent)">S₀</text>
+            </g>
+
+            <!-- Dynamic shift arrows (hidden when shift == 0) -->
+            <line id="svg-d-arrow" x1="250" y1="190" x2="290" y2="190" stroke="var(--dem)" stroke-width="2" marker-end="url(#arrDem)" opacity="0" />
+            <line id="svg-s-arrow" x1="250" y1="240" x2="290" y2="240" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrSup)" opacity="0" />
+
+            <!-- Equilibrium horizontal & vertical drop guides -->
+            <line id="svg-eq-hy" x1="104" y1="214.9" x2="329.6" y2="214.9" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.85" />
+            <line id="svg-eq-vx" x1="329.6" y1="214.9" x2="329.6" y2="340" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.85" />
+
+            <!-- Active Demand & Supply curves (clickable!) -->
+            <g class="part-node" data-part="0" role="button" tabindex="-1" aria-label="Highlight Demand Curve">
+              <line id="svg-d-hit" x1="104" y1="131.4" x2="668" y2="340" stroke="transparent" stroke-width="16" />
+              <line id="svg-d-line" x1="104" y1="131.4" x2="668" y2="340" stroke="var(--dem)" stroke-width="3.4" stroke-linecap="round" />
+            </g>
+            <g class="part-node" data-part="1" role="button" tabindex="-1" aria-label="Highlight Supply Curve">
+              <line id="svg-s-hit" x1="104" y1="298.3" x2="668" y2="89.7" stroke="transparent" stroke-width="16" />
+              <line id="svg-s-line" x1="104" y1="298.3" x2="668" y2="89.7" stroke="var(--accent)" stroke-width="3.4" stroke-linecap="round" />
+            </g>
+
+            <!-- Active curve endpoint badges -->
+            <g class="part-label-grp">
+              <rect id="svg-d-badge-bg" x="556" y="294" width="28" height="17" rx="4" fill="var(--dem)" filter="url(#softShadow)" />
+              <text id="svg-d-badge-txt" x="570" y="305.5" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF">D₁</text>
+              <rect id="svg-s-badge-bg" x="556" y="102" width="28" height="17" rx="4" fill="var(--accent)" filter="url(#softShadow)" />
+              <text id="svg-s-badge-txt" x="570" y="113.5" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF">S₁</text>
+            </g>
+
+            <!-- Test Market Price line, Qd/Qs dots & Surplus/Shortage bracket -->
+            <line id="svg-mkt-line" x1="104" y1="214.9" x2="668" y2="214.9" stroke="var(--warn-fill)" stroke-width="2" stroke-dasharray="6 4" opacity="0.9" />
+            <line id="svg-gap-bar" x1="200" y1="214.9" x2="400" y2="214.9" stroke="var(--risk)" stroke-width="4.5" stroke-linecap="round" opacity="0" />
+            <circle id="svg-qd-dot" cx="329.6" cy="214.9" r="5" fill="var(--dem)" stroke="var(--bench-face)" stroke-width="1.8" opacity="0" />
+            <circle id="svg-qs-dot" cx="329.6" cy="214.9" r="5" fill="var(--accent)" stroke="var(--bench-face)" stroke-width="1.8" opacity="0" />
+            <g id="svg-gap-pill" opacity="0">
+              <rect id="svg-gap-bg" x="240" y="186" width="128" height="19" rx="5" fill="var(--risk-soft)" stroke="var(--risk)" stroke-width="1.2" filter="url(#softShadow)" />
+              <text id="svg-gap-lbl" x="304" y="198.5" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.2" font-weight="700" fill="var(--risk)">GAP</text>
+            </g>
+          </g>
+
+          <!-- Equilibrium dot & floating tag (above clip so never sliced) -->
+          <g class="part-node" id="svg-part-2" data-part="2" role="button" tabindex="0" aria-label="Part 03: Equilibrium Point">
+            <circle id="svg-eq-halo" cx="329.6" cy="214.9" r="13" fill="var(--warn-fill)" opacity="0.16" />
+            <circle class="part-ring" id="svg-eq-ring" cx="329.6" cy="214.9" r="17" fill="none" stroke="var(--warn)" stroke-width="2" stroke-dasharray="4 3" />
+            <circle id="svg-eq-dot" cx="329.6" cy="214.9" r="7" fill="var(--warn-fill)" stroke="var(--bench-face)" stroke-width="2.4" filter="url(#softShadow)" />
+            <rect id="svg-eq-pill" x="342" y="194" width="76" height="20" rx="5" fill="var(--surface)" stroke="var(--warn)" stroke-width="1.2" filter="url(#softShadow)" />
+            <text id="svg-eq-lbl" x="380" y="207.5" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.8" font-weight="700" fill="var(--warn)">E* $12.00</text>
+          </g>
+
+          <!-- Live P* and Q* axis badges -->
+          <g id="svg-p-badge-grp">
+            <rect id="svg-p-badge" x="48" y="205.5" width="48" height="19" rx="4" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.1" />
+            <text id="svg-p-badge-txt" x="72" y="218" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.2" font-weight="700" fill="var(--warn)">$12.00</text>
+          </g>
+          <g id="svg-q-badge-grp">
+            <rect id="svg-q-badge" x="307" y="343" width="45" height="18" rx="4" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.1" />
+            <text id="svg-q-badge-txt" x="329.6" y="355" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.2" font-weight="700" fill="var(--warn)">4.0k</text>
+          </g>
+
+          <!-- Axis Labels -->
+          <g font-family="ui-monospace, monospace" font-size="10" fill="var(--muted)">
+            <text x="91" y="52" text-anchor="end">$28</text>
+            <text x="91" y="125" text-anchor="end">$21</text>
+            <text x="91" y="198" text-anchor="end">$14</text>
+            <text x="91" y="271" text-anchor="end">$7</text>
+            <text x="91" y="343" text-anchor="end">$0</text>
+            <text x="104" y="360" text-anchor="middle">0</text>
+            <text x="245" y="360" text-anchor="middle">2.5k</text>
+            <text x="386" y="360" text-anchor="middle">5k</text>
+            <text x="527" y="360" text-anchor="middle">7.5k</text>
+            <text x="668" y="360" text-anchor="end">10k</text>
+          </g>
+          <text x="28" y="194" text-anchor="middle" transform="rotate(-90 28 194)" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600" letter-spacing="0.06em" fill="var(--muted)">PRICE PER 12-OZ BAG ($)</text>
+          <text x="386" y="376" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600" letter-spacing="0.05em" fill="var(--muted)">QUANTITY OF 12-OZ COFFEE BAGS / MONTH</text>
+
+          <!-- Compact legend top-right inside plot -->
+          <g class="part-label-grp">
+            <rect x="498" y="56" width="160" height="46" rx="6" fill="var(--surface)" opacity="0.94" stroke="var(--border)" filter="url(#softShadow)" />
+            <line x1="509" y1="71" x2="529" y2="71" stroke="var(--dem)" stroke-width="3.2" stroke-linecap="round" />
+            <text x="536" y="74.5" font-family="system-ui, sans-serif" font-size="10.2" font-weight="600" fill="var(--ink)">Demand (buyers)</text>
+            <line x1="509" y1="88" x2="529" y2="88" stroke="var(--accent)" stroke-width="3.2" stroke-linecap="round" />
+            <text x="536" y="91.5" font-family="system-ui, sans-serif" font-size="10.2" font-weight="600" fill="var(--ink)">Supply (roasters)</text>
+          </g>
+
+          <!-- Right-hand clickable anatomy cards (242px wide — spacious & editorial) -->
+          <text x="690" y="34" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" letter-spacing="0.06em" fill="var(--muted)">CLICK ANY ANATOMY CARD</text>
+
+          <g class="part-node is-active" id="svg-part-0" data-part="0" role="button" tabindex="0" aria-label="Part 01: Demand Curve">
+            <rect class="part-ring" x="683" y="43" width="252" height="50" rx="9" fill="none" stroke="var(--dem)" stroke-width="1.6" stroke-dasharray="4 3" />
+            <rect class="svg-card-face" x="688" y="48" width="242" height="40" rx="7" fill="var(--bench-face)" stroke="var(--dem)" stroke-width="1.3" />
+            <path d="M700 62 L714 76" stroke="var(--dem)" stroke-width="2.4" stroke-linecap="round" />
+            <circle cx="700" cy="62" r="2.2" fill="var(--dem)" />
+            <text x="723" y="65" font-family="ui-monospace, monospace" font-size="9.2" font-weight="700" fill="var(--dem)">01 · DEMAND SHIFT</text>
+            <text x="723" y="80" font-family="ui-monospace, monospace" font-size="10.6" font-weight="600" fill="var(--ink)" id="svg-c0">$0 · Baseline</text>
+          </g>
+
+          <g class="part-node" id="svg-part-1" data-part="1" role="button" tabindex="0" aria-label="Part 02: Supply Curve">
+            <rect class="part-ring" x="683" y="98" width="252" height="50" rx="9" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 3" />
+            <rect class="svg-card-face" x="688" y="103" width="242" height="40" rx="7" fill="var(--bench-face)" stroke="var(--accent)" stroke-width="1.3" />
+            <path d="M700 131 L714 117" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" />
+            <circle cx="714" cy="117" r="2.2" fill="var(--accent)" />
+            <text x="723" y="120" font-family="ui-monospace, monospace" font-size="9.2" font-weight="700" fill="var(--accent)">02 · SUPPLY SHIFT</text>
+            <text x="723" y="135" font-family="ui-monospace, monospace" font-size="10.6" font-weight="600" fill="var(--ink)" id="svg-c1">$0 · Baseline</text>
+          </g>
+
+          <g class="part-node" id="svg-part-3" data-part="3" role="button" tabindex="0" aria-label="Part 04: Surplus or Shortage">
+            <rect class="part-ring" x="683" y="153" width="252" height="50" rx="9" fill="none" stroke="var(--warn)" stroke-width="1.6" stroke-dasharray="4 3" />
+            <rect class="svg-card-face" x="688" y="158" width="242" height="40" rx="7" fill="var(--bench-face)" stroke="var(--border-strong)" stroke-width="1.2" id="svg-c3-box" />
+            <line x1="699" y1="178" x2="715" y2="178" stroke="var(--warn)" stroke-width="2" />
+            <circle cx="707" cy="178" r="3.2" fill="var(--warn-fill)" />
+            <text x="723" y="175" font-family="ui-monospace, monospace" font-size="9.2" font-weight="700" fill="var(--warn)" id="svg-c3-lbl">04 · MARKET CLEARS</text>
+            <text x="723" y="190" font-family="ui-monospace, monospace" font-size="10.6" font-weight="600" fill="var(--ink)" id="svg-c3">Equilibrium at $12.00</text>
+          </g>
+
+          <g class="part-node" id="svg-part-4" data-part="4" role="button" tabindex="0" aria-label="Part 05: Consumer Surplus">
+            <rect class="part-ring" x="683" y="208" width="252" height="50" rx="9" fill="none" stroke="var(--dem)" stroke-width="1.6" stroke-dasharray="4 3" />
+            <rect class="svg-card-face" x="688" y="213" width="242" height="40" rx="7" fill="var(--dem-soft)" stroke="var(--dem)" stroke-width="1.2" />
+            <polygon points="700,240 700,224 715,240" fill="var(--dem)" opacity="0.72" />
+            <text x="723" y="230" font-family="ui-monospace, monospace" font-size="9.2" font-weight="700" fill="var(--dem)">05 · CONSUMER SURPLUS</text>
+            <text x="723" y="245" font-family="ui-monospace, monospace" font-size="10.8" font-weight="700" fill="var(--ink)" id="svg-c4">$16,000 buyer value</text>
+          </g>
+
+          <g class="part-node" id="svg-part-5" data-part="5" role="button" tabindex="0" aria-label="Part 06: Producer Surplus">
+            <rect class="part-ring" x="683" y="263" width="252" height="50" rx="9" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 3" />
+            <rect class="svg-card-face" x="688" y="268" width="242" height="40" rx="7" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3" />
+            <polygon points="700,280 715,280 700,296" fill="var(--accent)" opacity="0.76" />
+            <text x="723" y="285" font-family="ui-monospace, monospace" font-size="9.2" font-weight="700" fill="var(--accent)">06 · PRODUCER SURPLUS</text>
+            <text x="723" y="300" font-family="ui-monospace, monospace" font-size="10.8" font-weight="700" fill="var(--accent)" id="svg-c5">$16,000 seller gain</text>
+          </g>
+
+          <!-- Mini Surplus Share Gauge inside right column -->
+          <text x="690" y="330" font-family="ui-monospace, monospace" font-size="8.6" font-weight="700" letter-spacing="0.04em" fill="var(--muted)">SURPLUS SPLIT</text>
+          <text x="930" y="330" text-anchor="end" font-family="ui-monospace, monospace" font-size="8.6" font-weight="700" fill="var(--ink)" id="svg-share-lbl">50% CS · 50% PS</text>
+          <rect x="688" y="334" width="242" height="8" rx="4" fill="var(--subtle)" stroke="var(--border)" stroke-width="0.8" />
+          <rect id="svg-share-cs" x="688" y="334" width="121" height="8" rx="4" fill="var(--dem)" opacity="0.82" />
+          <rect id="svg-share-ps" x="809" y="334" width="121" height="8" rx="4" fill="var(--accent)" opacity="0.82" />
+
+          <!-- Full-width Bottom Banner (826px wide!) -->
+          <rect x="104" y="388" width="826" height="24" rx="5" fill="var(--subtle)" stroke="var(--border)" />
+          <text x="517" y="403.5" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--ink)" id="svg-eq-banner">Equilibrium E*: P* = $12.00  ·  Q* = 4,000 bags  ·  Total Surplus = $32,000</text>
+        </svg>
+      </div>
+
+      <!-- Active Part Strip -->
+      <div class="step-strip" aria-live="polite">
+        <span class="step-index" id="active-part-num">01</span>
+        <div class="step-copy">
+          <h3 id="active-part-title">Demand Curve (D)</h3>
+          <p id="active-part-body"></p>
+        </div>
+        <div class="step-metric">
+          <span id="active-part-metric">$12.00</span>
+          <small id="active-part-sub">equilibrium price</small>
+        </div>
+      </div>
+
+      <!-- Sliders -->
+      <div class="deck">
+        <div class="ctrl-box">
+          <label for="sl-d"><span>Demand Shift (D)</span><span class="ctrl-val dem" id="val-d">$0 (Base)</span></label>
+          <input type="range" id="sl-d" min="-6" max="6" step="1" value="0" />
+          <div class="ctrl-hint">Right (+) = higher income, trend, or more buyers. Left (−) = weaker demand.</div>
+        </div>
+        <div class="ctrl-box">
+          <label for="sl-s"><span>Supply Shift (S)</span><span class="ctrl-val" id="val-s">$0 (Base)</span></label>
+          <input type="range" id="sl-s" min="-6" max="6" step="1" value="0" />
+          <div class="ctrl-hint">Right (+) = cheaper beans / better tech. Left (−) = frost, tariff, or higher cost.</div>
+        </div>
+        <div class="ctrl-box">
+          <label for="sl-p"><span>Test Market Price (P)</span><span class="ctrl-val warn" id="val-p">$12.00</span></label>
+          <input type="range" id="sl-p" min="4" max="20" step="0.5" value="12" />
+          <div class="ctrl-hint">Move off equilibrium to see live <strong>Surplus</strong> (above) or <strong>Shortage</strong> (below).</div>
+        </div>
+      </div>
+
+      <div class="identity-strip">
+        <div class="id-eq">
+          <span style="color:var(--dem);">Qd = <strong id="id-qd">4,000</strong></span>
+          <span>·</span>
+          <span style="color:var(--accent);">Qs = <strong id="id-qs">4,000</strong></span>
+          <span>·</span>
+          <span>Total Surplus = <strong id="id-ts">$32,000</strong></span>
+        </div>
+        <span class="id-pill ok" id="id-status">Equilibrium · Market Clears</span>
+      </div>
+
+      <div class="presets-bar">
+        <span class="presets-label">Shocks</span>
+        <button type="button" class="btn btn-sm" data-preset="base" aria-pressed="true">Balanced Market</button>
+        <button type="button" class="btn btn-sm" data-preset="viral" aria-pressed="false">Viral Trend (+D)</button>
+        <button type="button" class="btn btn-sm" data-preset="frost" aria-pressed="false">Bean Frost (−S)</button>
+        <button type="button" class="btn btn-sm" data-preset="tech" aria-pressed="false">Roaster Tech (+S)</button>
+        <button type="button" class="btn btn-sm" data-preset="both" aria-pressed="false">Double Shift (+D, +S)</button>
+        <div class="preset-note" id="preset-note"></div>
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="parts-heading">
+      <header class="section-head">
+        <h2 id="parts-heading">The six market parts</h2>
+        <p>Click any row to highlight that piece on the chart above.</p>
+      </header>
+      <ol class="parts-list" id="parts-list"></ol>
+    </section>
+
+    <div class="chapter-nav">
+      <span style="font-size:0.85rem; color:var(--muted);">Chapter 1 of 6</span>
+      <button type="button" class="btn btn-primary" data-jump="1">Next: Shift vs. Slide →</button>
+    </div>
+  </section>
+
+  <!-- CHAPTER 02: SHIFT VS SLIDE SORTER -->
+  <section class="panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" hidden>
+    <section class="section-block" aria-labelledby="svs-heading">
+      <header class="section-head">
+        <h2 id="svs-heading">Shift the curve vs. slide along it</h2>
+        <p>The #1 intro-econ exam trap: changing a product’s <strong>own price</strong> only moves <em>along</em> the existing curve. Changing anything else shifts the <em>entire</em> curve left or right.</p>
+      </header>
+      <div class="visual-compare" aria-label="Visual comparison of movement along a curve versus shifting the entire curve">
+        <div class="vc-card">
+          <div class="vc-head">
+            <h3>Slide Along the Curve</h3>
+            <span class="vc-tag dem">Own-price change</span>
+          </div>
+          <svg class="chart-frame" viewBox="0 0 380 165" role="img" aria-label="Diagram showing a dot sliding downward along a single fixed demand curve when price drops">
+            <defs>
+              <marker id="vcArrSlide" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--warn-fill)" />
+              </marker>
+            </defs>
+            <rect x="44" y="18" width="312" height="118" rx="4" fill="var(--bg)" opacity="0.55" />
+            <line x1="44" y1="18" x2="44" y2="136" stroke="var(--border-strong)" stroke-width="1.3" />
+            <line x1="44" y1="136" x2="356" y2="136" stroke="var(--border-strong)" stroke-width="1.3" />
+            <line x1="86" y1="34" x2="320" y2="122" stroke="var(--dem)" stroke-width="3.2" stroke-linecap="round" />
+            <line x1="44" y1="54" x2="139" y2="54" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3" />
+            <line x1="139" y1="54" x2="139" y2="136" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3" />
+            <line x1="44" y1="98" x2="256" y2="98" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3" />
+            <line x1="256" y1="98" x2="256" y2="136" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3" />
+            <path d="M 155 48 Q 204 66 246 82" fill="none" stroke="var(--warn-fill)" stroke-width="2.2" marker-end="url(#vcArrSlide)" />
+            <circle cx="139" cy="54" r="6" fill="var(--surface)" stroke="var(--dem)" stroke-width="2.6" />
+            <circle cx="256" cy="98" r="6.5" fill="var(--warn-fill)" stroke="var(--surface)" stroke-width="2" />
+            <text x="139" y="42" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="var(--ink)">A ($14)</text>
+            <text x="272" y="92" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="var(--warn)">B ($10)</text>
+            <text x="326" y="124" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="var(--dem)">D</text>
+            <text x="36" y="57" text-anchor="end" font-family="ui-monospace, monospace" font-size="8.8" fill="var(--muted)">P₁</text>
+            <text x="36" y="101" text-anchor="end" font-family="ui-monospace, monospace" font-size="8.8" fill="var(--muted)">P₂</text>
+            <text x="139" y="150" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.8" fill="var(--muted)">Q₁</text>
+            <text x="256" y="150" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.8" fill="var(--warn)">Q₂ ↑</text>
+          </svg>
+          <p class="vc-cap">Only <strong>the good’s own price</strong> changed—you travel from point A to point B on the <strong>exact same curve</strong>.</p>
+        </div>
+        <div class="vc-card">
+          <div class="vc-head">
+            <h3>Shift the Entire Curve</h3>
+            <span class="vc-tag ok">Income, taste, cost, tech</span>
+          </div>
+          <svg class="chart-frame" viewBox="0 0 380 165" role="img" aria-label="Diagram showing the entire demand curve shifting rightward from D0 to D1">
+            <defs>
+              <marker id="vcArrShift" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--accent)" />
+              </marker>
+            </defs>
+            <rect x="44" y="18" width="312" height="118" rx="4" fill="var(--bg)" opacity="0.55" />
+            <line x1="44" y1="18" x2="44" y2="136" stroke="var(--border-strong)" stroke-width="1.3" />
+            <line x1="44" y1="136" x2="356" y2="136" stroke="var(--border-strong)" stroke-width="1.3" />
+            <polygon points="74,34 148,34 316,122 242,122" fill="var(--accent)" opacity="0.14" />
+            <line x1="74" y1="34" x2="242" y2="122" stroke="var(--dem)" stroke-width="2" stroke-dasharray="5 4" opacity="0.55" />
+            <line x1="148" y1="34" x2="316" y2="122" stroke="var(--accent)" stroke-width="3.2" stroke-linecap="round" />
+            <line x1="112" y1="51" x2="173" y2="51" stroke="var(--accent)" stroke-width="2" marker-end="url(#vcArrShift)" />
+            <line x1="158" y1="78" x2="219" y2="78" stroke="var(--accent)" stroke-width="2" marker-end="url(#vcArrShift)" />
+            <line x1="205" y1="104" x2="266" y2="104" stroke="var(--accent)" stroke-width="2" marker-end="url(#vcArrShift)" />
+            <text x="68" y="31" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="var(--dem)">D₀</text>
+            <text x="322" y="124" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="var(--accent)">D₁</text>
+            <text x="200" y="150" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.8" fill="var(--accent)">More quantity at EVERY price →</text>
+          </svg>
+          <p class="vc-cap">An <strong>outside factor</strong> moved the whole line right—buyers demand more even when price stays constant.</p>
+        </div>
+      </div>
+
+      <div class="sorter-meta" aria-live="polite">
+        <span id="svs-score"><strong>0 / 8</strong> classified · Pick the exact curve effect for each headline.</span>
+        <button type="button" class="btn btn-sm btn-ghost" id="btn-svs-reset">Reset sorter</button>
+      </div>
+      <div class="sorter-grid" id="svs-grid"></div>
+    </section>
+    <div class="chapter-nav">
+      <button type="button" class="btn" data-jump="0">← Previous: Market Bench</button>
+      <button type="button" class="btn btn-primary" data-jump="2">Next: Controls &amp; DWL →</button>
+    </div>
+  </section>
+
+  <!-- CHAPTER 03: PRICE CONTROLS & DEADWEIGHT LOSS -->
+  <section class="panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+    <section class="section-block" aria-labelledby="ctrl-heading">
+      <header class="section-head">
+        <h2 id="ctrl-heading">Price ceilings, floors &amp; deadweight loss</h2>
+        <p>When laws cap prices below equilibrium (<strong>ceiling</strong>) or prop them above equilibrium (<strong>floor</strong>), mutually beneficial trades vanish—creating persistent shortages, surpluses, and <strong>Deadweight Loss</strong>.</p>
+      </header>
+      <div class="card">
+        <div class="mini-presets">
+          <span class="presets-label">Policy</span>
+          <button type="button" class="btn btn-sm" data-ctrl-mode="none" aria-pressed="true">Free Market</button>
+          <button type="button" class="btn btn-sm" data-ctrl-mode="ceiling" aria-pressed="false">Price Ceiling (Max)</button>
+          <button type="button" class="btn btn-sm" data-ctrl-mode="floor" aria-pressed="false">Price Floor (Min)</button>
+          <span style="margin-left:auto; font-family:var(--font-mono); font-size:0.78rem; color:var(--muted);" id="ctrl-eq-ref">Current E*: $12.00</span>
+        </div>
+
+        <div class="ctrl-box" style="margin-bottom:1rem;">
+          <label for="sl-ctrl"><span>Legal Price Limit</span><span class="ctrl-val warn" id="ctrl-val">$8.00</span></label>
+          <input type="range" id="sl-ctrl" min="4" max="20" step="0.5" value="8" />
+          <div class="ctrl-hint">Try a Ceiling <em>above</em> $12 (non-binding!) versus <em>below</em> $12 (binding shortage!).</div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box" id="pc-bind-box"><small>Status</small><strong id="pc-bind">Free Market</strong></div>
+          <div class="kpi-box"><small>Actual Trades (Q)</small><strong id="pc-q">4,000</strong></div>
+          <div class="kpi-box" id="pc-gap-box"><small>Shortage / Surplus</small><strong id="pc-gap">None</strong></div>
+          <div class="kpi-box" id="pc-dwl-box"><small>Deadweight Loss</small><strong id="pc-dwl">$0</strong></div>
+        </div>
+
+        <svg id="pc-svg" class="chart-frame" viewBox="0 0 880 315" role="img" aria-label="Price control and deadweight loss chart">
+          <defs>
+            <pattern id="pcDwlHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+              <rect width="8" height="8" fill="var(--risk-soft)" />
+              <line x1="0" y1="0" x2="0" y2="8" stroke="var(--risk)" stroke-width="2.2" stroke-opacity="0.58" />
+            </pattern>
+            <clipPath id="pcClip"><rect x="92" y="34" width="668" height="230" /></clipPath>
+          </defs>
+          <!-- Plot area: x=92..760 (w=668, Q=0..10000), y=34..264 (h=230, P=0..28) -->
+          <rect x="92" y="34" width="668" height="230" rx="4" fill="var(--bg)" opacity="0.45" stroke="var(--border)" />
+          <g stroke="var(--border)" stroke-width="0.65" stroke-dasharray="3 4" opacity="0.7">
+            <line x1="92" y1="91.5" x2="760" y2="91.5" />
+            <line x1="92" y1="149" x2="760" y2="149" />
+            <line x1="92" y1="206.5" x2="760" y2="206.5" />
+            <line x1="259" y1="34" x2="259" y2="264" />
+            <line x1="426" y1="34" x2="426" y2="264" />
+            <line x1="593" y1="34" x2="593" y2="264" />
+          </g>
+          <g clip-path="url(#pcClip)">
+            <polygon id="pc-cs-poly" points="92,100 359,165 92,165" fill="var(--dem)" opacity="0.16" />
+            <polygon id="pc-ps-poly" points="92,230 359,165 92,165" fill="var(--accent)" opacity="0.17" />
+            <polygon id="pc-dwl-poly" points="300,140 300,140 300,140" fill="url(#pcDwlHatch)" stroke="var(--risk)" stroke-width="1.4" />
+            <line id="pc-eq-vx" x1="359" y1="165" x2="359" y2="264" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="4 4" opacity="0.7" />
+            <line id="pc-qt-vx" x1="359" y1="165" x2="359" y2="264" stroke="var(--risk)" stroke-width="1.5" stroke-dasharray="4 3" opacity="0" />
+            <line id="pc-d-line" x1="92" y1="60" x2="760" y2="225" stroke="var(--dem)" stroke-width="3.2" stroke-linecap="round" />
+            <line id="pc-s-line" x1="92" y1="200" x2="760" y2="35" stroke="var(--accent)" stroke-width="3.2" stroke-linecap="round" />
+            <line id="pc-bar" x1="92" y1="140" x2="760" y2="140" stroke="var(--warn-fill)" stroke-width="3" stroke-dasharray="8 5" opacity="0" />
+            <line id="pc-gap-bar" x1="200" y1="140" x2="400" y2="140" stroke="var(--risk)" stroke-width="4.5" stroke-linecap="round" opacity="0" />
+            <circle id="pc-qd-dot" cx="359" cy="165" r="5" fill="var(--dem)" stroke="var(--bench-face)" stroke-width="1.8" opacity="0" />
+            <circle id="pc-qs-dot" cx="359" cy="165" r="5" fill="var(--accent)" stroke="var(--bench-face)" stroke-width="1.8" opacity="0" />
+            <text id="pc-dwl-lbl" x="300" y="165" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="var(--risk)" opacity="0">DWL</text>
+          </g>
+          <circle id="pc-eq-dot" cx="359" cy="165" r="6.5" fill="var(--warn-fill)" stroke="var(--bench-face)" stroke-width="2.2" />
+          <text id="pc-eq-lbl" x="370" y="157" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="var(--warn)">E*</text>
+          <g id="pc-bar-tag" opacity="0">
+            <rect id="pc-bar-bg" x="628" y="114" width="124" height="20" rx="5" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.1" />
+            <text id="pc-bar-lbl" x="690" y="127.5" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="var(--warn)">CEILING $8.00</text>
+          </g>
+          <g id="pc-gap-tag" opacity="0">
+            <rect id="pc-gap-bg" x="250" y="152" width="142" height="19" rx="5" fill="var(--risk-soft)" stroke="var(--risk)" stroke-width="1.1" />
+            <text id="pc-gap-txt" x="321" y="164.5" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.2" font-weight="700" fill="var(--risk)">SHORTAGE</text>
+          </g>
+          <!-- Status stamp top-right -->
+          <rect id="pc-stamp-bg" x="626" y="42" width="126" height="22" rx="5" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.2" />
+          <text id="pc-stamp-txt" x="689" y="56.5" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.4" font-weight="700" fill="var(--ok)">FREE MARKET</text>
+          <!-- Axes -->
+          <g font-family="ui-monospace, monospace" font-size="10" fill="var(--muted)">
+            <text x="82" y="38" text-anchor="end">$28</text>
+            <text x="82" y="95" text-anchor="end">$21</text>
+            <text x="82" y="153" text-anchor="end">$14</text>
+            <text x="82" y="210" text-anchor="end">$7</text>
+            <text x="82" y="268" text-anchor="end">$0</text>
+            <text x="92" y="282" text-anchor="middle">0</text>
+            <text x="259" y="282" text-anchor="middle">2.5k</text>
+            <text x="426" y="282" text-anchor="middle">5k</text>
+            <text x="593" y="282" text-anchor="middle">7.5k</text>
+            <text x="760" y="282" text-anchor="end">10k</text>
+          </g>
+          <text x="28" y="149" text-anchor="middle" transform="rotate(-90 28 149)" font-family="ui-monospace, monospace" font-size="9.2" font-weight="600" letter-spacing="0.06em" fill="var(--muted)">PRICE ($)</text>
+          <text x="426" y="301" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.6" font-weight="600" fill="var(--muted)">BLUE = CONSUMER SURPLUS  ·  EMERALD = PRODUCER SURPLUS  ·  HATCHED RED = DEADWEIGHT LOSS</text>
+        </svg>
+
+        <div class="surplus-compare" aria-label="Total surplus comparison bar">
+          <div class="sc-row">
+            <div class="sc-lbl"><span>Free Market Total Surplus (baseline)</span><strong id="pc-bar-free-lbl">$32,000</strong></div>
+            <div class="sc-track">
+              <div class="sc-seg cs" id="pc-seg-free-cs" style="width:50%"></div>
+              <div class="sc-seg ps" id="pc-seg-free-ps" style="width:50%"></div>
+            </div>
+          </div>
+          <div class="sc-row">
+            <div class="sc-lbl"><span>Under Current Policy (Kept CS + Kept PS + Lost DWL)</span><strong id="pc-bar-pol-lbl">100% kept · $0 lost</strong></div>
+            <div class="sc-track">
+              <div class="sc-seg cs" id="pc-seg-cs" style="width:50%"></div>
+              <div class="sc-seg ps" id="pc-seg-ps" style="width:50%"></div>
+              <div class="sc-seg dwl" id="pc-seg-dwl" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert-box" id="pc-alert" aria-live="polite"></div>
+      </div>
+
+      <table class="data-table">
+        <thead><tr><th>Policy Tool</th><th>Classic Example</th><th>Binding When…</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Price Ceiling</strong></td><td>Rent control, emergency price caps</td><td>Set <strong>below</strong> equilibrium (P*)</td><td>Persistent <strong>shortage</strong> (Qd &gt; Qs) &amp; waitlists.</td></tr>
+          <tr><td><strong>Price Floor</strong></td><td>Minimum wage, farm price supports</td><td>Set <strong>above</strong> equilibrium (P*)</td><td>Persistent <strong>surplus</strong> (Qs &gt; Qd) &amp; unsold output.</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <div class="chapter-nav">
+      <button type="button" class="btn" data-jump="1">← Previous: Shift vs. Slide</button>
+      <button type="button" class="btn btn-primary" data-jump="3">Next: Double Shifts →</button>
+    </div>
+  </section>
+
+  <!-- CHAPTER 04: DOUBLE SHIFTS MATRIX -->
+  <section class="panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+    <section class="section-block" aria-labelledby="ds-heading">
+      <header class="section-head">
+        <h2 id="ds-heading">Simultaneous double shifts</h2>
+        <p>When <em>both</em> Demand and Supply move at the same time, <strong>one</strong> outcome (Price or Quantity) is guaranteed—the other is <strong>ambiguous (?)</strong> until you know which shift is larger.</p>
+      </header>
+      <div class="card">
+        <div class="deck-2">
+          <div class="ctrl-box">
+            <label><span>Demand Shift Direction</span></label>
+            <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm" data-ds-d="up" aria-pressed="true">↑ Demand Increases</button>
+              <button type="button" class="btn btn-sm" data-ds-d="down" aria-pressed="false">↓ Demand Decreases</button>
+            </div>
+          </div>
+          <div class="ctrl-box">
+            <label><span>Supply Shift Direction</span></label>
+            <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm" data-ds-s="up" aria-pressed="true">↑ Supply Increases</button>
+              <button type="button" class="btn btn-sm" data-ds-s="down" aria-pressed="false">↓ Supply Decreases</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ctrl-box" style="margin-bottom:1rem;">
+          <label for="sl-ds-mag"><span>Which shift is bigger?</span><span class="ctrl-val" id="ds-mag-lbl">Equal shifts</span></label>
+          <input type="range" id="sl-ds-mag" min="-1" max="1" step="1" value="0" />
+          <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.74rem; color:var(--muted); margin-top:0.2rem;">
+            <span>Demand dominates</span><span>Equal magnitude</span><span>Supply dominates</span>
+          </div>
+        </div>
+
+        <div class="ds-visual-grid">
+          <svg id="ds-svg" class="chart-frame" viewBox="0 0 540 286" role="img" aria-label="Live simultaneous double shift supply and demand diagram">
+            <defs>
+              <marker id="dsArrDem" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--dem)" />
+              </marker>
+              <marker id="dsArrSup" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--accent)" />
+              </marker>
+              <marker id="dsArrMove" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--warn-fill)" />
+              </marker>
+              <clipPath id="dsClip"><rect x="64" y="26" width="446" height="214" /></clipPath>
+            </defs>
+            <rect x="64" y="26" width="446" height="214" rx="4" fill="var(--bg)" opacity="0.48" stroke="var(--border)" />
+            <g stroke="var(--border)" stroke-width="0.6" stroke-dasharray="3 4" opacity="0.7">
+              <line x1="64" y1="79.5" x2="510" y2="79.5" />
+              <line x1="64" y1="133" x2="510" y2="133" />
+              <line x1="64" y1="186.5" x2="510" y2="186.5" />
+              <line x1="175.5" y1="26" x2="175.5" y2="240" />
+              <line x1="287" y1="26" x2="287" y2="240" />
+              <line x1="398.5" y1="26" x2="398.5" y2="240" />
+            </g>
+            <g clip-path="url(#dsClip)">
+              <!-- Ghost baseline curves -->
+              <line id="ds-d0" x1="64" y1="80" x2="510" y2="240" stroke="var(--dem)" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.36" />
+              <line id="ds-s0" x1="64" y1="210" x2="510" y2="50" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.36" />
+              <!-- Shift arrows -->
+              <line id="ds-arr-d" x1="160" y1="120" x2="210" y2="120" stroke="var(--dem)" stroke-width="2" marker-end="url(#dsArrDem)" />
+              <line id="ds-arr-s" x1="160" y1="170" x2="210" y2="170" stroke="var(--accent)" stroke-width="2" marker-end="url(#dsArrSup)" />
+              <!-- Active curves -->
+              <line id="ds-d1" x1="64" y1="80" x2="510" y2="240" stroke="var(--dem)" stroke-width="3.2" stroke-linecap="round" />
+              <line id="ds-s1" x1="64" y1="210" x2="510" y2="50" stroke="var(--accent)" stroke-width="3.2" stroke-linecap="round" />
+              <!-- E0 -> E1 guide lines -->
+              <line id="ds-e0-hx" x1="64" y1="133" x2="287" y2="133" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3" opacity="0.55" />
+              <line id="ds-e0-vx" x1="287" y1="133" x2="287" y2="240" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3" opacity="0.55" />
+              <line id="ds-e1-hx" x1="64" y1="133" x2="287" y2="133" stroke="var(--warn)" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.85" />
+              <line id="ds-e1-vx" x1="287" y1="133" x2="287" y2="240" stroke="var(--warn)" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.85" />
+              <!-- Vector from E0 to E1 -->
+              <line id="ds-move-vec" x1="240" y1="133" x2="320" y2="133" stroke="var(--warn-fill)" stroke-width="2.4" marker-end="url(#dsArrMove)" />
+            </g>
+            <!-- E0 and E1 dots -->
+            <circle id="ds-e0-dot" cx="242" cy="148" r="5.5" fill="var(--surface)" stroke="var(--muted)" stroke-width="2.2" />
+            <text id="ds-e0-lbl" x="230" y="138" text-anchor="end" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="var(--muted)">E₀</text>
+            <circle id="ds-e1-dot" cx="330" cy="148" r="7" fill="var(--warn-fill)" stroke="var(--bench-face)" stroke-width="2.2" />
+            <rect id="ds-e1-pill" x="342" y="138" width="32" height="18" rx="4" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.1" />
+            <text id="ds-e1-lbl" x="358" y="150.5" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.4" font-weight="700" fill="var(--warn)">E₁</text>
+            <!-- Axes labels -->
+            <text x="54" y="34" text-anchor="end" font-family="ui-monospace, monospace" font-size="9.5" fill="var(--muted)">P</text>
+            <text x="54" y="242" text-anchor="end" font-family="ui-monospace, monospace" font-size="9.5" fill="var(--muted)">$0</text>
+            <text x="287" y="260" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.4" font-weight="600" fill="var(--muted)">QUANTITY (Q) · DASHED = BEFORE (D₀, S₀) · SOLID = AFTER (D₁, S₁)</text>
+            <text x="287" y="275" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.2" fill="var(--warn)" id="ds-svg-caption">Move the magnitude slider to watch E₁ tip up or down</text>
+          </svg>
+
+          <div class="ds-matrix" role="group" aria-label="2 by 2 double shift quick selector">
+            <button type="button" class="ds-cell" data-ds-combo="up:up" aria-pressed="true">
+              <span class="ds-cell-hd">D ↑  &amp;  S ↑</span>
+              <span class="ds-cell-res"><strong>Q ↑ definite</strong><br /><em>P ? ambiguous</em></span>
+            </button>
+            <button type="button" class="ds-cell" data-ds-combo="up:down" aria-pressed="false">
+              <span class="ds-cell-hd">D ↑  &amp;  S ↓</span>
+              <span class="ds-cell-res"><strong>P ↑ definite</strong><br /><em>Q ? ambiguous</em></span>
+            </button>
+            <button type="button" class="ds-cell" data-ds-combo="down:up" aria-pressed="false">
+              <span class="ds-cell-hd">D ↓  &amp;  S ↑</span>
+              <span class="ds-cell-res"><strong>P ↓ definite</strong><br /><em>Q ? ambiguous</em></span>
+            </button>
+            <button type="button" class="ds-cell" data-ds-combo="down:down" aria-pressed="false">
+              <span class="ds-cell-hd">D ↓  &amp;  S ↓</span>
+              <span class="ds-cell-res"><strong>Q ↓ definite</strong><br /><em>P ? ambiguous</em></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="ds-grid">
+          <div class="ds-outcome" id="ds-p-box">
+            <small>Equilibrium Price (P*)</small>
+            <strong id="ds-p-val">? Ambiguous</strong>
+            <span id="ds-p-sub">Depends on which shift is larger</span>
+          </div>
+          <div class="ds-outcome" id="ds-q-box">
+            <small>Equilibrium Quantity (Q*)</small>
+            <strong id="ds-q-val">↑ Definitely Rises</strong>
+            <span id="ds-q-sub">Both shifts push quantity up</span>
+          </div>
+        </div>
+
+        <div class="alert-box" id="ds-explain" aria-live="polite"></div>
+      </div>
+    </section>
+    <div class="chapter-nav">
+      <button type="button" class="btn" data-jump="2">← Previous: Controls &amp; DWL</button>
+      <button type="button" class="btn btn-primary" data-jump="4">Next: Market Playbook →</button>
+    </div>
+  </section>
+
+  <!-- CHAPTER 05: MARKET PLAYBOOK -->
+  <section class="panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" hidden>
+    <section class="section-block" aria-labelledby="pb-heading">
+      <header class="section-head">
+        <h2 id="pb-heading">Market playbook: make the call</h2>
+        <p>Four real-world supply and demand shocks—pick the sharpest business response and compare the tradeoffs.</p>
+      </header>
+      <div class="card">
+        <div class="mgr-top">
+          <div class="mgr-tabs" id="pb-tabs" role="group" aria-label="Market dilemmas"></div>
+          <span class="mgr-progress" id="pb-progress">0 / 4 dilemmas solved</span>
+        </div>
+        <div class="mgr-panel" id="pb-panel" aria-live="polite"></div>
+      </div>
+    </section>
+    <div class="chapter-nav">
+      <button type="button" class="btn" data-jump="3">← Previous: Double Shifts</button>
+      <button type="button" class="btn btn-primary" data-jump="5">Next: Mastery Check →</button>
+    </div>
+  </section>
+
+  <!-- CHAPTER 06: MASTERY CHECK -->
+  <section class="panel" role="tabpanel" id="panel-5" aria-labelledby="tab-5" hidden>
+    <section class="section-block" aria-labelledby="quiz-heading">
+      <header class="section-head">
+        <h2 id="quiz-heading">Mastery check</h2>
+        <p>Six exam-ready questions covering curve shifts, shortages/surpluses, binding controls, double shifts, and deadweight loss.</p>
+      </header>
+      <div class="quiz-summary" aria-live="polite">
+        <div style="flex:1 1 280px;">
+          <span id="quiz-score-txt"><strong>0 / 6</strong> answered · Pick an option on each question below.</span>
+          <div class="quiz-meter" aria-hidden="true"><div class="quiz-meter-fill" id="quiz-meter-fill"></div></div>
+        </div>
+        <button type="button" class="btn btn-sm btn-ghost" id="btn-quiz-reset">Reset answers</button>
+      </div>
+      <div class="scenario-grid" id="scenario-container"></div>
+    </section>
+    <div class="chapter-nav">
+      <button type="button" class="btn" data-jump="4">← Previous: Market Playbook</button>
+      <button type="button" class="btn" data-jump="0">Back to Chapter 01: Market Bench ↑</button>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <span>Anatomy of Supply, Demand &amp; Market Equilibrium · Self-Contained Module</span>
+  <span>Illustrative Harbor Roasters linear market model (slope ±$2 per 1,000 bags) · All equilibrium &amp; surplus figures exact.</span>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var TOTAL_TABS = 6;
+  var SLOPE = 0.002; // $2 per 1,000 units
+  var BASE_AD = 20;
+  var BASE_AS = 4;
+
+  var PARTS = [
+    { num: "01", title: "Demand Curve (D)", desc: "Shows the maximum price buyers are willing to pay at each quantity. Slopes <strong>downward</strong>: lower price → higher quantity demanded. Shifts when income, tastes, or rival prices change." },
+    { num: "02", title: "Supply Curve (S)", desc: "Shows the minimum price sellers need to produce each unit. Slopes <strong>upward</strong>: higher price → more output supplied. Shifts when input costs, weather, or technology change." },
+    { num: "03", title: "Equilibrium Point (E*)", desc: "Where <strong>Demand crosses Supply</strong> (Qd = Qs). At equilibrium price P*, there is zero shortage and zero surplus—no pressure for price to jump up or down." },
+    { num: "04", title: "Surplus / Shortage Mechanism", desc: "Above P*, sellers offer more than buyers want (<strong>Surplus</strong> → price falls). Below P*, buyers want more than sellers make (<strong>Shortage</strong> → price rises)." },
+    { num: "05", title: "Consumer Surplus", desc: "The blue triangle <strong>below Demand and above Price</strong>—the extra dollar value buyers received beyond what they actually had to pay." },
+    { num: "06", title: "Producer Surplus", desc: "The emerald triangle <strong>above Supply and below Price</strong>—the extra gain sellers earned above their minimum production cost." }
+  ];
+
+  var PRESETS = {
+    base: { d: 0, s: 0, p: 12, note: "<strong>Balanced Market:</strong> Demand and Supply cross at <strong>E* = $12.00 / 4,000 bags</strong> with $32,000 in Total Surplus." },
+    viral: { d: 4, s: 0, p: 14, note: "<strong>Viral Trend (+Demand):</strong> Whole Demand curve shifts right! Both equilibrium price (<strong>$14.00 ↑</strong>) and quantity (<strong>5,000 ↑</strong>) rise." },
+    frost: { d: 0, s: -4, p: 14, note: "<strong>Bean Frost (−Supply):</strong> Higher green-bean costs shift Supply left! Price climbs (<strong>$14.00 ↑</strong>) while quantity drops (<strong>3,000 ↓</strong>)." },
+    tech: { d: 0, s: 4, p: 10, note: "<strong>New Roaster Tech (+Supply):</strong> Lower costs shift Supply right! Price falls (<strong>$10.00 ↓</strong>) while quantity expands (<strong>5,000 ↑</strong>)." },
+    both: { d: 4, s: 4, p: 12, note: "<strong>Double Shift (+D &amp; +S):</strong> Quantity jumps sharply (<strong>6,000 ↑</strong>), while Price holds at <strong>$12.00</strong> because both shifts were equal—try moving D or S by $1!" }
+  };
+
+  var SVS_ITEMS = [
+    { text: "1. A viral social-media post makes specialty coffee trendy.", ans: "d_right", preset: "viral", why: "Tastes & preferences changed (not coffee’s price) → Demand shifts RIGHT." },
+    { text: "2. A severe frost destroys 30% of the coffee-bean harvest.", ans: "s_left", preset: "frost", why: "Key input became scarcer and costlier → Supply shifts LEFT." },
+    { text: "3. Harbor Roasters raises its own bag price from $12 to $15.", ans: "along", preset: "base", why: "Own-price change! Neither curve shifts—you simply SLIDE along the existing curve." },
+    { text: "4. An automated roasting machine cuts energy costs in half.", ans: "s_right", preset: "tech", why: "Cost-saving technology lets firms sell more at every price → Supply shifts RIGHT." },
+    { text: "5. A local recession reduces average household incomes.", ans: "d_left", preset: "base", why: "For a normal good, lower buyer income shifts Demand LEFT." },
+    { text: "6. Minimum packaging wages rise $4/hour across all roasters.", ans: "s_left", preset: "frost", why: "Higher production cost per bag → Supply shifts LEFT." },
+    { text: "7. Competitor tea shops double their prices overnight.", ans: "d_right", preset: "viral", why: "Tea is a substitute—pricier tea pushes drinkers to coffee → Demand shifts RIGHT." },
+    { text: "8. Harbor Roasters cuts its bag price from $12 to $9 during a sale.", ans: "along", preset: "base", why: "Changing the good’s own price creates a movement ALONG the curve (higher Qd), not a shift!" }
+  ];
+
+  var PB_CASES = [
+    {
+      id: "frost", label: "Bean Frost",
+      q: "A frost cuts global coffee supply sharply (Supply shifts LEFT). Your wholesale cost per bag just jumped $4. What is the realistic move?",
+      options: [
+        { text: "Freeze prices at $12 forever even if you sell every bag at a loss.", tier: "risk", why: "Ignoring input shocks leads to losses and shortages—you can’t outrun market scarcity indefinitely.", imp: [56, 22, 24] },
+        { text: "Raise prices moderately toward the new equilibrium, lock remaining bean supply, and explain the cost driver transparently.", tier: "best", why: "Sharing part of the cost shift balances volume retention with sustainable unit economics.", imp: [82, 86, 84] },
+        { text: "Triple your prices overnight to gouge regular customers.", tier: "warn", why: "Overshooting equilibrium creates a surplus of unsold bags and permanent brand damage.", imp: [42, 48, 22] }
+      ]
+    },
+    {
+      id: "cap", label: "City Price Cap",
+      q: "During a hurricane, the city imposes a binding price ceiling below equilibrium on bottled water. What naturally happens on store shelves?",
+      options: [
+        { text: "Shortages and empty shelves unless stores pair the cap with fair quantity limits per customer.", tier: "best", why: "At a capped price below equilibrium, Qd exceeds Qs—limits prevent hoarding and spread supply fairly.", imp: [76, 92, 88] },
+        { text: "Giant surpluses pile up because stores can charge too much.", tier: "risk", why: "Backwards! Surpluses come from price floors ABOVE equilibrium, not ceilings below.", imp: [30, 28, 35] },
+        { text: "Nothing changes—lawmakers can override buyer demand directly.", tier: "risk", why: "Binding ceilings keep price from clearing the market, guaranteeing excess demand.", imp: [40, 32, 30] }
+      ]
+    },
+    {
+      id: "rush", label: "Viral Rush",
+      q: "A food influencer boosts demand for your seasonal roast overnight (Demand shifts RIGHT), and you’re selling out by 10 AM every day.",
+      options: [
+        { text: "Cut prices to celebrate your popularity.", tier: "risk", why: "Cutting price during excess demand worsens the shortage and leaves huge profit on the table.", imp: [52, 26, 40] },
+        { text: "Expand roasting shifts (shift Supply right) and allow modest dynamic pricing until supply catches up.", tier: "best", why: "Growing output while adjusting price slightly eliminates long stockouts and captures peak demand.", imp: [90, 88, 86] },
+        { text: "Stop taking orders permanently once 100 bags sell.", tier: "warn", why: "Protects quality, yet forfeits loyal new buyers to competitors who meet demand.", imp: [48, 52, 62] }
+      ]
+    },
+    {
+      id: "rival", label: "New Rival",
+      q: "Two low-cost roasters open nearby (market Supply shifts RIGHT), pushing local bag prices down from $12 to $10.",
+      options: [
+        { text: "Ignore market equilibrium and keep charging $12 with zero extra value.", tier: "warn", why: "Holding price above the new equilibrium creates a surplus—unsold bags sit on shelves.", imp: [42, 46, 38] },
+        { text: "Lower unit costs with smarter sourcing and differentiate on local roast freshness to protect a premium niche.", tier: "best", why: "Competing on both efficiency and unique value keeps demand resilient in a crowded market.", imp: [84, 86, 90] },
+        { text: "Dump bags below variable cost to drive both rivals bankrupt.", tier: "risk", why: "Price wars drain cash reserves quickly and rarely eliminate well-funded competitors.", imp: [60, 34, 20] }
+      ]
+    }
+  ];
+
+  var SCENARIOS = [
+    {
+      tag: "Q1 · Movement vs. Shift",
+      q: "If the price of coffee drops from $14 to $10 (everything else unchanged), what happens on the Demand diagram?",
+      choices: [
+        "The entire Demand curve shifts right",
+        "The entire Demand curve shifts left",
+        "We move downward along the SAME Demand curve (Quantity Demanded rises)",
+        "The Supply curve shifts left automatically"
+      ],
+      answer: 2,
+      explain: "A change in the product’s own price causes a movement along the curve—never a shift of the whole curve."
+    },
+    {
+      tag: "Q2 · Surplus vs. Shortage",
+      q: "In a market where equilibrium price is $12, a store sets its price at $16. What results?",
+      choices: [
+        "A shortage (Qd > Qs) pushing price up",
+        "A surplus (Qs > Qd) putting downward pressure on price",
+        "Exact market equilibrium",
+        "Consumer Surplus hits its maximum"
+      ],
+      answer: 1,
+      explain: "Above equilibrium, sellers want to supply far more than buyers will purchase—leaving unsold inventory (surplus)."
+    },
+    {
+      tag: "Q3 · Binding Price Ceiling",
+      q: "Equilibrium rent is $1,800/month. If a city passes a price ceiling at $2,200/month, what happens?",
+      choices: [
+        "A massive housing shortage starts immediately",
+        "It is NON-binding—the market stays at $1,800/month",
+        "Rent automatically jumps to $2,200",
+        "A large housing surplus forms"
+      ],
+      answer: 1,
+      explain: "A price ceiling only binds when set BELOW equilibrium. A maximum of $2,200 doesn’t restrict a $1,800 market!"
+    },
+    {
+      tag: "Q4 · Deadweight Loss",
+      q: "What does the Deadweight Loss (DWL) triangle represent under a binding price control?",
+      choices: [
+        "Extra tax revenue paid to the city",
+        "Mutually beneficial trades between buyers and sellers that no longer happen",
+        "Total profits earned by sellers",
+        "Higher wages for workers"
+      ],
+      answer: 1,
+      explain: "DWL measures lost total surplus—buyers willing to pay more than sellers’ cost who are prevented from trading."
+    },
+    {
+      tag: "Q5 · Double Shift Ambiguity",
+      q: "Both Demand AND Supply increase at the same time. Which outcome is DEFINITELY true?",
+      choices: [
+        "Equilibrium Price definitely rises",
+        "Equilibrium Price definitely falls",
+        "Equilibrium Quantity definitely rises (while Price is ambiguous)",
+        "Neither changes"
+      ],
+      answer: 2,
+      explain: "Both shifts push Quantity UP—while Demand pulls Price up and Supply pulls Price down, leaving Price indeterminate."
+    },
+    {
+      tag: "Q6 · Supply Shock",
+      q: "A major hurricane destroys coffee warehouses (Supply shifts LEFT) while Demand stays unchanged. How does equilibrium move?",
+      choices: [
+        "Price rises, Quantity falls",
+        "Price falls, Quantity rises",
+        "Both Price and Quantity rise",
+        "Both Price and Quantity fall"
+      ],
+      answer: 0,
+      explain: "Less supply creates upward pressure on price and fewer bags sold at the new equilibrium."
+    }
+  ];
+
+  var state = {
+    theme: "light", size: "100%", space: "standard", motion: "standard",
+    labels: true, activeTab: 0, visited: { 0: true }, activePart: 0,
+    preset: "base", dShift: 0, sShift: 0, mktP: 12,
+    svsPicks: {},
+    ctrlMode: "none", ctrlP: 8,
+    dsD: "up", dsS: "up", dsMag: 0,
+    pbIdx: 0, pbPicks: {},
+    quiz: {}
+  };
+
+  function fmt$(v) { return (v < 0 ? "−" : "") + "$" + Math.abs(Math.round(v)).toLocaleString("en-US"); }
+  function fmt$2(v) { return (v < 0 ? "−" : "") + "$" + Math.abs(v).toFixed(2); }
+  function fmtShift(v) { return (v > 0 ? "+" : v < 0 ? "−" : "") + "$" + Math.abs(v); }
+  function setText(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
+
+  function calcMarket(dShift, sShift) {
+    var ad = BASE_AD + dShift;
+    var as = BASE_AS - sShift;
+    var qEq = Math.max(0, Math.round((ad - as) / (2 * SLOPE)));
+    var pEq = as + SLOPE * qEq;
+    var cs = 0.5 * Math.max(0, ad - pEq) * qEq;
+    var ps = 0.5 * Math.max(0, pEq - as) * qEq;
+    return { ad: ad, as: as, qEq: qEq, pEq: pEq, cs: cs, ps: ps, ts: cs + ps };
+  }
+
+  function qDemand(ad, p) { return Math.max(0, Math.round((ad - p) / SLOPE)); }
+  function qSupply(as, p) { return Math.max(0, Math.round((p - as) / SLOPE)); }
+
+  function applyPrefs() {
+    var html = document.documentElement;
+    html.setAttribute("data-theme", state.theme);
+    html.setAttribute("data-spacing", state.space);
+    html.setAttribute("data-motion", state.motion);
+    html.style.fontSize = state.size;
+    var q = document.getElementById("btn-theme-quick");
+    if (q) q.textContent = "Theme: " + (state.theme === "dark" ? "Dark" : "Light");
+    document.querySelectorAll("button[data-theme]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-theme") === state.theme)); });
+    document.querySelectorAll("button[data-size]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-size") === state.size)); });
+    document.querySelectorAll("button[data-space]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-space") === state.space)); });
+    document.querySelectorAll("button[data-motion]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-motion") === state.motion)); });
+  }
+
+  function setTab(idx, scrollTop) {
+    idx = Math.max(0, Math.min(TOTAL_TABS - 1, idx));
+    state.activeTab = idx;
+    state.visited[idx] = true;
+    for (var i = 0; i < TOTAL_TABS; i++) {
+      var tb = document.getElementById("tab-" + i), pn = document.getElementById("panel-" + i);
+      if (tb) { tb.setAttribute("aria-selected", String(i === idx)); tb.classList.toggle("is-visited", Boolean(state.visited[i])); }
+      if (pn) pn.hidden = (i !== idx);
+    }
+    setText("chapter-meta", "Chapter " + (idx + 1) + " of " + TOTAL_TABS + " · Self-contained interactive lesson");
+    var pf = document.getElementById("progress-fill");
+    if (pf) pf.style.width = (((idx + 1) / TOTAL_TABS) * 100).toFixed(2) + "%";
+    if (scrollTop) {
+      var target = document.querySelector(".tablist-wrap");
+      if (target && target.scrollIntoView) target.scrollIntoView({ behavior: state.motion === "reduced" ? "auto" : "smooth", block: "start" });
+    }
+  }
+
+  function renderBench() {
+    var m = calcMarket(state.dShift, state.sShift);
+    var qd = qDemand(m.ad, state.mktP);
+    var qs = qSupply(m.as, state.mktP);
+    var diff = qs - qd; // >0 surplus, <0 shortage
+
+    document.getElementById("sl-d").value = String(state.dShift);
+    document.getElementById("sl-s").value = String(state.sShift);
+    document.getElementById("sl-p").value = String(state.mktP);
+    setText("val-d", fmtShift(state.dShift) + (state.dShift === 0 ? " (Base)" : state.dShift > 0 ? " (Right ↑)" : " (Left ↓)"));
+    setText("val-s", fmtShift(state.sShift) + (state.sShift === 0 ? " (Base)" : state.sShift > 0 ? " (Right ↑)" : " (Left ↓)"));
+    setText("val-p", fmt$2(state.mktP));
+
+    // Plot mapping: x=104..668 (w=564, Q=0..10000), y=340..48 (h=292, P=0..28)
+    function sx(q) { return 104 + (Math.max(0, Math.min(10000, q)) / 10000) * 564; }
+    function sy(p) { return 340 - (Math.max(0, Math.min(28, p)) / 28) * 292; }
+
+    var dY1 = sy(m.ad), dY2 = sy(m.ad - SLOPE * 10000);
+    var sY1 = sy(m.as), sY2 = sy(m.as + SLOPE * 10000);
+    ["svg-d-line", "svg-d-hit"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) { el.setAttribute("x1", "104"); el.setAttribute("y1", dY1.toFixed(1)); el.setAttribute("x2", "668"); el.setAttribute("y2", dY2.toFixed(1)); }
+    });
+    ["svg-s-line", "svg-s-hit"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) { el.setAttribute("x1", "104"); el.setAttribute("y1", sY1.toFixed(1)); el.setAttribute("x2", "668"); el.setAttribute("y2", sY2.toFixed(1)); }
+    });
+
+    // Dynamic floating curve badges (D / D1 and S / S1)
+    var dqBadge = Math.max(1200, Math.min(8600, qDemand(m.ad, 4)));
+    var dxB = sx(dqBadge), dyB = sy(m.ad - SLOPE * dqBadge);
+    var dBg = document.getElementById("svg-d-badge-bg"), dTx = document.getElementById("svg-d-badge-txt");
+    if (dBg && dTx) {
+      var dbx = Math.min(634, Math.max(114, dxB - 14)), dby = Math.min(314, Math.max(56, dyB - 24));
+      dBg.setAttribute("x", dbx.toFixed(1)); dBg.setAttribute("y", dby.toFixed(1));
+      dTx.setAttribute("x", (dbx + 14).toFixed(1)); dTx.setAttribute("y", (dby + 11.5).toFixed(1));
+      dTx.textContent = state.dShift === 0 ? "D₀" : "D₁";
+    }
+    var sqBadge = Math.max(1200, Math.min(8600, qSupply(m.as, 20)));
+    var sxB = sx(sqBadge), syB = sy(m.as + SLOPE * sqBadge);
+    var sBg = document.getElementById("svg-s-badge-bg"), sTx = document.getElementById("svg-s-badge-txt");
+    if (sBg && sTx) {
+      var sbx = Math.min(634, Math.max(114, sxB - 14)), sby = Math.min(300, Math.max(54, syB + 8));
+      sBg.setAttribute("x", sbx.toFixed(1)); sBg.setAttribute("y", sby.toFixed(1));
+      sTx.setAttribute("x", (sbx + 14).toFixed(1)); sTx.setAttribute("y", (sby + 11.5).toFixed(1));
+      sTx.textContent = state.sShift === 0 ? "S₀" : "S₁";
+    }
+
+    // Dynamic shift arrows between ghost curve and shifted curve
+    var dArr = document.getElementById("svg-d-arrow");
+    if (dArr) {
+      if (state.dShift !== 0) {
+        var adY = 160, pAtD = 28 - ((adY - 48) / 292) * 28;
+        var q0D = qDemand(BASE_AD, pAtD), q1D = qDemand(m.ad, pAtD);
+        var x0D = sx(q0D), x1D = sx(q1D);
+        if (Math.abs(x1D - x0D) > 12) {
+          dArr.setAttribute("x1", (x0D + (x1D > x0D ? 5 : -5)).toFixed(1));
+          dArr.setAttribute("x2", (x1D + (x1D > x0D ? -6 : 6)).toFixed(1));
+          dArr.setAttribute("y1", String(adY)); dArr.setAttribute("y2", String(adY));
+          dArr.setAttribute("opacity", "0.92");
+        } else dArr.setAttribute("opacity", "0");
+      } else dArr.setAttribute("opacity", "0");
+    }
+    var sArr = document.getElementById("svg-s-arrow");
+    if (sArr) {
+      if (state.sShift !== 0) {
+        var asY = 236, pAtS = 28 - ((asY - 48) / 292) * 28;
+        var q0S = qSupply(BASE_AS, pAtS), q1S = qSupply(m.as, pAtS);
+        var x0S = sx(q0S), x1S = sx(q1S);
+        if (Math.abs(x1S - x0S) > 12) {
+          sArr.setAttribute("x1", (x0S + (x1S > x0S ? 5 : -5)).toFixed(1));
+          sArr.setAttribute("x2", (x1S + (x1S > x0S ? -6 : 6)).toFixed(1));
+          sArr.setAttribute("y1", String(asY)); sArr.setAttribute("y2", String(asY));
+          sArr.setAttribute("opacity", "0.92");
+        } else sArr.setAttribute("opacity", "0");
+      } else sArr.setAttribute("opacity", "0");
+    }
+
+    var ex = sx(m.qEq), ey = sy(m.pEq);
+    document.getElementById("svg-eq-dot").setAttribute("cx", ex.toFixed(1));
+    document.getElementById("svg-eq-dot").setAttribute("cy", ey.toFixed(1));
+    document.getElementById("svg-eq-ring").setAttribute("cx", ex.toFixed(1));
+    document.getElementById("svg-eq-ring").setAttribute("cy", ey.toFixed(1));
+    var eqHalo = document.getElementById("svg-eq-halo");
+    if (eqHalo) { eqHalo.setAttribute("cx", ex.toFixed(1)); eqHalo.setAttribute("cy", ey.toFixed(1)); }
+
+    document.getElementById("svg-eq-vx").setAttribute("x1", ex.toFixed(1));
+    document.getElementById("svg-eq-vx").setAttribute("x2", ex.toFixed(1));
+    document.getElementById("svg-eq-vx").setAttribute("y1", ey.toFixed(1));
+    var eqHy = document.getElementById("svg-eq-hy");
+    if (eqHy) { eqHy.setAttribute("x2", ex.toFixed(1)); eqHy.setAttribute("y1", ey.toFixed(1)); eqHy.setAttribute("y2", ey.toFixed(1)); }
+
+    // Floating E* pill (auto-flip left if near right plot edge)
+    var pillW = 76, pillX = ex > 560 ? ex - pillW - 12 : ex + 12;
+    var pillY = Math.max(56, Math.min(310, ey - 10));
+    var eqPill = document.getElementById("svg-eq-pill");
+    if (eqPill) { eqPill.setAttribute("x", pillX.toFixed(1)); eqPill.setAttribute("y", pillY.toFixed(1)); }
+    var eqLbl = document.getElementById("svg-eq-lbl");
+    eqLbl.setAttribute("x", (pillX + pillW / 2).toFixed(1));
+    eqLbl.setAttribute("y", (pillY + 13.5).toFixed(1));
+    eqLbl.textContent = "E* " + fmt$2(m.pEq);
+
+    // Axis P* and Q* live badges
+    var pB = document.getElementById("svg-p-badge"), pBT = document.getElementById("svg-p-badge-txt");
+    if (pB && pBT) {
+      var pby = Math.max(48, Math.min(321, ey - 9.5));
+      pB.setAttribute("y", pby.toFixed(1)); pBT.setAttribute("y", (pby + 12.5).toFixed(1));
+      pBT.textContent = fmt$2(m.pEq);
+    }
+    var qB = document.getElementById("svg-q-badge"), qBT = document.getElementById("svg-q-badge-txt");
+    if (qB && qBT) {
+      var qbx = Math.max(104, Math.min(623, ex - 22.5));
+      qB.setAttribute("x", qbx.toFixed(1)); qBT.setAttribute("x", (qbx + 22.5).toFixed(1));
+      qBT.textContent = (m.qEq / 1000).toFixed(1) + "k";
+    }
+
+    // Consumer & Producer surplus triangles + labels
+    document.getElementById("svg-cs-poly").setAttribute("points", "104," + sy(m.ad).toFixed(1) + " " + ex.toFixed(1) + "," + ey.toFixed(1) + " 104," + ey.toFixed(1));
+    document.getElementById("svg-ps-poly").setAttribute("points", "104," + sy(m.as).toFixed(1) + " " + ex.toFixed(1) + "," + ey.toFixed(1) + " 104," + ey.toFixed(1));
+    var csTag = document.getElementById("svg-cs-tag"), psTag = document.getElementById("svg-ps-tag");
+    if (csTag) { csTag.setAttribute("x", (104 + (ex - 104) * 0.24).toFixed(1)); csTag.setAttribute("y", (ey - (ey - sy(Math.min(28, m.ad))) * 0.26).toFixed(1)); }
+    if (psTag) { psTag.setAttribute("x", (104 + (ex - 104) * 0.24).toFixed(1)); psTag.setAttribute("y", (ey + (sy(Math.max(0, m.as)) - ey) * 0.34).toFixed(1)); }
+
+    // Test market price line, Qd/Qs dots & hatched gap band
+    var my = sy(state.mktP);
+    var mktLine = document.getElementById("svg-mkt-line");
+    mktLine.setAttribute("y1", my.toFixed(1)); mktLine.setAttribute("y2", my.toFixed(1));
+
+    var gapBar = document.getElementById("svg-gap-bar"), gapLbl = document.getElementById("svg-gap-lbl");
+    var gapPill = document.getElementById("svg-gap-pill"), gapBg = document.getElementById("svg-gap-bg");
+    var gapZone = document.getElementById("svg-gap-zone");
+    var qdDot = document.getElementById("svg-qd-dot"), qsDot = document.getElementById("svg-qs-dot");
+    if (Math.abs(diff) > 50) {
+      var xQd = sx(qd), xQs = sx(qs);
+      var xA = Math.min(xQd, xQs), xB = Math.max(xQd, xQs);
+      var isSurp = diff > 0;
+      gapBar.setAttribute("x1", xA.toFixed(1)); gapBar.setAttribute("x2", xB.toFixed(1));
+      gapBar.setAttribute("y1", my.toFixed(1)); gapBar.setAttribute("y2", my.toFixed(1));
+      gapBar.setAttribute("stroke", isSurp ? "var(--warn-fill)" : "var(--risk)");
+      gapBar.setAttribute("opacity", "1");
+      if (gapZone) {
+        gapZone.setAttribute("points", xA.toFixed(1) + "," + my.toFixed(1) + " " + xB.toFixed(1) + "," + my.toFixed(1) + " " + ex.toFixed(1) + "," + ey.toFixed(1));
+        gapZone.setAttribute("fill", isSurp ? "url(#gapHatchWarn)" : "url(#gapHatchRisk)");
+        gapZone.setAttribute("opacity", "1");
+      }
+      if (qdDot) { qdDot.setAttribute("cx", xQd.toFixed(1)); qdDot.setAttribute("cy", my.toFixed(1)); qdDot.setAttribute("opacity", "1"); }
+      if (qsDot) { qsDot.setAttribute("cx", xQs.toFixed(1)); qsDot.setAttribute("cy", my.toFixed(1)); qsDot.setAttribute("opacity", "1"); }
+      var txt = (isSurp ? "SURPLUS " : "SHORTAGE ") + Math.abs(diff).toLocaleString("en-US") + (isSurp ? " ↓" : " ↑");
+      var gW = Math.max(122, Math.round(txt.length * 6.5) + 18);
+      var gX = Math.max(110, Math.min(660 - gW, (xA + xB) / 2 - gW / 2));
+      var gY = isSurp ? Math.max(54, my - 28) : Math.min(314, my + 10);
+      if (gapBg) {
+        gapBg.setAttribute("x", gX.toFixed(1)); gapBg.setAttribute("y", gY.toFixed(1)); gapBg.setAttribute("width", String(gW));
+        gapBg.setAttribute("fill", isSurp ? "var(--warn-soft)" : "var(--risk-soft)");
+        gapBg.setAttribute("stroke", isSurp ? "var(--warn)" : "var(--risk)");
+      }
+      gapLbl.setAttribute("x", (gX + gW / 2).toFixed(1)); gapLbl.setAttribute("y", (gY + 12.8).toFixed(1));
+      gapLbl.setAttribute("fill", isSurp ? "var(--warn)" : "var(--risk)");
+      gapLbl.textContent = txt;
+      if (gapPill) gapPill.setAttribute("opacity", "1");
+    } else {
+      gapBar.setAttribute("opacity", "0");
+      if (gapZone) gapZone.setAttribute("opacity", "0");
+      if (qdDot) qdDot.setAttribute("opacity", "0");
+      if (qsDot) qsDot.setAttribute("opacity", "0");
+      if (gapPill) gapPill.setAttribute("opacity", "0");
+    }
+
+    // Right cards
+    setText("svg-c0", fmtShift(state.dShift) + " · " + (state.dShift === 0 ? "Baseline" : state.dShift > 0 ? "More demand" : "Less demand"));
+    setText("svg-c1", fmtShift(state.sShift) + " · " + (state.sShift === 0 ? "Baseline" : state.sShift > 0 ? "More supply" : "Higher cost"));
+    setText("svg-c3-lbl", Math.abs(diff) <= 50 ? "04 · MARKET CLEARS" : (diff > 0 ? "04 · SURPLUS (Qs > Qd)" : "04 · SHORTAGE (Qd > Qs)"));
+    setText("svg-c3", Math.abs(diff) <= 50 ? "Equilibrium at " + fmt$2(m.pEq) : Math.abs(diff).toLocaleString("en-US") + " bags " + (diff > 0 ? "unsold" : "unmet"));
+    setText("svg-c4", fmt$(m.cs) + " buyer value");
+    setText("svg-c5", fmt$(m.ps) + " seller gain");
+    setText("svg-eq-banner", "Equilibrium E*: P* = " + fmt$2(m.pEq) + "  ·  Q* = " + m.qEq.toLocaleString("en-US") + " bags  ·  Total Surplus = " + fmt$(m.ts));
+
+    // Live CS/PS share bar
+    var csShare = m.ts > 0 ? (m.cs / m.ts) : 0.5;
+    var csW = Math.round(242 * csShare), psW = 242 - csW;
+    var scCS = document.getElementById("svg-share-cs"), scPS = document.getElementById("svg-share-ps");
+    if (scCS && scPS) {
+      scCS.setAttribute("width", String(csW));
+      scPS.setAttribute("x", String(688 + csW));
+      scPS.setAttribute("width", String(psW));
+    }
+    setText("svg-share-lbl", Math.round(csShare * 100) + "% CS · " + (100 - Math.round(csShare * 100)) + "% PS");
+
+    // Identity bar
+    setText("id-qd", qd.toLocaleString("en-US"));
+    setText("id-qs", qs.toLocaleString("en-US"));
+    setText("id-ts", fmt$(m.ts));
+    var st = document.getElementById("id-status");
+    if (Math.abs(diff) <= 50) { st.className = "id-pill ok"; st.textContent = "Equilibrium · Market Clears"; }
+    else if (diff > 0) { st.className = "id-pill warn"; st.textContent = "Surplus: +" + diff.toLocaleString("en-US") + " unsold (P ↓)"; }
+    else { st.className = "id-pill bad"; st.textContent = "Shortage: " + Math.abs(diff).toLocaleString("en-US") + " unmet (P ↑)"; }
+
+    var metrics = [
+      [fmtShift(state.dShift), "demand shift"],
+      [fmtShift(state.sShift), "supply shift"],
+      [fmt$2(m.pEq), m.qEq.toLocaleString("en-US") + " bags at E*"],
+      [Math.abs(diff) <= 50 ? "0 gap" : Math.abs(diff).toLocaleString("en-US"), diff > 0 ? "surplus" : (diff < 0 ? "shortage" : "balanced")],
+      [fmt$(m.cs), "consumer surplus"],
+      [fmt$(m.ps), "producer surplus"]
+    ];
+    var mp = metrics[state.activePart] || metrics[0];
+    setText("active-part-metric", mp[0]);
+    setText("active-part-sub", mp[1]);
+
+    document.querySelectorAll("button[data-preset]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-preset") === state.preset));
+    });
+
+    renderControlsLab();
+  }
+
+  function setActivePart(idx) {
+    idx = (idx + PARTS.length) % PARTS.length;
+    state.activePart = idx;
+    var p = PARTS[idx];
+    setText("active-part-num", p.num);
+    setText("active-part-title", p.title);
+    document.getElementById("active-part-body").innerHTML = p.desc;
+    for (var i = 0; i < PARTS.length; i++) {
+      var n = document.getElementById("svg-part-" + i);
+      if (n) n.classList.toggle("is-active", i === idx);
+    }
+    document.querySelectorAll(".parts-item").forEach(function (li) {
+      li.classList.toggle("is-active", Number(li.getAttribute("data-part-row")) === idx);
+    });
+    renderBench();
+  }
+
+  function renderPartsList() {
+    document.getElementById("parts-list").innerHTML = PARTS.map(function (p, i) {
+      return '<li class="parts-item' + (i === state.activePart ? " is-active" : "") + '" data-part-row="' + i + '" tabindex="0" role="button">' +
+        '<span class="part-num">' + p.num + '</span><span class="part-name">' + p.title + '</span><p class="part-desc">' + p.desc + '</p></li>';
+    }).join("");
+  }
+
+  function loadPreset(key) {
+    var pr = PRESETS[key]; if (!pr) return;
+    state.preset = key; state.dShift = pr.d; state.sShift = pr.s; state.mktP = pr.p;
+    document.getElementById("preset-note").innerHTML = pr.note;
+    renderBench();
+  }
+
+  /* Chapter 02: Shift vs Slide Sorter */
+  function renderSVS() {
+    var opts = [["along", "Slide along curve"], ["d_right", "Demand Right ↑"], ["d_left", "Demand Left ↓"], ["s_right", "Supply Right ↑"], ["s_left", "Supply Left ↓"]];
+    var done = 0, right = 0;
+    document.getElementById("svs-grid").innerHTML = SVS_ITEMS.map(function (it, i) {
+      var pick = state.svsPicks[i];
+      if (pick !== undefined) { done++; if (pick === it.ans) right++; }
+      var btns = opts.map(function (o) {
+        var cls = "sort-btn";
+        if (pick !== undefined) {
+          if (o[0] === it.ans) cls += " is-right";
+          else if (o[0] === pick) cls += " is-wrong";
+        }
+        return '<button type="button" class="' + cls + '" data-svs-i="' + i + '" data-svs-v="' + o[0] + '">' + o[1] + '</button>';
+      }).join("");
+      var fb = pick !== undefined ? '<div class="sorter-fb ' + (pick === it.ans ? "ok" : "err") + '"><strong>' + (pick === it.ans ? "Correct!" : "Not quite.") + '</strong> ' + it.why + '</div>' : "";
+      return '<div class="sorter-card"><div class="sorter-head"><h3>' + it.text + '</h3><button type="button" class="btn btn-sm btn-ghost" data-svs-try="' + it.preset + '">Show on Bench →</button></div><div class="sorter-opts">' + btns + '</div>' + fb + '</div>';
+    }).join("");
+    document.getElementById("svs-score").innerHTML = done === 0
+      ? "<strong>0 / " + SVS_ITEMS.length + "</strong> classified · Pick the exact curve effect for each headline."
+      : "<strong>" + right + " / " + done + "</strong> correct (" + done + " of " + SVS_ITEMS.length + " checked).";
+  }
+
+  /* Chapter 03: Price Controls & DWL */
+  function renderControlsLab() {
+    var m = calcMarket(state.dShift, state.sShift);
+    setText("ctrl-eq-ref", "Current E*: " + fmt$2(m.pEq));
+    setText("ctrl-val", fmt$2(state.ctrlP));
+    document.getElementById("sl-ctrl").value = String(state.ctrlP);
+    document.querySelectorAll("button[data-ctrl-mode]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-ctrl-mode") === state.ctrlMode));
+    });
+
+    var binding = false, qTrade = m.qEq, gap = 0, dwl = 0, gapLbl = "None";
+    var keptCS = m.cs, keptPS = m.ps, qdLim = m.qEq, qsLim = m.qEq;
+    if (state.ctrlMode === "ceiling" && state.ctrlP < m.pEq) {
+      binding = true;
+      qdLim = qDemand(m.ad, state.ctrlP); qsLim = qSupply(m.as, state.ctrlP);
+      qTrade = Math.min(qdLim, qsLim); gap = qdLim - qsLim; gapLbl = "Shortage " + gap.toLocaleString("en-US");
+      var pdC = m.ad - SLOPE * qTrade, psC = m.as + SLOPE * qTrade;
+      keptCS = Math.round(0.5 * (Math.max(0, m.ad - state.ctrlP) + Math.max(0, pdC - state.ctrlP)) * qTrade);
+      keptPS = Math.round(0.5 * Math.max(0, state.ctrlP - m.as) * qTrade);
+      dwl = Math.round(0.5 * Math.max(0, pdC - psC) * Math.max(0, m.qEq - qTrade));
+    } else if (state.ctrlMode === "floor" && state.ctrlP > m.pEq) {
+      binding = true;
+      qdLim = qDemand(m.ad, state.ctrlP); qsLim = qSupply(m.as, state.ctrlP);
+      qTrade = Math.min(qdLim, qsLim); gap = qsLim - qdLim; gapLbl = "Surplus " + gap.toLocaleString("en-US");
+      var pdF = m.ad - SLOPE * qTrade, psF = m.as + SLOPE * qTrade;
+      keptCS = Math.round(0.5 * Math.max(0, m.ad - state.ctrlP) * qTrade);
+      keptPS = Math.round(0.5 * (Math.max(0, state.ctrlP - m.as) + Math.max(0, state.ctrlP - psF)) * qTrade);
+      dwl = Math.round(0.5 * Math.max(0, pdF - psF) * Math.max(0, m.qEq - qTrade));
+    }
+
+    setText("pc-bind", state.ctrlMode === "none" ? "Free Market" : (binding ? "BINDING" : "Non-Binding"));
+    document.getElementById("pc-bind-box").className = "kpi-box " + (binding ? "is-bad" : "is-good");
+    setText("pc-q", qTrade.toLocaleString("en-US"));
+    setText("pc-gap", gapLbl);
+    document.getElementById("pc-gap-box").className = "kpi-box " + (binding ? "is-warn" : "");
+    setText("pc-dwl", fmt$(dwl));
+    document.getElementById("pc-dwl-box").className = "kpi-box " + (dwl > 0 ? "is-bad" : "is-good");
+
+    // SVG plot: x=92..760 (w=668, Q=0..10000), y=264..34 (h=230, P=0..28)
+    function px(q) { return 92 + (Math.max(0, Math.min(10000, q)) / 10000) * 668; }
+    function py(p) { return 264 - (Math.max(0, Math.min(28, p)) / 28) * 230; }
+    document.getElementById("pc-d-line").setAttribute("y1", py(m.ad).toFixed(1));
+    document.getElementById("pc-d-line").setAttribute("y2", py(m.ad - SLOPE * 10000).toFixed(1));
+    document.getElementById("pc-s-line").setAttribute("y1", py(m.as).toFixed(1));
+    document.getElementById("pc-s-line").setAttribute("y2", py(m.as + SLOPE * 10000).toFixed(1));
+
+    var eqX = px(m.qEq), eqY = py(m.pEq);
+    document.getElementById("pc-eq-dot").setAttribute("cx", eqX.toFixed(1));
+    document.getElementById("pc-eq-dot").setAttribute("cy", eqY.toFixed(1));
+    var pcEqLbl = document.getElementById("pc-eq-lbl");
+    if (pcEqLbl) { pcEqLbl.setAttribute("x", (eqX + 10).toFixed(1)); pcEqLbl.setAttribute("y", (eqY - 6).toFixed(1)); pcEqLbl.textContent = "E* " + fmt$2(m.pEq); }
+    var pcEqVx = document.getElementById("pc-eq-vx");
+    if (pcEqVx) { pcEqVx.setAttribute("x1", eqX.toFixed(1)); pcEqVx.setAttribute("x2", eqX.toFixed(1)); pcEqVx.setAttribute("y1", eqY.toFixed(1)); }
+
+    var csPoly = document.getElementById("pc-cs-poly"), psPoly = document.getElementById("pc-ps-poly");
+    var qtVx = document.getElementById("pc-qt-vx"), bar = document.getElementById("pc-bar");
+    var barTag = document.getElementById("pc-bar-tag"), barBg = document.getElementById("pc-bar-bg"), lbl = document.getElementById("pc-bar-lbl");
+    var poly = document.getElementById("pc-dwl-poly"), dwlLbl = document.getElementById("pc-dwl-lbl");
+    var pGapBar = document.getElementById("pc-gap-bar"), pGapTag = document.getElementById("pc-gap-tag"), pGapBg = document.getElementById("pc-gap-bg"), pGapTxt = document.getElementById("pc-gap-txt");
+    var pQd = document.getElementById("pc-qd-dot"), pQs = document.getElementById("pc-qs-dot");
+    var stampBg = document.getElementById("pc-stamp-bg"), stampTxt = document.getElementById("pc-stamp-txt");
+
+    if (stampBg && stampTxt) {
+      if (state.ctrlMode === "none") {
+        stampBg.setAttribute("fill", "var(--ok-soft)"); stampBg.setAttribute("stroke", "var(--ok)");
+        stampTxt.setAttribute("fill", "var(--ok)"); stampTxt.textContent = "FREE MARKET";
+      } else if (!binding) {
+        stampBg.setAttribute("fill", "var(--ok-soft)"); stampBg.setAttribute("stroke", "var(--ok)");
+        stampTxt.setAttribute("fill", "var(--ok)"); stampTxt.textContent = "NON-BINDING";
+      } else {
+        stampBg.setAttribute("fill", "var(--risk-soft)"); stampBg.setAttribute("stroke", "var(--risk)");
+        stampTxt.setAttribute("fill", "var(--risk)"); stampTxt.textContent = "BINDING · DWL";
+      }
+    }
+
+    if (state.ctrlMode !== "none") {
+      var by = py(state.ctrlP);
+      bar.setAttribute("y1", by.toFixed(1)); bar.setAttribute("y2", by.toFixed(1)); bar.setAttribute("opacity", "1");
+      if (barTag && barBg) {
+        var bty = Math.max(40, by - 25);
+        barBg.setAttribute("y", bty.toFixed(1));
+        lbl.setAttribute("y", (bty + 13.5).toFixed(1));
+        lbl.textContent = (state.ctrlMode === "ceiling" ? "CEILING " : "FLOOR ") + fmt$2(state.ctrlP);
+        barTag.setAttribute("opacity", "1");
+      }
+    } else {
+      bar.setAttribute("opacity", "0");
+      if (barTag) barTag.setAttribute("opacity", "0");
+    }
+
+    if (binding) {
+      var xT = px(qTrade), yP = py(state.ctrlP), yD = py(m.ad - SLOPE * qTrade), yS = py(m.as + SLOPE * qTrade);
+      if (state.ctrlMode === "ceiling") {
+        if (csPoly) csPoly.setAttribute("points", "92," + py(m.ad).toFixed(1) + " " + xT.toFixed(1) + "," + yD.toFixed(1) + " " + xT.toFixed(1) + "," + yP.toFixed(1) + " 92," + yP.toFixed(1));
+        if (psPoly) psPoly.setAttribute("points", "92," + py(m.as).toFixed(1) + " " + xT.toFixed(1) + "," + yP.toFixed(1) + " 92," + yP.toFixed(1));
+      } else {
+        if (csPoly) csPoly.setAttribute("points", "92," + py(m.ad).toFixed(1) + " " + xT.toFixed(1) + "," + yP.toFixed(1) + " 92," + yP.toFixed(1));
+        if (psPoly) psPoly.setAttribute("points", "92," + py(m.as).toFixed(1) + " " + xT.toFixed(1) + "," + yS.toFixed(1) + " " + xT.toFixed(1) + "," + yP.toFixed(1) + " 92," + yP.toFixed(1));
+      }
+      poly.setAttribute("points", eqX.toFixed(1) + "," + eqY.toFixed(1) + " " + xT.toFixed(1) + "," + yD.toFixed(1) + " " + xT.toFixed(1) + "," + yS.toFixed(1));
+      if (qtVx) { qtVx.setAttribute("x1", xT.toFixed(1)); qtVx.setAttribute("x2", xT.toFixed(1)); qtVx.setAttribute("y1", yD.toFixed(1)); qtVx.setAttribute("opacity", "0.9"); }
+      if (dwlLbl && m.qEq - qTrade > 400) {
+        dwlLbl.setAttribute("x", ((xT + xT + eqX) / 3).toFixed(1));
+        dwlLbl.setAttribute("y", (((yD + yS + eqY) / 3) + 3).toFixed(1));
+        dwlLbl.textContent = "DWL";
+        dwlLbl.setAttribute("opacity", "1");
+      } else if (dwlLbl) dwlLbl.setAttribute("opacity", "0");
+
+      var xQdP = px(qdLim), xQsP = px(qsLim), xLo = Math.min(xQdP, xQsP), xHi = Math.max(xQdP, xQsP);
+      if (pGapBar) { pGapBar.setAttribute("x1", xLo.toFixed(1)); pGapBar.setAttribute("x2", xHi.toFixed(1)); pGapBar.setAttribute("y1", yP.toFixed(1)); pGapBar.setAttribute("y2", yP.toFixed(1)); pGapBar.setAttribute("opacity", "1"); }
+      if (pQd) { pQd.setAttribute("cx", xQdP.toFixed(1)); pQd.setAttribute("cy", yP.toFixed(1)); pQd.setAttribute("opacity", "1"); }
+      if (pQs) { pQs.setAttribute("cx", xQsP.toFixed(1)); pQs.setAttribute("cy", yP.toFixed(1)); pQs.setAttribute("opacity", "1"); }
+      if (pGapTag && pGapBg && pGapTxt) {
+        var pgW = 148, pgX = Math.max(100, Math.min(604, (xLo + xHi) / 2 - pgW / 2));
+        var pgY = state.ctrlMode === "ceiling" ? Math.min(240, yP + 10) : Math.max(40, yP - 28);
+        pGapBg.setAttribute("x", pgX.toFixed(1)); pGapBg.setAttribute("y", pgY.toFixed(1)); pGapBg.setAttribute("width", String(pgW));
+        pGapTxt.setAttribute("x", (pgX + pgW / 2).toFixed(1)); pGapTxt.setAttribute("y", (pgY + 12.8).toFixed(1));
+        pGapTxt.textContent = gapLbl.toUpperCase();
+        pGapTag.setAttribute("opacity", "1");
+      }
+    } else {
+      if (csPoly) csPoly.setAttribute("points", "92," + py(m.ad).toFixed(1) + " " + eqX.toFixed(1) + "," + eqY.toFixed(1) + " 92," + eqY.toFixed(1));
+      if (psPoly) psPoly.setAttribute("points", "92," + py(m.as).toFixed(1) + " " + eqX.toFixed(1) + "," + eqY.toFixed(1) + " 92," + eqY.toFixed(1));
+      poly.setAttribute("points", "0,0 0,0 0,0");
+      if (qtVx) qtVx.setAttribute("opacity", "0");
+      if (dwlLbl) dwlLbl.setAttribute("opacity", "0");
+      if (pGapBar) pGapBar.setAttribute("opacity", "0");
+      if (pQd) pQd.setAttribute("opacity", "0");
+      if (pQs) pQs.setAttribute("opacity", "0");
+      if (pGapTag) pGapTag.setAttribute("opacity", "0");
+    }
+
+    // Update stacked Surplus Comparison Bar
+    var freeTS = Math.max(1, m.cs + m.ps);
+    var freeCSpct = (m.cs / freeTS) * 100, freePSpct = 100 - freeCSpct;
+    var fCS = document.getElementById("pc-seg-free-cs"), fPS = document.getElementById("pc-seg-free-ps");
+    if (fCS) fCS.style.width = freeCSpct.toFixed(1) + "%";
+    if (fPS) fPS.style.width = freePSpct.toFixed(1) + "%";
+    setText("pc-bar-free-lbl", fmt$(m.cs + m.ps) + " (" + fmt$(m.cs) + " CS + " + fmt$(m.ps) + " PS)");
+
+    var cPct = Math.min(100, (keptCS / freeTS) * 100);
+    var pPct = Math.min(100 - cPct, (keptPS / freeTS) * 100);
+    var dPct = Math.max(0, 100 - cPct - pPct);
+    var sCS = document.getElementById("pc-seg-cs"), sPS = document.getElementById("pc-seg-ps"), sDW = document.getElementById("pc-seg-dwl");
+    if (sCS) sCS.style.width = cPct.toFixed(1) + "%";
+    if (sPS) sPS.style.width = pPct.toFixed(1) + "%";
+    if (sDW) sDW.style.width = dPct.toFixed(1) + "%";
+    setText("pc-bar-pol-lbl", Math.round(cPct + pPct) + "% kept · " + fmt$(dwl) + " lost");
+
+    var al = document.getElementById("pc-alert");
+    if (state.ctrlMode === "none") {
+      al.className = "alert-box"; al.innerHTML = "<strong>Free market equilibrium:</strong> Zero shortage, zero surplus, and zero deadweight loss. Switch to <strong>Price Ceiling</strong> or <strong>Price Floor</strong> above to test a legal limit.";
+    } else if (!binding) {
+      al.className = "alert-box"; al.innerHTML = "<strong>Non-binding law!</strong> Because the " + state.ctrlMode + " (" + fmt$2(state.ctrlP) + ") does not block equilibrium (" + fmt$2(m.pEq) + "), buyers and sellers simply ignore it and keep trading " + m.qEq.toLocaleString("en-US") + " bags.";
+    } else {
+      al.className = "alert-box is-risk";
+      al.innerHTML = "<strong>Binding " + state.ctrlMode + " active:</strong> Only <strong>" + qTrade.toLocaleString("en-US") + "</strong> bags trade instead of <strong>" + m.qEq.toLocaleString("en-US") + "</strong>, leaving a persistent <strong>" + gapLbl + "</strong> and destroying <strong>" + fmt$(dwl) + "</strong> of total surplus (Deadweight Loss).";
+    }
+  }
+
+  /* Chapter 04: Double Shifts */
+  function renderDoubleShift() {
+    document.querySelectorAll("button[data-ds-d]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-ds-d") === state.dsD)); });
+    document.querySelectorAll("button[data-ds-s]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-ds-s") === state.dsS)); });
+    var comboKey = state.dsD + ":" + state.dsS;
+    document.querySelectorAll("button[data-ds-combo]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-ds-combo") === comboKey)); });
+    document.getElementById("sl-ds-mag").value = String(state.dsMag);
+    setText("ds-mag-lbl", state.dsMag < 0 ? "Demand shift is larger" : (state.dsMag > 0 ? "Supply shift is larger" : "Equal shifts"));
+
+    var dU = state.dsD === "up", sU = state.dsS === "up";
+    var pCertain = dU !== sU;
+    var pBox = document.getElementById("ds-p-box"), qBox = document.getElementById("ds-q-box");
+
+    if (pCertain) {
+      pBox.className = "ds-outcome is-certain";
+      setText("ds-p-val", dU ? "↑ Definitely Rises" : "↓ Definitely Falls");
+      setText("ds-p-sub", "Both shifts push Price in the same direction");
+      qBox.className = "ds-outcome is-ambig";
+      var qTie = state.dsMag === 0 ? "? Ambiguous" : (state.dsMag < 0 ? (dU ? "↑ Rises (D wins)" : "↓ Falls (D wins)") : (sU ? "↑ Rises (S wins)" : "↓ Falls (S wins)"));
+      setText("ds-q-val", qTie);
+      setText("ds-q-sub", "Shifts pull Quantity in opposite directions");
+    } else {
+      qBox.className = "ds-outcome is-certain";
+      setText("ds-q-val", dU ? "↑ Definitely Rises" : "↓ Definitely Falls");
+      setText("ds-q-sub", "Both shifts push Quantity in the same direction");
+      pBox.className = "ds-outcome is-ambig";
+      var pTie = state.dsMag === 0 ? "? Ambiguous" : (state.dsMag < 0 ? (dU ? "↑ Rises (D wins)" : "↓ Falls (D wins)") : (sU ? "↓ Falls (S wins)" : "↑ Rises (S wins)"));
+      setText("ds-p-val", pTie);
+      setText("ds-p-sub", "Shifts pull Price in opposite directions");
+    }
+
+    // Update Live Double-Shift SVG (x=64..510, Q=0..10000; y=240..26, P=0..28)
+    function dx(q) { return 64 + (Math.max(0, Math.min(10000, q)) / 10000) * 446; }
+    function dy(p) { return 240 - (Math.max(0, Math.min(28, p)) / 28) * 214; }
+    var magD = state.dsMag < 0 ? 5.2 : (state.dsMag > 0 ? 2.2 : 3.6);
+    var magS = state.dsMag > 0 ? 5.2 : (state.dsMag < 0 ? 2.2 : 3.6);
+    var dS = (dU ? 1 : -1) * magD;
+    var sS = (sU ? 1 : -1) * magS;
+    var m0 = calcMarket(0, 0), m1 = calcMarket(dS, sS);
+
+    var d0 = document.getElementById("ds-d0"), s0 = document.getElementById("ds-s0");
+    var d1 = document.getElementById("ds-d1"), s1 = document.getElementById("ds-s1");
+    if (d0) { d0.setAttribute("y1", dy(m0.ad).toFixed(1)); d0.setAttribute("y2", dy(m0.ad - SLOPE * 10000).toFixed(1)); }
+    if (s0) { s0.setAttribute("y1", dy(m0.as).toFixed(1)); s0.setAttribute("y2", dy(m0.as + SLOPE * 10000).toFixed(1)); }
+    if (d1) { d1.setAttribute("y1", dy(m1.ad).toFixed(1)); d1.setAttribute("y2", dy(m1.ad - SLOPE * 10000).toFixed(1)); }
+    if (s1) { s1.setAttribute("y1", dy(m1.as).toFixed(1)); s1.setAttribute("y2", dy(m1.as + SLOPE * 10000).toFixed(1)); }
+
+    var x0 = dx(m0.qEq), y0 = dy(m0.pEq), x1 = dx(m1.qEq), y1 = dy(m1.pEq);
+    var e0hx = document.getElementById("ds-e0-hx"), e0vx = document.getElementById("ds-e0-vx");
+    var e1hx = document.getElementById("ds-e1-hx"), e1vx = document.getElementById("ds-e1-vx");
+    if (e0hx) { e0hx.setAttribute("x2", x0.toFixed(1)); e0hx.setAttribute("y1", y0.toFixed(1)); e0hx.setAttribute("y2", y0.toFixed(1)); }
+    if (e0vx) { e0vx.setAttribute("x1", x0.toFixed(1)); e0vx.setAttribute("x2", x0.toFixed(1)); e0vx.setAttribute("y1", y0.toFixed(1)); }
+    if (e1hx) { e1hx.setAttribute("x2", x1.toFixed(1)); e1hx.setAttribute("y1", y1.toFixed(1)); e1hx.setAttribute("y2", y1.toFixed(1)); }
+    if (e1vx) { e1vx.setAttribute("x1", x1.toFixed(1)); e1vx.setAttribute("x2", x1.toFixed(1)); e1vx.setAttribute("y1", y1.toFixed(1)); }
+
+    var e0Dot = document.getElementById("ds-e0-dot"), e0Lbl = document.getElementById("ds-e0-lbl");
+    var e1Dot = document.getElementById("ds-e1-dot"), e1Pill = document.getElementById("ds-e1-pill"), e1Lbl = document.getElementById("ds-e1-lbl");
+    if (e0Dot) { e0Dot.setAttribute("cx", x0.toFixed(1)); e0Dot.setAttribute("cy", y0.toFixed(1)); }
+    if (e0Lbl) { e0Lbl.setAttribute("x", (x0 - 10).toFixed(1)); e0Lbl.setAttribute("y", (y0 - 8).toFixed(1)); }
+    if (e1Dot) { e1Dot.setAttribute("cx", x1.toFixed(1)); e1Dot.setAttribute("cy", y1.toFixed(1)); }
+    if (e1Pill && e1Lbl) {
+      var epX = x1 > 450 ? x1 - 44 : x1 + 12, epY = Math.max(30, Math.min(216, y1 - 9));
+      e1Pill.setAttribute("x", epX.toFixed(1)); e1Pill.setAttribute("y", epY.toFixed(1));
+      e1Lbl.setAttribute("x", (epX + 16).toFixed(1)); e1Lbl.setAttribute("y", (epY + 12.5).toFixed(1));
+    }
+    var mv = document.getElementById("ds-move-vec");
+    if (mv) {
+      var dist = Math.hypot(x1 - x0, y1 - y0) || 1;
+      var ux = (x1 - x0) / dist, uy = (y1 - y0) / dist;
+      mv.setAttribute("x1", (x0 + ux * 7).toFixed(1)); mv.setAttribute("y1", (y0 + uy * 7).toFixed(1));
+      mv.setAttribute("x2", (x1 - ux * 10).toFixed(1)); mv.setAttribute("y2", (y1 - uy * 10).toFixed(1));
+    }
+    var aD = document.getElementById("ds-arr-d"), aS = document.getElementById("ds-arr-s");
+    if (aD) {
+      var qdA0 = qDemand(m0.ad, 19), qdA1 = qDemand(m1.ad, 19);
+      aD.setAttribute("x1", dx(qdA0).toFixed(1)); aD.setAttribute("x2", dx(qdA1).toFixed(1));
+      aD.setAttribute("y1", dy(19).toFixed(1)); aD.setAttribute("y2", dy(19).toFixed(1));
+    }
+    if (aS) {
+      var qsA0 = qSupply(m0.as, 7), qsA1 = qSupply(m1.as, 7);
+      aS.setAttribute("x1", dx(qsA0).toFixed(1)); aS.setAttribute("x2", dx(qsA1).toFixed(1));
+      aS.setAttribute("y1", dy(7).toFixed(1)); aS.setAttribute("y2", dy(7).toFixed(1));
+    }
+    setText("ds-svg-caption", "E₀ ($12.00, 4.0k) → E₁ (" + fmt$2(m1.pEq) + ", " + (m1.qEq / 1000).toFixed(1) + "k)");
+    document.getElementById("ds-explain").innerHTML = "<strong>Exam shortcut:</strong> Analyze each shift separately, then combine! Whenever Demand and Supply fight over a variable, write <strong>“ambiguous / indeterminate”</strong> unless the problem tells you which shift is bigger.";
+  }
+
+  /* Chapter 05: Playbook */
+  function shockMiniSvg(id) {
+    var base = '<svg class="mgr-mini-svg" viewBox="0 0 210 112" role="img" aria-label="Market shock diagram">' +
+      '<defs><marker id="pbArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1.5 L8.5 5 L0 8.5z" fill="var(--warn-fill)"/></marker></defs>' +
+      '<line x1="22" y1="12" x2="22" y2="94" stroke="var(--border-strong)" stroke-width="1.2"/>' +
+      '<line x1="22" y1="94" x2="196" y2="94" stroke="var(--border-strong)" stroke-width="1.2"/>';
+    if (id === "frost") {
+      return base +
+        '<line x1="34" y1="22" x2="184" y2="86" stroke="var(--dem)" stroke-width="2.2"/>' +
+        '<line x1="40" y1="88" x2="184" y2="24" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.45"/>' +
+        '<line x1="32" y1="70" x2="152" y2="16" stroke="var(--accent)" stroke-width="2.5"/>' +
+        '<line x1="120" y1="53" x2="88" y2="53" stroke="var(--warn-fill)" stroke-width="2" marker-end="url(#pbArr)"/>' +
+        '<text x="108" y="106" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--accent)">SUPPLY LEFT ← (P ↑ Q ↓)</text></svg>';
+    }
+    if (id === "cap") {
+      return base +
+        '<line x1="34" y1="20" x2="184" y2="86" stroke="var(--dem)" stroke-width="2.2"/>' +
+        '<line x1="34" y1="86" x2="184" y2="20" stroke="var(--accent)" stroke-width="2.2"/>' +
+        '<line x1="22" y1="70" x2="194" y2="70" stroke="var(--risk)" stroke-width="2.2" stroke-dasharray="5 3"/>' +
+        '<circle cx="71" cy="70" r="3.5" fill="var(--accent)"/><circle cx="147" cy="70" r="3.5" fill="var(--dem)"/>' +
+        '<line x1="74" y1="70" x2="144" y2="70" stroke="var(--risk)" stroke-width="3.2"/>' +
+        '<text x="108" y="106" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--risk)">CEILING &lt; P* (SHORTAGE)</text></svg>';
+    }
+    if (id === "rush") {
+      return base +
+        '<line x1="34" y1="86" x2="184" y2="20" stroke="var(--accent)" stroke-width="2.2"/>' +
+        '<line x1="32" y1="30" x2="164" y2="88" stroke="var(--dem)" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.45"/>' +
+        '<line x1="58" y1="18" x2="190" y2="76" stroke="var(--dem)" stroke-width="2.5"/>' +
+        '<line x1="94" y1="54" x2="128" y2="54" stroke="var(--warn-fill)" stroke-width="2" marker-end="url(#pbArr)"/>' +
+        '<text x="108" y="106" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--dem)">DEMAND RIGHT → (P ↑ Q ↑)</text></svg>';
+    }
+    return base +
+      '<line x1="34" y1="22" x2="184" y2="86" stroke="var(--dem)" stroke-width="2.2"/>' +
+      '<line x1="32" y1="74" x2="160" y2="18" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.45"/>' +
+      '<line x1="58" y1="88" x2="188" y2="30" stroke="var(--accent)" stroke-width="2.5"/>' +
+      '<line x1="98" y1="52" x2="132" y2="52" stroke="var(--warn-fill)" stroke-width="2" marker-end="url(#pbArr)"/>' +
+      '<text x="108" y="106" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--accent)">SUPPLY RIGHT → (P ↓ Q ↑)</text></svg>';
+  }
+
+  function impCls(v) { return v >= 70 ? "" : (v >= 45 ? " mid" : " low"); }
+  function renderPlaybook() {
+    document.getElementById("pb-tabs").innerHTML = PB_CASES.map(function (c, i) {
+      return '<button type="button" class="btn btn-sm" data-pb-tab="' + i + '" aria-pressed="' + (state.pbIdx === i) + '">' + c.label + '</button>';
+    }).join("");
+    setText("pb-progress", Object.keys(state.pbPicks).length + " / " + PB_CASES.length + " dilemmas solved");
+    var cur = PB_CASES[state.pbIdx], picked = state.pbPicks[cur.id];
+    var choicesHtml = cur.options.map(function (opt, idx) {
+      var cls = "mgr-choice";
+      if (picked !== undefined) {
+        if (idx === picked) cls += " is-" + opt.tier;
+        else if (opt.tier === "best") cls += " is-best";
+      }
+      return '<button type="button" class="' + cls + '" data-pb-pick="' + idx + '" aria-pressed="' + (picked === idx) + '"><span class="mgr-key">' + String.fromCharCode(65 + idx) + '</span><span>' + opt.text + '</span></button>';
+    }).join("");
+    var fbHtml = "";
+    if (picked !== undefined && cur.options[picked]) {
+      var ch = cur.options[picked];
+      fbHtml = '<div class="mgr-fb"><div class="mgr-fb-head ' + ch.tier + '">' + (ch.tier === "best" ? "Strong market call" : (ch.tier === "warn" ? "Tradeoff alert" : "Market trap")) + '</div><p style="margin:0;">' + ch.why + '</p>' +
+        '<div class="mgr-imp-grid">' +
+          '<div class="mgr-imp-item"><div class="mgr-imp-lbl"><span>Revenue</span><span>' + ch.imp[0] + '/100</span></div><div class="mgr-imp-track"><div class="mgr-imp-bar' + impCls(ch.imp[0]) + '" style="width:' + ch.imp[0] + '%"></div></div></div>' +
+          '<div class="mgr-imp-item"><div class="mgr-imp-lbl"><span>Customer Access</span><span>' + ch.imp[1] + '/100</span></div><div class="mgr-imp-track"><div class="mgr-imp-bar' + impCls(ch.imp[1]) + '" style="width:' + ch.imp[1] + '%"></div></div></div>' +
+          '<div class="mgr-imp-item"><div class="mgr-imp-lbl"><span>Resilience</span><span>' + ch.imp[2] + '/100</span></div><div class="mgr-imp-track"><div class="mgr-imp-bar' + impCls(ch.imp[2]) + '" style="width:' + ch.imp[2] + '%"></div></div></div>' +
+        '</div></div>';
+    }
+    document.getElementById("pb-panel").innerHTML = '<div class="mgr-head-row"><p class="mgr-q">' + cur.q + '</p>' + shockMiniSvg(cur.id) + '</div><div class="mgr-choices">' + choicesHtml + '</div>' + fbHtml;
+  }
+
+  /* Chapter 06: Quiz */
+  function renderQuiz() {
+    var answered = 0, correct = 0;
+    document.getElementById("scenario-container").innerHTML = SCENARIOS.map(function (sc, qi) {
+      var picked = state.quiz[qi];
+      if (picked !== undefined) { answered++; if (picked === sc.answer) correct++; }
+      var opts = sc.choices.map(function (ch, ci) {
+        var cls = "choice-btn";
+        if (picked !== undefined) {
+          if (ci === sc.answer) cls += " is-correct";
+          else if (ci === picked) cls += " is-wrong";
+        }
+        return '<button type="button" class="' + cls + '" data-q="' + qi + '" data-c="' + ci + '" aria-pressed="' + (picked === ci) + '"><span class="choice-key">' + String.fromCharCode(65 + ci) + '</span><span>' + ch + '</span></button>';
+      }).join("");
+      var fb = picked !== undefined ? '<div class="feedback ' + (picked === sc.answer ? "ok" : "err") + '"><strong>' + (picked === sc.answer ? "Correct." : "Not quite.") + '</strong> ' + sc.explain + '</div>' : "";
+      return '<div class="q-card"><fieldset><legend class="q-legend"><span class="q-tag">' + sc.tag + '</span>' + sc.q + '</legend><div class="choice-list">' + opts + '</div></fieldset>' + fb + '</div>';
+    }).join("");
+    document.getElementById("quiz-score-txt").innerHTML = answered === 0
+      ? "<strong>0 / " + SCENARIOS.length + "</strong> answered · Pick an option on each question below."
+      : "<strong>" + correct + " / " + answered + "</strong> correct (" + answered + " of " + SCENARIOS.length + " answered)" + (answered === SCENARIOS.length ? " — Mastery check complete." : ".");
+    var mf = document.getElementById("quiz-meter-fill");
+    if (mf) mf.style.width = ((correct / SCENARIOS.length) * 100).toFixed(1) + "%";
+  }
+
+  /* Events */
+  document.addEventListener("click", function (ev) {
+    var t = ev.target; if (!t || typeof t.closest !== "function") return;
+
+    if (t.closest("#btn-theme-quick")) { state.theme = state.theme === "dark" ? "light" : "dark"; applyPrefs(); return; }
+    if (t.closest("#btn-access-toggle")) {
+      var p = document.getElementById("access-panel"), b = document.getElementById("btn-access-toggle");
+      var open = p.hidden; p.hidden = !open; b.setAttribute("aria-expanded", String(open)); return;
+    }
+    var th = t.closest("button[data-theme]"); if (th) { state.theme = th.getAttribute("data-theme"); applyPrefs(); return; }
+    var sz = t.closest("button[data-size]"); if (sz) { state.size = sz.getAttribute("data-size"); applyPrefs(); return; }
+    var sp = t.closest("button[data-space]"); if (sp) { state.space = sp.getAttribute("data-space"); applyPrefs(); return; }
+    var mo = t.closest("button[data-motion]"); if (mo) { state.motion = mo.getAttribute("data-motion"); applyPrefs(); return; }
+
+    var tb = t.closest("button[data-tab]"); if (tb) { setTab(Number(tb.getAttribute("data-tab")), false); return; }
+    var jb = t.closest("button[data-jump]"); if (jb) { setTab(Number(jb.getAttribute("data-jump")), true); return; }
+
+    if (t.closest("#btn-snap-eq")) { state.mktP = calcMarket(state.dShift, state.sShift).pEq; renderBench(); return; }
+    if (t.closest("#btn-step-prev")) { setActivePart(state.activePart - 1); return; }
+    if (t.closest("#btn-step-next")) { setActivePart(state.activePart + 1); return; }
+    if (t.closest("#btn-toggle-labels")) {
+      state.labels = !state.labels;
+      var svg = document.getElementById("bench-svg"), lb = document.getElementById("btn-toggle-labels");
+      svg.classList.toggle("labels-off", !state.labels);
+      lb.setAttribute("aria-pressed", String(state.labels)); lb.textContent = state.labels ? "labels on" : "labels off";
+      return;
+    }
+    if (t.closest("#btn-reset-bench")) { loadPreset("base"); setActivePart(0); return; }
+
+    var pr = t.closest("button[data-preset]"); if (pr) { loadPreset(pr.getAttribute("data-preset")); return; }
+    var sn = t.closest(".part-node"); if (sn) { setActivePart(Number(sn.getAttribute("data-part"))); return; }
+    var rw = t.closest(".parts-item"); if (rw) { setActivePart(Number(rw.getAttribute("data-part-row"))); return; }
+
+    var sv = t.closest("button[data-svs-i]");
+    if (sv) { state.svsPicks[Number(sv.getAttribute("data-svs-i"))] = sv.getAttribute("data-svs-v"); renderSVS(); return; }
+    var stry = t.closest("button[data-svs-try]");
+    if (stry) { loadPreset(stry.getAttribute("data-svs-try")); setTab(0, true); return; }
+    if (t.closest("#btn-svs-reset")) { state.svsPicks = {}; renderSVS(); return; }
+
+    var cm = t.closest("button[data-ctrl-mode]"); if (cm) { state.ctrlMode = cm.getAttribute("data-ctrl-mode"); renderControlsLab(); return; }
+    var dd = t.closest("button[data-ds-d]"); if (dd) { state.dsD = dd.getAttribute("data-ds-d"); renderDoubleShift(); return; }
+    var ds = t.closest("button[data-ds-s]"); if (ds) { state.dsS = ds.getAttribute("data-ds-s"); renderDoubleShift(); return; }
+    var dcb = t.closest("button[data-ds-combo]"); if (dcb) { var parts = dcb.getAttribute("data-ds-combo").split(":"); state.dsD = parts[0]; state.dsS = parts[1]; renderDoubleShift(); return; }
+
+    var pt = t.closest("button[data-pb-tab]"); if (pt) { state.pbIdx = Number(pt.getAttribute("data-pb-tab")); renderPlaybook(); return; }
+    var pp = t.closest("button[data-pb-pick]"); if (pp) { state.pbPicks[PB_CASES[state.pbIdx].id] = Number(pp.getAttribute("data-pb-pick")); renderPlaybook(); return; }
+    var qc = t.closest("button[data-q]"); if (qc) { state.quiz[Number(qc.getAttribute("data-q"))] = Number(qc.getAttribute("data-c")); renderQuiz(); return; }
+    if (t.closest("#btn-quiz-reset")) { state.quiz = {}; renderQuiz(); return; }
+  });
+
+  document.addEventListener("keydown", function (ev) {
+    var t = ev.target, tag = t && t.tagName ? t.tagName.toUpperCase() : "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (t && t.getAttribute && t.getAttribute("data-tab") !== null) {
+      var cur = Number(t.getAttribute("data-tab")), nxt = null;
+      if (ev.key === "ArrowRight") nxt = (cur + 1) % TOTAL_TABS;
+      else if (ev.key === "ArrowLeft") nxt = (cur - 1 + TOTAL_TABS) % TOTAL_TABS;
+      else if (ev.key === "Home") nxt = 0;
+      else if (ev.key === "End") nxt = TOTAL_TABS - 1;
+      if (nxt !== null) { ev.preventDefault(); setTab(nxt, false); var nb = document.getElementById("tab-" + nxt); if (nb) nb.focus(); return; }
+    }
+    if (state.activeTab === 0) {
+      if (ev.key === "ArrowRight") { ev.preventDefault(); setActivePart(state.activePart + 1); }
+      else if (ev.key === "ArrowLeft") { ev.preventDefault(); setActivePart(state.activePart - 1); }
+      else if (ev.key === "l" || ev.key === "L") {
+        state.labels = !state.labels;
+        document.getElementById("bench-svg").classList.toggle("labels-off", !state.labels);
+        var lb = document.getElementById("btn-toggle-labels"); lb.setAttribute("aria-pressed", String(state.labels)); lb.textContent = state.labels ? "labels on" : "labels off";
+      }
+      else if (ev.key === "r" || ev.key === "R") { loadPreset("base"); setActivePart(0); }
+      else if (/^[1-6]$/.test(ev.key)) { setActivePart(Number(ev.key) - 1); }
+    }
+  });
+
+  // Sliders
+  document.getElementById("sl-d").addEventListener("input", function (e) { state.dShift = Number(e.target.value); state.preset = "custom"; renderBench(); });
+  document.getElementById("sl-s").addEventListener("input", function (e) { state.sShift = Number(e.target.value); state.preset = "custom"; renderBench(); });
+  document.getElementById("sl-p").addEventListener("input", function (e) { state.mktP = Number(e.target.value); renderBench(); });
+  document.getElementById("sl-ctrl").addEventListener("input", function (e) { state.ctrlP = Number(e.target.value); renderControlsLab(); });
+  document.getElementById("sl-ds-mag").addEventListener("input", function (e) { state.dsMag = Number(e.target.value); renderDoubleShift(); });
+
+  // Init
+  applyPrefs();
+  renderPartsList();
+  loadPreset("base");
+  setActivePart(0);
+  renderSVS();
+  renderDoubleShift();
+  renderPlaybook();
+  renderQuiz();
+  setTab(0, false);
+})();
+</script>
+</body>
+</html>
