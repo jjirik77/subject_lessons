@@ -1,0 +1,1332 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-spacing="standard" data-motion="standard" style="font-size:100%">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Anatomy of the Equation of Exchange · Velocity of Money</title>
+<meta name="description" content="An interactive drafting-bench anatomy of MV = PY (the Equation of Exchange and Velocity of Money), showing money supply, turnover, circular flow, and the price-versus-output split." />
+<meta property="og:title" content="Anatomy of the Equation of Exchange · Velocity of Money" />
+<meta property="og:description" content="Inspect every part of MV ≡ PY interactively with live circular flow, capacity splitting, and real U.S. monetary regime presets." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #F3F4F0;
+    --surface: #FCFCFA;
+    --subtle: #E8EBE4;
+    --grid-dot: #C9CEC4;
+    --border: #C4CAC0;
+    --border-strong: #58635A;
+    --ink: #141916;
+    --muted: #45524B;
+    --bench-face: #FFFFFF;
+    --bench-side: #DFE3DA;
+    --bench-top: #F7F8F4;
+    --bench-pipe: #D4D9CF;
+    --accent: #0E6245;
+    --accent-hover: #0A4B34;
+    --accent-soft: #E1F0EA;
+    --accent-btn: #0E6245;
+    --accent-btn-hover: #0A4B34;
+    --accent-btn-ink: #FFFFFF;
+    --brass: #87570F;
+    --brass-fill: #C68B2C;
+    --brass-soft: #F7EFDD;
+    --output: #244B73;
+    --output-soft: #E5EDF6;
+    --price: #9E2E23;
+    --price-soft: #FBEAE8;
+    --ok: #0E6245;
+    --ok-soft: #E1F0EA;
+    --err: #9E2E23;
+    --err-soft: #FBEAE8;
+    --focus: #0E6245;
+    --shadow-sm: 0 2px 8px rgba(20, 25, 22, 0.05);
+    --shadow-md: 0 12px 32px rgba(20, 25, 22, 0.08);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --line: 1.62;
+    --para-gap: 0.95rem;
+    --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+    --font-sans: "IBM Plex Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --maxw: 1120px;
+  }
+
+  html[data-theme="dark"] {
+    --bg: #0D1110;
+    --surface: #141A18;
+    --subtle: #1B2320;
+    --grid-dot: #26312D;
+    --border: #2F3D38;
+    --border-strong: #82978E;
+    --ink: #EDF2EF;
+    --muted: #B2C3BC;
+    --bench-face: #1A221F;
+    --bench-side: #111715;
+    --bench-top: #202A26;
+    --bench-pipe: #283430;
+    --accent: #68D3A6;
+    --accent-hover: #8CE0BD;
+    --accent-soft: #133025;
+    --accent-btn: #0E6B4B;
+    --accent-btn-hover: #0B563C;
+    --accent-btn-ink: #FFFFFF;
+    --brass: #EAB960;
+    --brass-fill: #D59B38;
+    --brass-soft: #312510;
+    --output: #8CB8EB;
+    --output-soft: #162638;
+    --price: #F3968B;
+    --price-soft: #3A1A17;
+    --ok: #68D3A6;
+    --ok-soft: #133025;
+    --err: #F3968B;
+    --err-soft: #3A1A17;
+    --focus: #68D3A6;
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.42);
+  }
+
+  html[data-spacing="relaxed"] {
+    --line: 1.85;
+    --para-gap: 1.25rem;
+    letter-spacing: 0.015em;
+  }
+
+  html[data-motion="reduced"] *,
+  html[data-motion="reduced"] *::before,
+  html[data-motion="reduced"] *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html[data-motion="standard"] *,
+    html[data-motion="standard"] *::before,
+    html[data-motion="standard"] *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: var(--line);
+    min-height: 100vh;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    text-wrap: balance;
+    margin: 0;
+  }
+  h4 { font-family: var(--font-sans); font-weight: 700; margin: 0; color: var(--ink); }
+  p { margin: 0 0 var(--para-gap) 0; }
+  p:last-child { margin-bottom: 0; }
+
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+  .skip-link {
+    position: absolute; left: -9999px; top: 0;
+    background: var(--accent-btn); color: var(--accent-btn-ink);
+    padding: 0.8rem 1.2rem; font-weight: 700; z-index: 9999;
+    border-radius: 0 0 var(--radius-sm) 0;
+  }
+  .skip-link:focus { left: 0; outline: 3px solid var(--focus); outline-offset: 2px; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+  /* Top Bar */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: var(--maxw); margin: 0 auto; padding: 0.6rem 1.25rem;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+  }
+  .brand { display: flex; align-items: baseline; gap: 0.6rem; min-width: 0; }
+  .brand-path {
+    font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600;
+    color: var(--accent); letter-spacing: 0.04em;
+  }
+  .brand-sep { color: var(--muted); font-family: var(--font-mono); font-size: 0.78rem; }
+  .brand-name { font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted); }
+  .topbar-actions { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+
+  /* Buttons */
+  .btn {
+    appearance: none;
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+    min-height: 40px; padding: 0.45rem 0.9rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--surface); color: var(--ink);
+    font-family: var(--font-sans); font-size: 0.86rem; font-weight: 600; line-height: 1.2;
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    text-decoration: none;
+  }
+  .btn:hover { background: var(--subtle); }
+  .btn-ghost { border-color: var(--border); background: transparent; }
+  .btn-ghost:hover { background: var(--subtle); }
+  .btn-primary { background: var(--accent-btn); border-color: var(--accent-btn); color: var(--accent-btn-ink); }
+  .btn-primary:hover { background: var(--accent-btn-hover); border-color: var(--accent-btn-hover); }
+  .btn[aria-pressed="true"] {
+    background: var(--accent-btn); border-color: var(--accent-btn); color: var(--accent-btn-ink);
+  }
+  .btn-sm { min-height: 36px; padding: 0.35rem 0.7rem; font-size: 0.82rem; font-family: var(--font-mono); }
+
+  /* Display & Access drawer */
+  .access-panel { border-top: 1px solid var(--border); background: var(--subtle); }
+  .access-panel[hidden] { display: none; }
+  .access-inner {
+    max-width: var(--maxw); margin: 0 auto; padding: 0.85rem 1.25rem;
+    display: flex; flex-wrap: wrap; gap: 0.9rem 1.4rem; align-items: center;
+  }
+  .access-group { display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
+  .access-label {
+    font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-right: 0.25rem;
+  }
+
+  /* Main Shell */
+  .shell { max-width: var(--maxw); margin: 0 auto; padding: 2.25rem 1.25rem 4rem; }
+
+  /* Editorial Hero */
+  .hero { max-width: 72ch; margin-bottom: 1.75rem; }
+  .hero-kicker {
+    font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.55rem;
+  }
+  .hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.25rem); margin-bottom: 0.75rem; }
+  .hero-lead { font-size: 1.08rem; color: var(--muted); line-height: 1.58; }
+
+  /* Bench Card */
+  .bench-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+  .bench-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 0.65rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--subtle);
+  }
+  .bench-fig {
+    font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; color: var(--muted);
+    display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+  }
+  .bench-fig strong { color: var(--ink); }
+  .bench-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+
+  /* Drafting SVG Stage */
+  .bench-stage {
+    position: relative;
+    background-color: var(--surface);
+    background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+    background-size: 20px 20px;
+    padding: 0.75rem 0.75rem 0.35rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .bench-svg { display: block; width: 100%; height: auto; max-height: 460px; }
+
+  /* SVG Part Interaction */
+  .part-node { cursor: pointer; outline: none; }
+  .part-node .part-plate {
+    transition: fill 180ms ease, stroke 180ms ease, stroke-width 180ms ease;
+  }
+  .part-node:hover .part-plate,
+  .part-node:focus-visible .part-plate {
+    stroke: var(--accent); stroke-width: 2.2;
+  }
+  .part-node.is-active .part-plate {
+    stroke: var(--accent); stroke-width: 2.6;
+  }
+  .part-node.is-active .part-ring {
+    opacity: 1;
+  }
+  .part-ring { opacity: 0; transition: opacity 180ms ease; pointer-events: none; }
+  .part-node .part-label-grp { transition: opacity 180ms ease; }
+  .bench-svg.labels-off .part-label-grp { opacity: 0; pointer-events: none; }
+
+  /* Animated circular flow dashes */
+  @keyframes flowForward {
+    from { stroke-dashoffset: 36; }
+    to { stroke-dashoffset: 0; }
+  }
+  .flow-stream {
+    stroke-dasharray: 8 10;
+    animation: flowForward var(--flow-dur, 2.2s) linear infinite;
+  }
+  html[data-motion="reduced"] .flow-stream { animation: none; }
+
+  /* Active Step Callout Strip */
+  .step-strip {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.9rem 1.2rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--bench-top);
+  }
+  .step-index {
+    font-family: var(--font-mono); font-size: 0.88rem; font-weight: 600;
+    color: var(--accent); background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    padding: 0.25rem 0.55rem; border-radius: 6px;
+  }
+  .step-copy h3 { font-family: var(--font-sans); font-size: 0.98rem; font-weight: 700; margin-bottom: 0.15rem; }
+  .step-copy p { font-size: 0.9rem; color: var(--muted); margin: 0; line-height: 1.45; }
+  .step-metric {
+    font-family: var(--font-mono); font-size: 1rem; font-weight: 600;
+    color: var(--ink); text-align: right; white-space: nowrap;
+  }
+  .step-metric small { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 500; }
+
+  /* Interactive Slider Deck */
+  .deck {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    padding: 1.2rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .ctrl-box label {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem;
+    font-size: 0.88rem; font-weight: 700; margin-bottom: 0.25rem;
+  }
+  .ctrl-val { font-family: var(--font-mono); font-size: 0.92rem; color: var(--accent); font-weight: 600; }
+  .ctrl-val.brass { color: var(--brass); }
+  .ctrl-val.price { color: var(--price); }
+  input[type="range"] {
+    width: 100%; height: 34px; accent-color: var(--accent-btn); cursor: pointer; margin: 0;
+  }
+  .ctrl-hint { font-size: 0.79rem; color: var(--muted); line-height: 1.38; margin-top: 0.1rem; }
+
+  /* Identity Strip */
+  .identity-strip {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem;
+    padding: 0.85rem 1.25rem;
+    background: var(--subtle);
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+  }
+  .id-eq { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+  .id-eq strong { font-weight: 600; }
+  .id-m { color: var(--accent); }
+  .id-v { color: var(--brass); }
+  .id-p { color: var(--price); }
+  .id-y { color: var(--output); }
+  .id-delta { display: flex; flex-wrap: wrap; gap: 0.9rem; font-size: 0.82rem; }
+
+  /* Presets bar */
+  .presets-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem;
+    padding: 0.8rem 1.25rem;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .presets-label {
+    font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-right: 0.25rem;
+  }
+  .preset-note {
+    width: 100%;
+    font-size: 0.86rem; color: var(--muted);
+    padding-top: 0.35rem;
+    line-height: 1.45;
+  }
+  .preset-note strong { color: var(--ink); }
+
+  /* Section Headings */
+  .section-block { margin-bottom: 2.5rem; }
+  .section-head { margin-bottom: 1.1rem; max-width: 68ch; }
+  .section-head h2 { font-size: clamp(1.45rem, 2.6vw, 1.9rem); margin-bottom: 0.35rem; }
+  .section-head p { font-size: 0.96rem; color: var(--muted); }
+
+  /* Parts Directory (anatomy-of style!) */
+  .parts-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+  .parts-item {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 14rem) minmax(0, 1fr);
+    gap: 0.5rem 1.25rem;
+    align-items: start;
+    padding: 1rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background-color 140ms ease;
+    border-radius: 4px;
+  }
+  .parts-item:hover, .parts-item:focus-visible { background: var(--surface); }
+  .parts-item.is-active { background: var(--accent-soft); }
+  .part-num { font-family: var(--font-mono); font-size: 0.84rem; font-weight: 600; color: var(--accent); padding-top: 0.12rem; }
+  .part-name { font-family: var(--font-serif); font-size: 1.12rem; font-weight: 600; color: var(--ink); line-height: 1.25; }
+  .part-desc { font-size: 0.92rem; color: var(--muted); line-height: 1.55; margin: 0; }
+  .part-desc strong { color: var(--ink); }
+
+  /* Balance Now Split Card */
+  .balance-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.4rem;
+    box-shadow: var(--shadow-sm);
+  }
+  .split-bar-track {
+    display: flex; width: 100%; height: 28px; border-radius: 6px; overflow: hidden;
+    border: 1px solid var(--border); background: var(--subtle); margin: 0.85rem 0 0.7rem;
+  }
+  .split-bar-p { background: var(--price); transition: width 220ms ease; }
+  .split-bar-y { background: var(--output); transition: width 220ms ease; }
+  .split-legend {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem 1.5rem;
+    font-family: var(--font-mono); font-size: 0.84rem;
+  }
+  .dot-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 0.4rem; vertical-align: middle; }
+
+  .data-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 1rem; }
+  .data-table th, .data-table td {
+    text-align: left; padding: 0.6rem 0.7rem; border-bottom: 1px solid var(--border); vertical-align: top;
+  }
+  .data-table th {
+    font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600;
+    letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted);
+  }
+
+  /* Scenarios */
+  .scenario-grid { display: grid; gap: 1rem; }
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.35rem;
+    box-shadow: var(--shadow-sm);
+  }
+  .q-card fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .q-legend { font-family: var(--font-serif); font-size: 1.12rem; font-weight: 600; line-height: 1.38; margin-bottom: 0.8rem; color: var(--ink); }
+  .q-tag { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); margin-right: 0.5rem; font-weight: 600; }
+  .choice-list { display: grid; gap: 0.45rem; }
+  .choice-btn {
+    appearance: none; width: 100%; text-align: left;
+    display: flex; align-items: flex-start; gap: 0.6rem;
+    min-height: 44px; padding: 0.65rem 0.9rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg); color: var(--ink);
+    font-family: var(--font-sans); font-size: 0.92rem; line-height: 1.45;
+    cursor: pointer;
+  }
+  .choice-btn:hover { background: var(--subtle); border-color: var(--accent); }
+  .choice-btn.is-correct { background: var(--ok-soft); border-color: var(--ok); font-weight: 600; }
+  .choice-btn.is-wrong { background: var(--err-soft); border-color: var(--err); }
+  .choice-key { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; color: var(--accent); flex-shrink: 0; margin-top: 0.1rem; }
+
+  .feedback {
+    margin-top: 0.85rem; padding: 0.8rem 0.95rem;
+    border-radius: var(--radius-sm); border: 1px solid var(--border);
+    font-size: 0.92rem; line-height: 1.5;
+  }
+  .feedback.ok { background: var(--ok-soft); border-color: var(--ok); color: var(--ink); }
+  .feedback.ok strong { color: var(--ok); }
+  .feedback.err { background: var(--err-soft); border-color: var(--err); color: var(--ink); }
+  .feedback.err strong { color: var(--err); }
+  .feedback[hidden] { display: none; }
+
+  /* Footer */
+  .site-footer {
+    max-width: var(--maxw); margin: 0 auto; padding: 1.25rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.83rem; color: var(--muted);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .deck { grid-template-columns: 1fr; }
+    .step-strip { grid-template-columns: auto minmax(0, 1fr); }
+    .step-metric { grid-column: 1 / -1; text-align: left; padding-top: 0.25rem; border-top: 1px solid var(--border); }
+    .parts-item { grid-template-columns: 2.5rem minmax(0, 1fr); }
+    .part-desc { grid-column: 2 / -1; }
+  }
+  @media (max-width: 600px) {
+    .shell { padding: 1.4rem 0.9rem 3rem; }
+    .bench-bar { padding: 0.65rem 0.8rem; }
+    .deck, .identity-strip, .presets-bar { padding-left: 0.95rem; padding-right: 0.95rem; }
+  }
+  @media print {
+    .topbar, .bench-controls, .presets-bar { display: none !important; }
+    body { background: #FFFFFF; color: #000000; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#bench-main">Skip to interactive bench</a>
+
+<header class="topbar" role="banner">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-path">anatomy / of</span>
+      <span class="brand-sep">·</span>
+      <span class="brand-name">velocity of money &amp; MV ≡ PY</span>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-sm btn-ghost" id="btn-theme-quick" aria-label="Toggle light and dark theme">Theme: Light</button>
+      <button type="button" class="btn btn-sm btn-ghost" id="btn-access-toggle" aria-expanded="false" aria-controls="access-panel">Display &amp; access</button>
+    </div>
+  </div>
+  <div class="access-panel" id="access-panel" hidden>
+    <div class="access-inner" role="region" aria-label="Display and reading preferences">
+      <div class="access-group">
+        <span class="access-label">Theme</span>
+        <button type="button" class="btn btn-sm" data-theme="light" aria-pressed="true">Light</button>
+        <button type="button" class="btn btn-sm" data-theme="dark" aria-pressed="false">Dark</button>
+      </div>
+      <div class="access-group">
+        <span class="access-label">Text size</span>
+        <button type="button" class="btn btn-sm" data-size="100%" aria-pressed="true">100%</button>
+        <button type="button" class="btn btn-sm" data-size="115%" aria-pressed="false">115%</button>
+        <button type="button" class="btn btn-sm" data-size="130%" aria-pressed="false">130%</button>
+      </div>
+      <div class="access-group">
+        <span class="access-label">Spacing</span>
+        <button type="button" class="btn btn-sm" data-space="standard" aria-pressed="true">Standard</button>
+        <button type="button" class="btn btn-sm" data-space="relaxed" aria-pressed="false">Relaxed</button>
+      </div>
+      <div class="access-group">
+        <span class="access-label">Motion</span>
+        <button type="button" class="btn btn-sm" data-motion="standard" aria-pressed="true">Standard</button>
+        <button type="button" class="btn btn-sm" data-motion="reduced" aria-pressed="false">Reduced</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="bench-main" class="shell">
+  <section class="hero" aria-labelledby="page-title">
+    <p class="hero-kicker">Macroeconomics · Interactive Technical Schematic</p>
+    <h1 id="page-title">Anatomy of the Equation of Exchange</h1>
+    <p class="hero-lead">Velocity doesn’t drive the economy by itself—and <strong>MV ≡ PY</strong> is an accounting identity, not a one-way machine. Inspect how money stock, turnover, capacity limits, and circular income flow keep both sides balanced.</p>
+  </section>
+
+  <!-- THE INTERACTIVE BENCH -->
+  <section class="bench-card" aria-label="Interactive Equation of Exchange schematic bench">
+    <div class="bench-bar">
+      <div class="bench-fig">
+        <strong>Fig 1</strong>
+        <span>·</span>
+        <span>MV ≡ PY circular bench</span>
+        <span>·</span>
+        <span class="mono" style="font-size:0.74rem;">keys: ← → step · L labels · R reset</span>
+      </div>
+      <div class="bench-controls">
+        <button type="button" class="btn btn-sm" id="btn-agg-m2" aria-pressed="true" title="Track broader M2 money supply">M2</button>
+        <button type="button" class="btn btn-sm" id="btn-agg-m1" aria-pressed="false" title="Track post-May 2020 M1 money supply">M1</button>
+        <button type="button" class="btn btn-sm btn-ghost" id="btn-step-prev" aria-label="Previous part">&larr;</button>
+        <button type="button" class="btn btn-sm btn-ghost" id="btn-step-next" aria-label="Next part">&rarr;</button>
+        <button type="button" class="btn btn-sm btn-ghost" id="btn-toggle-labels" aria-pressed="true">labels on</button>
+        <button type="button" class="btn btn-sm btn-ghost" id="btn-reset-bench">reset</button>
+      </div>
+    </div>
+
+    <div class="bench-stage">
+      <svg id="bench-svg" class="bench-svg" viewBox="0 0 960 430" role="img" aria-labelledby="bench-svg-title bench-svg-desc">
+        <title id="bench-svg-title">Interactive schematic of the Equation of Exchange: M times V equals P times Y.</title>
+        <desc id="bench-svg-desc">Seven connected parts: 01 Money Stock reservoir, 02 Velocity Gate turbine, 03 Nominal Flow pipe, 04 Capacity P-Y Splitter valve, 05 Price Level gauge, 06 Real Output cylinder, and 07 Circular Return loop feeding back into the reservoir.</desc>
+
+        <!-- Base drafting frame -->
+        <rect x="18" y="16" width="924" height="398" rx="10" fill="none" stroke="var(--border)" stroke-dasharray="4 6" />
+
+        <!-- Pipe tracks (static base) -->
+        <!-- 01 -> 02 -->
+        <path d="M 192 175 L 252 175" fill="none" stroke="var(--bench-pipe)" stroke-width="18" stroke-linecap="butt" />
+        <path d="M 192 175 L 252 175" fill="none" stroke="var(--border-strong)" stroke-width="1" />
+        <!-- 02 -> 03 -->
+        <path d="M 380 175 L 430 175" fill="none" stroke="var(--bench-pipe)" stroke-width="18" />
+        <!-- 03 -> 04 -->
+        <path d="M 526 175 L 570 175" fill="none" stroke="var(--bench-pipe)" stroke-width="20" />
+        <!-- 04 -> 05 (upper branch: P) -->
+        <path d="M 655 152 C 690 152, 695 104, 738 104" fill="none" stroke="var(--bench-pipe)" stroke-width="14" />
+        <!-- 04 -> 06 (lower branch: Y) -->
+        <path d="M 655 198 C 690 198, 695 246, 738 246" fill="none" stroke="var(--bench-pipe)" stroke-width="14" />
+        <!-- 05 + 06 -> 07 Circular Return Loop -->
+        <path d="M 880 104 C 915 104, 916 335, 845 335 L 116 335 C 62 335, 62 240, 62 216" fill="none" stroke="var(--bench-pipe)" stroke-width="16" stroke-linejoin="round" />
+        <path d="M 880 246 C 904 246, 904 335, 845 335" fill="none" stroke="var(--bench-pipe)" stroke-width="16" />
+
+        <!-- Animated live flow streams -->
+        <path id="flow-m-to-v" class="flow-stream" d="M 192 175 L 430 175" fill="none" stroke="var(--brass-fill)" stroke-width="4" stroke-linecap="round" />
+        <path id="flow-mv-pipe" class="flow-stream" d="M 430 175 L 575 175" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" />
+        <path id="flow-to-p" class="flow-stream" d="M 655 152 C 690 152, 695 104, 738 104" fill="none" stroke="var(--price)" stroke-width="4" stroke-linecap="round" />
+        <path id="flow-to-y" class="flow-stream" d="M 655 198 C 690 198, 695 246, 738 246" fill="none" stroke="var(--output)" stroke-width="4" stroke-linecap="round" />
+        <path id="flow-return" class="flow-stream" d="M 880 104 C 915 104, 916 335, 845 335 L 116 335 C 62 335, 62 240, 62 216" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round" opacity="0.72" />
+        <path id="flow-return-y" class="flow-stream" d="M 880 246 C 904 246, 904 335, 845 335" fill="none" stroke="var(--output)" stroke-width="3.5" stroke-linecap="round" opacity="0.72" />
+
+        <!-- Direction arrowheads on return loop -->
+        <polygon points="480,328 464,335 480,342" fill="var(--accent)" />
+        <polygon points="56,228 62,210 68,228" fill="var(--accent)" />
+
+        <!-- PART 01: MONEY STOCK (M) RESERVOIR -->
+        <g class="part-node is-active" id="svg-part-0" data-part="0" role="button" tabindex="0" aria-label="Part 01: Money Stock M">
+          <rect class="part-ring" x="48" y="88" width="152" height="174" rx="14" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5 4" />
+          <!-- Side depth bevel -->
+          <path d="M 186 106 L 194 114 L 194 252 L 64 252 L 56 244" fill="var(--bench-side)" stroke="var(--border)" stroke-width="1" />
+          <!-- Main tank -->
+          <rect class="part-plate" x="56" y="96" width="132" height="150" rx="8" fill="var(--bench-face)" stroke="var(--border-strong)" stroke-width="1.4" />
+          <!-- Fluid reservoir clipped -->
+          <rect x="66" y="122" width="112" height="114" rx="4" fill="var(--subtle)" stroke="var(--border)" stroke-width="1" />
+          <rect id="svg-m-fluid" x="67" y="160" width="110" height="75" rx="3" fill="var(--accent-btn)" opacity="0.96" />
+          <!-- Tick marks -->
+          <line x1="66" y1="150" x2="76" y2="150" stroke="var(--border-strong)" stroke-width="1" />
+          <line x1="66" y1="178" x2="76" y2="178" stroke="var(--border-strong)" stroke-width="1" />
+          <line x1="66" y1="206" x2="76" y2="206" stroke="var(--border-strong)" stroke-width="1" />
+          <!-- Readout -->
+          <text x="122" y="114" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="var(--muted)" id="svg-m-agg-lbl">M2 STOCK</text>
+          <text x="122" y="220" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="16.5" font-weight="600" fill="var(--accent-btn-ink)" id="svg-m-val">$21.5T</text>
+          <g class="part-label-grp">
+            <rect x="58" y="64" width="24" height="20" rx="4" fill="var(--accent-btn)" />
+            <text x="70" y="78" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--accent-btn-ink)">01</text>
+            <text x="89" y="78" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="700" fill="var(--ink)">Money Stock (M)</text>
+          </g>
+        </g>
+
+        <!-- PART 02: VELOCITY GATE (V) -->
+        <g class="part-node" id="svg-part-1" data-part="1" role="button" tabindex="0" aria-label="Part 02: Velocity Gate V">
+          <rect class="part-ring" x="244" y="102" width="144" height="148" rx="14" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5 4" />
+          <path d="M 374 120 L 382 128 L 382 242 L 260 242 L 252 234" fill="var(--bench-side)" stroke="var(--border)" stroke-width="1" />
+          <rect class="part-plate" x="252" y="112" width="126" height="124" rx="8" fill="var(--bench-face)" stroke="var(--border-strong)" stroke-width="1.4" />
+          <!-- Dial circle -->
+          <circle cx="315" cy="170" r="38" fill="var(--brass-soft)" stroke="var(--brass)" stroke-width="1.8" />
+          <circle cx="315" cy="170" r="28" fill="var(--bench-face)" stroke="var(--border)" stroke-width="1" />
+          <!-- Rotor blades -->
+          <g id="svg-v-rotor" transform="rotate(0 315 170)">
+            <line x1="315" y1="146" x2="315" y2="194" stroke="var(--brass)" stroke-width="3" stroke-linecap="round" />
+            <line x1="291" y1="170" x2="339" y2="170" stroke="var(--brass)" stroke-width="3" stroke-linecap="round" />
+            <circle cx="315" cy="170" r="6" fill="var(--brass-fill)" stroke="var(--ink)" stroke-width="1" />
+          </g>
+          <text x="315" y="226" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="600" fill="var(--brass)" id="svg-v-val">V = 1.37×</text>
+          <g class="part-label-grp">
+            <rect x="252" y="80" width="24" height="20" rx="4" fill="var(--brass)" />
+            <text x="264" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--surface)">02</text>
+            <text x="283" y="94" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="700" fill="var(--ink)">Velocity (V)</text>
+          </g>
+        </g>
+
+        <!-- PART 03: NOMINAL FLOW (M x V) -->
+        <g class="part-node" id="svg-part-2" data-part="2" role="button" tabindex="0" aria-label="Part 03: Nominal Spending Flow M times V">
+          <rect class="part-ring" x="422" y="124" width="112" height="104" rx="12" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5 4" />
+          <rect class="part-plate" x="428" y="132" width="100" height="86" rx="8" fill="var(--bench-face)" stroke="var(--border-strong)" stroke-width="1.4" />
+          <text x="478" y="156" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--muted)">ANNUAL FLOW</text>
+          <text x="478" y="182" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="16" font-weight="600" fill="var(--accent)" id="svg-mv-val">$29.5T</text>
+          <text x="478" y="202" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">M × V ≡ P × Y</text>
+          <g class="part-label-grp">
+            <rect x="428" y="102" width="24" height="20" rx="4" fill="var(--accent-btn)" />
+            <text x="440" y="116" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--accent-btn-ink)">03</text>
+            <text x="459" y="116" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="700" fill="var(--ink)">Nominal Flow</text>
+          </g>
+        </g>
+
+        <!-- PART 04: CAPACITY / P-Y SPLITTER VALVE -->
+        <g class="part-node" id="svg-part-3" data-part="3" role="button" tabindex="0" aria-label="Part 04: Capacity Splitter Valve between Prices and Output">
+          <rect class="part-ring" x="562" y="112" width="102" height="128" rx="14" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5 4" />
+          <polygon class="part-plate" points="570,130 656,118 656,232 570,220" fill="var(--bench-face)" stroke="var(--border-strong)" stroke-width="1.5" />
+          <!-- Rotating vane showing P vs Y bias -->
+          <circle cx="598" cy="175" r="10" fill="var(--subtle)" stroke="var(--border-strong)" stroke-width="1.5" />
+          <line id="svg-valve-vane" x1="598" y1="175" x2="642" y2="190" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" />
+          <text x="625" y="140" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--price)" id="svg-alpha-p">70% P</text>
+          <text x="625" y="216" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--output)" id="svg-alpha-y">30% Y</text>
+          <g class="part-label-grp">
+            <rect x="560" y="84" width="24" height="20" rx="4" fill="var(--ink)" />
+            <text x="572" y="98" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--surface)">04</text>
+            <text x="591" y="98" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="700" fill="var(--ink)">P / Y Valve</text>
+          </g>
+        </g>
+
+        <!-- PART 05: PRICE LEVEL GAUGE (P) -->
+        <g class="part-node" id="svg-part-4" data-part="4" role="button" tabindex="0" aria-label="Part 05: Price Level P">
+          <rect class="part-ring" x="728" y="56" width="160" height="96" rx="12" fill="none" stroke="var(--price)" stroke-width="1.5" stroke-dasharray="5 4" />
+          <rect class="part-plate" x="738" y="64" width="142" height="80" rx="8" fill="var(--bench-face)" stroke="var(--price)" stroke-width="1.6" />
+          <text x="752" y="86" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--price)">PRICE LEVEL (P)</text>
+          <text x="752" y="112" font-family="IBM Plex Mono, monospace" font-size="18" font-weight="600" fill="var(--ink)" id="svg-p-val">1.00×</text>
+          <text x="866" y="112" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="var(--price)" id="svg-p-delta">0.0%</text>
+          <rect x="752" y="122" width="114" height="10" rx="4" fill="var(--price-soft)" />
+          <rect id="svg-p-bar" x="752" y="122" width="57" height="10" rx="4" fill="var(--price)" />
+          <g class="part-label-grp">
+            <rect x="738" y="34" width="24" height="20" rx="4" fill="var(--price)" />
+            <text x="750" y="48" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--surface)">05</text>
+            <text x="769" y="48" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="700" fill="var(--ink)">Prices (Inflation)</text>
+          </g>
+        </g>
+
+        <!-- PART 06: REAL OUTPUT CYLINDER (Y / Q) -->
+        <g class="part-node" id="svg-part-5" data-part="5" role="button" tabindex="0" aria-label="Part 06: Real Output Y">
+          <rect class="part-ring" x="728" y="198" width="160" height="96" rx="12" fill="none" stroke="var(--output)" stroke-width="1.5" stroke-dasharray="5 4" />
+          <rect class="part-plate" x="738" y="206" width="142" height="80" rx="8" fill="var(--bench-face)" stroke="var(--output)" stroke-width="1.6" />
+          <text x="752" y="228" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--output)">REAL OUTPUT (Y / Q)</text>
+          <text x="752" y="254" font-family="IBM Plex Mono, monospace" font-size="18" font-weight="600" fill="var(--ink)" id="svg-y-val">$29.5T</text>
+          <text x="866" y="254" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="var(--output)" id="svg-y-delta">0.0%</text>
+          <rect x="752" y="264" width="114" height="10" rx="4" fill="var(--output-soft)" />
+          <rect id="svg-y-bar" x="752" y="264" width="57" height="10" rx="4" fill="var(--output)" />
+          <g class="part-label-grp">
+            <rect x="738" y="176" width="24" height="20" rx="4" fill="var(--output)" />
+            <text x="750" y="190" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--surface)">06</text>
+            <text x="769" y="190" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="700" fill="var(--ink)">Real Output (GDP)</text>
+          </g>
+        </g>
+
+        <!-- PART 07: CIRCULAR RETURN LOOP -->
+        <g class="part-node" id="svg-part-6" data-part="6" role="button" tabindex="0" aria-label="Part 07: Circular Return Loop">
+          <rect class="part-ring" x="192" y="344" width="576" height="48" rx="11" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5 4" />
+          <rect class="part-plate" x="200" y="350" width="560" height="36" rx="7" fill="var(--bench-face)" stroke="var(--border-strong)" stroke-width="1.2" />
+          <text x="480" y="372" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="var(--ink)">07 · Circular Return: spending becomes wages, profits &amp; bank deposits</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Active Part Inspection Strip -->
+    <div class="step-strip" aria-live="polite">
+      <span class="step-index" id="active-part-num">01</span>
+      <div class="step-copy">
+        <h3 id="active-part-title">Money Stock (M)</h3>
+        <p id="active-part-body">Total spendable money held by households and firms. Since May 2020, M1 includes savings deposits alongside cash and checking accounts—so economists often prefer broader M2 for long-run velocity comparisons.</p>
+      </div>
+      <div class="step-metric">
+        <span id="active-part-metric">$21.5T</span>
+        <small id="active-part-sub">M2 supply</small>
+      </div>
+    </div>
+
+    <!-- Interactive Control Deck -->
+    <div class="deck">
+      <div class="ctrl-box">
+        <label for="slider-m"><span id="label-m-name">Money Supply (M2)</span><span class="ctrl-val" id="val-m">$21.5T</span></label>
+        <input type="range" id="slider-m" min="8" max="36" step="0.1" value="21.5" />
+        <div class="ctrl-hint" id="hint-m">Currency, checking, savings &amp; small retail money funds.</div>
+      </div>
+      <div class="ctrl-box">
+        <label for="slider-v"><span>Velocity (V = PY ÷ M)</span><span class="ctrl-val brass" id="val-v">1.37× / yr</span></label>
+        <input type="range" id="slider-v" min="0.6" max="6.0" step="0.01" value="1.37" />
+        <div class="ctrl-hint">Average times $1 purchases final domestic goods per year.</div>
+      </div>
+      <div class="ctrl-box">
+        <label for="slider-cap"><span>Economy Capacity (P/Y split)</span><span class="ctrl-val price" id="val-cap">70% → P</span></label>
+        <input type="range" id="slider-cap" min="10" max="95" step="5" value="70" />
+        <div class="ctrl-hint">Slack pushes spending into real output (Y); full capacity pushes into prices (P).</div>
+      </div>
+    </div>
+
+    <!-- Exact Identity Strip -->
+    <div class="identity-strip">
+      <div class="id-eq">
+        <strong class="id-m" id="eq-m">$21.5T</strong>
+        <span>×</span>
+        <strong class="id-v" id="eq-v">1.37</strong>
+        <span>=</span>
+        <strong id="eq-mv">$29.46T</strong>
+        <span style="color:var(--muted); margin:0 0.25rem;">≡</span>
+        <strong class="id-p" id="eq-p">1.00</strong>
+        <span>×</span>
+        <strong class="id-y" id="eq-y">$29.46T</strong>
+      </div>
+      <div class="id-delta">
+        <span>ΔP: <strong class="id-p" id="delta-p">0.0%</strong></span>
+        <span>ΔY: <strong class="id-y" id="delta-y">0.0%</strong></span>
+        <span>Δ(MV): <strong id="delta-mv">0.0%</strong></span>
+      </div>
+    </div>
+
+    <!-- Real-World Presets -->
+    <div class="presets-bar">
+      <span class="presets-label">Regimes</span>
+      <button type="button" class="btn btn-sm" data-preset="baseline" aria-pressed="true">Current M2</button>
+      <button type="button" class="btn btn-sm" data-preset="y2019" aria-pressed="false">2019 Pre-Pandemic</button>
+      <button type="button" class="btn btn-sm" data-preset="y2020" aria-pressed="false">2020 Lockdown Shock</button>
+      <button type="button" class="btn btn-sm" data-preset="y2022" aria-pressed="false">2022 Inflation Surge</button>
+      <button type="button" class="btn btn-sm" data-preset="reclassPre" aria-pressed="false">M1 Pre-May 2020</button>
+      <button type="button" class="btn btn-sm" data-preset="reclassPost" aria-pressed="false">M1 Post-May 2020</button>
+      <div class="preset-note" id="preset-note"><strong>Current M2 Baseline:</strong> Approximate U.S. scale (~$21.5T M2 × 1.37 velocity ≈ $29.5T nominal GDP). Move any slider to see how an identity stays exact while the split between prices and output shifts.</div>
+    </div>
+  </section>
+
+  <!-- THE PARTS LIST (anatomy-of style) -->
+  <section class="section-block" aria-labelledby="parts-heading">
+    <header class="section-head">
+      <h2 id="parts-heading">The parts</h2>
+      <p>Point at any row to locate it on the bench; click it to step the schematic directly to that component.</p>
+    </header>
+    <ol class="parts-list" id="parts-list"></ol>
+  </section>
+
+  <!-- THE BALANCE NOW -->
+  <section class="section-block" aria-labelledby="balance-heading">
+    <header class="section-head">
+      <h2 id="balance-heading">The balance now</h2>
+      <p>How much of any change in total spending (M × V) shows up as inflation (P) versus real economic output (Y) depends on unused capacity—not arithmetic alone.</p>
+    </header>
+    <div class="balance-card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:0.5rem;">
+        <h3 style="font-size:1.2rem;">Capacity Valve Allocation</h3>
+        <span class="mono" style="font-size:0.84rem; color:var(--muted);" id="balance-regime-lbl">Moderate-to-tight capacity</span>
+      </div>
+      <div class="split-bar-track" role="img" aria-label="Bar showing percent of nominal spending change directed toward prices versus real output">
+        <div class="split-bar-p" id="bar-p" style="width:70%"></div>
+        <div class="split-bar-y" id="bar-y" style="width:30%"></div>
+      </div>
+      <div class="split-legend">
+        <span><span class="dot-swatch" style="background:var(--price)"></span>To Prices (P · Inflation): <strong id="leg-p">70%</strong></span>
+        <span><span class="dot-swatch" style="background:var(--output)"></span>To Real Output (Y · Goods &amp; Services): <strong id="leg-y">30%</strong></span>
+      </div>
+
+      <table class="data-table" aria-label="Accounting identity versus Quantity Theory of Money">
+        <thead>
+          <tr><th>Statement</th><th>Status</th><th>What it assumes</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Equation of Exchange</strong><br /><span class="mono" style="font-size:0.84rem;">M × V ≡ P × Y</span></td>
+            <td>Always true by definition</td>
+            <td>No assumptions—velocity is measured backward as <span class="mono">Nominal GDP ÷ M</span>.</td>
+          </tr>
+          <tr>
+            <td><strong>Quantity Theory of Money</strong><br /><span class="mono" style="font-size:0.84rem;">%ΔM ≈ %ΔP</span></td>
+            <td>Conditional economic model</td>
+            <td>Assumes velocity (<span class="mono">V</span>) stays stable and real output (<span class="mono">Y</span>) sits near full capacity—often violated during shocks.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SCENARIO CHALLENGES -->
+  <section class="section-block" aria-labelledby="quiz-heading">
+    <header class="section-head">
+      <h2 id="quiz-heading">Test your intuition</h2>
+      <p>Use the bench above to check each scenario—especially the <strong>M1 Pre/Post-May 2020</strong> presets and the <strong>Capacity</strong> slider.</p>
+    </header>
+    <div class="scenario-grid" id="scenario-container"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <span>Anatomy of the Equation of Exchange · Independent Macroeconomics Module</span>
+  <span>Approximate U.S. benchmarks from Fed H.6 &amp; BEA FRED series; P–Y split uses an exact identity model (P = P₀·g<sup>α</sup>, Y = Y₀·g<sup>1−α</sup>).</span>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var PARTS = [
+    {
+      num: "01",
+      title: "Money Stock (M)",
+      desc: "The spendable stock of dollars held by households and firms. Since <strong>May 2020</strong>, U.S. M1 includes savings deposits alongside cash and checking accounts—so macroeconomists often prefer broader <strong>M2</strong> when comparing velocity across decades."
+    },
+    {
+      num: "02",
+      title: "Velocity (V)",
+      desc: "How many times an average dollar buys newly produced domestic goods and services in a year. Crucially, <strong>V is not a direct dial policymakers turn</strong>: it is computed backward as <strong>Nominal GDP ÷ M</strong> and moves with interest rates, habits, and fear."
+    },
+    {
+      num: "03",
+      title: "Nominal Flow (M × V)",
+      desc: "Total annual dollar spending on final domestic output—identical by accounting to <strong>Nominal GDP</strong>. If M rises while V falls proportionally, total dollar flow barely moves."
+    },
+    {
+      num: "04",
+      title: "Capacity Splitter (P / Y Valve)",
+      desc: "The missing piece in simplified diagrams. When workers and factories sit idle (<strong>slack</strong>), extra spending mostly lifts real output <strong>Y</strong>. Near <strong>full capacity</strong>, extra spending competes for scarce goods and pushes up prices <strong>P</strong>."
+    },
+    {
+      num: "05",
+      title: "Price Level (P)",
+      desc: "The overall price index across final goods and services (like the GDP deflator). Sustained upward movement in P is <strong>inflation</strong>; falling P is <strong>deflation</strong>."
+    },
+    {
+      num: "06",
+      title: "Real Output (Y / Q)",
+      desc: "The physical quantity of final goods and services produced, adjusted for price changes (<strong>Real GDP</strong>). Textbooks write either <strong>Y</strong> or <strong>Q</strong>; both mean real output."
+    },
+    {
+      num: "07",
+      title: "Circular Return Loop",
+      desc: "Dollars are not destroyed at the store. Every purchase flows back as <strong>wages, rent, profits, and bank deposits</strong>—refilling the reservoir so the same dollar can be spent again and again."
+    }
+  ];
+
+  var PRESETS = {
+    baseline: {
+      agg: "M2", m: 21.5, v: 1.37, cap: 70, baseMV: 29.455,
+      note: "<strong>Current M2 Baseline:</strong> Approximate U.S. scale (~$21.5T M2 × 1.37 velocity ≈ $29.5T nominal GDP). Move any slider to see how an identity stays exact while the split between prices and output shifts."
+    },
+    y2019: {
+      agg: "M2", m: 14.9, v: 1.44, cap: 75, baseMV: 21.456,
+      note: "<strong>2019 Pre-Pandemic (M2):</strong> Steady expansion near full employment with low inflation (~$14.9T M2 × 1.44 ≈ $21.5T nominal GDP)."
+    },
+    y2020: {
+      agg: "M2", m: 18.2, v: 1.17, cap: 25, baseMV: 21.456,
+      note: "<strong>2020 Lockdown Shock (M2):</strong> Money supply surged ~22% while velocity plunged ~19% as households saved and stayed home. Nominal GDP dipped slightly, keeping immediate inflation muted."
+    },
+    y2022: {
+      agg: "M2", m: 21.6, v: 1.20, cap: 85, baseMV: 21.456,
+      note: "<strong>2022 Inflation Surge (M2):</strong> Spending rebounded faster than supply-constrained real output could grow, pushing the P/Y valve sharply toward prices (+P inflation)."
+    },
+    reclassPre: {
+      agg: "M1", m: 4.0, v: 5.33, cap: 50, baseMV: 21.32,
+      note: "<strong>M1 Before May 2020 (excluding savings):</strong> Nominal GDP was $21.3T. Because only ~$4.0T counted as M1, reported velocity looked very high (5.33× per year)."
+    },
+    reclassPost: {
+      agg: "M1", m: 16.3, v: 1.31, cap: 50, baseMV: 21.32,
+      note: "<strong>M1 After May 2020 (including savings):</strong> Exact same $21.3T economy! Adding savings deposits quadrupled M1 and slashed reported M1 velocity by ~75%—purely a measurement change, not a spending crash."
+    }
+  };
+
+  var SCENARIOS = [
+    {
+      tag: "Q1 · Classic Shock",
+      q: "A central bank doubles the money supply (M), but anxious households cut their spending rate so velocity (V) falls by 50%. What happens to Nominal GDP (P × Y)?",
+      choices: [
+        "It doubles immediately",
+        "It stays the same (2 × 0.5 = 1)",
+        "It drops by half",
+        "Inflation automatically hits 100%"
+      ],
+      answer: 1,
+      explain: "By the identity M × V ≡ P × Y, doubling M while halving V cancels out: 2M × 0.5V = 1.0(MV). Something very similar muted early inflation during the 2020 shock."
+    },
+    {
+      tag: "Q2 · Capacity Valve",
+      q: "Suppose nominal spending (M × V) jumps 10% while factories are already running flat-out near full capacity. Where does most of the increase show up?",
+      choices: [
+        "Almost entirely in Real Output (Y)",
+        "Mostly in the Price Level (P — inflation)",
+        "Money disappears before reaching markets",
+        "Velocity drops to zero automatically"
+      ],
+      answer: 1,
+      explain: "When real output (Y) cannot expand quickly because labor and equipment are already utilized, higher dollar spending mostly bids up prices (P)."
+    },
+    {
+      tag: "Q3 · Measurement Trap",
+      q: "In May 2020, reported U.S. M1 velocity suddenly plummeted from above 5 to around 1.3. What caused most of that dramatic cliff?",
+      choices: [
+        "People stopped buying groceries overnight for good",
+        "The Federal Reserve reclassified savings deposits into M1, inflating the denominator M",
+        "Cash bills expired and lost half their face value",
+        "GDP suddenly vanished from accounting tables"
+      ],
+      answer: 1,
+      explain: "Because V = Nominal GDP ÷ M, moving trillions of savings deposits into M1 jumped M overnight while keeping GDP unchanged—mechanically slashing reported M1 velocity."
+    }
+  ];
+
+  var state = {
+    theme: "light",
+    size: "100%",
+    space: "standard",
+    motion: "standard",
+    labels: true,
+    activePart: 0,
+    preset: "baseline",
+    agg: "M2",
+    m: 21.5,
+    v: 1.37,
+    cap: 70,
+    baseMV: 29.455,
+    quiz: {}
+  };
+
+  function applyPrefs() {
+    var html = document.documentElement;
+    html.setAttribute("data-theme", state.theme);
+    html.setAttribute("data-spacing", state.space);
+    html.setAttribute("data-motion", state.motion);
+    html.style.fontSize = state.size;
+
+    var quick = document.getElementById("btn-theme-quick");
+    if (quick) quick.textContent = "Theme: " + (state.theme === "dark" ? "Dark" : "Light");
+
+    document.querySelectorAll("button[data-theme]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-theme") === state.theme)); });
+    document.querySelectorAll("button[data-size]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-size") === state.size)); });
+    document.querySelectorAll("button[data-space]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-space") === state.space)); });
+    document.querySelectorAll("button[data-motion]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-motion") === state.motion)); });
+  }
+
+  function fmtT(x) { return "$" + x.toFixed(1) + "T"; }
+  function fmtT2(x) { return "$" + x.toFixed(2) + "T"; }
+  function fmtPct(x) { return (x > 0.05 ? "+" : "") + x.toFixed(1) + "%"; }
+
+  function computeModel() {
+    var mv = state.m * state.v;
+    var g = Math.max(0.01, mv / state.baseMV);
+    var alpha = state.cap / 100;
+    var p = Math.pow(g, alpha);
+    var y = state.baseMV * Math.pow(g, 1 - alpha);
+    return {
+      mv: mv,
+      p: p,
+      y: y,
+      alpha: alpha,
+      dMV: (g - 1) * 100,
+      dP: (p - 1) * 100,
+      dY: (Math.pow(g, 1 - alpha) - 1) * 100
+    };
+  }
+
+  function setText(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
+
+  function updateSim() {
+    var res = computeModel();
+
+    // Update sliders
+    var sm = document.getElementById("slider-m");
+    var sv = document.getElementById("slider-v");
+    var sc = document.getElementById("slider-cap");
+    if (sm) sm.value = String(state.m);
+    if (sv) sv.value = String(state.v);
+    if (sc) sc.value = String(state.cap);
+
+    setText("label-m-name", "Money Supply (" + state.agg + ")");
+    setText("hint-m", state.agg === "M1"
+      ? "Cash, checking accounts & (since May 2020) savings deposits."
+      : "Broader measure: M1 plus small-denomination CDs & retail money funds.");
+    setText("val-m", fmtT(state.m));
+    setText("val-v", state.v.toFixed(2) + "× / yr");
+    setText("val-cap", state.cap + "% → P");
+
+    document.getElementById("btn-agg-m2").setAttribute("aria-pressed", String(state.agg === "M2"));
+    document.getElementById("btn-agg-m1").setAttribute("aria-pressed", String(state.agg === "M1"));
+
+    // Identity bar
+    setText("eq-m", fmtT(state.m));
+    setText("eq-v", state.v.toFixed(2));
+    setText("eq-mv", fmtT2(res.mv));
+    setText("eq-p", res.p.toFixed(2));
+    setText("eq-y", fmtT2(res.y));
+    setText("delta-p", fmtPct(res.dP));
+    setText("delta-y", fmtPct(res.dY));
+    setText("delta-mv", fmtPct(res.dMV));
+
+    // SVG live readouts
+    setText("svg-m-agg-lbl", state.agg + " STOCK");
+    setText("svg-m-val", fmtT(state.m));
+    var mFrac = Math.max(0.32, Math.min(1, state.m / 36));
+    var mH = Math.round(mFrac * 112);
+    var fluid = document.getElementById("svg-m-fluid");
+    if (fluid) {
+      fluid.setAttribute("y", String(235 - mH));
+      fluid.setAttribute("height", String(mH));
+    }
+
+    setText("svg-v-val", "V = " + state.v.toFixed(2) + "×");
+    var rotor = document.getElementById("svg-v-rotor");
+    if (rotor) {
+      var deg = Math.round((state.v - 0.6) / 5.4 * 270);
+      rotor.setAttribute("transform", "rotate(" + deg + " 315 170)");
+    }
+
+    setText("svg-mv-val", fmtT(res.mv));
+    setText("svg-alpha-p", state.cap + "% P");
+    setText("svg-alpha-y", (100 - state.cap) + "% Y");
+    var vane = document.getElementById("svg-valve-vane");
+    if (vane) {
+      // Point up toward P at high alpha, down toward Y at low alpha
+      var rad = (-0.55 + (1 - res.alpha) * 1.1);
+      var x2 = (598 + Math.cos(rad) * 46).toFixed(1);
+      var y2 = (175 + Math.sin(rad) * 46).toFixed(1);
+      vane.setAttribute("x2", x2);
+      vane.setAttribute("y2", y2);
+    }
+
+    setText("svg-p-val", res.p.toFixed(2) + "×");
+    setText("svg-p-delta", fmtPct(res.dP));
+    var pBar = document.getElementById("svg-p-bar");
+    if (pBar) pBar.setAttribute("width", String(Math.round(Math.max(8, Math.min(114, res.p * 57)))));
+
+    setText("svg-y-val", fmtT(res.y));
+    setText("svg-y-delta", fmtPct(res.dY));
+    var yBar = document.getElementById("svg-y-bar");
+    if (yBar) yBar.setAttribute("width", String(Math.round(Math.max(8, Math.min(114, (res.y / state.baseMV) * 57)))));
+
+    // Flow animation speed based on V
+    var dur = Math.max(0.55, Math.min(3.8, 3.0 / Math.max(0.5, state.v)));
+    var svg = document.getElementById("bench-svg");
+    if (svg) svg.style.setProperty("--flow-dur", dur.toFixed(2) + "s");
+
+    // Balance bar
+    var bp = document.getElementById("bar-p");
+    var by = document.getElementById("bar-y");
+    if (bp) bp.style.width = state.cap + "%";
+    if (by) by.style.width = (100 - state.cap) + "%";
+    setText("leg-p", state.cap + "%");
+    setText("leg-y", (100 - state.cap) + "%");
+    setText("balance-regime-lbl",
+      state.cap <= 35 ? "High slack — spending mostly lifts output"
+      : state.cap >= 75 ? "Near full capacity — spending mostly lifts prices"
+      : "Mixed capacity — spending lifts both P and Y");
+
+    // Active part callout metric
+    var metrics = [
+      [fmtT(state.m), state.agg + " supply"],
+      [state.v.toFixed(2) + "× / yr", "turns per dollar"],
+      [fmtT2(res.mv), "nominal GDP"],
+      [state.cap + "% / " + (100 - state.cap) + "%", "P vs. Y split"],
+      [res.p.toFixed(2) + "×", fmtPct(res.dP) + " vs base"],
+      [fmtT2(res.y), fmtPct(res.dY) + " vs base"],
+      [fmtT2(res.mv), "recycled income"]
+    ];
+    var mPair = metrics[state.activePart] || metrics[0];
+    setText("active-part-metric", mPair[0]);
+    setText("active-part-sub", mPair[1]);
+
+    // Preset highlight
+    document.querySelectorAll("button[data-preset]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-preset") === state.preset));
+    });
+  }
+
+  function setActivePart(idx) {
+    idx = (idx + PARTS.length) % PARTS.length;
+    state.activePart = idx;
+    var p = PARTS[idx];
+    setText("active-part-num", p.num);
+    setText("active-part-title", p.title);
+    var body = document.getElementById("active-part-body");
+    if (body) body.innerHTML = p.desc;
+
+    for (var i = 0; i < PARTS.length; i++) {
+      var node = document.getElementById("svg-part-" + i);
+      if (node) node.classList.toggle("is-active", i === idx);
+    }
+    document.querySelectorAll(".parts-item").forEach(function (li) {
+      li.classList.toggle("is-active", Number(li.getAttribute("data-part-row")) === idx);
+    });
+    updateSim();
+  }
+
+  function renderPartsList() {
+    var ol = document.getElementById("parts-list");
+    if (!ol) return;
+    ol.innerHTML = PARTS.map(function (p, i) {
+      return '<li class="parts-item' + (i === state.activePart ? " is-active" : "") + '" data-part-row="' + i + '" tabindex="0" role="button" aria-label="Inspect part ' + p.num + ': ' + p.title + '">' +
+        '<span class="part-num">' + p.num + '</span>' +
+        '<span class="part-name">' + p.title + '</span>' +
+        '<p class="part-desc">' + p.desc + '</p>' +
+        '</li>';
+    }).join("");
+  }
+
+  function renderScenarios() {
+    var wrap = document.getElementById("scenario-container");
+    if (!wrap) return;
+    wrap.innerHTML = SCENARIOS.map(function (sc, qi) {
+      var picked = state.quiz[qi];
+      var html = '<div class="q-card"><fieldset><legend class="q-legend"><span class="q-tag">' + sc.tag + '</span>' + sc.q + '</legend><div class="choice-list">';
+      sc.choices.forEach(function (ch, ci) {
+        var cls = "choice-btn";
+        if (picked !== undefined) {
+          if (ci === sc.answer) cls += " is-correct";
+          else if (ci === picked) cls += " is-wrong";
+        }
+        html += '<button type="button" class="' + cls + '" data-q="' + qi + '" data-c="' + ci + '" aria-pressed="' + (picked === ci) + '"><span class="choice-key">' + String.fromCharCode(65 + ci) + '</span><span>' + ch + '</span></button>';
+      });
+      html += '</div></fieldset>';
+      if (picked !== undefined) {
+        var ok = picked === sc.answer;
+        html += '<div class="feedback ' + (ok ? "ok" : "err") + '"><strong>' + (ok ? "Correct." : "Not quite.") + '</strong> ' + sc.explain + '</div>';
+      }
+      html += '</div>';
+      return html;
+    }).join("");
+  }
+
+  function applyPreset(key) {
+    var pr = PRESETS[key];
+    if (!pr) return;
+    state.preset = key;
+    state.agg = pr.agg;
+    state.m = pr.m;
+    state.v = pr.v;
+    state.cap = pr.cap;
+    state.baseMV = pr.baseMV;
+    var note = document.getElementById("preset-note");
+    if (note) note.innerHTML = pr.note;
+    updateSim();
+  }
+
+  function toggleLabels() {
+    state.labels = !state.labels;
+    var svg = document.getElementById("bench-svg");
+    var btn = document.getElementById("btn-toggle-labels");
+    if (svg) svg.classList.toggle("labels-off", !state.labels);
+    if (btn) {
+      btn.setAttribute("aria-pressed", String(state.labels));
+      btn.textContent = state.labels ? "labels on" : "labels off";
+    }
+  }
+
+  /* ========= EVENTS ========= */
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    if (!t || typeof t.closest !== "function") return;
+
+    if (t.closest("#btn-theme-quick")) {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      applyPrefs();
+      return;
+    }
+    if (t.closest("#btn-access-toggle")) {
+      var panel = document.getElementById("access-panel");
+      var btn = document.getElementById("btn-access-toggle");
+      var open = panel.hidden;
+      panel.hidden = !open;
+      btn.setAttribute("aria-expanded", String(open));
+      return;
+    }
+
+    // Strictly scoped to button[data-*] so <html> never matches!
+    var th = t.closest("button[data-theme]");
+    if (th) { state.theme = th.getAttribute("data-theme"); applyPrefs(); return; }
+    var sz = t.closest("button[data-size]");
+    if (sz) { state.size = sz.getAttribute("data-size"); applyPrefs(); return; }
+    var sp = t.closest("button[data-space]");
+    if (sp) { state.space = sp.getAttribute("data-space"); applyPrefs(); return; }
+    var mo = t.closest("button[data-motion]");
+    if (mo) { state.motion = mo.getAttribute("data-motion"); applyPrefs(); return; }
+
+    if (t.closest("#btn-agg-m2")) {
+      if (state.agg !== "M2") {
+        var curMV = state.m * state.v;
+        state.agg = "M2";
+        state.m = 21.5;
+        state.v = Math.max(0.6, Math.min(6, Number((curMV / state.m).toFixed(2))));
+        state.preset = "custom";
+        updateSim();
+      }
+      return;
+    }
+    if (t.closest("#btn-agg-m1")) {
+      if (state.agg !== "M1") {
+        var curMV1 = state.m * state.v;
+        state.agg = "M1";
+        state.m = 18.6;
+        state.v = Math.max(0.6, Math.min(6, Number((curMV1 / state.m).toFixed(2))));
+        state.preset = "custom";
+        updateSim();
+      }
+      return;
+    }
+
+    if (t.closest("#btn-step-prev")) { setActivePart(state.activePart - 1); return; }
+    if (t.closest("#btn-step-next")) { setActivePart(state.activePart + 1); return; }
+    if (t.closest("#btn-toggle-labels")) { toggleLabels(); return; }
+    if (t.closest("#btn-reset-bench")) { applyPreset("baseline"); setActivePart(0); return; }
+
+    var pr = t.closest("button[data-preset]");
+    if (pr) { applyPreset(pr.getAttribute("data-preset")); return; }
+
+    var svgNode = t.closest(".part-node");
+    if (svgNode) { setActivePart(Number(svgNode.getAttribute("data-part"))); return; }
+
+    var row = t.closest(".parts-item");
+    if (row) { setActivePart(Number(row.getAttribute("data-part-row"))); return; }
+
+    var qc = t.closest("button[data-q]");
+    if (qc) {
+      state.quiz[Number(qc.getAttribute("data-q"))] = Number(qc.getAttribute("data-c"));
+      renderScenarios();
+      return;
+    }
+  });
+
+  // Hover highlight syncing from parts list to SVG bench
+  document.addEventListener("pointerover", function (ev) {
+    var row = ev.target && ev.target.closest ? ev.target.closest(".parts-item") : null;
+    if (!row) return;
+    var idx = Number(row.getAttribute("data-part-row"));
+    for (var i = 0; i < PARTS.length; i++) {
+      var node = document.getElementById("svg-part-" + i);
+      if (node) node.classList.toggle("is-active", i === idx || i === state.activePart);
+    }
+  });
+  document.addEventListener("pointerout", function (ev) {
+    var row = ev.target && ev.target.closest ? ev.target.closest(".parts-item") : null;
+    if (!row) return;
+    for (var i = 0; i < PARTS.length; i++) {
+      var node = document.getElementById("svg-part-" + i);
+      if (node) node.classList.toggle("is-active", i === state.activePart);
+    }
+  });
+
+  // Keyboard shortcuts (ignored inside inputs)
+  document.addEventListener("keydown", function (ev) {
+    var t = ev.target;
+    var tag = t && t.tagName ? t.tagName.toUpperCase() : "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+    if ((ev.key === "Enter" || ev.key === " ") && t && t.matches && (t.matches(".part-node") || t.matches(".parts-item"))) {
+      ev.preventDefault();
+      var idx = t.getAttribute("data-part") || t.getAttribute("data-part-row");
+      setActivePart(Number(idx));
+      return;
+    }
+    if (ev.key === "ArrowRight") { ev.preventDefault(); setActivePart(state.activePart + 1); }
+    else if (ev.key === "ArrowLeft") { ev.preventDefault(); setActivePart(state.activePart - 1); }
+    else if (ev.key === "l" || ev.key === "L") { toggleLabels(); }
+    else if (ev.key === "r" || ev.key === "R") { applyPreset("baseline"); setActivePart(0); }
+    else if (/^[1-7]$/.test(ev.key)) { setActivePart(Number(ev.key) - 1); }
+  });
+
+  // Sliders
+  document.getElementById("slider-m").addEventListener("input", function (e) {
+    state.m = Number(e.target.value);
+    state.preset = "custom";
+    updateSim();
+  });
+  document.getElementById("slider-v").addEventListener("input", function (e) {
+    state.v = Number(e.target.value);
+    state.preset = "custom";
+    updateSim();
+  });
+  document.getElementById("slider-cap").addEventListener("input", function (e) {
+    state.cap = Number(e.target.value);
+    state.preset = "custom";
+    updateSim();
+  });
+
+  // Init
+  applyPrefs();
+  renderPartsList();
+  renderScenarios();
+  setActivePart(0);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classroom Timer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- The type="text/tailwindcss" is crucial for the @apply directive to work with the CDN -->
+    <style type="text/tailwindcss">
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            background-color: #111827; /* bg-gray-900 */
+        }
+        /* Animation for when the timer ends */
+        @keyframes flash-bg {
+            0%, 100% { background-color: #1f2937; } /* bg-gray-800 */
+            50% { background-color: #b91c1c; } /* red-700 */
+        }
+        .timer-ended-card {
+            animation: flash-bg 1s infinite;
+        }
+        .digit {
+            font-weight: 900;
+            font-size: clamp(2.5rem, 15vw, 9rem); /* Adjusted font size */
+            line-height: 1;
+            color: #f9fafb; /* gray-50 */
+        }
+        .btn {
+            @apply inline-flex items-center justify-center font-semibold rounded-full border-2 transition-all duration-200 transform focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800;
+        }
+        .btn-primary {
+            @apply text-white shadow-lg;
+        }
+        .btn-secondary {
+            @apply bg-gray-700 text-gray-300 border-gray-500 hover:bg-gray-600 hover:border-gray-400 hover:text-white focus:ring-gray-500;
+        }
+        .btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+        }
+        .btn:disabled {
+            @apply opacity-50 cursor-not-allowed;
+        }
+    </style>
+</head>
+<body class="text-gray-200 flex items-center justify-center min-h-screen p-4">
+
+    <!-- Main Timer Card -->
+    <div id="timer-card" class="w-full max-w-5xl mx-auto bg-gray-800 rounded-2xl shadow-2xl p-6 md:p-8 border border-gray-700/50 transition-colors duration-500">
+        <div class="relative text-center mb-6">
+            <h1 class="text-3xl lg:text-4xl font-bold text-white">Classroom Timer</h1>
+            <button id="fullscreen-btn" class="absolute top-0 right-0 text-gray-400 hover:text-white transition-colors duration-200">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5v-4m0 0h-4m4 0l-5-5"></path></svg>
+            </button>
+        </div>
+        
+        <!-- Timer Display -->
+        <div id="timer-display" class="mb-4 text-center">
+            <span id="hours" class="digit">00</span>
+            <span class="digit text-gray-500">:</span>
+            <span id="minutes" class="digit">00</span>
+            <span class="digit text-gray-500">:</span>
+            <span id="seconds" class="digit">00</span>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full bg-gray-700 rounded-full h-5 mb-8">
+            <div id="progress-bar" class="bg-green-500 h-5 rounded-full transition-all duration-500" style="width: 100%"></div>
+        </div>
+
+        <!-- Main Controls -->
+        <div class="grid grid-cols-3 gap-4 mb-8">
+            <button id="start-btn" class="btn btn-primary bg-green-600 border-green-700 hover:bg-green-500 focus:ring-green-500 text-lg h-14 px-6">
+                <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path></svg>
+                <span id="start-text">Start</span>
+            </button>
+            <button id="pause-btn" class="btn btn-primary bg-yellow-500 border-yellow-600 hover:bg-yellow-400 focus:ring-yellow-500 text-lg h-14 px-6">
+                 <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6"></path></svg>
+                <span>Pause</span>
+            </button>
+            <button id="reset-btn" class="btn btn-primary bg-red-600 border-red-700 hover:bg-red-500 focus:ring-red-500 text-lg h-14 px-6">
+                <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h5M20 20v-5h-5"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 9a9 9 0 0114.23-5.23l-2.73 2.73M20 15a9 9 0 01-14.23 5.23l2.73-2.73"></path></svg>
+                <span>Reset</span>
+            </button>
+        </div>
+
+        <!-- Time Adjustment & Presets -->
+        <div class="space-y-6">
+             <!-- Preset Buttons -->
+            <div>
+                <h2 class="text-xl font-bold text-center text-gray-400 mb-3">Preset Times</h2>
+                <div class="flex justify-center gap-3 flex-wrap">
+                    <button class="btn btn-secondary w-16 h-16 text-lg" data-time="300">5m</button>
+                    <button class="btn btn-secondary w-16 h-16 text-lg" data-time="600">10m</button>
+                    <button class="btn btn-secondary w-16 h-16 text-lg" data-time="1800">30m</button>
+                    <button class="btn btn-secondary w-16 h-16 text-lg" data-time="3600">60m</button>
+                </div>
+            </div>
+            <!-- Adjustment Buttons -->
+            <div>
+                <h2 class="text-xl font-bold text-center text-gray-400 mb-3">Time Increments</h2>
+                <div class="flex justify-center gap-3">
+                    <button id="add5" class="btn btn-secondary w-20 h-14">+ 5 min</button>
+                    <button id="add1" class="btn btn-secondary w-20 h-14">+ 1 min</button>
+                    <button id="sub1" class="btn btn-secondary w-20 h-14">- 1 min</button>
+                    <button id="sub5" class="btn btn-secondary w-20 h-14">- 5 min</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const timerCard = document.getElementById('timer-card');
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+        const startBtn = document.getElementById('start-btn');
+        const pauseBtn = document.getElementById('pause-btn');
+        const startText = document.getElementById('start-text');
+        const resetBtn = document.getElementById('reset-btn');
+        const progressBar = document.getElementById('progress-bar');
+        const presetButtons = document.querySelectorAll('[data-time]');
+        const fullscreenBtn = document.getElementById('fullscreen-btn');
+        const bodyEl = document.body;
+
+        // Timer State
+        let timerInterval = null;
+        let totalSeconds = 0;
+        let initialTime = 0;
+        let isRunning = false;
+
+        // Sound Synthesis with Tone.js
+        let synth;
+        document.body.addEventListener('click', () => {
+            if (!synth) synth = new Tone.Synth().toDestination();
+        }, { once: true });
+
+        function updateDisplay() {
+            const h = Math.floor(totalSeconds / 3600);
+            const m = Math.floor((totalSeconds % 3600) / 60);
+            const s = totalSeconds % 60;
+            hoursEl.textContent = String(h).padStart(2, '0');
+            minutesEl.textContent = String(m).padStart(2, '0');
+            secondsEl.textContent = String(s).padStart(2, '0');
+        }
+
+        function updateProgressBar() {
+            if (initialTime === 0) {
+                progressBar.style.width = '0%';
+                return;
+            }
+            const percentage = (totalSeconds / initialTime) * 100;
+            progressBar.style.width = `${percentage}%`;
+
+            if (percentage < 20) {
+                progressBar.classList.remove('bg-green-500', 'bg-yellow-500');
+                progressBar.classList.add('bg-red-500');
+            } else if (percentage < 50) {
+                progressBar.classList.remove('bg-green-500', 'bg-red-500');
+                progressBar.classList.add('bg-yellow-500');
+            } else {
+                progressBar.classList.remove('bg-yellow-500', 'bg-red-500');
+                progressBar.classList.add('bg-green-500');
+            }
+        }
+
+        function playAlarm() {
+            if (synth) {
+                const now = Tone.now();
+                synth.triggerAttackRelease("C6", "16n", now);
+            }
+        }
+        
+        function playFiveMinuteWarning() {
+            if (synth) {
+                const now = Tone.now();
+                synth.triggerAttackRelease("E5", "8n", now);
+                synth.triggerAttackRelease("E5", "8n", now + 0.3);
+            }
+        }
+
+        function playOneMinuteWarning() {
+            if (synth) {
+                const now = Tone.now();
+                synth.triggerAttackRelease("G5", "16n", now);
+                synth.triggerAttackRelease("G5", "16n", now + 0.2);
+                synth.triggerAttackRelease("G5", "16n", now + 0.4);
+                synth.triggerAttackRelease("G5", "16n", now + 0.6);
+                synth.triggerAttackRelease("G5", "16n", now + 0.8);
+            }
+        }
+        
+        function updateButtonStates() {
+            if (isRunning) {
+                startBtn.disabled = true;
+                pauseBtn.disabled = false;
+                startText.textContent = 'Start';
+            } else {
+                startBtn.disabled = totalSeconds === 0;
+                pauseBtn.disabled = true;
+                if (totalSeconds > 0 && totalSeconds < initialTime) {
+                    startText.textContent = 'Resume';
+                } else {
+                    startText.textContent = 'Start';
+                }
+            }
+        }
+
+        function startTimer() {
+            if (isRunning || totalSeconds <= 0) return;
+            
+            isRunning = true;
+            if (Tone.context.state !== 'running') Tone.start();
+            updateButtonStates();
+
+            timerInterval = setInterval(() => {
+                totalSeconds--;
+                updateDisplay();
+                updateProgressBar();
+
+                if (initialTime > 300 && totalSeconds === 300) playFiveMinuteWarning();
+                if (initialTime > 300 && totalSeconds === 60) playOneMinuteWarning();
+
+                if (totalSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    isRunning = false;
+                    updateButtonStates();
+                    timerCard.classList.add('timer-ended-card');
+                    playAlarm();
+                    timerInterval = setInterval(playAlarm, 1000);
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            if (!isRunning) return;
+            clearInterval(timerInterval);
+            isRunning = false;
+            updateButtonStates();
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            isRunning = false;
+            totalSeconds = initialTime;
+            updateDisplay();
+            updateProgressBar();
+            updateButtonStates();
+            timerCard.classList.remove('timer-ended-card');
+        }
+
+        function setTime(seconds) {
+            initialTime = seconds;
+            resetTimer();
+        }
+        
+        function adjustTime(seconds) {
+            if (timerCard.classList.contains('timer-ended-card')) {
+                clearInterval(timerInterval);
+                timerCard.classList.remove('timer-ended-card');
+            }
+
+            const newTotalSeconds = Math.max(0, totalSeconds + seconds);
+            
+            if (!isRunning) {
+                initialTime = newTotalSeconds;
+            } else {
+                 initialTime = Math.max(0, initialTime + seconds);
+            }
+            totalSeconds = newTotalSeconds;
+
+            updateDisplay();
+            updateProgressBar();
+            updateButtonStates();
+        }
+
+        function toggleFullScreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else {
+              if (document.exitFullscreen) {
+                document.exitFullscreen(); 
+              }
+            }
+        }
+
+        function handleSpacebar(e) {
+            if (e.code === 'Space') {
+                e.preventDefault();
+                if (isRunning) {
+                    pauseTimer();
+                } else {
+                    startTimer();
+                }
+            }
+        }
+
+        // Event Listeners
+        startBtn.addEventListener('click', startTimer);
+        pauseBtn.addEventListener('click', pauseTimer);
+        resetBtn.addEventListener('click', resetTimer);
+        fullscreenBtn.addEventListener('click', toggleFullScreen);
+        document.addEventListener('keydown', handleSpacebar);
+
+        presetButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const time = parseInt(button.dataset.time, 10);
+                setTime(time);
+            });
+        });
+
+        document.getElementById('add5').addEventListener('click', () => adjustTime(300));
+        document.getElementById('add1').addEventListener('click', () => adjustTime(60));
+        document.getElementById('sub1').addEventListener('click', () => adjustTime(-60));
+        document.getElementById('sub5').addEventListener('click', () => adjustTime(-300));
+
+        // Initialize display
+        setTime(300);
+
+    </script>
+</body>
+</html>
