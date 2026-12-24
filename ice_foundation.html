@@ -1,0 +1,2021 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-spacing="standard" data-motion="standard" style="font-size:100%">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Anatomy of a 4-Stroke Engine, Fuel &amp; Ignition</title>
+<meta name="description" content="A standalone ASE A1/A8-aligned CTE interactive bench featuring a real kinematic cutaway 4-stroke engine, VVT cam timing, Otto P–V efficiency, AFR & O₂ sensor fuel trims, and drivability fault diagnostics." />
+<meta property="og:title" content="Anatomy of a 4-Stroke Engine, Fuel &amp; Ignition" />
+<meta property="og:description" content="Scrub crank angle from 0° to 720°, explore DOHC valve overlap and VVT, model P–V knock risk, read O₂ sensor waveforms and fuel trims, and diagnose 6 ASE A8 shop faults." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>
+  :root {
+    --bg: #F3F4F5;
+    --surface: #FCFCFB;
+    --subtle: #E7EAED;
+    --grid-dot: #C4CBD2;
+    --border: #C1C8D0;
+    --border-strong: #53606D;
+    --ink: #14191F;
+    --muted: #465361;
+    --bench-face: #FFFFFF;
+    --accent: #1B4E7A;
+    --accent-hover: #133B5E;
+    --accent-soft: #E3EDF6;
+    --accent-btn: #1B4E7A;
+    --accent-btn-hover: #133B5E;
+    --accent-btn-ink: #FFFFFF;
+    --intake: #18669E;
+    --intake-soft: #E2EFF8;
+    --power: #BC3822;
+    --power-fill: #D44730;
+    --power-soft: #FBE9E5;
+    --spark: #98580A;
+    --spark-fill: #D48A20;
+    --spark-soft: #F9EEDB;
+    --ok: #0E6245;
+    --ok-soft: #E1F0EA;
+    --risk: #BC3822;
+    --risk-soft: #FBE9E5;
+    --focus: #1B4E7A;
+    --shadow-sm: 0 2px 8px rgba(20, 25, 31, 0.05);
+    --shadow-md: 0 12px 32px rgba(20, 25, 31, 0.08);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --line: 1.62;
+    --para-gap: 0.95rem;
+    --font-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --maxw: 1120px;
+  }
+
+  html[data-theme="dark"] {
+    --bg: #0C1014;
+    --surface: #131920;
+    --subtle: #1B232C;
+    --grid-dot: #27323F;
+    --border: #303D4C;
+    --border-strong: #8194A8;
+    --ink: #EDF2F7;
+    --muted: #B0C0D1;
+    --bench-face: #182028;
+    --accent: #70B5F2;
+    --accent-hover: #93C9F7;
+    --accent-soft: #13283D;
+    --accent-btn: #216096;
+    --accent-btn-hover: #1B4E7A;
+    --accent-btn-ink: #FFFFFF;
+    --intake: #72BEF5;
+    --intake-soft: #12283A;
+    --power: #F58F7E;
+    --power-fill: #E05942;
+    --power-soft: #3A1A15;
+    --spark: #F2C066;
+    --spark-fill: #DF9D33;
+    --spark-soft: #312510;
+    --ok: #68D3A6;
+    --ok-soft: #133025;
+    --risk: #F58F7E;
+    --risk-soft: #3A1A15;
+    --focus: #70B5F2;
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
+    --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.45);
+  }
+
+  html[data-spacing="relaxed"] { --line: 1.85; --para-gap: 1.25rem; letter-spacing: 0.015em; }
+
+  html[data-motion="reduced"] *,
+  html[data-motion="reduced"] *::before,
+  html[data-motion="reduced"] *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html[data-motion="standard"] *,
+    html[data-motion="standard"] *::before,
+    html[data-motion="standard"] *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans);
+    line-height: var(--line); min-height: 100vh; text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-serif); font-weight: 600; line-height: 1.15;
+    letter-spacing: -0.015em; color: var(--ink); text-wrap: balance; margin: 0;
+  }
+  p { margin: 0 0 var(--para-gap) 0; }
+  p:last-child { margin-bottom: 0; }
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .skip-link {
+    position: absolute; left: -9999px; top: 0; background: var(--accent-btn); color: var(--accent-btn-ink);
+    padding: 0.8rem 1.2rem; font-weight: 700; z-index: 9999; border-radius: 0 0 var(--radius-sm) 0;
+  }
+  .skip-link:focus { left: 0; outline: 3px solid var(--focus); outline-offset: 2px; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+  /* Minimal Title-Free Top Bar */
+  .topbar { position: sticky; top: 0; z-index: 40; background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+  .topbar-inner { max-width: var(--maxw); margin: 0 auto; padding: 0.55rem 1.25rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.55rem; }
+  .topbar-actions { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+  .access-panel { border-top: 1px solid var(--border); background: var(--subtle); }
+  .access-panel[hidden] { display: none; }
+  .access-inner { max-width: var(--maxw); margin: 0 auto; padding: 0.85rem 1.25rem; display: flex; flex-wrap: wrap; gap: 0.9rem 1.4rem; align-items: center; }
+  .access-group { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+  .access-label { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-right: 0.25rem; }
+  .progress-wrap { height: 3px; background: var(--subtle); width: 100%; overflow: hidden; }
+  .progress-fill { height: 100%; width: 16.67%; background: var(--accent); transition: width 240ms ease; }
+
+  /* Buttons */
+  .btn {
+    appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+    min-height: 40px; padding: 0.45rem 0.9rem; border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
+    font-family: var(--font-sans); font-size: 0.86rem; font-weight: 600; line-height: 1.2; cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease; white-space: nowrap;
+  }
+  .btn:hover { background: var(--subtle); border-color: var(--ink); }
+  .btn-sm { min-height: 36px; padding: 0.35rem 0.72rem; font-size: 0.81rem; }
+  .btn-ghost { border-color: var(--border); background: transparent; }
+  .btn-primary { background: var(--accent-btn); border-color: var(--accent-btn); color: var(--accent-btn-ink); }
+  .btn-primary:hover { background: var(--accent-btn-hover); border-color: var(--accent-btn-hover); }
+  .btn[aria-pressed="true"] { background: var(--accent-btn); border-color: var(--accent-btn); color: var(--accent-btn-ink); }
+
+  /* Shell & Hero */
+  .shell { max-width: var(--maxw); margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  .hero { max-width: 74ch; margin-bottom: 1.55rem; }
+  .hero-kicker { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.55rem; }
+  .hero h1 { font-size: clamp(2.05rem, 4.1vw, 2.95rem); margin-bottom: 0.75rem; }
+  .hero-lead { font-size: 1.02rem; color: var(--muted); max-width: 66ch; }
+
+  /* Chapter Tabs */
+  .tablist-wrap { margin-bottom: 1.35rem; }
+  .tablist { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.45rem; }
+  .tab {
+    appearance: none; text-align: left; display: flex; flex-direction: column; gap: 0.16rem;
+    padding: 0.68rem 0.72rem; border-radius: var(--radius-sm); border: 1px solid var(--border);
+    background: var(--surface); color: var(--muted); cursor: pointer;
+    transition: border-color 140ms ease, background-color 140ms ease; min-height: 62px;
+  }
+  .tab:hover { border-color: var(--border-strong); color: var(--ink); }
+  .tab[aria-selected="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); box-shadow: inset 0 -2.5px 0 var(--accent); }
+  .tab-num { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; color: var(--accent); }
+  .tab-label { font-size: 0.82rem; font-weight: 600; line-height: 1.24; color: inherit; }
+  .tab.is-visited .tab-num::after { content: " ✓"; color: var(--ok); }
+  .tablist-meta { margin-top: 0.55rem; display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; font-family: var(--font-mono); font-size: 0.76rem; color: var(--muted); flex-wrap: wrap; }
+
+  /* Panels */
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-md); overflow: hidden; }
+  .panel[hidden] { display: none; }
+  .panel-head { padding: 1.45rem 1.7rem 1.1rem; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem; }
+  .panel-kicker { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.07em; color: var(--accent); margin-bottom: 0.25rem; }
+  .panel-head h2 { font-size: clamp(1.38rem, 2.5vw, 1.78rem); }
+  .panel-head p { margin: 0.35rem 0 0; font-size: 0.94rem; color: var(--muted); max-width: 66ch; }
+  .panel-body { padding: 1.45rem 1.7rem 1.7rem; }
+
+  /* Toolbars */
+  .toolbar-row { display: flex; flex-wrap: wrap; gap: 0.65rem 1.1rem; align-items: center; justify-content: space-between; margin-bottom: 1rem; padding: 0.75rem 0.9rem; background: var(--subtle); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+  .tool-group { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+  .tool-label { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); margin-right: 0.2rem; }
+
+  /* Bench Frame */
+  .bench-frame {
+    position: relative;
+    background: radial-gradient(var(--grid-dot) 1.05px, transparent 1.05px);
+    background-size: 16px 16px; background-color: var(--bg);
+    border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.85rem; overflow: hidden;
+  }
+  .bench-frame svg { display: block; width: 100%; height: auto; }
+  .part-node { cursor: pointer; }
+  .part-node .part-ring { opacity: 0; transition: opacity 160ms ease; }
+  .part-node:hover .part-ring, .part-node.is-active .part-ring, .part-node:focus-visible .part-ring { opacity: 1; }
+  .part-node:focus-visible { outline: none; }
+  .hide-labels .annot { opacity: 0; pointer-events: none; }
+  .i4-cyl { cursor: pointer; transition: opacity 150ms ease; }
+  .i4-cyl.is-dim { opacity: 0.42; }
+  .i4-cyl:focus-visible { outline: none; }
+  .i4-cyl:focus-visible .i4-focus-ring { opacity: 1; }
+  .i4-cyl .i4-focus-ring { opacity: 0; transition: opacity 140ms ease; }
+  .i4-cyl.is-sel .i4-focus-ring { opacity: 1; }
+  .i4-legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-top: 0.6rem; font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
+  .i4-legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .i4-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+  /* Active Step Strip */
+  .step-strip {
+    margin-top: 1rem; padding: 1rem 1.15rem; border: 1px solid var(--border);
+    border-radius: var(--radius-sm); background: var(--bench-face);
+    display: grid; grid-template-columns: auto 1fr auto; gap: 0.85rem 1.1rem; align-items: center;
+  }
+  .step-index { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 6px; padding: 0.32rem 0.58rem; white-space: nowrap; }
+  .step-copy h3 { font-size: 1.06rem; margin-bottom: 0.22rem; }
+  .step-copy p { font-size: 0.91rem; color: var(--muted); margin: 0; }
+  .step-metric { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .step-metric strong { display: block; font-size: 1.08rem; font-weight: 700; color: var(--ink); }
+  .step-metric small { font-size: 0.74rem; color: var(--muted); }
+
+  /* Sliders & KPIs */
+  .deck { margin-top: 1rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
+  .deck-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ctrl-box { background: var(--subtle); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.85rem 0.95rem; }
+  .ctrl-box label { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; font-size: 0.83rem; font-weight: 600; margin-bottom: 0.45rem; }
+  .ctrl-val { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 0.92rem; font-weight: 700; color: var(--accent); }
+  .ctrl-val.power { color: var(--power); }
+  .ctrl-val.intake { color: var(--intake); }
+  .ctrl-val.spark { color: var(--spark); }
+  .ctrl-box input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; min-height: 24px; }
+  .ctrl-hint { margin-top: 0.28rem; font-size: 0.78rem; color: var(--muted); }
+
+  .kpi-row { margin-top: 0.9rem; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.55rem; }
+  .kpi-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .kpi-box { background: var(--bench-face); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.65rem 0.72rem; }
+  .kpi-box small { display: block; font-family: var(--font-mono); font-size: 0.69rem; font-weight: 700; letter-spacing: 0.04em; color: var(--muted); }
+  .kpi-box strong { display: block; font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 1.05rem; font-weight: 700; color: var(--ink); margin-top: 0.14rem; }
+  .kpi-box span { display: block; font-size: 0.73rem; color: var(--muted); margin-top: 0.08rem; }
+  .kpi-box.is-intake { border-color: var(--intake); background: var(--intake-soft); }
+  .kpi-box.is-intake strong { color: var(--intake); }
+  .kpi-box.is-power { border-color: var(--power); background: var(--power-soft); }
+  .kpi-box.is-power strong { color: var(--power); }
+  .kpi-box.is-spark { border-color: var(--spark); background: var(--spark-soft); }
+  .kpi-box.is-spark strong { color: var(--spark); }
+  .kpi-box.is-ok { border-color: var(--ok); background: var(--ok-soft); }
+  .kpi-box.is-ok strong { color: var(--ok); }
+
+  .identity-strip { margin-top: 0.85rem; padding: 0.72rem 0.95rem; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bench-face); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; font-family: var(--font-mono); font-size: 0.83rem; font-variant-numeric: tabular-nums; }
+  .status-flag { font-size: 0.78rem; font-weight: 700; color: var(--ok); }
+  .status-flag.warn { color: var(--spark); }
+  .status-flag.bad { color: var(--risk); }
+
+  .presets-bar { margin-top: 0.85rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+  .presets-label { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); margin-right: 0.2rem; }
+  .preset-note { margin-top: 0.55rem; width: 100%; font-size: 0.87rem; color: var(--muted); padding: 0.65rem 0.85rem; background: var(--subtle); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+
+  /* Anatomy Parts Grid */
+  .parts-list { margin-top: 1.15rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.65rem; }
+  .part-card { text-align: left; background: var(--bench-face); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.8rem 0.88rem; cursor: pointer; transition: border-color 140ms ease, background-color 140ms ease; }
+  .part-card:hover { border-color: var(--border-strong); }
+  .part-card.is-active { border-color: var(--accent); background: var(--accent-soft); }
+  .part-card-num { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--accent); }
+  .part-card-title { font-weight: 700; font-size: 0.91rem; color: var(--ink); margin: 0.14rem 0 0.2rem; }
+  .part-card-sub { font-size: 0.81rem; color: var(--muted); line-height: 1.42; }
+
+  /* 4-Stroke Mini Cards */
+  .stroke-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.7rem; margin-bottom: 1.2rem; }
+  .stroke-card { background: var(--bench-face); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.85rem; }
+  .stroke-card h3 { font-size: 0.98rem; margin: 0.25rem 0 0.2rem; }
+  .stroke-card p { font-size: 0.81rem; color: var(--muted); margin: 0.35rem 0 0; line-height: 1.42; }
+  .stroke-card svg { display: block; width: 100%; height: auto; margin-top: 0.4rem; }
+
+  /* Callout & Tables */
+  .callout { margin-top: 1rem; padding: 0.9rem 1.05rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--subtle); font-size: 0.89rem; color: var(--ink); }
+  .callout strong { color: var(--accent); }
+  .callout.is-spark { background: var(--spark-soft); border-color: var(--spark); }
+  .callout.is-spark strong { color: var(--spark); }
+  .callout.is-bad { background: var(--risk-soft); border-color: var(--risk); }
+  .callout.is-bad strong { color: var(--risk); }
+
+  .table-wrap { margin-top: 1rem; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; background: var(--bench-face); }
+  th, td { padding: 0.65rem 0.8rem; text-align: left; border-bottom: 1px solid var(--border); }
+  th { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.04em; color: var(--muted); background: var(--subtle); }
+  tr:last-child td { border-bottom: none; }
+
+  /* Sorter */
+  .sorter-head { display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; flex-wrap: wrap; margin: 1.4rem 0 0.7rem; }
+  .sorter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+  .sort-item { background: var(--bench-face); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.85rem 0.95rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .sort-item.is-right { border-color: var(--ok); background: var(--ok-soft); }
+  .sort-item.is-wrong { border-color: var(--risk); background: var(--risk-soft); }
+  .sort-text { font-size: 0.87rem; font-weight: 600; color: var(--ink); line-height: 1.4; }
+  .sort-btns { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+  .sort-fb { font-size: 0.8rem; color: var(--muted); line-height: 1.42; }
+
+  /* Diagnostic Bay */
+  .case-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin-bottom: 1rem; }
+  .case-tab { appearance: none; text-align: left; padding: 0.68rem 0.78rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bench-face); color: var(--ink); cursor: pointer; font-family: var(--font-sans); transition: border-color 140ms ease, background-color 140ms ease; }
+  .case-tab small { display: block; font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); margin-bottom: 0.14rem; }
+  .case-tab strong { display: block; font-size: 0.86rem; line-height: 1.25; }
+  .case-tab[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+  .case-tab.is-done small::after { content: " ✓"; color: var(--ok); }
+  .diag-stage { background: var(--bench-face); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1.15rem; display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.15rem; align-items: start; }
+  .diag-visual { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.65rem; }
+  .diag-visual svg { display: block; width: 100%; height: auto; }
+  .diag-opts { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.8rem; }
+  .diag-opt { appearance: none; text-align: left; width: 100%; padding: 0.72rem 0.88rem; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); font-family: var(--font-sans); font-size: 0.86rem; font-weight: 500; cursor: pointer; line-height: 1.38; transition: border-color 140ms ease, background-color 140ms ease; }
+  .diag-opt:hover { background: var(--subtle); }
+  .diag-opt.is-picked-ok { border-color: var(--ok); background: var(--ok-soft); }
+  .diag-opt.is-picked-bad { border-color: var(--risk); background: var(--risk-soft); }
+  .diag-fb { margin-top: 0.85rem; padding: 0.85rem 0.95rem; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--subtle); font-size: 0.87rem; line-height: 1.5; }
+  .diag-fb.ok { border-color: var(--ok); background: var(--ok-soft); }
+  .diag-fb.bad { border-color: var(--risk); background: var(--risk-soft); }
+
+  /* Quiz */
+  .quiz-progress { margin-bottom: 1.1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .quiz-meter { flex: 1; min-width: 180px; height: 8px; background: var(--subtle); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+  .quiz-meter-fill { height: 100%; width: 0%; background: var(--ok); transition: width 220ms ease; }
+  .quiz-grid { display: flex; flex-direction: column; gap: 0.85rem; }
+  .q-card { background: var(--bench-face); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1.05rem 1.15rem; }
+  .q-tag { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--accent); margin-bottom: 0.28rem; }
+  .q-stem { font-size: 0.96rem; font-weight: 600; color: var(--ink); margin-bottom: 0.72rem; line-height: 1.44; }
+  .q-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; }
+  .q-choice { appearance: none; text-align: left; padding: 0.65rem 0.82rem; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface); color: var(--ink); font-family: var(--font-sans); font-size: 0.85rem; cursor: pointer; line-height: 1.38; transition: border-color 140ms ease, background-color 140ms ease; }
+  .q-choice:hover { border-color: var(--border-strong); background: var(--subtle); }
+  .q-choice.is-correct { border-color: var(--ok); background: var(--ok-soft); font-weight: 600; }
+  .q-choice.is-wrong { border-color: var(--risk); background: var(--risk-soft); }
+  .q-explain { margin-top: 0.7rem; font-size: 0.84rem; color: var(--muted); padding: 0.6rem 0.8rem; background: var(--subtle); border-radius: 6px; border: 1px solid var(--border); }
+
+  /* Chapter Nav Footer */
+  .chapter-foot { padding: 1.05rem 1.7rem; border-top: 1px solid var(--border); background: var(--subtle); display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; flex-wrap: wrap; }
+
+  @media (max-width: 960px) {
+    .tablist { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .stroke-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kpi-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .parts-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .deck { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .diag-stage { grid-template-columns: 1fr; }
+    .step-strip { grid-template-columns: auto 1fr; }
+    .step-metric { grid-column: 1 / -1; text-align: left; }
+  }
+  @media (max-width: 680px) {
+    .tablist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stroke-strip, .sorter-grid, .case-tabs, .q-choices, .parts-list, .deck, .deck-2, .kpi-row, .kpi-4 { grid-template-columns: 1fr; }
+    .panel-head, .panel-body, .chapter-foot { padding-left: 1.05rem; padding-right: 1.05rem; }
+  }
+</style>
+<script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
+<body>
+<a class="skip-link" href="#main-content">Skip to lesson content</a>
+
+<header class="topbar" role="banner">
+  <div class="topbar-inner">
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-sm btn-ghost" id="btn-theme" aria-pressed="false">Dark theme</button>
+      <button type="button" class="btn btn-sm" id="btn-access" aria-expanded="false" aria-controls="access-panel">Display &amp; access</button>
+    </div>
+  </div>
+  <div class="access-panel" id="access-panel" hidden>
+    <div class="access-inner">
+      <div class="access-group">
+        <span class="access-label">Text</span>
+        <button type="button" class="btn btn-sm" data-size="100%" aria-pressed="true">100%</button>
+        <button type="button" class="btn btn-sm" data-size="112%" aria-pressed="false">112%</button>
+        <button type="button" class="btn btn-sm" data-size="124%" aria-pressed="false">124%</button>
+      </div>
+      <div class="access-group">
+        <span class="access-label">Spacing</span>
+        <button type="button" class="btn btn-sm" data-space="standard" aria-pressed="true">Standard</button>
+        <button type="button" class="btn btn-sm" data-space="relaxed" aria-pressed="false">Relaxed</button>
+      </div>
+      <div class="access-group">
+        <span class="access-label">Motion</span>
+        <button type="button" class="btn btn-sm" data-motion="standard" aria-pressed="true">Animated</button>
+        <button type="button" class="btn btn-sm" data-motion="reduced" aria-pressed="false">Reduced</button>
+      </div>
+      <div class="access-group">
+        <span class="access-label">Diagram Labels</span>
+        <button type="button" class="btn btn-sm" id="btn-labels" aria-pressed="true">Shown</button>
+      </div>
+    </div>
+  </div>
+  <div class="progress-wrap" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+</header>
+
+<main class="shell" id="main-content">
+  <section class="hero">
+    <div class="hero-kicker">CTE · Automotive Technology · ASE A1 &amp; A8 Foundations</div>
+    <h1>Anatomy of a 4-Stroke Engine, Fuel &amp; Ignition</h1>
+    <p class="hero-lead">Connect what happens inside a single firing cylinder directly to scan-tool data in the shop bay. Scrub crank angle from 0° to 720° with exact slider-crank motion, explore DOHC valve overlap and VVT, model P–V knock risk, read O₂ sensor fuel trims, and diagnose six real drivability faults.</p>
+  </section>
+
+  <div class="tablist-wrap">
+    <div class="tablist" role="tablist" aria-label="4-stroke engine lesson chapters">
+      <button type="button" class="tab is-visited" role="tab" id="tab-0" aria-selected="true" aria-controls="panel-0" data-tab="0">
+        <span class="tab-num">01</span><span class="tab-label">Engine Cutaway</span>
+      </button>
+      <button type="button" class="tab" role="tab" id="tab-1" aria-selected="false" aria-controls="panel-1" data-tab="1">
+        <span class="tab-num">02</span><span class="tab-label">Timing &amp; VVT</span>
+      </button>
+      <button type="button" class="tab" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" data-tab="2">
+        <span class="tab-num">03</span><span class="tab-label">P–V &amp; Knock Lab</span>
+      </button>
+      <button type="button" class="tab" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" data-tab="3">
+        <span class="tab-num">04</span><span class="tab-label">AFR, Trim &amp; O₂</span>
+      </button>
+      <button type="button" class="tab" role="tab" id="tab-4" aria-selected="false" aria-controls="panel-4" data-tab="4">
+        <span class="tab-num">05</span><span class="tab-label">Diagnostic Bay</span>
+      </button>
+      <button type="button" class="tab" role="tab" id="tab-5" aria-selected="false" aria-controls="panel-5" data-tab="5">
+        <span class="tab-num">06</span><span class="tab-label">Mastery Check</span>
+      </button>
+    </div>
+    <div class="tablist-meta">
+      <span id="chapter-meta">Chapter 1 of 6 · Kinematic DOHC 4-stroke cylinder bench</span>
+      <span>Use arrow keys or click any chapter card</span>
+    </div>
+  </div>
+
+  <!-- ================= CHAPTER 1: ENGINE CUTAWAY BENCH ================= -->
+  <section class="panel" role="tabpanel" id="panel-0" aria-labelledby="tab-0">
+    <div class="panel-head">
+      <div>
+        <div class="panel-kicker">Chapter 01 · Live 720° Kinematic Cylinder Cutaway</div>
+        <h2>Interactive 4-Stroke Engine Bench</h2>
+        <p>Press <strong>Play</strong> or scrub the <strong>Crank Angle</strong> slider to watch real slider-crank geometry, half-speed twin camshafts, valve overlap, port fuel injection spray, and BTDC spark ignition update together.</p>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="toolbar-row">
+        <div class="tool-group">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-play" aria-pressed="true">Pause</button>
+          <button type="button" class="btn btn-sm" id="btn-step">+15° Step</button>
+          <button type="button" class="btn btn-sm" id="btn-reset-ang">TDC (0°)</button>
+        </div>
+        <div class="tool-group" role="group" aria-label="Playback speed">
+          <span class="tool-label">Playback</span>
+          <button type="button" class="btn btn-sm" data-spd="0.35" aria-pressed="false">Slow</button>
+          <button type="button" class="btn btn-sm" data-spd="1" aria-pressed="true">Normal</button>
+          <button type="button" class="btn btn-sm" data-spd="2.2" aria-pressed="false">Fast</button>
+        </div>
+      </div>
+
+      <div class="bench-frame" id="bench-frame">
+        <svg id="bench-svg" viewBox="0 0 960 462" role="img" aria-label="Live kinematic cutaway of a DOHC 4-stroke gasoline cylinder with rotating crankshaft, connecting rod, piston, valves, camshafts, fuel injector, spark plug, and 720-degree crank dial">
+          <defs>
+            <linearGradient id="metalBlock" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="var(--subtle)" />
+              <stop offset="50%" stop-color="var(--surface)" />
+              <stop offset="100%" stop-color="var(--subtle)" />
+            </linearGradient>
+            <linearGradient id="pistonGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="var(--border)" />
+              <stop offset="40%" stop-color="var(--bench-face)" />
+              <stop offset="100%" stop-color="var(--border)" />
+            </linearGradient>
+            <linearGradient id="oilGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--spark-fill)" stop-opacity="0.38" />
+              <stop offset="100%" stop-color="var(--spark-fill)" stop-opacity="0.16" />
+            </linearGradient>
+            <radialGradient id="sparkBurst" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
+              <stop offset="40%" stop-color="var(--spark-fill)" stop-opacity="0.9" />
+              <stop offset="100%" stop-color="var(--power-fill)" stop-opacity="0" />
+            </radialGradient>
+            <filter id="cardDrop" x="-4%" y="-6%" width="108%" height="118%">
+              <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.08" />
+            </filter>
+          </defs>
+
+          <!-- ===== LEFT PANEL: 720° CRANK-ANGLE DIAL ===== -->
+          <rect x="20" y="22" width="176" height="378" rx="12" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2" />
+          <text x="108" y="46" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--muted)" letter-spacing="0.06em">720° 4-STROKE CYCLE</text>
+
+          <!-- 4 Quadrant Arcs (cx=108, cy=142, r=58) -->
+          <g transform="translate(108, 142)">
+            <!-- Q1 Intake: 0..180 deg clockwise from top (in half-angle 0..90 deg visual) -->
+            <path d="M0 -58 A58 58 0 0 1 58 0" fill="none" stroke="var(--intake)" stroke-width="10" opacity="0.32" />
+            <!-- Q2 Compression: 180..360 deg (visual 90..180) -->
+            <path d="M58 0 A58 58 0 0 1 0 58" fill="none" stroke="var(--spark)" stroke-width="10" opacity="0.32" />
+            <!-- Q3 Power: 360..540 deg (visual 180..270) -->
+            <path d="M0 58 A58 58 0 0 1 -58 0" fill="none" stroke="var(--power)" stroke-width="10" opacity="0.36" />
+            <!-- Q4 Exhaust: 540..720 deg (visual 270..360) -->
+            <path d="M-58 0 A58 58 0 0 1 0 -58" fill="none" stroke="var(--border-strong)" stroke-width="10" opacity="0.4" />
+            <!-- Inner reference ring -->
+            <circle cx="0" cy="0" r="46" fill="var(--bench-face)" stroke="var(--border)" stroke-width="1.2" />
+            <!-- Spark Advance marker just before bottom (360° = 180° visual) -->
+            <circle id="svg-dial-spark" cx="10" cy="57" r="4" fill="var(--spark-fill)" stroke="var(--bench-face)" stroke-width="1.2" />
+            <!-- Quadrant labels -->
+            <text x="48" y="-48" text-anchor="middle" font-family="ui-monospace, monospace" font-size="6.8" font-weight="700" fill="var(--intake)">INT</text>
+            <text x="48" y="56" text-anchor="middle" font-family="ui-monospace, monospace" font-size="6.8" font-weight="700" fill="var(--spark)">CMP</text>
+            <text x="-48" y="56" text-anchor="middle" font-family="ui-monospace, monospace" font-size="6.8" font-weight="700" fill="var(--power)">PWR</text>
+            <text x="-48" y="-48" text-anchor="middle" font-family="ui-monospace, monospace" font-size="6.8" font-weight="700" fill="var(--muted)">EXH</text>
+            <text x="0" y="-65" text-anchor="middle" font-family="ui-monospace, monospace" font-size="6.8" fill="var(--muted)">0°/720° TDC</text>
+            <text x="0" y="73" text-anchor="middle" font-family="ui-monospace, monospace" font-size="6.8" fill="var(--muted)">360° TDC</text>
+            <!-- Sweeping needle (rotates 0..360 for 0..720 crank deg) -->
+            <g id="svg-dial-needle" transform="rotate(0)">
+              <line x1="0" y1="0" x2="0" y2="-54" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" />
+              <circle cx="0" cy="-54" r="3.8" fill="var(--accent)" />
+            </g>
+            <circle cx="0" cy="0" r="5" fill="var(--ink)" />
+            <text x="0" y="20" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="var(--ink)" id="svg-dial-deg">0°</text>
+          </g>
+
+          <!-- Live Stroke Status Card inside Left Panel -->
+          <rect x="34" y="232" width="148" height="58" rx="8" fill="var(--intake-soft)" stroke="var(--intake)" stroke-width="1.4" id="svg-stroke-box" />
+          <text x="108" y="251" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.2" font-weight="700" fill="var(--muted)">ACTIVE STROKE</text>
+          <text x="108" y="269" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="var(--intake)" id="svg-stroke-name">INTAKE</text>
+          <text x="108" y="283" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.1" fill="var(--muted)" id="svg-stroke-sub">Piston ↓ · Int. Open</text>
+
+          <!-- Live Cylinder Pressure Bar -->
+          <text x="34" y="314" font-family="ui-monospace, monospace" font-size="7.4" font-weight="700" fill="var(--muted)">CYL. PRESSURE</text>
+          <text x="182" y="314" text-anchor="end" font-family="ui-monospace, monospace" font-size="8.2" font-weight="700" fill="var(--ink)" id="svg-cyl-psi">14 psi</text>
+          <rect x="34" y="320" width="148" height="10" rx="5" fill="var(--subtle)" stroke="var(--border)" />
+          <rect id="svg-cyl-bar" x="34" y="320" width="8" height="10" rx="5" fill="var(--intake)" />
+
+          <!-- Valve state dots inside Left Panel -->
+          <rect x="34" y="344" width="70" height="40" rx="6" fill="var(--bench-face)" stroke="var(--border)" />
+          <text x="69" y="360" text-anchor="middle" font-family="ui-monospace, monospace" font-size="6.8" font-weight="700" fill="var(--intake)">INT VALVE</text>
+          <text x="69" y="375" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.6" font-weight="700" fill="var(--ink)" id="svg-int-stat">OPEN</text>
+
+          <rect x="112" y="344" width="70" height="40" rx="6" fill="var(--bench-face)" stroke="var(--border)" />
+          <text x="147" y="360" text-anchor="middle" font-family="ui-monospace, monospace" font-size="6.8" font-weight="700" fill="var(--power)">EXH VALVE</text>
+          <text x="147" y="375" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.6" font-weight="700" fill="var(--ink)" id="svg-exh-stat">CLOSED</text>
+
+          <!-- ===== CENTER STAGE: REAL KINEMATIC CUTAWAY CYLINDER ===== -->
+          <rect x="210" y="22" width="460" height="378" rx="12" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2" />
+
+          <!-- Cylinder Head & Port Runners (Intake Left, Exhaust Right) -->
+          <!-- Intake Runner (cool air-fuel entry from left) -->
+          <path d="M220 96 H376 L398 134 H354 L344 120 H220 Z" fill="var(--intake-soft)" stroke="var(--border-strong)" stroke-width="1.8" stroke-linejoin="round" id="svg-int-port" />
+          <text x="278" y="88" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.6" font-weight="700" fill="var(--intake)" class="annot">INTAKE PORT (AIR + FUEL)</text>
+
+          <!-- Exhaust Runner (hot spent gas exit to right) -->
+          <path d="M660 96 H504 L482 134 H526 L536 120 H660 Z" fill="var(--subtle)" stroke="var(--border-strong)" stroke-width="1.8" stroke-linejoin="round" id="svg-exh-port" />
+          <text x="600" y="88" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.6" font-weight="700" fill="var(--power)" class="annot">EXHAUST PORT (TO CAT.)</text>
+
+          <!-- Fuel Spray Cone (Visible during Intake pulse) -->
+          <polygon id="svg-fuel-spray" points="304,104 378,132 356,142" fill="var(--spark-fill)" opacity="0" />
+
+          <!-- Block Cutaway Walls + Cooling Jackets -->
+          <rect x="358" y="138" width="22" height="134" rx="2" fill="url(#metalBlock)" stroke="var(--border-strong)" stroke-width="1.8" />
+          <rect x="364" y="152" width="10" height="104" rx="4" fill="var(--intake-soft)" stroke="var(--intake)" stroke-width="1" opacity="0.8" />
+          <rect x="500" y="138" width="22" height="134" rx="2" fill="url(#metalBlock)" stroke="var(--border-strong)" stroke-width="1.8" />
+          <rect x="506" y="152" width="10" height="104" rx="4" fill="var(--intake-soft)" stroke="var(--intake)" stroke-width="1" opacity="0.8" />
+          <text x="342" y="210" text-anchor="end" font-family="ui-monospace, monospace" font-size="6.4" font-weight="700" fill="var(--intake)" class="annot">COOLANT</text>
+          <text x="538" y="210" font-family="ui-monospace, monospace" font-size="6.4" font-weight="700" fill="var(--intake)" class="annot">JACKET</text>
+
+          <!-- Crankcase & Oil Pan Sump -->
+          <path d="M358 272 H334 V348 Q334 388 440 388 Q546 388 546 348 V272 H522 V334 Q522 368 440 368 Q358 368 358 334 Z" fill="url(#metalBlock)" stroke="var(--border-strong)" stroke-width="2" />
+          <path d="M364 342 Q440 356 516 342 L516 356 Q440 374 364 356 Z" fill="url(#oilGrad)" />
+          <text x="440" y="381" text-anchor="middle" font-family="ui-monospace, monospace" font-size="6.8" font-weight="700" fill="var(--spark)" class="annot">OIL SUMP · CRANKCASE</text>
+
+          <!-- Combustion Chamber Dynamic Gas Fill (y=140 to pistonCrownY) -->
+          <rect id="svg-chamber" x="380" y="140" width="120" height="24" fill="var(--intake)" opacity="0.35" />
+
+          <!-- Spark Ignition Flash (at spark timing) -->
+          <g id="svg-spark-flash" opacity="0">
+            <circle cx="440" cy="148" r="22" fill="url(#sparkBurst)" />
+            <path d="M437 141 L443 147 L439 149 L444 156" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+
+          <!-- Piston & Rings (Translated vertically by exact slider-crank y!) -->
+          <g class="part-node is-active" id="svg-part-0" data-part="0" role="button" tabindex="0" aria-label="Component 01: Piston and Rings" filter="url(#cardDrop)">
+            <g id="svg-piston-grp" transform="translate(0, 164)">
+              <rect class="part-ring" x="378" y="-3" width="124" height="58" rx="6" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 3" />
+              <rect x="382" y="0" width="116" height="52" rx="5" fill="url(#pistonGrad)" stroke="var(--border-strong)" stroke-width="1.8" />
+              <!-- 3 Piston Rings (2 compression + 1 oil control) -->
+              <line x1="382" y1="8" x2="498" y2="8" stroke="var(--ink)" stroke-width="2.2" />
+              <line x1="382" y1="14" x2="498" y2="14" stroke="var(--ink)" stroke-width="2" />
+              <line x1="382" y1="20" x2="498" y2="20" stroke="var(--spark)" stroke-width="2.2" />
+              <text x="440" y="42" text-anchor="middle" font-family="ui-monospace, monospace" font-size="6.8" font-weight="700" fill="var(--muted)">01 · PISTON</text>
+            </g>
+          </g>
+
+          <!-- Connecting Rod & Crankshaft (Exact Kinematics!) -->
+          <g class="part-node" id="svg-part-1" data-part="1" role="button" tabindex="0" aria-label="Component 02: Crankshaft and Connecting Rod">
+            <!-- Rotating Crank Web & Counterweight (center = 440, 326) -->
+            <circle cx="440" cy="326" r="42" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3" />
+            <g id="svg-crank-grp" transform="rotate(0, 440, 326)">
+              <path d="M412 332 A32 32 0 1 0 468 332 L456 292 Q440 282 424 292 Z" fill="var(--subtle)" stroke="var(--border-strong)" stroke-width="2" />
+              <circle cx="440" cy="326" r="9" fill="var(--bench-face)" stroke="var(--border-strong)" stroke-width="2" />
+              <circle cx="440" cy="292" r="7.5" fill="var(--accent)" stroke="var(--bench-face)" stroke-width="1.5" />
+            </g>
+            <!-- Connecting Rod drawn dynamically between pistonPin and crankPin -->
+            <line id="svg-rod-bg" x1="440" y1="188" x2="440" y2="292" stroke="var(--border-strong)" stroke-width="13" stroke-linecap="round" />
+            <line id="svg-rod" x1="440" y1="188" x2="440" y2="292" stroke="var(--bench-face)" stroke-width="8" stroke-linecap="round" />
+            <!-- Wrist Pin & Crank Pin caps -->
+            <circle id="svg-wrist-pin" cx="440" cy="188" r="7" fill="var(--accent)" stroke="var(--bench-face)" stroke-width="1.5" />
+            <circle id="svg-crank-pin" cx="440" cy="292" r="5" fill="var(--ink)" />
+            <text x="530" y="328" font-family="ui-monospace, monospace" font-size="6.4" font-weight="700" fill="var(--muted)" class="annot">02 · CRANK</text>
+          </g>
+
+          <!-- ===== 03 · INTAKE VALVE & CAMSHAFT ===== -->
+          <g class="part-node" id="svg-part-2" data-part="2" role="button" tabindex="0" aria-label="Component 03: Intake Valve and Camshaft">
+            <!-- Cam lobe rotating at half crank speed -->
+            <g id="svg-int-cam" transform="rotate(0, 405, 58)">
+              <path d="M393 58 A12 12 0 1 1 417 58 C417 70 409 80 405 80 C401 80 393 70 393 58 Z" fill="var(--intake-soft)" stroke="var(--intake)" stroke-width="1.8" />
+              <circle cx="405" cy="58" r="4" fill="var(--intake)" />
+            </g>
+            <!-- Translating Valve Stem + Head -->
+            <g id="svg-int-valve" transform="translate(0, 0)">
+              <line x1="405" y1="78" x2="405" y2="136" stroke="var(--intake)" stroke-width="5" stroke-linecap="round" />
+              <path d="M390 137 H420 L414 132 H396 Z" fill="var(--intake)" stroke="var(--border-strong)" stroke-width="1" />
+            </g>
+            <text x="405" y="38" text-anchor="middle" font-family="ui-monospace, monospace" font-size="6.4" font-weight="700" fill="var(--intake)">03 · INT CAM</text>
+          </g>
+
+          <!-- ===== 04 · EXHAUST VALVE & CAMSHAFT ===== -->
+          <g class="part-node" id="svg-part-3" data-part="3" role="button" tabindex="0" aria-label="Component 04: Exhaust Valve and Camshaft">
+            <g id="svg-exh-cam" transform="rotate(0, 475, 58)">
+              <path d="M463 58 A12 12 0 1 1 487 58 C487 70 479 80 475 80 C471 80 463 70 463 58 Z" fill="var(--power-soft)" stroke="var(--power)" stroke-width="1.8" />
+              <circle cx="475" cy="58" r="4" fill="var(--power)" />
+            </g>
+            <g id="svg-exh-valve" transform="translate(0, 0)">
+              <line x1="475" y1="78" x2="475" y2="136" stroke="var(--power)" stroke-width="5" stroke-linecap="round" />
+              <path d="M460 137 H490 L484 132 H466 Z" fill="var(--power)" stroke="var(--border-strong)" stroke-width="1" />
+            </g>
+            <text x="475" y="38" text-anchor="middle" font-family="ui-monospace, monospace" font-size="6.4" font-weight="700" fill="var(--power)">04 · EXH CAM</text>
+          </g>
+
+          <!-- ===== 05 · FUEL INJECTOR ===== -->
+          <g class="part-node" id="svg-part-4" data-part="4" role="button" tabindex="0" aria-label="Component 05: Port Fuel Injector">
+            <rect x="276" y="88" width="28" height="14" rx="3" transform="rotate(24, 290, 95)" fill="var(--spark-soft)" stroke="var(--spark)" stroke-width="1.7" />
+            <text x="274" y="138" text-anchor="middle" font-family="ui-monospace, monospace" font-size="6.4" font-weight="700" fill="var(--spark)" class="annot">05 · INJECTOR</text>
+          </g>
+
+          <!-- ===== 06 · SPARK PLUG ===== -->
+          <g class="part-node" id="svg-part-5" data-part="5" role="button" tabindex="0" aria-label="Component 06: Spark Plug and Coil-on-Plug">
+            <rect x="434" y="76" width="12" height="58" rx="2" fill="var(--bench-face)" stroke="var(--border-strong)" stroke-width="1.5" />
+            <rect x="431" y="64" width="18" height="16" rx="3" fill="var(--spark-fill)" stroke="var(--border-strong)" stroke-width="1.2" />
+            <line x1="440" y1="134" x2="440" y2="144" stroke="var(--ink)" stroke-width="2" />
+            <path d="M437 146 H444 L444 140" fill="none" stroke="var(--ink)" stroke-width="1.4" />
+            <text x="440" y="57" text-anchor="middle" font-family="ui-monospace, monospace" font-size="6.2" font-weight="700" fill="var(--spark)">06 · PLUG</text>
+          </g>
+
+          <!-- ===== RIGHT-HAND ANATOMY CARDS (242px wide) ===== -->
+          <text x="690" y="34" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" letter-spacing="0.06em" fill="var(--muted)">CLICK ANY COMPONENT</text>
+
+          <g class="part-node is-active" data-part="0" role="button" tabindex="0" aria-label="Card 01: Piston and Rings">
+            <rect class="part-ring" x="683" y="43" width="252" height="50" rx="9" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 3" />
+            <rect x="688" y="48" width="242" height="40" rx="7" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3" />
+            <rect x="700" y="60" width="15" height="16" rx="3" fill="none" stroke="var(--accent)" stroke-width="2" />
+            <text x="723" y="65" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--accent)">01 · PISTON &amp; RINGS</text>
+            <text x="723" y="80" font-family="ui-monospace, monospace" font-size="10.2" font-weight="600" fill="var(--ink)" id="svg-c0">TDC (0°)</text>
+          </g>
+
+          <g class="part-node" data-part="1" role="button" tabindex="0" aria-label="Card 02: Crankshaft and Connecting Rod">
+            <rect class="part-ring" x="683" y="98" width="252" height="50" rx="9" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 3" />
+            <rect x="688" y="103" width="242" height="40" rx="7" fill="var(--bench-face)" stroke="var(--border-strong)" stroke-width="1.2" />
+            <circle cx="707" cy="123" r="7" fill="none" stroke="var(--accent)" stroke-width="2" />
+            <text x="723" y="120" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--accent)">02 · CRANK &amp; ROD</text>
+            <text x="723" y="135" font-family="ui-monospace, monospace" font-size="10.2" font-weight="600" fill="var(--ink)" id="svg-c1">1,800 RPM · 2× cam</text>
+          </g>
+
+          <g class="part-node" data-part="2" role="button" tabindex="0" aria-label="Card 03: Intake Valve and Cam">
+            <rect class="part-ring" x="683" y="153" width="252" height="50" rx="9" fill="none" stroke="var(--intake)" stroke-width="1.6" stroke-dasharray="4 3" />
+            <rect x="688" y="158" width="242" height="40" rx="7" fill="var(--intake-soft)" stroke="var(--intake)" stroke-width="1.2" />
+            <rect x="700" y="170" width="15" height="15" rx="3" fill="var(--intake)" />
+            <text x="723" y="175" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--intake)">03 · INTAKE VALVE</text>
+            <text x="723" y="190" font-family="ui-monospace, monospace" font-size="10.2" font-weight="600" fill="var(--ink)" id="svg-c2">Lift: 1.9 mm</text>
+          </g>
+
+          <g class="part-node" data-part="3" role="button" tabindex="0" aria-label="Card 04: Exhaust Valve and Cam">
+            <rect class="part-ring" x="683" y="208" width="252" height="50" rx="9" fill="none" stroke="var(--power)" stroke-width="1.6" stroke-dasharray="4 3" />
+            <rect x="688" y="213" width="242" height="40" rx="7" fill="var(--power-soft)" stroke="var(--power)" stroke-width="1.2" />
+            <rect x="700" y="225" width="15" height="15" rx="3" fill="var(--power)" />
+            <text x="723" y="230" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--power)">04 · EXHAUST VALVE</text>
+            <text x="723" y="245" font-family="ui-monospace, monospace" font-size="10.2" font-weight="600" fill="var(--ink)" id="svg-c3">Lift: 2.1 mm</text>
+          </g>
+
+          <g class="part-node" data-part="4" role="button" tabindex="0" aria-label="Card 05: Fuel Injector">
+            <rect class="part-ring" x="683" y="263" width="252" height="50" rx="9" fill="none" stroke="var(--spark)" stroke-width="1.6" stroke-dasharray="4 3" />
+            <rect x="688" y="268" width="242" height="40" rx="7" fill="var(--spark-soft)" stroke="var(--spark)" stroke-width="1.2" />
+            <polygon points="700,295 708,281 716,295" fill="var(--spark)" />
+            <text x="723" y="285" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--spark)">05 · FUEL INJECTOR</text>
+            <text x="723" y="300" font-family="ui-monospace, monospace" font-size="10.2" font-weight="600" fill="var(--ink)" id="svg-c4">Pulse: 4.5 ms</text>
+          </g>
+
+          <g class="part-node" data-part="5" role="button" tabindex="0" aria-label="Card 06: Spark Plug">
+            <rect class="part-ring" x="683" y="318" width="252" height="50" rx="9" fill="none" stroke="var(--spark)" stroke-width="1.6" stroke-dasharray="4 3" />
+            <rect x="688" y="323" width="242" height="40" rx="7" fill="var(--bench-face)" stroke="var(--border-strong)" stroke-width="1.2" />
+            <path d="M708 334 L703 344 H711 L706 353" fill="none" stroke="var(--spark)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <text x="723" y="340" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--spark)">06 · SPARK IGNITION</text>
+            <text x="723" y="355" font-family="ui-monospace, monospace" font-size="10.2" font-weight="600" fill="var(--ink)" id="svg-c5">Advance: 14° BTDC</text>
+          </g>
+
+          <!-- Bottom Live Summary Banner -->
+          <rect x="20" y="416" width="910" height="30" rx="6" fill="var(--subtle)" stroke="var(--border)" />
+          <text x="475" y="435" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="var(--ink)" id="svg-eq-banner">INTAKE · 0° / 720° · 1,800 RPM · Load 35% · Spark 14° BTDC · Inj 4.5 ms · Peak 583 psi</text>
+        </svg>
+      </div>
+
+      <!-- Active Component Strip -->
+      <div class="step-strip" aria-live="polite">
+        <span class="step-index" id="active-part-num">01</span>
+        <div class="step-copy">
+          <h3 id="active-part-title">Piston &amp; Rings</h3>
+          <p id="active-part-body"></p>
+        </div>
+        <div class="step-metric">
+          <strong id="active-part-metric">TDC</strong>
+          <small id="active-part-sub">live position</small>
+        </div>
+      </div>
+
+      <!-- Sliders -->
+      <div class="deck">
+        <div class="ctrl-box">
+          <label for="sl-crank"><span>Crank Angle (0–720° Scrub)</span><span class="ctrl-val" id="val-crank">0°</span></label>
+          <input type="range" id="sl-crank" min="0" max="720" step="1" value="0" />
+          <div class="ctrl-hint">Dragging pauses playback so you can inspect any exact degree.</div>
+        </div>
+        <div class="ctrl-box">
+          <label for="sl-rpm"><span>Engine Speed (RPM)</span><span class="ctrl-val intake" id="val-rpm">1,800 RPM</span></label>
+          <input type="range" id="sl-rpm" min="750" max="6000" step="50" value="1800" />
+          <div class="ctrl-hint">Higher RPM advances ignition timing so flame finishes near TDC.</div>
+        </div>
+        <div class="ctrl-box">
+          <label for="sl-load"><span>Throttle / Engine Load</span><span class="ctrl-val power" id="val-load">35%</span></label>
+          <input type="range" id="sl-load" min="10" max="100" step="5" value="35" />
+          <div class="ctrl-hint">Higher load widens injector pulse width and drops manifold vacuum.</div>
+        </div>
+      </div>
+
+      <!-- Live Telemetry KPIs -->
+      <div class="kpi-row">
+        <div class="kpi-box"><small>Crank / Cam</small><strong id="kpi-angle">0° / 0°</strong><span>2:1 gear ratio</span></div>
+        <div class="kpi-box is-spark"><small>Spark Advance</small><strong id="kpi-adv">14° BTDC</strong><span>Fires before 360°</span></div>
+        <div class="kpi-box"><small>Injector Pulse</small><strong id="kpi-inj">4.5 ms</strong><span>Port fuel metered</span></div>
+        <div class="kpi-box is-power"><small>Peak Pressure</small><strong id="kpi-peak">583 psi</strong><span>Near ~375° ATDC</span></div>
+        <div class="kpi-box is-intake"><small>Manifold Vac.</small><strong id="kpi-vac">14.2 inHg</strong><span>Normal idle 17–21</span></div>
+        <div class="kpi-box is-ok"><small>Est. Output (4-Cyl)</small><strong id="kpi-hp">25 hp</strong><span id="kpi-tq">74 lb-ft</span></div>
+      </div>
+
+      <div class="presets-bar">
+        <span class="presets-label">Jump to Point</span>
+        <button type="button" class="btn btn-sm" data-ang-preset="intake">Intake (90°)</button>
+        <button type="button" class="btn btn-sm" data-ang-preset="comp">Compression (270°)</button>
+        <button type="button" class="btn btn-sm" data-ang-preset="spark">Spark Event (345°)</button>
+        <button type="button" class="btn btn-sm" data-ang-preset="power">Power (420°)</button>
+        <button type="button" class="btn btn-sm" data-ang-preset="exhaust">Exhaust (620°)</button>
+        <button type="button" class="btn btn-sm" data-ang-preset="overlap">Valve Overlap (715°)</button>
+        <button type="button" class="btn btn-sm" data-ang-preset="wot">WOT Pull (5,500 RPM)</button>
+        <div class="preset-note" id="preset-note"><strong>Why 720°?</strong> Every cylinder needs <strong>two full crankshaft revolutions (720°)</strong> to complete one 4-stroke cycle—while each camshaft turns exactly <strong>once (360°)</strong>.</div>
+      </div>
+
+      <div class="parts-list" id="parts-list"></div>
+    </div>
+    <div class="chapter-foot">
+      <span class="mono" style="font-size:0.78rem;color:var(--muted);">Next: 4-stroke comparison, valve overlap &amp; Variable Valve Timing (VVT)</span>
+      <button type="button" class="btn btn-primary" data-goto="1">Chapter 02: Timing &amp; VVT →</button>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 2: TIMING & VVT ================= -->
+  <section class="panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" hidden>
+    <div class="panel-head">
+      <div>
+        <div class="panel-kicker">Chapter 02 · Valve Events, Overlap &amp; Cam Phasing</div>
+        <h2>The 4 Strokes &amp; Variable Valve Timing (VVT)</h2>
+        <p>Valves don’t open cleanly at 0° and shut at 180°! Real engines open valves early and close them late to harness <strong>airflow inertia</strong>—creating a crucial <strong>valve overlap</strong> window around 720°/0° TDC.</p>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="stroke-strip" id="stroke-strip"></div>
+
+      <!-- Inline-4 Cylinder Sync & Firing Order Lab -->
+      <div style="margin:1.35rem 0 1.45rem;padding-top:1.15rem;border-top:1px solid var(--border);">
+        <h3 style="font-size:1.12rem;margin-bottom:0.25rem;">Inline-4 Cylinder Synchronization &amp; Firing Order</h3>
+        <p style="font-size:0.88rem;color:var(--muted);margin-bottom:0.75rem;">Why does a 4-cylinder run smoothly with only one power stroke per cylinder every 720°? Because the <strong>flat-plane 180° crankshaft</strong> pairs <strong>1 &amp; 4</strong> together and <strong>2 &amp; 3</strong> together—while staggering their <strong>camshaft phase by 360°</strong> so a fresh cylinder fires every <strong>180°</strong>. Click any cylinder to spotlight it and its running mate.</p>
+
+        <div class="toolbar-row">
+          <div class="tool-group" role="group" aria-label="Inline-4 playback">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-i4-play" aria-pressed="true">Pause</button>
+            <button type="button" class="btn btn-sm" id="btn-i4-step">+15°</button>
+            <button type="button" class="btn btn-sm" id="btn-i4-fire">Next Fire (+180°)</button>
+          </div>
+          <div class="tool-group" role="group" aria-label="Firing order selection">
+            <span class="tool-label">Firing Order</span>
+            <button type="button" class="btn btn-sm" data-fo="1342" aria-pressed="true">1–3–4–2 (Standard)</button>
+            <button type="button" class="btn btn-sm" data-fo="1243" aria-pressed="false">1–2–4–3 (Classic)</button>
+          </div>
+          <div class="tool-group">
+            <button type="button" class="btn btn-sm" id="btn-i4-all" aria-pressed="true">Show All</button>
+          </div>
+        </div>
+
+        <div class="bench-frame">
+          <svg id="i4-svg" viewBox="0 0 920 398" role="img" aria-label="Animated inline-4 engine cutaway showing flat-plane crankshaft companion pairs, live firing wheel, and 720-degree synchronized phase timeline across cylinders 1 through 4"></svg>
+        </div>
+        <div class="i4-legend" aria-hidden="true">
+          <span><i class="i4-dot" style="background:var(--intake);"></i>Intake (0–180°)</span>
+          <span><i class="i4-dot" style="background:var(--spark);"></i>Compression (180–360°)</span>
+          <span><i class="i4-dot" style="background:var(--power);"></i>Power (360–540°)</span>
+          <span><i class="i4-dot" style="background:var(--border-strong);"></i>Exhaust (540–720°)</span>
+          <span><i class="i4-dot" style="background:var(--spark);border-radius:50%;"></i>Spark / Ignition Event (360° TDC)</span>
+        </div>
+
+        <div class="deck deck-2" style="margin-top:0.85rem;">
+          <div class="ctrl-box">
+            <label for="sl-i4-crank"><span>Crankshaft Angle (Synced with Ch 01)</span><span class="ctrl-val" id="val-i4-crank">0°</span></label>
+            <input type="range" id="sl-i4-crank" min="0" max="720" step="1" value="0" />
+            <div class="ctrl-hint">Scrubs all 4 pistons and the 720° phase playhead together.</div>
+          </div>
+          <div class="ctrl-box">
+            <label><span>Companion Pair Insight</span><span class="ctrl-val intake" id="val-i4-pair">All 4 active</span></label>
+            <p id="i4-note" style="font-size:0.83rem;color:var(--muted);margin:0.25rem 0 0;"></p>
+          </div>
+        </div>
+
+        <div class="kpi-row kpi-4" style="margin-top:0.75rem;">
+          <div class="kpi-box is-power"><small>Active Power Stroke</small><strong id="i4-kpi-pwr">CYL 4</strong><span id="i4-kpi-pwr-sub">0° / 180° into stroke</span></div>
+          <div class="kpi-box is-intake"><small>Running Mate (360° Off)</small><strong id="i4-kpi-mate">CYL 1 · INTAKE</strong><span>Same piston height, opposite stroke</span></div>
+          <div class="kpi-box is-ok"><small>Firing Interval</small><strong>180°</strong><span>720° ÷ 4 cylinders</span></div>
+          <div class="kpi-box is-spark"><small>Next Cylinder to Fire</small><strong id="i4-kpi-next">CYL 2</strong><span id="i4-kpi-next-sub">In 180° crank rotation</span></div>
+        </div>
+      </div>
+
+      <h3 style="font-size:1.12rem;margin-bottom:0.25rem;">Interactive 720° Valve Timing &amp; VVT Cam Phaser</h3>
+      <p style="font-size:0.88rem;color:var(--muted);margin-bottom:0.75rem;">Slide the <strong>Intake Cam Phaser</strong> to advance (low-RPM torque) or retard (high-RPM breathing) valve events around TDC.</p>
+
+      <div class="bench-frame">
+        <svg id="vvt-svg" viewBox="0 0 880 300" role="img" aria-label="720-degree polar valve timing chart with adjustable VVT intake cam phaser showing overlap, IVO, IVC, EVO, EVC, and spark advance"></svg>
+      </div>
+
+      <div class="deck deck-2">
+        <div class="ctrl-box">
+          <label for="sl-vvt"><span>Intake Cam Phaser Shift (VVT)</span><span class="ctrl-val intake" id="val-vvt">0° (Base)</span></label>
+          <input type="range" id="sl-vvt" min="-20" max="30" step="2" value="0" />
+          <div class="ctrl-hint">Advance (+) = earlier IVO &amp; more overlap; Retard (−) = later IVC for high-RPM fill.</div>
+        </div>
+        <div class="ctrl-box">
+          <label><span>Overlap Window &amp; Character</span><span class="ctrl-val spark" id="val-overlap">26°</span></label>
+          <p id="vvt-note" style="font-size:0.84rem;color:var(--muted);margin:0.35rem 0 0;"></p>
+        </div>
+      </div>
+
+      <div class="callout is-bad">
+        <strong>ASE A1 Timing Warning (Interference Engines):</strong> If a timing belt snaps or jumps just 1–2 teeth, pistons and open valves lose their 720° choreography. In an <strong>interference engine</strong>, the piston physically strikes open valves—bending valve stems and destroying the head. Always inspect belt/chain intervals and tensioners!
+      </div>
+
+      <div class="sorter-head">
+        <div>
+          <h3 style="font-size:1.12rem;">4-Stroke Event Sorter</h3>
+          <p style="font-size:0.87rem;color:var(--muted);margin:0.15rem 0 0;">Match each condition to the stroke where it happens.</p>
+        </div>
+        <span class="mono" style="font-weight:700;color:var(--accent);" id="sort-score">0 / 8 correct</span>
+      </div>
+      <div class="sorter-grid" id="sorter-grid"></div>
+    </div>
+    <div class="chapter-foot">
+      <button type="button" class="btn" data-goto="0">← Chapter 01</button>
+      <button type="button" class="btn btn-primary" data-goto="2">Chapter 03: P–V &amp; Knock Lab →</button>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 3: P-V DIAGRAM & KNOCK LAB ================= -->
+  <section class="panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+    <div class="panel-head">
+      <div>
+        <div class="panel-kicker">Chapter 03 · Otto Cycle Thermodynamics &amp; Detonation</div>
+        <h2>Live P–V Diagram &amp; Knock Risk Lab</h2>
+        <p>The area inside the <strong>Pressure–Volume (P–V) loop</strong> equals the mechanical work delivered by each power stroke. Raise compression ratio for efficiency—until octane limits trigger damaging <strong>detonation (knock)</strong>!</p>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="toolbar-row">
+        <div class="tool-group" role="group" aria-label="Fuel octane rating">
+          <span class="tool-label">Octane Rating</span>
+          <button type="button" class="btn btn-sm" data-oct="87" aria-pressed="true">87 Regular</button>
+          <button type="button" class="btn btn-sm" data-oct="91" aria-pressed="false">91 Mid-Grade</button>
+          <button type="button" class="btn btn-sm" data-oct="93" aria-pressed="false">93 Premium</button>
+        </div>
+        <span class="status-flag warn" id="knock-badge">▲ BORDERLINE OCTANE MARGIN</span>
+      </div>
+
+      <div class="bench-frame">
+        <svg id="pv-svg" viewBox="0 0 880 326" role="img" aria-label="Otto cycle Pressure versus Volume indicator diagram showing compression, combustion spike, power expansion, and knock risk"></svg>
+      </div>
+
+      <div class="deck deck-2">
+        <div class="ctrl-box">
+          <label for="sl-cr"><span>Static Compression Ratio</span><span class="ctrl-val" id="val-cr">10.0 : 1</span></label>
+          <input type="range" id="sl-cr" min="8.0" max="13.5" step="0.5" value="10.0" />
+          <div class="ctrl-hint">Higher CR squeezes air-fuel harder, raising efficiency AND end-gas heat.</div>
+        </div>
+        <div class="ctrl-box">
+          <label for="sl-timing"><span>Ignition Timing Advance</span><span class="ctrl-val spark" id="val-timing">18° BTDC</span></label>
+          <input type="range" id="sl-timing" min="4" max="38" step="2" value="18" />
+          <div class="ctrl-hint">Too much advance spikes pressure before TDC and risks engine knock.</div>
+        </div>
+      </div>
+
+      <div class="kpi-row kpi-4">
+        <div class="kpi-box is-ok"><small>Otto Theoretical η</small><strong id="pv-eff">55.3%</strong><span>γ = 1.35 fuel-air model</span></div>
+        <div class="kpi-box"><small>Est. Brake Thermal η</small><strong id="pv-bte">31.5%</strong><span>After heat &amp; friction loss</span></div>
+        <div class="kpi-box is-power"><small>Peak Cyl. Pressure</small><strong id="pv-peak">728 psi</strong><span id="pv-peak-pos">~14° ATDC</span></div>
+        <div class="kpi-box is-spark" id="pv-knock-box"><small>Knock / Detonation</small><strong id="pv-knock">BORDERLINE</strong><span id="pv-knock-sub">ECM may pull 2–4°</span></div>
+      </div>
+
+      <div class="callout is-spark">
+        <strong>Detonation vs. Pre-Ignition:</strong> <strong>Detonation (knock)</strong> occurs <em>after</em> the spark fires when remaining end-gas spontaneously explodes—causing metallic pinging. The ECM’s <strong>knock sensor</strong> detects the frequency and immediately retards spark timing! <strong>Pre-ignition</strong> happens <em>before</em> the spark fires from glowing carbon or an overheated plug.
+      </div>
+    </div>
+    <div class="chapter-foot">
+      <button type="button" class="btn" data-goto="1">← Chapter 02</button>
+      <button type="button" class="btn btn-primary" data-goto="3">Chapter 04: AFR, Trim &amp; O₂ →</button>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 4: AFR, FUEL TRIM & O2 SENSOR ================= -->
+  <section class="panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+    <div class="panel-head">
+      <div>
+        <div class="panel-kicker">Chapter 04 · Closed-Loop Fuel Control &amp; Scan-Tool PIDs</div>
+        <h2>Air-Fuel Ratio (14.7:1), Fuel Trims &amp; O₂ Sensor</h2>
+        <p>Gasoline burns most cleanly at <strong>14.7 : 1 by mass (λ = 1.00)</strong>. Watch how the upstream narrowband O₂ sensor toggles between <strong>0.1V (Lean)</strong> and <strong>0.9V (Rich)</strong> while Short-Term Fuel Trim (STFT) chases balance.</p>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="toolbar-row">
+        <div class="tool-group" role="group" aria-label="Fuel mixture presets">
+          <span class="tool-label">Mixture Scenarios</span>
+          <button type="button" class="btn btn-sm" data-afr="12.5">Power Rich (12.5:1)</button>
+          <button type="button" class="btn btn-sm" data-afr="14.7">Stoich Closed-Loop (14.7:1)</button>
+          <button type="button" class="btn btn-sm" data-afr="16.8">Vacuum Leak Lean (16.8:1)</button>
+        </div>
+        <span class="mono" style="font-size:0.8rem;font-weight:700;color:var(--accent);" id="afr-lambda">λ = 1.00</span>
+      </div>
+
+      <div class="bench-frame">
+        <svg id="o2-svg" viewBox="0 0 880 286" role="img" aria-label="Upstream narrowband oxygen sensor voltage waveform chart comparing lean, stoichiometric closed-loop switching, and rich conditions"></svg>
+      </div>
+
+      <div class="deck deck-2">
+        <div class="ctrl-box">
+          <label for="sl-afr"><span>Actual Air-Fuel Ratio (Before Trim)</span><span class="ctrl-val" id="val-afr">14.7 : 1</span></label>
+          <input type="range" id="sl-afr" min="11.0" max="18.0" step="0.1" value="14.7" />
+          <div class="ctrl-hint">Lower = Rich (excess fuel) · 14.7:1 = Stoich · Higher = Lean (excess air).</div>
+        </div>
+        <div class="ctrl-box">
+          <label><span>Simulated ECM Response (STFT)</span><span class="ctrl-val intake" id="val-stft">0%</span></label>
+          <p id="afr-note" style="font-size:0.84rem;color:var(--muted);margin:0.35rem 0 0;"></p>
+        </div>
+      </div>
+
+      <div class="kpi-row kpi-4">
+        <div class="kpi-box"><small>Lambda (λ)</small><strong id="o2-lam">1.00</strong><span>AFR ÷ 14.7</span></div>
+        <div class="kpi-box" id="o2-v-box"><small>O₂ Sensor Voltage</small><strong id="o2-v">0.1 ↔ 0.9 V</strong><span id="o2-wave-lbl">Switching (Good)</span></div>
+        <div class="kpi-box" id="o2-trim-box"><small>Fuel Trim Target</small><strong id="o2-trim">0%</strong><span>±10% typical window</span></div>
+        <div class="kpi-box"><small>Likely DTC</small><strong id="o2-dtc">NONE</strong><span id="o2-dtc-sub">Closed-loop normal</span></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Mixture</th><th>AFR / λ</th><th>O₂ Reading</th><th>ECM Fuel Trim</th><th>Exhaust / Shop Effect</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Rich</strong></td><td class="mono">&lt; 14.0 / &lt; 0.95</td><td class="mono">High (~0.8–0.9 V)</td><td class="mono">Negative (−10% to −25%)</td><td>Black soot, high CO/HC, catalytic converter overheat risk</td></tr>
+            <tr><td><strong>Stoichiometric</strong></td><td class="mono">14.7 / 1.00</td><td class="mono">Switches 0.1 ↔ 0.9 V</td><td class="mono">Near 0% (±5–8%)</td><td>Peak 3-way catalytic efficiency (lowest HC, CO &amp; NOx)</td></tr>
+            <tr><td><strong>Lean</strong></td><td class="mono">&gt; 15.5 / &gt; 1.05</td><td class="mono">Low (~0.1–0.2 V)</td><td class="mono">Positive (+10% to +25%)</td><td>Lean misfire, high NOx, hot combustion, P0171 code</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="chapter-foot">
+      <button type="button" class="btn" data-goto="2">← Chapter 03</button>
+      <button type="button" class="btn btn-primary" data-goto="4">Chapter 05: Diagnostic Bay →</button>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 5: DIAGNOSTIC BAY ================= -->
+  <section class="panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" hidden>
+    <div class="panel-head">
+      <div>
+        <div class="panel-kicker">Chapter 05 · ASE A8 Drivability &amp; Scan-Tool Lab</div>
+        <h2>Diagnostic Bay (6 Shop Fault Cases)</h2>
+        <p>Read each live scan-tool freeze frame—comparing <strong>idle vs. 2,500 RPM fuel trims</strong>, O₂ voltage, intake vacuum, and cylinder compression—then select the exact root cause and next shop test.</p>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="case-tabs" id="case-tabs"></div>
+      <div class="diag-stage" id="diag-stage"></div>
+    </div>
+    <div class="chapter-foot">
+      <button type="button" class="btn" data-goto="3">← Chapter 04</button>
+      <button type="button" class="btn btn-primary" data-goto="5">Chapter 06: Mastery Check →</button>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 6: MASTERY CHECK ================= -->
+  <section class="panel" role="tabpanel" id="panel-5" aria-labelledby="tab-5" hidden>
+    <div class="panel-head">
+      <div>
+        <div class="panel-kicker">Chapter 06 · ASE A1 / A8 Certification Practice</div>
+        <h2>4-Stroke Engine &amp; Fuel Mastery Check</h2>
+        <p>Complete all 8 community-college exam questions covering crankshaft/cam ratios, valve timing, Otto efficiency, knock sensors, closed-loop O₂ fuel trims, and misfire traps.</p>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="quiz-progress">
+        <span class="mono" style="font-weight:700;" id="quiz-score">0 / 8 answered · 0 correct</span>
+        <div class="quiz-meter" aria-hidden="true"><div class="quiz-meter-fill" id="quiz-meter-fill"></div></div>
+        <button type="button" class="btn btn-sm" id="btn-reset-quiz">Retake Check</button>
+      </div>
+      <div class="quiz-grid" id="quiz-grid"></div>
+    </div>
+    <div class="chapter-foot">
+      <button type="button" class="btn" data-goto="4">← Chapter 05</button>
+      <span class="mono" style="font-size:0.78rem;color:var(--muted);">End of CTE 4-Stroke Engine Module</span>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var TOTAL_TABS = 6;
+  // Exact slider-crank geometry inside #bench-svg
+  var CRANK_CX = 440, CRANK_CY = 326, CRANK_R = 34, ROD_L = 104;
+
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function setText(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
+
+  // Real valve lift profile (mm-scaled visually into px; 0..10 px max visual drop)
+  function valveLift(deg, openStart, openEnd, maxPx) {
+    var d = ((deg % 720) + 720) % 720;
+    var span = ((openEnd - openStart) + 720) % 720;
+    var rel = ((d - openStart) + 720) % 720;
+    if (rel > span) return 0;
+    var frac = rel / span;
+    return maxPx * Math.sin(frac * Math.PI);
+  }
+
+  function engineMetrics(rpm, loadPct) {
+    var adv = clamp(Math.round(10 + (rpm - 750) * 0.0042 - (loadPct - 35) * 0.08), 8, 36);
+    var injMs = clamp(1.8 + loadPct * 0.078 + (rpm > 4500 ? 0.8 : 0), 1.8, 12.5);
+    var vac = clamp(21.0 - loadPct * 0.195, 0.5, 21.5);
+    var peakPsi = Math.round(280 + loadPct * 8.2 + (rpm - 750) * 0.015);
+    var tq = Math.round((45 + loadPct * 1.18) * (1 - Math.abs(rpm - 3800) / 14000));
+    var hp = Math.round((tq * rpm) / 5252);
+    return { adv: adv, injMs: injMs, vac: vac, peakPsi: peakPsi, tq: tq, hp: hp };
+  }
+
+  function instantaneousPsi(deg, peakPsi) {
+    var d = ((deg % 720) + 720) % 720;
+    if (d < 180) return clamp(12 - 2.5 * Math.sin((d / 180) * Math.PI), 8, 15);
+    if (d < 350) {
+      var u = (d - 180) / 170;
+      return 12 + Math.pow(u, 2.2) * 215;
+    }
+    if (d < 380) {
+      var p = (d - 350) / 30;
+      return 227 + Math.sin(p * Math.PI * 0.5) * (peakPsi - 227);
+    }
+    if (d < 540) {
+      var e = (d - 380) / 160;
+      return Math.max(48, peakPsi * Math.pow(1 - e * 0.78, 2.1));
+    }
+    var ex = (d - 540) / 180;
+    return Math.max(15, 48 - 32 * Math.pow(ex, 0.55));
+  }
+
+  var PART_INFO = [
+    { num: "01", title: "Piston & Rings", desc: "Aluminum alloy plunger sealing combustion pressure. Uses <strong>2 compression rings</strong> (seal gas &amp; transfer heat) plus <strong>1 oil-control ring</strong> (scrapes cylinder walls). Dwell is slightly longer near TDC!", sub: "live crown position" },
+    { num: "02", title: "Crankshaft & Connecting Rod", desc: "Converts the piston’s up-down reciprocating motion into <strong>rotational torque</strong>. Completes <strong>2 full revolutions (720°)</strong> per 4-stroke cycle—twice as fast as the camshafts.", sub: "speed & gear ratio" },
+    { num: "03", title: "Intake Valve & Camshaft", desc: "Driven at <strong>exactly half crank speed (1:2)</strong>. Opens just before 0° TDC (overlap!) to pull fresh air-fuel mixture into the cylinder and closes after BDC to pack extra charge by inertia.", sub: "instantaneous lift" },
+    { num: "04", title: "Exhaust Valve & Camshaft", desc: "Opens before 540° BDC (<strong>blowdown</strong>) so high-pressure spent gas rushes out immediately, cutting pumping drag. Runs hotter than the intake valve—often sodium-filled in performance engines!", sub: "instantaneous lift" },
+    { num: "05", title: "Port Fuel Injector", desc: "Solenoid valve pulsed by the ECM for exact milliseconds (<strong>pulse width</strong>). Sprays atomized fuel onto the warm intake valve back right before/during the intake stroke to hold <strong>14.7:1 AFR</strong>.", sub: "ECM pulse width" },
+    { num: "06", title: "Spark Plug & Ignition Coil", desc: "Fires a high-voltage arc (20–40 kV) <strong>BEFORE TDC (BTDC)</strong> so the flame front finishes building peak pressure right around <strong>12–15° ATDC</strong>—not before the piston arrives!", sub: "spark advance timing" }
+  ];
+
+  var ANG_PRESETS = {
+    intake: { deg: 90, rpm: 1800, load: 35, note: "<strong>Intake Stroke (90°):</strong> Piston races downward, creating low cylinder pressure that pulls fresh air + atomized fuel spray past the open intake valve." },
+    comp: { deg: 270, rpm: 1800, load: 35, note: "<strong>Compression Stroke (270°):</strong> Both valves are sealed tight! Rising piston squeezes the charge roughly 10:1, spiking temperature and pressure before spark." },
+    spark: { deg: 342, rpm: 1800, load: 35, note: "<strong>Spark Ignition Event (18° BTDC):</strong> The plug fires <em>before</em> 360° TDC because flame travel takes ~1–2 ms—timing peak combustion just past TDC (~374°)." },
+    power: { deg: 420, rpm: 1800, load: 55, note: "<strong>Power / Expansion Stroke (420°):</strong> The only stroke producing work! Rapidly expanding hot gas slams the piston down, spinning the crankshaft." },
+    exhaust: { deg: 620, rpm: 1800, load: 35, note: "<strong>Exhaust Stroke (620°):</strong> Exhaust valve is wide open while the rising piston sweeps spent gas toward the catalytic converter and O₂ sensor." },
+    overlap: { deg: 715, rpm: 1800, load: 35, note: "<strong>Valve Overlap (715°):</strong> Both intake AND exhaust valves are slightly open near TDC! Exiting exhaust velocity helps scavenge the cylinder and pull fresh charge in." },
+    wot: { deg: 340, rpm: 5500, load: 95, note: "<strong>WOT High-RPM Pull (5,500 RPM, 95% Load):</strong> Notice injector pulse widens dramatically, manifold vacuum drops near zero, and spark advances early!" }
+  };
+
+  var STROKE_CARDS = [
+    { deg: "0°–180°", name: "1. Intake", col: "var(--intake)", soft: "var(--intake-soft)", dir: "↓ Down", intV: "OPEN", exhV: "Closed", desc: "Piston descends, vacuum draws air-fuel mist past open intake valve." },
+    { deg: "180°–360°", name: "2. Compression", col: "var(--spark)", soft: "var(--spark-soft)", dir: "↑ Up", intV: "Closed", exhV: "Closed", desc: "Both valves sealed. Charge compressed ~10:1; spark fires BTDC." },
+    { deg: "360°–540°", name: "3. Power", col: "var(--power)", soft: "var(--power-soft)", dir: "↓ Down", intV: "Closed", exhV: "Closed", desc: "Expanding flame pushes piston down—the only work-producing stroke!" },
+    { deg: "540°–720°", name: "4. Exhaust", col: "var(--border-strong)", soft: "var(--subtle)", dir: "↑ Up", intV: "Closed", exhV: "OPEN", desc: "Rising piston sweeps burned gas out toward the cat & O₂ sensor." }
+  ];
+
+  var SORT_ITEMS = [
+    { text: "1. Fuel injector sprays atomized fuel into incoming airflow.", ans: "int", why: "Port injection delivers fuel into the moving air stream right before/during Intake." },
+    { text: "2. Both valves sealed while piston climbs toward 360° TDC.", ans: "cmp", why: "Trapped air-fuel charge is squeezed tightly during Compression." },
+    { text: "3. Expanding flame front forces the piston down, turning the crank.", ans: "pwr", why: "Power is the sole stroke that adds mechanical energy to the crankshaft." },
+    { text: "4. Exhaust valve opens early (EVO) to release spent blowdown pressure.", ans: "exh", why: "Opening ~40–50° BBDC lets residual pressure escape cleanly before the piston rises." },
+    { text: "5. Spark plug typically fires 10–30° before Top Dead Center.", ans: "cmp", why: "Ignition initiates near the end of Compression so peak pressure lands ATDC." },
+    { text: "6. Rising piston sweeps burned CO₂, H₂O, and NOx out to the manifold.", ans: "exh", why: "The Exhaust stroke clears combustion byproducts to prepare for the next charge." },
+    { text: "7. Downward piston drops cylinder pressure below atmospheric pressure.", ans: "int", why: "Low pressure lets outside air push past the throttle plate into the cylinder." },
+    { text: "8. Peak cylinder pressure (~600–1,000 psi) lands near 12–15° ATDC.", ans: "pwr", why: "Maximum push right after TDC gives the connecting rod peak rotational leverage!" }
+  ];
+
+  var DIAG_CASES = [
+    {
+      id: "vac", short: "Vacuum Leak", dtc: "P0171", title: "Lean Bank 1 (Idle vs. Cruise)",
+      stftIdle: "+19%", ltftIdle: "+16%", stft2500: "+2%", ltft2500: "+3%", o2: "0.14 V (flat low)", vac: "13 inHg (low)", comp: "168 psi (all ok)",
+      note: "Rough idle, slight hiss near intake boot. Notice fuel trims are SKY-HIGH at idle (+35% total) and nearly normal at 2,500 RPM!",
+      opts: [
+        { text: "Unmetered air / Vacuum leak after the MAF sensor", ok: true, why: "<strong>Classic ASE A8 signature!</strong> At idle, a vacuum leak makes up a huge % of total airflow (+35% trim). At 2,500 RPM, the throttle opens and the leak becomes tiny—so trims drop right back near 0%.", step: "Smoke-test the intake tract from MAF boot to manifold gaskets and inspect PCV hose." },
+        { text: "Weak fuel pump / clogged fuel filter", ok: false, why: "A weak fuel pump starves the engine <em>under load</em>—trims stay okay at idle and CLIMB sharply at 2,500 RPM / WOT." },
+        { text: "Leaking fuel injector (stuck open)", ok: false, why: "Extra fuel makes trims <strong>negative</strong> (P0172 Rich), not +35% positive." },
+        { text: "Burned exhaust valve", ok: false, why: "Compression is healthy at 168 psi across all cylinders." }
+      ]
+    },
+    {
+      id: "pump", short: "Weak Fuel Pump", dtc: "P0171", title: "Lean Bank 1 Under Load",
+      stftIdle: "+2%", ltftIdle: "+3%", stft2500: "+21%", ltft2500: "+18%", o2: "0.11 V under load", vac: "19 inHg (ok)", comp: "170 psi (ok)",
+      note: "Idles smooth as glass! Stumbles and loses power climbing a highway hill. Total fuel trim jumps from +5% at idle to +39% at 2,500 RPM!",
+      opts: [
+        { text: "Weak fuel pump or restricted fuel filter", ok: true, why: "Exact opposite of a vacuum leak! Low fuel volume keeps up at idle (+5% trim), then starves under higher flow demand at 2,500 RPM (+39% trim).", step: "Attach mechanical fuel pressure gauge: check dead-head pressure, running pressure under load, and flow volume." },
+        { text: "Intake vacuum leak", ok: false, why: "A vacuum leak peaks at <strong>idle</strong> and improves at 2,500 RPM—here trims worsen at 2,500 RPM!" },
+        { text: "Dead spark plug on Cyl #2", ok: false, why: "A single dead cylinder causes P0302 misfire shaking at idle too." },
+        { text: "Jumped timing belt", ok: false, why: "Jumped timing drops intake vacuum well below 19 inHg." }
+      ]
+    },
+    {
+      id: "rich", short: "Stuck-Open Injector", dtc: "P0172", title: "System Too Rich + Soot",
+      stftIdle: "−16%", ltftIdle: "−18%", stft2500: "−9%", ltft2500: "−14%", o2: "0.88 V (flat high)", vac: "18 inHg (ok)", comp: "165 psi (ok)",
+      note: "Fuel smell out the tailpipe, black velvety spark plugs, and negative fuel trim (−34% total!) pulling fuel away as hard as the ECM allows.",
+      opts: [
+        { text: "Leaking fuel injector / excessive fuel pressure", ok: true, why: "Unmetered extra fuel floods combustion, pinning the O₂ sensor high (0.88 V). The ECM commands <strong>strongly negative fuel trim (−34%)</strong> trying to lean it back to 14.7:1.", step: "Check fuel rail pressure bleed-down after key-off, verify injector resistance/pulse, and inspect pressure regulator diaphragm." },
+        { text: "Vacuum leak", ok: false, why: "Vacuum leaks add extra AIR → lean (positive trim, low O₂ voltage)." },
+        { text: "Low cylinder compression", ok: false, why: "Compression is evenly strong at 165 psi." },
+        { text: "Open-circuit MAF sensor", ok: false, why: "An open MAF triggers P0101–P0103 circuit codes, not an isolated 0.88 V rich bleed-down." }
+      ]
+    },
+    {
+      id: "misfire", short: "Coil / Plug Misfire", dtc: "P0302", title: "Cyl #2 Misfire (Lean Trap!)",
+      stftIdle: "+14%", ltftIdle: "+8%", stft2500: "+11%", ltft2500: "+6%", o2: "0.18 V dips", vac: "17 inHg (shaky)", comp: "166 psi (#2)",
+      note: "Engine shakes rhythmically on Cylinder #2. Strong raw gas smell, yet scan tool reports a LEAN O₂ reading and positive fuel trim!",
+      opts: [
+        { text: "Dead spark plug or Coil-on-Plug on Cylinder #2", ok: true, why: "<strong>Famous ASE A8 trap!</strong> A misfire dumps unburned fuel <em>AND unused oxygen</em> out the exhaust. The O₂ sensor ONLY sees oxygen—so it falsely reports <strong>LEAN</strong> and adds even more fuel, endangering the catalytic converter!", step: "Swap Cyl #2 coil to Cyl #1 to see if P0302 follows as P0301, and inspect plug gap/carbon tracking." },
+        { text: "Replace the catalytic converter first", ok: false, why: "A misfire will destroy a brand-new converter within days—always fix the ignition fault first!" },
+        { text: "Worn piston rings on Cyl #2", ok: false, why: "Cyl #2 compression is healthy at 166 psi." },
+        { text: "Normal closed-loop idle", ok: false, why: "P0302 shaking with raw HC smell is an active single-cylinder misfire." }
+      ]
+    },
+    {
+      id: "timing", short: "Jumped Timing", dtc: "P0016", title: "Low Vacuum + Sluggish Power",
+      stftIdle: "+4%", ltftIdle: "+5%", stft2500: "+3%", ltft2500: "+4%", o2: "0.1–0.9 V (ok)", vac: "12 inHg (steady low)", comp: "122 psi (all 4!)",
+      note: "Runs sluggishly with poor acceleration. Every cylinder has evenly low compression (~122 psi vs 170 spec) and steady low vacuum (12 inHg).",
+      opts: [
+        { text: "Jumped timing belt / stretched chain (cam-crank out of phase)", ok: true, why: "When the camshaft is retarded 1–2 teeth relative to the crankshaft, intake valves close too late—losing dynamic compression <strong>equally across ALL cylinders</strong> and pulling steady low vacuum!", step: "Verify TDC #1 mechanical timing marks, inspect belt/chain tensioner, and compare CKP/CMP correlation waveform." },
+        { text: "Single burned exhaust valve", ok: false, why: "A burned valve drops ONE cylinder sharply (e.g. 55 psi), not all 4 evenly at 122 psi." },
+        { text: "Clogged fuel filter", ok: false, why: "Fuel starvation does not lower mechanical cylinder compression or manifold vacuum." },
+        { text: "Faulty O₂ sensor", ok: false, why: "The O₂ sensor is switching normally (0.1–0.9 V) with trims under +9%." }
+      ]
+    },
+    {
+      id: "valve", short: "Burned Valve", dtc: "P0303", title: "Cyl #3 Low Compression (Dry/Wet)",
+      stftIdle: "+7%", ltftIdle: "+6%", stft2500: "+5%", ltft2500: "+4%", o2: "0.2–0.8 V", vac: "15 inHg (bounces)", comp: "Cyl #3: 55 dry / 60 wet",
+      note: "Cylinders #1, #2, #4 test 168 psi. Cylinder #3 tests <strong>55 psi dry</strong> and only rises to <strong>60 psi</strong> after adding a teaspoon of engine oil!",
+      opts: [
+        { text: "Leaking / burned exhaust valve on Cylinder #3", ok: true, why: "Oil seals worn piston rings (wet pressure would jump +30–50 psi!), yet it barely changed here (55 → 60 psi). That proves compression is leaking UP past the <strong>head seal / valve seat</strong>!", step: "Perform a cylinder leak-down test on #3 at TDC compression and listen at the tailpipe (exhaust valve), intake (intake valve), or radiator (head gasket)." },
+        { text: "Worn piston rings on Cylinder #3", ok: false, why: "Worn rings jump dramatically on a wet compression test—55 → 60 psi rules rings out." },
+        { text: "Weak fuel pump", ok: false, why: "Fuel delivery cannot change mechanical compression from 168 to 55 psi." },
+        { text: "Bad ignition coil #3", ok: false, why: "Ignition coils do not affect compression gauge readings." }
+      ]
+    }
+  ];
+
+  var QUIZ = [
+    {
+      tag: "Q1 · Crank-to-Cam Ratio",
+      q: "In a standard 4-stroke engine, how many times does the crankshaft rotate to complete ONE full intake–compression–power–exhaust cycle, and how fast does the camshaft turn?",
+      choices: [
+        "1 rev (360°); cam turns 2× crank speed",
+        "2 revs (720°); cam turns ½ crank speed",
+        "4 revs (1,440°); cam turns 1:1 with crank",
+        "½ rev (180°); cam turns ¼ crank speed"
+      ],
+      ans: 1,
+      explain: "Every 4-stroke cylinder needs 720° (2 crank turns) per firing event; each camshaft turns 360° (exactly ½ crank speed)!"
+    },
+    {
+      tag: "Q2 · Spark Ignition Timing",
+      q: "Why does the spark plug fire BEFORE Top Dead Center (BTDC) during the compression stroke?",
+      choices: [
+        "To reverse the direction of crankshaft rotation",
+        "Because flame propagation takes time—so peak cylinder pressure arrives right after TDC (~12–15° ATDC)",
+        "To cool the exhaust valve",
+        "Because the intake valve is still wide open"
+      ],
+      ans: 1,
+      explain: "Igniting at TDC wastes leverage because pressure peaks too late down the bore. Firing BTDC centers peak push right past TDC."
+    },
+    {
+      tag: "Q3 · Valve Overlap",
+      q: "What defines 'valve overlap' around 720°/0° TDC?",
+      choices: [
+        "The intake and exhaust valves hitting the piston crown",
+        "Both the intake and exhaust valves being briefly open at the same time near TDC",
+        "Two pistons sharing one spark plug",
+        "The fuel injector spraying twice during power stroke"
+      ],
+      ans: 1,
+      explain: "Exiting exhaust gas inertia helps scavenge residual fumes and pull fresh air-fuel mixture into the cylinder."
+    },
+    {
+      tag: "Q4 · Otto Cycle & Knock",
+      q: "Raising an engine's static compression ratio generally improves thermal efficiency—but what risk increases if fuel octane is too low?",
+      choices: [
+        "Fuel trims become permanently zero",
+        "Detonation (spark knock) from uncontrolled end-gas self-ignition",
+        "Manifold vacuum doubles",
+        "Oil pressure drops to zero"
+      ],
+      ans: 1,
+      explain: "Higher compression raises end-gas temperature; low-octane fuel can auto-ignite violently, triggering knock sensor retard."
+    },
+    {
+      tag: "Q5 · Stoichiometric AFR",
+      q: "What is the stoichiometric air-fuel ratio (λ = 1.00) for pure gasoline where a 3-way catalytic converter runs at peak efficiency?",
+      choices: ["10.0 : 1", "12.5 : 1", "14.7 : 1", "18.0 : 1"],
+      ans: 2,
+      explain: "14.7 parts air to 1 part fuel by mass balances complete combustion and lets the 3-way cat reduce HC, CO, and NOx together."
+    },
+    {
+      tag: "Q6 · Vacuum Leak vs. Fuel Pump",
+      q: "A P0171 (Lean) engine has +19% STFT / +16% LTFT at idle, dropping to +2% STFT / +3% LTFT at 2,500 RPM. What is the most likely cause?",
+      choices: [
+        "Weak fuel pump",
+        "Stuck-open fuel injector",
+        "Vacuum leak (unmetered air) after the MAF sensor",
+        "Fouled spark plug"
+      ],
+      ans: 2,
+      explain: "A fixed vacuum leak is a huge % of airflow at idle (+35% trim) and tiny once the throttle opens at 2,500 RPM."
+    },
+    {
+      tag: "Q7 · Misfire & O₂ Trap",
+      q: "Why does a dead spark plug misfire often cause an upstream narrowband O₂ sensor to report LEAN?",
+      choices: [
+        "The O₂ sensor actually detects unburned oxygen—not gasoline—and a misfire leaves unused O₂ in the exhaust",
+        "Dead spark plugs pump fresh air into the oil pan",
+        "The ECM switches off the fuel pump on idle",
+        "Exhaust valves stay closed permanently"
+      ],
+      ans: 0,
+      explain: "O₂ sensors only measure residual oxygen! Unburned O₂ fools the sensor into reading lean, prompting positive fuel trim."
+    },
+    {
+      tag: "Q8 · Dry vs. Wet Compression",
+      q: "Cylinder #3 reads 55 psi dry and only 60 psi after adding oil (while #1, #2, #4 read 168 psi). What does this indicate?",
+      choices: [
+        "Worn piston rings",
+        "Valvetrain / cylinder-head sealing fault (e.g., burned valve)",
+        "Clogged air filter",
+        "Low alternator voltage"
+      ],
+      ans: 1,
+      explain: "Oil temporarily seals worn rings (wet test would jump significantly). Little change points to a leaking valve or head gasket."
+    }
+  ];
+
+  var state = {
+    theme: "light", size: "100%", space: "standard", motion: "standard", labels: true,
+    activeTab: 0, visited: { 0: true }, activePart: 0,
+    crank: 0, playing: true, speed: 1, rpm: 1800, load: 35,
+    vvt: 0, sortPicks: {}, firingOrder: "1342", selCyl: null,
+    cr: 10.0, timing: 18, octane: 87,
+    afr: 14.7,
+    caseIdx: 0, casePicks: {},
+    quiz: {}
+  };
+
+  function applyPrefs() {
+    var html = document.documentElement;
+    html.setAttribute("data-theme", state.theme);
+    html.style.fontSize = state.size;
+    html.setAttribute("data-spacing", state.space);
+    html.setAttribute("data-motion", state.motion);
+    var bt = document.getElementById("btn-theme");
+    if (bt) { bt.textContent = state.theme === "dark" ? "Light theme" : "Dark theme"; bt.setAttribute("aria-pressed", String(state.theme === "dark")); }
+    var bf = document.getElementById("bench-frame");
+    if (bf) bf.classList.toggle("hide-labels", !state.labels);
+    var bl = document.getElementById("btn-labels");
+    if (bl) { bl.textContent = state.labels ? "Shown" : "Hidden"; bl.setAttribute("aria-pressed", String(state.labels)); }
+    document.querySelectorAll("button[data-size]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-size") === state.size)); });
+    document.querySelectorAll("button[data-space]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-space") === state.space)); });
+    document.querySelectorAll("button[data-motion]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-motion") === state.motion)); });
+  }
+
+  function setTab(idx, scrollTop) {
+    idx = clamp(idx, 0, TOTAL_TABS - 1);
+    state.activeTab = idx;
+    state.visited[idx] = true;
+    for (var i = 0; i < TOTAL_TABS; i++) {
+      var tb = document.getElementById("tab-" + i), pn = document.getElementById("panel-" + i);
+      if (tb) { tb.setAttribute("aria-selected", String(i === idx)); tb.classList.toggle("is-visited", Boolean(state.visited[i])); }
+      if (pn) pn.hidden = (i !== idx);
+    }
+    var labels = ["Kinematic DOHC 4-stroke cylinder bench", "Inline-4 sync, firing order & VVT", "Otto cycle P–V diagram & knock risk", "Closed-loop AFR, fuel trims & O₂ waveform", "6 ASE A8 shop scan-tool cases", "8-question ASE A1/A8 check"];
+    setText("chapter-meta", "Chapter " + (idx + 1) + " of " + TOTAL_TABS + " · " + labels[idx]);
+    var pf = document.getElementById("progress-fill");
+    if (pf) pf.style.width = (((idx + 1) / TOTAL_TABS) * 100).toFixed(2) + "%";
+    if (idx === 0) renderEngine();
+    if (idx === 1) renderInline4();
+    if (scrollTop) {
+      var target = document.querySelector(".tablist-wrap");
+      if (target && target.scrollIntoView) target.scrollIntoView({ behavior: state.motion === "reduced" ? "auto" : "smooth", block: "start" });
+    }
+  }
+
+  // ===== CHAPTER 1: REAL KINEMATIC ENGINE BENCH =====
+  function renderEngine() {
+    var deg = ((state.crank % 720) + 720) % 720;
+    var rad = (deg * Math.PI) / 180;
+    var m = engineMetrics(state.rpm, state.load);
+    var psi = instantaneousPsi(deg, m.peakPsi);
+
+    // Exact slider-crank position
+    var pinX = CRANK_CX + CRANK_R * Math.sin(rad);
+    var pinY = CRANK_CY - CRANK_R * Math.cos(rad);
+    var dx = pinX - CRANK_CX;
+    var wristY = pinY - Math.sqrt(ROD_L * ROD_L - dx * dx); // 188 at TDC, 256 at BDC
+    var crownY = wristY - 24; // 164 at TDC, 232 at BDC
+
+    document.getElementById("svg-piston-grp").setAttribute("transform", "translate(0, " + crownY.toFixed(1) + ")");
+    document.getElementById("svg-crank-grp").setAttribute("transform", "rotate(" + deg.toFixed(1) + ", " + CRANK_CX + ", " + CRANK_CY + ")");
+    document.getElementById("svg-rod-bg").setAttribute("x1", String(CRANK_CX));
+    document.getElementById("svg-rod-bg").setAttribute("y1", wristY.toFixed(1));
+    document.getElementById("svg-rod-bg").setAttribute("x2", pinX.toFixed(1));
+    document.getElementById("svg-rod-bg").setAttribute("y2", pinY.toFixed(1));
+    document.getElementById("svg-rod").setAttribute("x1", String(CRANK_CX));
+    document.getElementById("svg-rod").setAttribute("y1", wristY.toFixed(1));
+    document.getElementById("svg-rod").setAttribute("x2", pinX.toFixed(1));
+    document.getElementById("svg-rod").setAttribute("y2", pinY.toFixed(1));
+    document.getElementById("svg-wrist-pin").setAttribute("cy", wristY.toFixed(1));
+    document.getElementById("svg-crank-pin").setAttribute("cx", pinX.toFixed(1));
+    document.getElementById("svg-crank-pin").setAttribute("cy", pinY.toFixed(1));
+
+    // Half-speed camshafts + realistic overlap valve lift (safe < 10px inside 24px TDC clearance!)
+    var intLift = valveLift(deg, 706, 212, 9.5);
+    var exhLift = valveLift(deg, 504, 16, 9.5);
+    document.getElementById("svg-int-cam").setAttribute("transform", "rotate(" + ((deg / 2) - 45).toFixed(1) + ", 405, 58)");
+    document.getElementById("svg-exh-cam").setAttribute("transform", "rotate(" + ((deg / 2) - 315).toFixed(1) + ", 475, 58)");
+    document.getElementById("svg-int-valve").setAttribute("transform", "translate(0, " + intLift.toFixed(1) + ")");
+    document.getElementById("svg-exh-valve").setAttribute("transform", "translate(0, " + exhLift.toFixed(1) + ")");
+
+    // Combustion chamber fill & height
+    var ch = document.getElementById("svg-chamber");
+    ch.setAttribute("height", Math.max(20, crownY - 140).toFixed(1));
+
+    var sName, sSub, sCol, sSoft, gasOp;
+    if (deg < 180) { sName = "INTAKE"; sSub = "Piston ↓ · Int. Open"; sCol = "var(--intake)"; sSoft = "var(--intake-soft)"; gasOp = 0.25 + (deg / 180) * 0.28; }
+    else if (deg < 360) { sName = "COMPRESS"; sSub = "Piston ↑ · Sealed"; sCol = "var(--spark)"; sSoft = "var(--spark-soft)"; gasOp = 0.25 + ((deg - 180) / 180) * 0.52; }
+    else if (deg < 540) { sName = "POWER"; sSub = "Piston ↓ · Expansion"; sCol = "var(--power)"; sSoft = "var(--power-soft)"; gasOp = Math.max(0.22, 0.92 - ((deg - 360) / 180) * 0.65); }
+    else { sName = "EXHAUST"; sSub = "Piston ↑ · Exh. Open"; sCol = "var(--border-strong)"; sSoft = "var(--subtle)"; gasOp = 0.42 - ((deg - 540) / 180) * 0.25; }
+
+    ch.setAttribute("fill", deg >= 352 && deg < 540 ? "var(--power-fill)" : (deg >= 180 && deg < 352 ? "var(--spark-fill)" : (deg < 180 ? "var(--intake)" : "var(--muted)")));
+    ch.setAttribute("opacity", gasOp.toFixed(2));
+
+    // Fuel spray pulse during intake (15°..155°)
+    var spraying = deg >= 15 && deg <= 155;
+    document.getElementById("svg-fuel-spray").setAttribute("opacity", spraying ? "0.62" : "0");
+
+    // Spark flash at exact spark advance angle (360 - adv) ± 10°
+    var sparkDeg = 360 - m.adv;
+    var sparkLit = Math.abs(deg - sparkDeg) <= 10 || (deg >= sparkDeg && deg <= sparkDeg + 14);
+    document.getElementById("svg-spark-flash").setAttribute("opacity", sparkLit ? "1" : "0");
+
+    // Exhaust port warm glow during Exhaust
+    document.getElementById("svg-exh-port").setAttribute("fill", deg >= 510 || deg <= 14 ? "var(--power-soft)" : "var(--subtle)");
+
+    // Dial needle & spark tick
+    document.getElementById("svg-dial-needle").setAttribute("transform", "rotate(" + (deg / 2).toFixed(1) + ")");
+    var spRad = ((sparkDeg / 2) * Math.PI) / 180;
+    document.getElementById("svg-dial-spark").setAttribute("cx", (58 * Math.sin(spRad)).toFixed(1));
+    document.getElementById("svg-dial-spark").setAttribute("cy", (-58 * Math.cos(spRad)).toFixed(1));
+    setText("svg-dial-deg", Math.round(deg) + "°");
+
+    // Left status card & pressure bar
+    document.getElementById("svg-stroke-box").setAttribute("fill", sSoft);
+    document.getElementById("svg-stroke-box").setAttribute("stroke", sCol);
+    document.getElementById("svg-stroke-name").setAttribute("fill", sCol);
+    setText("svg-stroke-name", sName);
+    setText("svg-stroke-sub", deg >= 706 || deg <= 16 ? "OVERLAP · Both Open!" : sSub);
+    setText("svg-cyl-psi", Math.round(psi) + " psi");
+    document.getElementById("svg-cyl-bar").setAttribute("width", String(clamp(Math.round((psi / 1000) * 148), 4, 148)));
+    document.getElementById("svg-cyl-bar").setAttribute("fill", sCol);
+    setText("svg-int-stat", intLift > 0.6 ? "OPEN" : "CLOSED");
+    setText("svg-exh-stat", exhLift > 0.6 ? "OPEN" : "CLOSED");
+
+    // Sync sliders & KPIs
+    document.getElementById("sl-crank").value = String(Math.round(deg));
+    setText("val-crank", Math.round(deg) + "°");
+    setText("val-rpm", state.rpm.toLocaleString() + " RPM");
+    setText("val-load", state.load + "%");
+
+    setText("kpi-angle", Math.round(deg) + "° / " + Math.round(deg / 2) + "°");
+    setText("kpi-adv", m.adv + "° BTDC");
+    setText("kpi-inj", m.injMs.toFixed(1) + " ms");
+    setText("kpi-peak", m.peakPsi + " psi");
+    setText("kpi-vac", m.vac.toFixed(1) + " inHg");
+    setText("kpi-hp", m.hp + " hp");
+    setText("kpi-tq", m.tq + " lb-ft");
+
+    // Right cards
+    var posLabel = (deg <= 12 || deg >= 708 || Math.abs(deg - 360) <= 12) ? "TDC" : (Math.abs(deg - 180) <= 12 || Math.abs(deg - 540) <= 12 ? "BDC" : (deg < 180 || (deg >= 360 && deg < 540) ? "Moving ↓" : "Moving ↑"));
+    setText("svg-c0", posLabel + " (" + Math.round(deg) + "°)");
+    setText("svg-c1", state.rpm.toLocaleString() + " RPM · 2× cam");
+    setText("svg-c2", "Lift: " + (intLift * 1.05).toFixed(1) + " mm");
+    setText("svg-c3", "Lift: " + (exhLift * 1.05).toFixed(1) + " mm");
+    setText("svg-c4", spraying ? "SPRAY " + m.injMs.toFixed(1) + " ms" : "Pulse: " + m.injMs.toFixed(1) + " ms");
+    setText("svg-c5", sparkLit ? "FIRING! " + m.adv + "° BTDC" : "Advance: " + m.adv + "° BTDC");
+
+    setText("svg-eq-banner", sName + " · " + Math.round(deg) + "° / 720° · " + state.rpm.toLocaleString() + " RPM · Load " + state.load + "% · Spark " + m.adv + "° BTDC · Inj " + m.injMs.toFixed(1) + " ms · Peak " + m.peakPsi + " psi");
+
+    // Active Part Strip
+    var pMetrics = [posLabel, state.rpm.toLocaleString() + " RPM", (intLift * 1.05).toFixed(1) + " mm", (exhLift * 1.05).toFixed(1) + " mm", m.injMs.toFixed(1) + " ms", m.adv + "° BTDC"];
+    var pi = PART_INFO[state.activePart];
+    setText("active-part-num", pi.num);
+    setText("active-part-title", pi.title);
+    document.getElementById("active-part-body").innerHTML = pi.desc;
+    setText("active-part-metric", pMetrics[state.activePart]);
+    setText("active-part-sub", pi.sub);
+  }
+
+  function setActivePart(idx) {
+    state.activePart = clamp(idx, 0, PART_INFO.length - 1);
+    document.querySelectorAll("#bench-svg .part-node").forEach(function (g) { g.classList.toggle("is-active", Number(g.getAttribute("data-part")) === state.activePart); });
+    document.querySelectorAll("#parts-list .part-card").forEach(function (c, i) { c.classList.toggle("is-active", i === state.activePart); });
+    renderEngine();
+  }
+
+  function renderPartsList() {
+    var box = document.getElementById("parts-list");
+    box.innerHTML = PART_INFO.map(function (p, i) {
+      return '<button type="button" class="part-card' + (i === state.activePart ? " is-active" : "") + '" data-part-btn="' + i + '">' +
+        '<div class="part-card-num">' + p.num + '</div><div class="part-card-title">' + p.title + '</div><div class="part-card-sub">' + p.sub + '</div></button>';
+    }).join("");
+    box.querySelectorAll("[data-part-btn]").forEach(function (b) { b.addEventListener("click", function () { setActivePart(Number(b.getAttribute("data-part-btn"))); }); });
+  }
+
+  // Animation loop (automatically pauses when reduced motion or tab hidden)
+  var lastTs = 0;
+  function tick(ts) {
+    if (!lastTs) lastTs = ts;
+    var dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    if (state.playing && (state.activeTab === 0 || state.activeTab === 1) && state.motion !== "reduced") {
+      state.crank = (state.crank + dt * 95 * state.speed) % 720;
+      if (state.activeTab === 0) renderEngine();
+      else renderInline4();
+    }
+    if (typeof requestAnimationFrame === "function") requestAnimationFrame(tick);
+  }
+
+  // ===== CHAPTER 2A: INLINE-4 CYLINDER SYNC & FIRING ORDER =====
+  var FO_ORDERS = {
+    "1342": { seq: [4, 2, 1, 3], offsets: [0, 180, 540, 360], label: "1–3–4–2" },
+    "1243": { seq: [4, 3, 1, 2], offsets: [0, 540, 180, 360], label: "1–2–4–3" }
+  };
+  var I4_CX = [135, 290, 445, 600];
+  var I4_CRANK_CY = 196, I4_CRANK_R = 20, I4_ROD_L = 62;
+
+  function strokeInfo(localDeg) {
+    var d = ((localDeg % 720) + 720) % 720;
+    if (d < 180) return { key: "int", label: "INTAKE", short: "INT", col: "var(--intake)", soft: "var(--intake-soft)", op: 0.30 + (d / 180) * 0.28 };
+    if (d < 360) return { key: "cmp", label: "COMPRESS", short: "CMP", col: "var(--spark)", soft: "var(--spark-soft)", op: 0.28 + ((d - 180) / 180) * 0.45 };
+    if (d < 540) return { key: "pwr", label: "POWER", short: "PWR", col: "var(--power)", soft: "var(--power-soft)", op: Math.max(0.28, 0.88 - ((d - 360) / 180) * 0.55) };
+    return { key: "exh", label: "EXHAUST", short: "EXH", col: "var(--border-strong)", soft: "var(--subtle)", op: 0.42 - ((d - 540) / 180) * 0.20 };
+  }
+
+  function renderInline4() {
+    var svg = document.getElementById("i4-svg");
+    if (!svg) return;
+    var deg = ((state.crank % 720) + 720) % 720;
+    var fo = FO_ORDERS[state.firingOrder] || FO_ORDERS["1342"];
+    var compMate = { 0: 3, 3: 0, 1: 2, 2: 1 };
+
+    // Sync controls & play button
+    var slI4 = document.getElementById("sl-i4-crank");
+    if (slI4) slI4.value = String(Math.round(deg));
+    setText("val-i4-crank", Math.round(deg) + "°");
+    var bp4 = document.getElementById("btn-i4-play");
+    if (bp4) { bp4.textContent = state.playing ? "Pause" : "Play"; bp4.setAttribute("aria-pressed", String(state.playing)); }
+    document.querySelectorAll("[data-fo]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-fo") === state.firingOrder)); });
+    var allBtn = document.getElementById("btn-i4-all");
+    if (allBtn) allBtn.setAttribute("aria-pressed", String(state.selCyl === null));
+
+    // Active power & next fire
+    var quadIdx = Math.floor(deg / 180) % 4;
+    var degInQuad = deg - quadIdx * 180;
+    var pwrCylIdx = fo.seq[quadIdx] - 1;
+    var nextCylIdx = fo.seq[(quadIdx + 1) % 4] - 1;
+    var mateIdx = compMate[pwrCylIdx];
+    var mateInfo = strokeInfo(deg + fo.offsets[mateIdx]);
+    setText("i4-kpi-pwr", "CYL " + (pwrCylIdx + 1));
+    setText("i4-kpi-pwr-sub", Math.round(degInQuad) + "° / 180° into stroke");
+    setText("i4-kpi-mate", "CYL " + (mateIdx + 1) + " · " + mateInfo.label);
+    setText("i4-kpi-next", "CYL " + (nextCylIdx + 1));
+    setText("i4-kpi-next-sub", "In " + Math.round(180 - degInQuad) + "° crank rotation");
+
+    if (state.selCyl !== null) {
+      var sIdx = state.selCyl;
+      var sInfo = strokeInfo(deg + fo.offsets[sIdx]);
+      var mIdx = compMate[sIdx];
+      var mInfo = strokeInfo(deg + fo.offsets[mIdx]);
+      setText("val-i4-pair", "Cyl " + (sIdx + 1) + " & Cyl " + (mIdx + 1));
+      setText("i4-note", "Cyl " + (sIdx + 1) + " (" + sInfo.label + ") and companion Cyl " + (mIdx + 1) + " (" + mInfo.label + ") share the exact same crank throw height—always 360° apart in the 4-stroke cycle.");
+    } else {
+      setText("val-i4-pair", "All 4 active");
+      setText("i4-note", "Notice at every single degree, all four strokes happen at once across the block: 1 Intake, 1 Compression, 1 Power, and 1 Exhaust—zero dead gaps!");
+    }
+
+    // Build shared engine housing + main bearing journals
+    var parts = [];
+    parts.push('<text x="82" y="25" font-family="ui-monospace, monospace" font-size="9.6" font-weight="700" letter-spacing="0.06em" fill="var(--accent)">INLINE-4 CUTAWAY · 180° FLAT-PLANE CRANKSHAFT (' + fo.label + ')</text>');
+    parts.push('<rect x="82" y="42" width="572" height="40" rx="5" fill="var(--subtle)" stroke="var(--border-strong)" stroke-width="1.3" />');
+    parts.push('<rect x="82" y="82" width="572" height="86" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.3" />');
+    parts.push('<rect x="82" y="168" width="572" height="62" rx="4" fill="var(--subtle)" stroke="var(--border-strong)" stroke-width="1.3" />');
+    // Crankshaft centerline & journals
+    parts.push('<line x1="68" y1="' + I4_CRANK_CY + '" x2="668" y2="' + I4_CRANK_CY + '" stroke="var(--border-strong)" stroke-width="5" stroke-linecap="round" />');
+    [82, 212, 367, 522, 654].forEach(function (jx) {
+      parts.push('<rect x="' + (jx - 5) + '" y="' + (I4_CRANK_CY - 8) + '" width="10" height="16" rx="2" fill="var(--bench-face)" stroke="var(--border-strong)" stroke-width="1.3" />');
+    });
+
+    // Companion brackets beneath crankcase
+    parts.push('<path d="M135 231 V252 H600 V231" fill="none" stroke="var(--intake)" stroke-width="1.2" stroke-dasharray="4 3" />');
+    parts.push('<rect x="285" y="245" width="165" height="13" rx="3" fill="var(--bg)" />');
+    parts.push('<text x="367.5" y="254.5" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" font-weight="700" fill="var(--intake)">1 &amp; 4 MOVE TOGETHER (0°/360°)</text>');
+    parts.push('<path d="M290 230 V238 H445 V230" fill="none" stroke="var(--spark)" stroke-width="1.2" stroke-dasharray="3 2" />');
+    parts.push('<rect x="309" y="232" width="117" height="11" rx="2.5" fill="var(--bg)" />');
+    parts.push('<text x="367.5" y="240" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.3" font-weight="700" fill="var(--spark)">2 &amp; 3 PAIR (180°/540°)</text>');
+
+    // 4 interactive cylinders
+    for (var i = 0; i < 4; i++) {
+      var cx = I4_CX[i];
+      var local = ((deg + fo.offsets[i]) % 720 + 720) % 720;
+      var st = strokeInfo(local);
+      var rad = (local * Math.PI) / 180;
+      var pinX = cx + Math.sin(rad) * 4; // subtle visual crank-throw offset inside journal plane
+      var pinY = I4_CRANK_CY - I4_CRANK_R * Math.cos(rad);
+      var wristY = pinY - Math.sqrt(I4_ROD_L * I4_ROD_L - Math.pow(pinX - cx, 2));
+      var crownY = wristY - 15;
+      var chH = Math.max(12, crownY - 82);
+      var intDrop = valveLift(local, 706, 212, 6.2);
+      var exhDrop = valveLift(local, 504, 16, 6.2);
+      var sparking = (local >= 346 && local <= 372);
+      var isSel = state.selCyl === i;
+      var isMate = state.selCyl !== null && compMate[state.selCyl] === i;
+      var dimCls = (state.selCyl !== null && !isSel && !isMate) ? " is-dim" : (isSel ? " is-sel" : "");
+      var fillGas = st.key === "pwr" ? "var(--power-fill)" : (st.key === "cmp" ? "var(--spark-fill)" : (st.key === "int" ? "var(--intake)" : "var(--muted)"));
+
+      parts.push('<g class="i4-cyl' + dimCls + '" data-i4-cyl="' + i + '" role="button" tabindex="0" aria-label="Cylinder ' + (i + 1) + ', currently ' + st.label + '">');
+      parts.push('<rect class="i4-focus-ring" x="' + (cx - 48) + '" y="36" width="96" height="196" rx="7" fill="none" stroke="' + (isMate ? "var(--intake)" : "var(--accent)") + '" stroke-width="1.8" stroke-dasharray="4 3" />');
+      // Bore & gas fill
+      parts.push('<rect x="' + (cx - 42) + '" y="82" width="84" height="86" fill="var(--bench-face)" stroke="var(--border-strong)" stroke-width="1.4" />');
+      parts.push('<rect x="' + (cx - 41) + '" y="83" width="82" height="' + chH.toFixed(1) + '" fill="' + fillGas + '" opacity="' + st.op.toFixed(2) + '" />');
+      // Intake & exhaust valves
+      parts.push('<line x1="' + (cx - 20) + '" y1="54" x2="' + (cx - 20) + '" y2="' + (82 + intDrop).toFixed(1) + '" stroke="var(--intake)" stroke-width="2.4" />');
+      parts.push('<rect x="' + (cx - 28) + '" y="' + (80 + intDrop).toFixed(1) + '" width="16" height="3.2" rx="1" fill="var(--intake)" />');
+      parts.push('<line x1="' + (cx + 20) + '" y1="54" x2="' + (cx + 20) + '" y2="' + (82 + exhDrop).toFixed(1) + '" stroke="var(--power)" stroke-width="2.4" />');
+      parts.push('<rect x="' + (cx + 12) + '" y="' + (80 + exhDrop).toFixed(1) + '" width="16" height="3.2" rx="1" fill="var(--power)" />');
+      // Spark plug + live flash
+      parts.push('<rect x="' + (cx - 3.5) + '" y="48" width="7" height="34" rx="1.5" fill="var(--bench-face)" stroke="var(--border-strong)" stroke-width="1.1" />');
+      if (sparking) {
+        parts.push('<circle cx="' + cx + '" cy="87" r="9" fill="var(--spark-fill)" opacity="0.55" />');
+        parts.push('<path d="M' + cx + ' 80 L' + (cx - 4) + ' 87 H' + (cx + 2) + ' L' + (cx - 2) + ' 94" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />');
+      }
+      // Connecting rod & crank throw arm
+      parts.push('<line x1="' + cx + '" y1="' + I4_CRANK_CY + '" x2="' + pinX.toFixed(1) + '" y2="' + pinY.toFixed(1) + '" stroke="var(--border-strong)" stroke-width="10" stroke-linecap="round" />');
+      parts.push('<line x1="' + cx + '" y1="' + wristY.toFixed(1) + '" x2="' + pinX.toFixed(1) + '" y2="' + pinY.toFixed(1) + '" stroke="var(--muted)" stroke-width="6.5" stroke-linecap="round" />');
+      parts.push('<circle cx="' + pinX.toFixed(1) + '" cy="' + pinY.toFixed(1) + '" r="4.5" fill="var(--accent)" />');
+      // Piston + compression rings + wrist pin
+      parts.push('<rect x="' + (cx - 39) + '" y="' + crownY.toFixed(1) + '" width="78" height="27" rx="3" fill="var(--bench-face)" stroke="var(--border-strong)" stroke-width="1.5" />');
+      parts.push('<line x1="' + (cx - 37) + '" y1="' + (crownY + 5).toFixed(1) + '" x2="' + (cx + 37) + '" y2="' + (crownY + 5).toFixed(1) + '" stroke="var(--muted)" stroke-width="1.4" />');
+      parts.push('<line x1="' + (cx - 37) + '" y1="' + (crownY + 9).toFixed(1) + '" x2="' + (cx + 37) + '" y2="' + (crownY + 9).toFixed(1) + '" stroke="var(--muted)" stroke-width="1.4" />');
+      parts.push('<circle cx="' + cx + '" cy="' + wristY.toFixed(1) + '" r="3.6" fill="var(--border-strong)" />');
+      // Top cylinder pill badge
+      parts.push('<rect x="' + (cx - 38) + '" y="30" width="76" height="17" rx="4" fill="' + st.soft + '" stroke="' + st.col + '" stroke-width="1.2" />');
+      parts.push('<text x="' + cx + '" y="41.5" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.4" font-weight="700" fill="' + (st.key === "exh" ? "var(--ink)" : st.col) + '">C' + (i + 1) + ' · ' + st.short + (sparking ? " ⚡" : "") + '</text>');
+      parts.push('</g>');
+    }
+
+    // Right-hand Firing Order Wheel (cx=792, cy=130, r=66)
+    var wcx = 792, wcy = 130, wr = 62;
+    parts.push('<rect x="688" y="42" width="208" height="188" rx="10" fill="var(--bench-face)" stroke="var(--border)" />');
+    parts.push('<text x="' + wcx + '" y="60" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="var(--accent)">FIRING WHEEL (720°)</text>');
+    parts.push('<circle cx="' + wcx + '" cy="' + wcy + '" r="' + wr + '" fill="var(--subtle)" stroke="var(--border-strong)" stroke-width="1.4" />');
+    parts.push('<line x1="' + (wcx - wr) + '" y1="' + wcy + '" x2="' + (wcx + wr) + '" y2="' + wcy + '" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3" />');
+    parts.push('<line x1="' + wcx + '" y1="' + (wcy - wr) + '" x2="' + wcx + '" y2="' + (wcy + wr) + '" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3" />');
+    var qCoords = [
+      { x: wcx, y: wcy - 42, a: "0°" },
+      { x: wcx + 42, y: wcy + 4, a: "180°" },
+      { x: wcx, y: wcy + 46, a: "360°" },
+      { x: wcx - 42, y: wcy + 4, a: "540°" }
+    ];
+    for (var qi = 0; qi < 4; qi++) {
+      var activeQ = (qi === quadIdx);
+      parts.push('<circle cx="' + qCoords[qi].x + '" cy="' + (qCoords[qi].y - 3) + '" r="15" fill="' + (activeQ ? "var(--power-soft)" : "var(--surface)") + '" stroke="' + (activeQ ? "var(--power)" : "var(--border-strong)") + '" stroke-width="' + (activeQ ? "2" : "1.1") + '" />');
+      parts.push('<text x="' + qCoords[qi].x + '" y="' + qCoords[qi].y + '" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="' + (activeQ ? "var(--power)" : "var(--ink)") + '">C' + fo.seq[qi] + '</text>');
+    }
+    var ptrRad = ((deg / 2) - 90) * Math.PI / 180;
+    parts.push('<line x1="' + wcx + '" y1="' + wcy + '" x2="' + (wcx + Math.cos(ptrRad) * 26).toFixed(1) + '" y2="' + (wcy + Math.sin(ptrRad) * 26).toFixed(1) + '" stroke="var(--power)" stroke-width="2.8" stroke-linecap="round" />');
+    parts.push('<circle cx="' + wcx + '" cy="' + wcy + '" r="16" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.3" />');
+    parts.push('<text x="' + wcx + '" y="' + (wcy + 3.5) + '" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.6" font-weight="700" fill="var(--ink)">' + Math.round(deg) + '°</text>');
+    parts.push('<text x="' + wcx + '" y="213" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.4" font-weight="700" fill="var(--muted)">' + fo.seq[2] + '→' + fo.seq[3] + '→' + fo.seq[0] + '→' + fo.seq[1] + ' (every 180°)</text>');
+
+    // Bottom 720° Phase Timeline Grid
+    var tx0 = 96, tw = 780;
+    parts.push('<rect x="20" y="264" width="880" height="126" rx="8" fill="var(--bench-face)" stroke="var(--border)" />');
+    parts.push('<text x="34" y="279" font-family="ui-monospace, monospace" font-size="8.2" font-weight="700" fill="var(--muted)">PHASE</text>');
+    [0, 180, 360, 540, 720].forEach(function (tk) {
+      var lx = tx0 + (tk / 720) * tw;
+      parts.push('<line x1="' + lx.toFixed(1) + '" y1="283" x2="' + lx.toFixed(1) + '" y2="381" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 3" />');
+      parts.push('<text x="' + lx.toFixed(1) + '" y="279" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.2" font-weight="700" fill="var(--muted)">' + tk + '°</text>');
+    });
+
+    for (var ci = 0; ci < 4; ci++) {
+      var ry = 287 + ci * 24;
+      var dimRow = (state.selCyl !== null && state.selCyl !== ci && compMate[state.selCyl] !== ci) ? 0.35 : 1;
+      parts.push('<g opacity="' + dimRow + '">');
+      parts.push('<text x="86" y="' + (ry + 13) + '" text-anchor="end" font-family="ui-monospace, monospace" font-size="9.2" font-weight="700" fill="' + (state.selCyl === ci ? "var(--accent)" : "var(--ink)") + '">CYL ' + (ci + 1) + '</text>');
+      var off = fo.offsets[ci];
+      // Split 0..720 into 4 exact 180° stroke segments
+      for (var seg = 0; seg < 4; seg++) {
+        var segStart = seg * 180;
+        var stSeg = strokeInfo(segStart + off);
+        var sx = tx0 + (segStart / 720) * tw;
+        var sw = tw / 4;
+        parts.push('<rect x="' + (sx + 1).toFixed(1) + '" y="' + ry + '" width="' + (sw - 2).toFixed(1) + '" height="19" rx="3" fill="' + stSeg.soft + '" stroke="' + stSeg.col + '" stroke-width="1.1" />');
+        parts.push('<text x="' + (sx + sw / 2).toFixed(1) + '" y="' + (ry + 12.8) + '" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.4" font-weight="700" fill="' + (stSeg.key === "exh" ? "var(--ink)" : stSeg.col) + '">' + stSeg.label + '</text>');
+        if (stSeg.key === "pwr") {
+          parts.push('<circle cx="' + (sx + 7).toFixed(1) + '" cy="' + (ry + 9.5) + '" r="3.6" fill="var(--spark)" />');
+        }
+      }
+      parts.push('</g>');
+    }
+
+    // Playhead
+    var phX = tx0 + (deg / 720) * tw;
+    parts.push('<line x1="' + phX.toFixed(1) + '" y1="281" x2="' + phX.toFixed(1) + '" y2="383" stroke="var(--accent)" stroke-width="2.4" />');
+    parts.push('<polygon points="' + (phX - 5).toFixed(1) + ',281 ' + (phX + 5).toFixed(1) + ',281 ' + phX.toFixed(1) + ',288" fill="var(--accent)" />');
+
+    svg.innerHTML = parts.join("");
+    svg.querySelectorAll("[data-i4-cyl]").forEach(function (el) {
+      el.addEventListener("click", function () {
+        var c = Number(el.getAttribute("data-i4-cyl"));
+        state.selCyl = (state.selCyl === c) ? null : c;
+        renderInline4();
+      });
+      el.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          var c = Number(el.getAttribute("data-i4-cyl"));
+          state.selCyl = (state.selCyl === c) ? null : c;
+          renderInline4();
+        }
+      });
+    });
+  }
+
+  // ===== CHAPTER 2: STROKE STRIP, VVT DIAGRAM & SORTER =====
+  function renderStrokes() {
+    var box = document.getElementById("stroke-strip");
+    box.innerHTML = STROKE_CARDS.map(function (s, i) {
+      var pisY = i === 0 ? 46 : (i === 1 ? 26 : (i === 2 ? 46 : 26));
+      return '<div class="stroke-card" style="border-top:3px solid ' + s.col + ';">' +
+        '<span class="mono" style="font-size:0.71rem;font-weight:700;color:' + s.col + ';">' + s.deg + '</span>' +
+        '<h3>' + s.name + '</h3>' +
+        '<svg viewBox="0 0 140 76" aria-hidden="true">' +
+          '<rect x="44" y="10" width="52" height="58" rx="4" fill="' + s.soft + '" stroke="var(--border-strong)" stroke-width="1.3" />' +
+          '<rect x="48" y="' + pisY + '" width="44" height="18" rx="2" fill="var(--bench-face)" stroke="var(--border-strong)" stroke-width="1.4" />' +
+          '<line x1="58" y1="6" x2="58" y2="' + (s.intV === "OPEN" ? "18" : "10") + '" stroke="var(--intake)" stroke-width="3.5" />' +
+          '<line x1="82" y1="6" x2="82" y2="' + (s.exhV === "OPEN" ? "18" : "10") + '" stroke="var(--power)" stroke-width="3.5" />' +
+          '<text x="114" y="34" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="' + s.col + '">' + s.dir + '</text>' +
+        '</svg>' +
+        '<div class="mono" style="font-size:0.72rem;color:var(--muted);">INT: <strong>' + s.intV + '</strong> · EXH: <strong>' + s.exhV + '</strong></div>' +
+        '<p>' + s.desc + '</p></div>';
+    }).join("");
+  }
+
+  function renderVVT() {
+    var shift = state.vvt;
+    var ivo = 720 - 12 - shift; // advance (+) opens intake earlier (smaller number, e.g. 708 -> 678)
+    var ivc = 180 + 36 - shift;
+    var evo = 540 - 40;
+    var evc = 14;
+    var overlap = ((720 - ivo) + evc);
+    setText("val-vvt", shift === 0 ? "0° (Base)" : (shift > 0 ? "+" + shift + "° Adv" : shift + "° Ret"));
+    setText("val-overlap", Math.max(0, overlap) + "°");
+    setText("vvt-note", shift > 10 ? "High overlap creates internal EGR (lower NOx) and boosts low-RPM cylinder fill—too much hurts smooth idle." : (shift < -6 ? "Late IVC lets high-RPM intake inertia cram extra air into the cylinder for peak horsepower." : "Balanced street cam timing: smooth idle, strong mid-range torque, and clean emissions."));
+
+    // Polar arc helper (0° = top, 720° = full circle)
+    function arcPath(r, startD, endD) {
+      var pts = [], span = ((endD - startD) + 720) % 720;
+      for (var k = 0; k <= span; k += 6) {
+        var ang = ((startD + k) / 2 - 90) * Math.PI / 180;
+        pts.push((220 + r * Math.cos(ang)).toFixed(1) + "," + (150 + r * Math.sin(ang)).toFixed(1));
+      }
+      return pts.join(" ");
+    }
+    var evX = 220 + 96 * Math.cos(((evo / 2) - 90) * Math.PI / 180);
+    var evY = 150 + 96 * Math.sin(((evo / 2) - 90) * Math.PI / 180);
+
+    document.getElementById("vvt-svg").innerHTML =
+      '<circle cx="220" cy="150" r="108" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3" />' +
+      '<circle cx="220" cy="150" r="96" fill="none" stroke="var(--subtle)" stroke-width="16" />' +
+      '<polyline points="' + arcPath(96, ivo, ivc) + '" fill="none" stroke="var(--intake)" stroke-width="13" stroke-linecap="round" opacity="0.88" />' +
+      '<polyline points="' + arcPath(76, evo, evc) + '" fill="none" stroke="var(--power)" stroke-width="13" stroke-linecap="round" opacity="0.82" />' +
+      '<text x="220" y="28" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.2" font-weight="700" fill="var(--ink)">TDC (0° / 720°)</text>' +
+      '<text x="220" y="284" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.2" font-weight="700" fill="var(--ink)">TDC COMPRESSION (360°)</text>' +
+      '<text x="348" y="153" font-family="ui-monospace, monospace" font-size="8.6" font-weight="700" fill="var(--muted)">180° BDC</text>' +
+      '<text x="92" y="153" text-anchor="end" font-family="ui-monospace, monospace" font-size="8.6" font-weight="700" fill="var(--muted)">540° BDC</text>' +
+      '<text x="220" y="146" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="var(--spark)">OVERLAP</text>' +
+      '<text x="220" y="164" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="var(--ink)">' + Math.max(0, overlap) + '°</text>' +
+      '<circle cx="' + evX.toFixed(1) + '" cy="' + evY.toFixed(1) + '" r="4" fill="var(--power)" />' +
+      // Side Legend Box
+      '<rect x="448" y="42" width="406" height="216" rx="10" fill="var(--bench-face)" stroke="var(--border)" />' +
+      '<text x="470" y="70" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="var(--accent)">LIVE VALVE TIMING ANGLES (CRANK DEGREES)</text>' +
+      '<text x="470" y="102" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="var(--intake)">IVO (Intake Opens): ' + Math.round(720 - ivo) + '° BTDC</text>' +
+      '<text x="470" y="128" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="var(--intake)">IVC (Intake Closes): ' + Math.round(ivc - 180) + '° ABDC</text>' +
+      '<text x="470" y="160" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="var(--power)">EVO (Exhaust Opens): ' + (540 - evo) + '° BBDC</text>' +
+      '<text x="470" y="186" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="var(--power)">EVC (Exhaust Closes): ' + evc + '° ATDC</text>' +
+      '<text x="470" y="222" font-family="system-ui, sans-serif" font-size="10.2" fill="var(--muted)">Intake duration stays fixed; VVT oil-pressure phaser shifts the entire</text>' +
+      '<text x="470" y="238" font-family="system-ui, sans-serif" font-size="10.2" fill="var(--muted)">intake lobe left/right to match RPM &amp; load demand!</text>';
+  }
+
+  function renderSorter() {
+    var grid = document.getElementById("sorter-grid"), right = 0;
+    grid.innerHTML = SORT_ITEMS.map(function (it, i) {
+      var p = state.sortPicks[i], cls = p ? (p === it.ans ? "is-right" : "is-wrong") : "";
+      if (p === it.ans) right++;
+      return '<div class="sort-item ' + cls + '"><div class="sort-text">' + it.text + '</div>' +
+        '<div class="sort-btns">' +
+          '<button type="button" class="btn btn-sm" data-s-idx="' + i + '" data-s-val="int" aria-pressed="' + String(p === "int") + '">Intake</button>' +
+          '<button type="button" class="btn btn-sm" data-s-idx="' + i + '" data-s-val="cmp" aria-pressed="' + String(p === "cmp") + '">Compress</button>' +
+          '<button type="button" class="btn btn-sm" data-s-idx="' + i + '" data-s-val="pwr" aria-pressed="' + String(p === "pwr") + '">Power</button>' +
+          '<button type="button" class="btn btn-sm" data-s-idx="' + i + '" data-s-val="exh" aria-pressed="' + String(p === "exh") + '">Exhaust</button>' +
+        '</div>' + (p ? '<div class="sort-fb">' + (p === it.ans ? "✓ Correct — " : "✕ Review — ") + it.why + '</div>' : '') + '</div>';
+    }).join("");
+    setText("sort-score", right + " / " + SORT_ITEMS.length + " correct");
+    grid.querySelectorAll("[data-s-idx]").forEach(function (b) { b.addEventListener("click", function () { state.sortPicks[Number(b.getAttribute("data-s-idx"))] = b.getAttribute("data-s-val"); renderSorter(); }); });
+  }
+
+  // ===== CHAPTER 3: P-V DIAGRAM & KNOCK LAB =====
+  function renderPV() {
+    document.querySelectorAll("[data-oct]").forEach(function (b) { b.setAttribute("aria-pressed", String(Number(b.getAttribute("data-oct")) === state.octane)); });
+    setText("val-cr", state.cr.toFixed(1) + " : 1");
+    setText("val-timing", state.timing + "° BTDC");
+
+    var eff = (1 - Math.pow(state.cr, -0.35)) * 100;
+    var bte = eff * 0.57;
+    var peak = Math.round(520 + (state.cr - 8) * 62 + (state.timing - 12) * 14);
+    var knockIdx = (state.cr - 9.2) * 18 + (state.timing - 16) * 1.4 - (state.octane - 87) * 5.2;
+    var isKnock = knockIdx > 22;
+    var isWarn = knockIdx > 8 && knockIdx <= 22;
+
+    setText("pv-eff", eff.toFixed(1) + "%");
+    setText("pv-bte", bte.toFixed(1) + "%");
+    setText("pv-peak", peak + " psi");
+    setText("pv-peak-pos", state.timing > 26 ? "~8° ATDC (early!)" : "~14° ATDC");
+    setText("pv-knock", isKnock ? "KNOCK!" : (isWarn ? "BORDERLINE" : "LOW"));
+    setText("pv-knock-sub", isKnock ? "Use higher octane or retard" : (isWarn ? "ECM may pull 2–4°" : "Safe with " + state.octane + " octane"));
+    document.getElementById("pv-knock-box").className = "kpi-box " + (isKnock ? "is-power" : (isWarn ? "is-spark" : "is-ok"));
+    var kb = document.getElementById("knock-badge");
+    kb.className = "status-flag" + (isKnock ? " bad" : (isWarn ? " warn" : ""));
+    kb.textContent = isKnock ? "▲ KNOCK RISK · RETARD TIMING!" : (isWarn ? "▲ BORDERLINE OCTANE MARGIN" : "● SAFE COMBUSTION");
+
+    // Draw P-V loop (x: 78..830 for V=1..CR, y: 274..30 for P=0..1200 psi)
+    var xOf = function (v) { return 78 + ((v - 1) / (state.cr - 1)) * 750; };
+    var yOf = function (p) { return 274 - (clamp(p, 0, 1200) / 1200) * 240; };
+    var comp = [], exp = [], grid = "";
+    for (var i = 0; i <= 30; i++) {
+      var v = state.cr - (i / 30) * (state.cr - 1);
+      var pC = 14.7 * Math.pow(state.cr / v, 1.32);
+      comp.push(xOf(v).toFixed(1) + "," + yOf(pC).toFixed(1));
+    }
+    var pTopC = 14.7 * Math.pow(state.cr, 1.32);
+    for (var j = 0; j <= 30; j++) {
+      var ve = 1 + (j / 30) * (state.cr - 1);
+      var pE = peak * Math.pow(1 / ve, 1.24);
+      if (isKnock && j >= 1 && j <= 5) pE += (j % 2 === 0 ? 115 : -65);
+      exp.push(xOf(ve).toFixed(1) + "," + yOf(pE).toFixed(1));
+    }
+    var loop = comp.concat(exp).concat([xOf(state.cr).toFixed(1) + "," + yOf(14.7).toFixed(1)]);
+
+    for (var gp = 0; gp <= 1200; gp += 250) {
+      var gy = yOf(gp).toFixed(1);
+      grid += '<line x1="78" y1="' + gy + '" x2="828" y2="' + gy + '" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3" />' +
+        '<text x="70" y="' + (Number(gy) + 4) + '" text-anchor="end" font-family="ui-monospace, monospace" font-size="9.2" fill="var(--muted)">' + gp + '</text>';
+    }
+    document.getElementById("pv-svg").innerHTML =
+      grid +
+      '<line x1="78" y1="274" x2="828" y2="274" stroke="var(--border-strong)" stroke-width="1.5" />' +
+      '<line x1="78" y1="30" x2="78" y2="274" stroke="var(--border-strong)" stroke-width="1.5" />' +
+      '<text x="20" y="152" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="var(--muted)" transform="rotate(-90 20 152)">CYLINDER PRESSURE (psi)</text>' +
+      '<text x="453" y="308" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="var(--muted)">CYLINDER VOLUME (TDC ← → BDC)</text>' +
+      '<text x="86" y="290" font-family="ui-monospace, monospace" font-size="8.6" font-weight="700" fill="var(--muted)">TDC (1.0)</text>' +
+      '<text x="822" y="290" text-anchor="end" font-family="ui-monospace, monospace" font-size="8.6" font-weight="700" fill="var(--muted)">BDC (' + state.cr.toFixed(1) + ')</text>' +
+      '<polygon points="' + loop.join(" ") + '" fill="var(--power-soft)" opacity="0.72" />' +
+      '<polyline points="' + comp.join(" ") + '" fill="none" stroke="var(--intake)" stroke-width="3" />' +
+      '<line x1="78" y1="' + yOf(pTopC).toFixed(1) + '" x2="78" y2="' + yOf(peak).toFixed(1) + '" stroke="var(--spark)" stroke-width="3.5" />' +
+      '<polyline points="' + exp.join(" ") + '" fill="none" stroke="var(--power)" stroke-width="3" />' +
+      '<text x="450" y="196" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.2" font-weight="700" fill="var(--ink)">NET WORK = AREA INSIDE LOOP</text>' +
+      '<text x="148" y="' + clamp(yOf(peak) + 6, 44, 240).toFixed(1) + '" font-family="ui-monospace, monospace" font-size="9.2" font-weight="700" fill="var(--power)">' + (isKnock ? "KNOCK SPIKES!" : "Peak: " + peak + " psi") + '</text>';
+  }
+
+  // ===== CHAPTER 4: AFR, FUEL TRIM & O2 SENSOR =====
+  function renderO2() {
+    var afr = state.afr, lam = afr / 14.7;
+    var stft = Math.round(((afr - 14.7) / 14.7) * 100);
+    var isLean = afr > 15.3, isRich = afr < 14.1;
+    setText("val-afr", afr.toFixed(1) + " : 1");
+    setText("afr-lambda", "λ = " + lam.toFixed(2));
+    setText("o2-lam", lam.toFixed(2));
+    setText("val-stft", (stft > 0 ? "+" : "") + stft + "%");
+    setText("o2-trim", (stft > 0 ? "+" : "") + stft + "%");
+    setText("o2-v", isLean ? "0.12 V" : (isRich ? "0.86 V" : "0.1 ↔ 0.9 V"));
+    setText("o2-wave-lbl", isLean ? "Pegged Low (Lean)" : (isRich ? "Pegged High (Rich)" : "Switching (Closed-Loop)"));
+    setText("o2-dtc", afr >= 16.4 ? "P0171" : (afr <= 13.0 ? "P0172" : "NONE"));
+    setText("o2-dtc-sub", afr >= 16.4 ? "System Too Lean" : (afr <= 13.0 ? "System Too Rich" : "Within ±10% window"));
+    setText("afr-note", isLean ? "Too much oxygen! ECM adds positive STFT to widen injector pulse and bring AFR back to 14.7:1." : (isRich ? "Excess fuel! ECM pulls negative STFT to narrow injector pulse and protect the catalytic converter." : "Ideal stoichiometric closed-loop! O₂ crosses 0.45 V roughly once per second."));
+    document.getElementById("o2-v-box").className = "kpi-box " + (isLean ? "is-intake" : (isRich ? "is-power" : "is-ok"));
+    document.getElementById("o2-trim-box").className = "kpi-box " + (Math.abs(stft) > 10 ? "is-spark" : "is-ok");
+
+    // Draw O2 Waveform SVG (y: 236 = 0.0V, 36 = 1.0V)
+    var pts = [];
+    for (var i = 0; i <= 80; i++) {
+      var x = 74 + (i / 80) * 760;
+      var v;
+      if (isLean) v = 0.12 + Math.sin(i * 0.7) * 0.035;
+      else if (isRich) v = 0.85 + Math.sin(i * 0.7) * 0.035;
+      else v = 0.5 + Math.sin(i * 0.62) * 0.38;
+      pts.push(x.toFixed(1) + "," + (236 - clamp(v, 0.02, 0.98) * 200).toFixed(1));
+    }
+    var col = isLean ? "var(--intake)" : (isRich ? "var(--power)" : "var(--ok)");
+    document.getElementById("o2-svg").innerHTML =
+      '<line x1="74" y1="36" x2="834" y2="36" stroke="var(--border)" stroke-dasharray="3 3" /><text x="66" y="40" text-anchor="end" font-family="ui-monospace, monospace" font-size="9" fill="var(--muted)">1.0V</text>' +
+      '<line x1="74" y1="146" x2="834" y2="146" stroke="var(--spark)" stroke-width="1.4" stroke-dasharray="6 4" /><text x="66" y="150" text-anchor="end" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--spark)">0.45V</text>' +
+      '<line x1="74" y1="236" x2="834" y2="236" stroke="var(--border-strong)" stroke-width="1.5" /><text x="66" y="240" text-anchor="end" font-family="ui-monospace, monospace" font-size="9" fill="var(--muted)">0.0V</text>' +
+      '<line x1="74" y1="36" x2="74" y2="236" stroke="var(--border-strong)" stroke-width="1.5" />' +
+      '<text x="20" y="136" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="var(--muted)" transform="rotate(-90 20 136)">O₂ VOLTAGE (V)</text>' +
+      '<text x="454" y="266" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="var(--muted)">TIME (5 SECONDS · UPSTREAM B1S1)</text>' +
+      '<text x="826" y="54" text-anchor="end" font-family="ui-monospace, monospace" font-size="8.6" font-weight="700" fill="var(--power)">RICH (&gt; 0.7V)</text>' +
+      '<text x="826" y="226" text-anchor="end" font-family="ui-monospace, monospace" font-size="8.6" font-weight="700" fill="var(--intake)">LEAN (&lt; 0.3V)</text>' +
+      '<polyline points="' + pts.join(" ") + '" fill="none" stroke="' + col + '" stroke-width="3.2" stroke-linejoin="round" />';
+  }
+
+  // ===== CHAPTER 5: DIAGNOSTIC BAY =====
+  function scanToolSvg(c) {
+    return '<svg viewBox="0 0 340 204" role="img" aria-label="Scan tool freeze frame for ' + c.dtc + '">' +
+      '<rect x="6" y="6" width="328" height="192" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.6" />' +
+      '<rect x="16" y="16" width="308" height="28" rx="6" fill="var(--power-soft)" stroke="var(--power)" />' +
+      '<text x="28" y="34" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="var(--power)">DTC: ' + c.dtc + '</text>' +
+      '<text x="312" y="34" text-anchor="end" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--ink)">' + c.title + '</text>' +
+      '<rect x="16" y="54" width="149" height="40" rx="6" fill="var(--subtle)" stroke="var(--border)" />' +
+      '<text x="26" y="69" font-family="ui-monospace, monospace" font-size="7.4" fill="var(--muted)">IDLE TRIM (STFT / LTFT)</text>' +
+      '<text x="26" y="86" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="var(--ink)">' + c.stftIdle + ' / ' + c.ltftIdle + '</text>' +
+      '<rect x="175" y="54" width="149" height="40" rx="6" fill="var(--subtle)" stroke="var(--border)" />' +
+      '<text x="185" y="69" font-family="ui-monospace, monospace" font-size="7.4" fill="var(--muted)">2,500 RPM (STFT / LTFT)</text>' +
+      '<text x="185" y="86" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="var(--ink)">' + c.stft2500 + ' / ' + c.ltft2500 + '</text>' +
+      '<rect x="16" y="102" width="149" height="40" rx="6" fill="var(--bench-face)" stroke="var(--border)" />' +
+      '<text x="26" y="117" font-family="ui-monospace, monospace" font-size="7.4" fill="var(--muted)">O₂ B1S1 SENSOR</text>' +
+      '<text x="26" y="134" font-family="ui-monospace, monospace" font-size="10.2" font-weight="700" fill="var(--intake)">' + c.o2 + '</text>' +
+      '<rect x="175" y="102" width="149" height="40" rx="6" fill="var(--bench-face)" stroke="var(--border)" />' +
+      '<text x="185" y="117" font-family="ui-monospace, monospace" font-size="7.4" fill="var(--muted)">MANIFOLD VACUUM</text>' +
+      '<text x="185" y="134" font-family="ui-monospace, monospace" font-size="10.2" font-weight="700" fill="var(--ink)">' + c.vac + '</text>' +
+      '<rect x="16" y="150" width="308" height="36" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" />' +
+      '<text x="170" y="172" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.4" font-weight="700" fill="var(--accent)">COMPRESSION: ' + c.comp + '</text>' +
+    '</svg>';
+  }
+
+  function renderDiag() {
+    var tabs = document.getElementById("case-tabs");
+    tabs.innerHTML = DIAG_CASES.map(function (c, i) {
+      var done = state.casePicks[i] !== undefined && c.opts[state.casePicks[i]].ok;
+      return '<button type="button" class="case-tab' + (done ? " is-done" : "") + '" data-case="' + i + '" aria-pressed="' + String(i === state.caseIdx) + '"><small>CASE 0' + (i + 1) + ' · ' + c.dtc + '</small><strong>' + c.short + '</strong></button>';
+    }).join("");
+    tabs.querySelectorAll("[data-case]").forEach(function (b) { b.addEventListener("click", function () { state.caseIdx = Number(b.getAttribute("data-case")); renderDiag(); }); });
+
+    var c = DIAG_CASES[state.caseIdx], pick = state.casePicks[state.caseIdx], fb = "";
+    if (pick !== undefined) {
+      var op = c.opts[pick];
+      fb = '<div class="diag-fb ' + (op.ok ? "ok" : "bad") + '"><strong>' + (op.ok ? "✓ Correct Diagnosis" : "✕ Check the PIDs Again") + ':</strong> ' + op.why + (op.ok ? '<br><br><strong>Next Shop Test:</strong> ' + op.step : '') + '</div>';
+    }
+    document.getElementById("diag-stage").innerHTML =
+      '<div class="diag-visual">' + scanToolSvg(c) + '<p style="font-size:0.86rem;color:var(--muted);margin:0.75rem 0.25rem 0;"><strong>Bay Note:</strong> ' + c.note + '</p></div>' +
+      '<div><h3 style="font-size:1.06rem;margin-bottom:0.25rem;">What is the root cause?</h3><p style="font-size:0.86rem;color:var(--muted);margin:0;">Compare idle vs. 2,500 RPM fuel trims, O₂, vacuum, and compression.</p>' +
+      '<div class="diag-opts">' + c.opts.map(function (o, oi) {
+        return '<button type="button" class="diag-opt ' + (pick === oi ? (o.ok ? "is-picked-ok" : "is-picked-bad") : "") + '" data-d-opt="' + oi + '">' + o.text + '</button>';
+      }).join("") + '</div>' + fb + '</div>';
+    document.querySelectorAll("[data-d-opt]").forEach(function (b) { b.addEventListener("click", function () { state.casePicks[state.caseIdx] = Number(b.getAttribute("data-d-opt")); renderDiag(); }); });
+  }
+
+  // ===== CHAPTER 6: MASTERY CHECK =====
+  function renderQuiz() {
+    var grid = document.getElementById("quiz-grid"), answered = 0, correct = 0;
+    grid.innerHTML = QUIZ.map(function (q, qi) {
+      var pick = state.quiz[qi];
+      if (pick !== undefined) { answered++; if (pick === q.ans) correct++; }
+      return '<div class="q-card"><div class="q-tag">' + q.tag + '</div><div class="q-stem">' + q.q + '</div><div class="q-choices">' +
+        q.choices.map(function (ch, ci) {
+          var cls = pick !== undefined ? (ci === q.ans ? "is-correct" : (ci === pick ? "is-wrong" : "")) : "";
+          return '<button type="button" class="q-choice ' + cls + '" data-qi="' + qi + '" data-ci="' + ci + '">' + ch + '</button>';
+        }).join("") + '</div>' + (pick !== undefined ? '<div class="q-explain"><strong>' + (pick === q.ans ? "✓ Correct" : "✕ Review") + ':</strong> ' + q.explain + '</div>' : '') + '</div>';
+    }).join("");
+    setText("quiz-score", answered + " / " + QUIZ.length + " answered · " + correct + " correct");
+    document.getElementById("quiz-meter-fill").style.width = ((correct / QUIZ.length) * 100).toFixed(1) + "%";
+    grid.querySelectorAll("[data-qi]").forEach(function (b) { b.addEventListener("click", function () { state.quiz[Number(b.getAttribute("data-qi"))] = Number(b.getAttribute("data-ci")); renderQuiz(); }); });
+  }
+
+  // ===== WIRING =====
+  document.getElementById("btn-theme").addEventListener("click", function () { state.theme = state.theme === "dark" ? "light" : "dark"; applyPrefs(); });
+  document.getElementById("btn-access").addEventListener("click", function () { var p = document.getElementById("access-panel"), open = p.hidden; p.hidden = !open; document.getElementById("btn-access").setAttribute("aria-expanded", String(open)); });
+  document.getElementById("btn-labels").addEventListener("click", function () { state.labels = !state.labels; applyPrefs(); });
+  document.querySelectorAll("button[data-size]").forEach(function (b) { b.addEventListener("click", function () { state.size = b.getAttribute("data-size"); applyPrefs(); }); });
+  document.querySelectorAll("button[data-space]").forEach(function (b) { b.addEventListener("click", function () { state.space = b.getAttribute("data-space"); applyPrefs(); }); });
+  document.querySelectorAll("button[data-motion]").forEach(function (b) { b.addEventListener("click", function () { state.motion = b.getAttribute("data-motion"); applyPrefs(); }); });
+
+  document.querySelectorAll(".tab[data-tab]").forEach(function (tb) {
+    tb.addEventListener("click", function () { setTab(Number(tb.getAttribute("data-tab"))); });
+    tb.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); setTab((state.activeTab + 1) % TOTAL_TABS); document.getElementById("tab-" + state.activeTab).focus(); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); setTab((state.activeTab + TOTAL_TABS - 1) % TOTAL_TABS); document.getElementById("tab-" + state.activeTab).focus(); }
+    });
+  });
+  document.querySelectorAll("[data-goto]").forEach(function (b) { b.addEventListener("click", function () { setTab(Number(b.getAttribute("data-goto")), true); }); });
+
+  // Engine controls
+  var bp = document.getElementById("btn-play");
+  bp.addEventListener("click", function () { state.playing = !state.playing; bp.textContent = state.playing ? "Pause" : "Play"; bp.setAttribute("aria-pressed", String(state.playing)); });
+  document.getElementById("btn-step").addEventListener("click", function () { state.playing = false; bp.textContent = "Play"; bp.setAttribute("aria-pressed", "false"); state.crank = (state.crank + 15) % 720; renderEngine(); });
+  document.getElementById("btn-reset-ang").addEventListener("click", function () { state.playing = false; bp.textContent = "Play"; bp.setAttribute("aria-pressed", "false"); state.crank = 0; renderEngine(); });
+  document.querySelectorAll("[data-spd]").forEach(function (b) { b.addEventListener("click", function () { state.speed = Number(b.getAttribute("data-spd")); document.querySelectorAll("[data-spd]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); }); });
+  document.getElementById("sl-crank").addEventListener("input", function (e) { state.playing = false; bp.textContent = "Play"; bp.setAttribute("aria-pressed", "false"); state.crank = Number(e.target.value); renderEngine(); });
+  document.getElementById("sl-rpm").addEventListener("input", function (e) { state.rpm = Number(e.target.value); renderEngine(); });
+  document.getElementById("sl-load").addEventListener("input", function (e) { state.load = Number(e.target.value); renderEngine(); });
+  document.querySelectorAll("[data-ang-preset]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var p = ANG_PRESETS[b.getAttribute("data-ang-preset")];
+      if (!p) return;
+      state.playing = false; bp.textContent = "Play"; bp.setAttribute("aria-pressed", "false");
+      state.crank = p.deg; state.rpm = p.rpm; state.load = p.load;
+      document.getElementById("sl-rpm").value = String(p.rpm);
+      document.getElementById("sl-load").value = String(p.load);
+      document.getElementById("preset-note").innerHTML = p.note;
+      renderEngine();
+    });
+  });
+  document.querySelectorAll("#bench-svg .part-node").forEach(function (g) {
+    g.addEventListener("click", function () { setActivePart(Number(g.getAttribute("data-part"))); });
+    g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setActivePart(Number(g.getAttribute("data-part"))); } });
+  });
+
+  // Ch 2-4 controls
+  document.getElementById("btn-i4-play").addEventListener("click", function () {
+    state.playing = !state.playing;
+    bp.textContent = state.playing ? "Pause" : "Play";
+    bp.setAttribute("aria-pressed", String(state.playing));
+    renderInline4();
+  });
+  document.getElementById("btn-i4-step").addEventListener("click", function () {
+    state.playing = false; bp.textContent = "Play"; bp.setAttribute("aria-pressed", "false");
+    state.crank = (state.crank + 15) % 720;
+    renderEngine(); renderInline4();
+  });
+  document.getElementById("btn-i4-fire").addEventListener("click", function () {
+    state.playing = false; bp.textContent = "Play"; bp.setAttribute("aria-pressed", "false");
+    state.crank = ((Math.floor(state.crank / 180) + 1) * 180) % 720;
+    renderEngine(); renderInline4();
+  });
+  document.getElementById("sl-i4-crank").addEventListener("input", function (e) {
+    state.playing = false; bp.textContent = "Play"; bp.setAttribute("aria-pressed", "false");
+    state.crank = Number(e.target.value);
+    renderEngine(); renderInline4();
+  });
+  document.querySelectorAll("[data-fo]").forEach(function (b) {
+    b.addEventListener("click", function () { state.firingOrder = b.getAttribute("data-fo"); renderInline4(); });
+  });
+  document.getElementById("btn-i4-all").addEventListener("click", function () { state.selCyl = null; renderInline4(); });
+
+  document.getElementById("sl-vvt").addEventListener("input", function (e) { state.vvt = Number(e.target.value); renderVVT(); });
+  document.querySelectorAll("[data-oct]").forEach(function (b) { b.addEventListener("click", function () { state.octane = Number(b.getAttribute("data-oct")); renderPV(); }); });
+  document.getElementById("sl-cr").addEventListener("input", function (e) { state.cr = Number(e.target.value); renderPV(); });
+  document.getElementById("sl-timing").addEventListener("input", function (e) { state.timing = Number(e.target.value); renderPV(); });
+  document.getElementById("sl-afr").addEventListener("input", function (e) { state.afr = Number(e.target.value); renderO2(); });
+  document.querySelectorAll("[data-afr]").forEach(function (b) { b.addEventListener("click", function () { state.afr = Number(b.getAttribute("data-afr")); document.getElementById("sl-afr").value = String(state.afr); renderO2(); }); });
+  document.getElementById("btn-reset-quiz").addEventListener("click", function () { state.quiz = {}; renderQuiz(); });
+
+  // Init
+  applyPrefs();
+  renderPartsList();
+  renderEngine();
+  renderStrokes();
+  renderInline4();
+  renderVVT();
+  renderSorter();
+  renderPV();
+  renderO2();
+  renderDiag();
+  renderQuiz();
+  setTab(0);
+  if (typeof requestAnimationFrame === "function") requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
