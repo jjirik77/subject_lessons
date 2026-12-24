@@ -1,0 +1,1761 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-spacing="standard" data-motion="standard" style="font-size:100%">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BEV High-Voltage Powertrain, Inverter &amp; DC Fast Charging</title>
+<meta name="description" content="A standalone ASE L3/A6-aligned CTE interactive bench featuring an animated cutaway EV powertrain, 400V vs 800V architecture, DC-to-3-phase AC inverter waveforms, DCFC charging curves, HVIL & isolation safety, and 6 scan-tool fault cases." />
+<meta property="og:title" content="BEV High-Voltage Powertrain, Inverter &amp; DC Fast Charging" />
+<meta property="og:description" content="Explore live EV energy flow across drive, regen, L2, and DC fast charging, compare 400V vs 800V I²R losses, practice ASE L3 safe depowering, and diagnose 6 high-voltage faults." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>
+  :root {
+    --bg: #F3F5F6;
+    --surface: #FCFCFB;
+    --subtle: #E6EAEE;
+    --grid-dot: #C1C9D1;
+    --border: #BDC6CF;
+    --border-strong: #4E5C6B;
+    --ink: #131920;
+    --muted: #455362;
+    --bench-face: #FFFFFF;
+    --accent: #164B6B;
+    --accent-hover: #0F3952;
+    --accent-soft: #E1EDF5;
+    --accent-btn: #164B6B;
+    --accent-btn-hover: #0F3952;
+    --accent-btn-ink: #FFFFFF;
+    --hv: #C64709;
+    --hv-fill: #E05D17;
+    --hv-soft: #FDECE3;
+    --ac: #126596;
+    --ac-soft: #E1EFF8;
+    --regen: #0D6A49;
+    --regen-fill: #179166;
+    --regen-soft: #E0F2EB;
+    --lv: #8C5808;
+    --lv-fill: #D48E1F;
+    --lv-soft: #FAF0DC;
+    --ok: #0D6A49;
+    --ok-soft: #E0F2EB;
+    --risk: #B62E1F;
+    --risk-soft: #FCE8E6;
+    --focus: #164B6B;
+    --shadow-sm: 0 2px 8px rgba(19, 25, 32, 0.05);
+    --shadow-md: 0 12px 32px rgba(19, 25, 32, 0.08);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --line: 1.62;
+    --para-gap: 0.95rem;
+    --font-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --maxw: 1120px;
+  }
+
+  html[data-theme="dark"] {
+    --bg: #0B1014;
+    --surface: #121920;
+    --subtle: #1A232D;
+    --grid-dot: #26323F;
+    --border: #2F3C4B;
+    --border-strong: #7F93A8;
+    --ink: #ECF2F7;
+    --muted: #AFC0D1;
+    --bench-face: #172029;
+    --accent: #70B9F0;
+    --accent-hover: #96CCF5;
+    --accent-soft: #12293C;
+    --accent-btn: #1D5E87;
+    --accent-btn-hover: #164B6B;
+    --accent-btn-ink: #FFFFFF;
+    --hv: #FF9C5B;
+    --hv-fill: #F0732C;
+    --hv-soft: #381F12;
+    --ac: #72C2F4;
+    --ac-soft: #12293B;
+    --regen: #64D6AA;
+    --regen-fill: #24A877;
+    --regen-soft: #113024;
+    --lv: #F2C366;
+    --lv-fill: #DD9E30;
+    --lv-soft: #312510;
+    --ok: #64D6AA;
+    --ok-soft: #113024;
+    --risk: #F79184;
+    --risk-soft: #3A1916;
+    --focus: #70B9F0;
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.34);
+    --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.48);
+  }
+
+  html[data-spacing="relaxed"] { --line: 1.85; --para-gap: 1.25rem; letter-spacing: 0.015em; }
+
+  html[data-motion="reduced"] *,
+  html[data-motion="reduced"] *::before,
+  html[data-motion="reduced"] *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html[data-motion="standard"] *,
+    html[data-motion="standard"] *::before,
+    html[data-motion="standard"] *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans);
+    line-height: var(--line); min-height: 100vh; text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-serif); font-weight: 600; line-height: 1.15;
+    letter-spacing: -0.015em; color: var(--ink); text-wrap: balance; margin: 0;
+  }
+  p { margin: 0 0 var(--para-gap) 0; }
+  p:last-child { margin-bottom: 0; }
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .skip-link {
+    position: absolute; left: -9999px; top: 0; background: var(--accent-btn); color: var(--accent-btn-ink);
+    padding: 0.8rem 1.2rem; font-weight: 700; z-index: 9999; border-radius: 0 0 var(--radius-sm) 0;
+  }
+  .skip-link:focus { left: 0; outline: 3px solid var(--focus); outline-offset: 2px; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+  /* Minimal Title-Free Top Bar */
+  .topbar { position: sticky; top: 0; z-index: 40; background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+  .topbar-inner { max-width: var(--maxw); margin: 0 auto; padding: 0.55rem 1.25rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.55rem; }
+  .topbar-actions { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+  .access-panel { border-top: 1px solid var(--border); background: var(--subtle); }
+  .access-panel[hidden] { display: none; }
+  .access-inner { max-width: var(--maxw); margin: 0 auto; padding: 0.85rem 1.25rem; display: flex; flex-wrap: wrap; gap: 0.9rem 1.4rem; align-items: center; }
+  .access-group { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+  .access-label { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-right: 0.25rem; }
+  .progress-wrap { height: 3px; background: var(--subtle); width: 100%; overflow: hidden; }
+  .progress-fill { height: 100%; width: 16.67%; background: var(--hv); transition: width 240ms ease; }
+
+  /* Buttons */
+  .btn {
+    appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+    min-height: 40px; padding: 0.45rem 0.9rem; border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
+    font-family: var(--font-sans); font-size: 0.86rem; font-weight: 600; line-height: 1.2; cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease; white-space: nowrap;
+  }
+  .btn:hover { background: var(--subtle); border-color: var(--ink); }
+  .btn-sm { min-height: 36px; padding: 0.35rem 0.72rem; font-size: 0.81rem; }
+  .btn-ghost { border-color: var(--border); background: transparent; }
+  .btn-primary { background: var(--accent-btn); border-color: var(--accent-btn); color: var(--accent-btn-ink); }
+  .btn-primary:hover { background: var(--accent-btn-hover); border-color: var(--accent-btn-hover); }
+  .btn[aria-pressed="true"] { background: var(--accent-btn); border-color: var(--accent-btn); color: var(--accent-btn-ink); }
+
+  /* Shell & Hero */
+  .shell { max-width: var(--maxw); margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  .hero { max-width: 76ch; margin-bottom: 1.55rem; }
+  .hero-kicker { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; color: var(--hv); margin-bottom: 0.55rem; }
+  .hero h1 { font-size: clamp(2.05rem, 4.1vw, 3.05rem); margin-bottom: 0.75rem; }
+  .hero-lead { font-size: 1.04rem; color: var(--muted); max-width: 66ch; margin-bottom: 0; }
+
+  /* 6-Chapter Card Tab Bar */
+  .tablist-wrap { margin-bottom: 1.25rem; }
+  .tablist { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.5rem; }
+  .tab {
+    appearance: none; text-align: left; background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 0.72rem 0.8rem; cursor: pointer; min-height: 70px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 0.3rem;
+    color: var(--ink); transition: border-color 140ms ease, background-color 140ms ease;
+  }
+  .tab:hover { border-color: var(--border-strong); background: var(--subtle); }
+  .tab[aria-selected="true"] { border-color: var(--hv); background: var(--hv-soft); box-shadow: inset 0 -3px 0 var(--hv); }
+  .tab-num { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; color: var(--accent); }
+  .tab[aria-selected="true"] .tab-num { color: var(--hv); }
+  .tab-label { font-size: 0.82rem; font-weight: 600; line-height: 1.24; color: inherit; }
+  .tab.is-visited .tab-num::after { content: " ✓"; color: var(--ok); }
+  .tablist-meta { margin-top: 0.55rem; display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; font-family: var(--font-mono); font-size: 0.76rem; color: var(--muted); flex-wrap: wrap; }
+
+  /* Panels */
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-md); overflow: hidden; }
+  .panel[hidden] { display: none; }
+  .panel-head { padding: 1.45rem 1.7rem 1.1rem; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem; }
+  .panel-kicker { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.07em; color: var(--hv); margin-bottom: 0.25rem; }
+  .panel-head h2 { font-size: clamp(1.38rem, 2.5vw, 1.78rem); }
+  .panel-head p { margin: 0.35rem 0 0; font-size: 0.94rem; color: var(--muted); max-width: 66ch; }
+  .panel-body { padding: 1.45rem 1.7rem 1.7rem; }
+
+  /* Toolbars */
+  .toolbar-row { display: flex; flex-wrap: wrap; gap: 0.65rem 1.1rem; align-items: center; justify-content: space-between; margin-bottom: 1rem; padding: 0.75rem 0.9rem; background: var(--subtle); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+  .tool-group { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+  .tool-label { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); margin-right: 0.2rem; }
+
+  /* Bench Frame */
+  .bench-frame {
+    position: relative;
+    background: radial-gradient(var(--grid-dot) 1.05px, transparent 1.05px);
+    background-size: 16px 16px; background-color: var(--bg);
+    border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.85rem; overflow: hidden;
+  }
+  .bench-frame svg { display: block; width: 100%; height: auto; }
+  .part-node { cursor: pointer; }
+  .part-node .part-ring { opacity: 0; transition: opacity 160ms ease; }
+  .part-node:hover .part-ring, .part-node.is-active .part-ring, .part-node:focus-visible .part-ring { opacity: 1; }
+  .part-node:focus-visible { outline: none; }
+  .hide-labels .annot { opacity: 0; pointer-events: none; }
+
+  @keyframes flowDash { to { stroke-dashoffset: -28; } }
+  @keyframes flowDashRev { to { stroke-dashoffset: 28; } }
+  .flow-anim { stroke-dasharray: 8 6; animation: flowDash 0.85s linear infinite; }
+  .flow-anim.is-rev { animation: flowDashRev 0.85s linear infinite; }
+  .flow-anim.is-fast { animation-duration: 0.42s; }
+  .flow-anim.is-off { animation: none; opacity: 0.25; }
+
+  /* Active Step Strip */
+  .step-strip {
+    margin-top: 1rem; padding: 1rem 1.15rem; border: 1px solid var(--border);
+    border-radius: var(--radius-sm); background: var(--bench-face);
+    display: grid; grid-template-columns: auto 1fr auto; gap: 0.85rem 1.1rem; align-items: center;
+  }
+  .step-index { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; color: var(--hv); background: var(--hv-soft); border: 1px solid var(--hv); border-radius: 6px; padding: 0.32rem 0.58rem; white-space: nowrap; }
+  .step-copy h3 { font-size: 1.06rem; margin-bottom: 0.22rem; }
+  .step-copy p { font-size: 0.91rem; color: var(--muted); margin: 0; }
+  .step-metric { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .step-metric strong { display: block; font-size: 1.08rem; font-weight: 700; color: var(--ink); }
+  .step-metric small { font-size: 0.74rem; color: var(--muted); }
+
+  /* Sliders & KPIs */
+  .deck { margin-top: 1rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
+  .deck-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ctrl-box { background: var(--subtle); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.85rem 0.95rem; }
+  .ctrl-box label { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; font-size: 0.83rem; font-weight: 600; margin-bottom: 0.45rem; }
+  .ctrl-val { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 0.92rem; font-weight: 700; color: var(--accent); }
+  .ctrl-val.hv { color: var(--hv); }
+  .ctrl-val.ac { color: var(--ac); }
+  .ctrl-val.regen { color: var(--regen); }
+  .ctrl-val.lv { color: var(--lv); }
+  .ctrl-box input[type="range"] { width: 100%; accent-color: var(--hv); cursor: pointer; min-height: 24px; }
+  .ctrl-hint { margin-top: 0.28rem; font-size: 0.78rem; color: var(--muted); }
+
+  .kpi-row { margin-top: 0.9rem; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.55rem; }
+  .kpi-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .kpi-box { background: var(--bench-face); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.65rem 0.72rem; }
+  .kpi-box small { display: block; font-family: var(--font-mono); font-size: 0.69rem; font-weight: 700; letter-spacing: 0.04em; color: var(--muted); }
+  .kpi-box strong { display: block; font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 1.05rem; font-weight: 700; color: var(--ink); margin-top: 0.14rem; }
+  .kpi-box span { display: block; font-size: 0.73rem; color: var(--muted); margin-top: 0.08rem; }
+  .kpi-box.is-hv { border-color: var(--hv); background: var(--hv-soft); }
+  .kpi-box.is-hv strong { color: var(--hv); }
+  .kpi-box.is-ac { border-color: var(--ac); background: var(--ac-soft); }
+  .kpi-box.is-ac strong { color: var(--ac); }
+  .kpi-box.is-regen { border-color: var(--regen); background: var(--regen-soft); }
+  .kpi-box.is-regen strong { color: var(--regen); }
+  .kpi-box.is-lv { border-color: var(--lv); background: var(--lv-soft); }
+  .kpi-box.is-lv strong { color: var(--lv); }
+  .kpi-box.is-bad { border-color: var(--risk); background: var(--risk-soft); }
+  .kpi-box.is-bad strong { color: var(--risk); }
+
+  .status-flag { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: var(--ok); }
+  .status-flag.warn { color: var(--lv); }
+  .status-flag.bad { color: var(--risk); }
+
+  .presets-bar { margin-top: 0.85rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+  .presets-label { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); margin-right: 0.2rem; }
+  .preset-note { margin-top: 0.55rem; width: 100%; font-size: 0.87rem; color: var(--muted); padding: 0.65rem 0.85rem; background: var(--subtle); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+
+  /* Anatomy Parts Grid */
+  .parts-list { margin-top: 1.15rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.65rem; }
+  .part-card { text-align: left; background: var(--bench-face); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.8rem 0.88rem; cursor: pointer; transition: border-color 140ms ease, background-color 140ms ease; color: var(--ink); }
+  .part-card:hover { border-color: var(--border-strong); }
+  .part-card.is-active { border-color: var(--hv); background: var(--hv-soft); }
+  .part-card-num { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--hv); }
+  .part-card-title { font-size: 0.9rem; font-weight: 700; margin: 0.16rem 0; }
+  .part-card-sub { font-size: 0.78rem; color: var(--muted); line-height: 1.38; }
+
+  /* Callouts */
+  .callout { margin-top: 1.05rem; padding: 0.95rem 1.05rem; border-radius: var(--radius-sm); border-left: 4px solid var(--accent); background: var(--accent-soft); font-size: 0.91rem; }
+  .callout.is-hv { border-left-color: var(--hv); background: var(--hv-soft); }
+  .callout.is-lv { border-left-color: var(--lv); background: var(--lv-soft); }
+  .callout.is-bad { border-left-color: var(--risk); background: var(--risk-soft); }
+  .callout.is-ok { border-left-color: var(--ok); background: var(--ok-soft); }
+
+  /* Legend */
+  .ev-legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.05rem; margin-top: 0.6rem; font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
+  .ev-legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .ev-dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+
+  /* Sorter */
+  .sorter-head { margin-top: 1.35rem; display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.7rem; }
+  .sorter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+  .sort-item { background: var(--bench-face); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.8rem 0.9rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .sort-item.is-right { border-color: var(--ok); background: var(--ok-soft); }
+  .sort-item.is-wrong { border-color: var(--risk); background: var(--risk-soft); }
+  .sort-text { font-size: 0.89rem; font-weight: 600; line-height: 1.38; }
+  .sort-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .sort-fb { font-size: 0.8rem; color: var(--muted); line-height: 1.35; }
+
+  /* Reference Table */
+  .ref-table-wrap { margin-top: 1.15rem; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+  .ref-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; background: var(--bench-face); }
+  .ref-table th, .ref-table td { padding: 0.68rem 0.8rem; text-align: left; border-bottom: 1px solid var(--border); }
+  .ref-table th { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); background: var(--subtle); }
+  .ref-table tr:last-child td { border-bottom: none; }
+
+  /* Safety Steps */
+  .loto-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; margin-bottom: 0.95rem; }
+  .loto-btn {
+    text-align: left; background: var(--bench-face); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 0.65rem 0.72rem; cursor: pointer; color: var(--ink);
+    display: flex; flex-direction: column; gap: 0.22rem; transition: border-color 140ms ease, background-color 140ms ease;
+  }
+  .loto-btn:hover { border-color: var(--border-strong); }
+  .loto-btn[aria-pressed="true"] { border-color: var(--hv); background: var(--hv-soft); box-shadow: inset 0 -3px 0 var(--hv); }
+  .loto-btn.is-done { border-color: var(--ok); }
+  .loto-btn small { font-family: var(--font-mono); font-size: 0.69rem; font-weight: 700; color: var(--hv); }
+  .loto-btn.is-done small { color: var(--ok); }
+  .loto-btn strong { font-size: 0.81rem; line-height: 1.24; }
+
+  /* Diagnostics */
+  .case-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin-bottom: 1rem; }
+  .case-btn {
+    text-align: left; background: var(--bench-face); border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 0.68rem 0.8rem; cursor: pointer; color: var(--ink); display: flex; flex-direction: column; gap: 0.16rem;
+  }
+  .case-btn:hover { border-color: var(--border-strong); }
+  .case-btn[aria-selected="true"] { border-color: var(--hv); background: var(--hv-soft); box-shadow: inset 0 -3px 0 var(--hv); }
+  .case-btn small { font-family: var(--font-mono); font-size: 0.69rem; font-weight: 700; color: var(--accent); }
+  .case-btn strong { font-size: 0.86rem; }
+  .case-btn.is-solved small::after { content: " ✓"; color: var(--ok); }
+  .diag-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1rem; align-items: start; }
+  .diag-card { background: var(--bench-face); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1.1rem; }
+  .diag-card h3 { font-size: 1.1rem; margin-bottom: 0.35rem; }
+  .diag-card p { font-size: 0.9rem; color: var(--muted); }
+  .diag-opts { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.85rem; }
+  .diag-opt {
+    text-align: left; padding: 0.72rem 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border-strong);
+    background: var(--surface); color: var(--ink); font-family: var(--font-sans); font-size: 0.87rem; font-weight: 600; cursor: pointer;
+  }
+  .diag-opt:hover { background: var(--subtle); }
+  .diag-opt.is-correct { border-color: var(--ok); background: var(--ok-soft); color: var(--ok); }
+  .diag-opt.is-wrong { border-color: var(--risk); background: var(--risk-soft); color: var(--risk); }
+
+  /* Quiz */
+  .quiz-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.85rem; }
+  .quiz-meter { width: 100%; height: 8px; border-radius: 999px; background: var(--subtle); overflow: hidden; margin-bottom: 1.1rem; }
+  .quiz-meter-fill { height: 100%; width: 0%; background: var(--ok); transition: width 260ms ease; }
+  .quiz-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
+  .q-card { background: var(--bench-face); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1rem 1.05rem; display: flex; flex-direction: column; gap: 0.65rem; }
+  .q-tag { font-family: var(--font-mono); font-size: 0.71rem; font-weight: 700; color: var(--hv); letter-spacing: 0.05em; }
+  .q-stem { font-size: 0.93rem; font-weight: 600; line-height: 1.4; }
+  .q-choices { display: flex; flex-direction: column; gap: 0.42rem; }
+  .q-choice {
+    text-align: left; padding: 0.6rem 0.75rem; border-radius: var(--radius-sm); border: 1px solid var(--border-strong);
+    background: var(--surface); color: var(--ink); font-family: var(--font-sans); font-size: 0.84rem; font-weight: 500; cursor: pointer;
+  }
+  .q-choice:hover { background: var(--subtle); }
+  .q-choice.is-correct { border-color: var(--ok); background: var(--ok-soft); font-weight: 700; }
+  .q-choice.is-wrong { border-color: var(--risk); background: var(--risk-soft); }
+  .q-explain { font-size: 0.82rem; color: var(--muted); padding-top: 0.3rem; border-top: 1px dashed var(--border); }
+
+  /* Chapter Foot */
+  .chapter-foot { padding: 1rem 1.7rem; border-top: 1px solid var(--border); background: var(--subtle); display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+
+  @media (max-width: 960px) {
+    .tablist { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .kpi-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .kpi-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .parts-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .loto-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .diag-grid { grid-template-columns: 1fr; }
+    .case-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 680px) {
+    .tablist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .deck, .deck-2, .sorter-grid, .quiz-grid, .parts-list, .kpi-row, .kpi-4, .case-tabs, .loto-steps { grid-template-columns: 1fr; }
+    .step-strip { grid-template-columns: 1fr; }
+    .step-metric { text-align: left; }
+    .panel-head, .panel-body, .chapter-foot { padding-left: 1.1rem; padding-right: 1.1rem; }
+  }
+</style>
+<script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
+<body>
+<a class="skip-link" href="#main-content">Skip to interactive lab</a>
+
+<!-- Minimal Title-Free Sticky Top Bar -->
+<header class="topbar" aria-label="Display settings">
+  <div class="topbar-inner">
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-sm btn-ghost" id="btn-theme" aria-pressed="false">Dark theme</button>
+      <button type="button" class="btn btn-sm btn-ghost" id="btn-access" aria-expanded="false" aria-controls="access-panel">Display &amp; access</button>
+    </div>
+  </div>
+  <div class="access-panel" id="access-panel" hidden>
+    <div class="access-inner">
+      <div class="access-group" role="group" aria-label="Text size">
+        <span class="access-label">Text</span>
+        <button type="button" class="btn btn-sm" data-size="92%" aria-pressed="false">Compact</button>
+        <button type="button" class="btn btn-sm" data-size="100%" aria-pressed="true">Default</button>
+        <button type="button" class="btn btn-sm" data-size="112%" aria-pressed="false">Large</button>
+      </div>
+      <div class="access-group" role="group" aria-label="Line spacing">
+        <span class="access-label">Spacing</span>
+        <button type="button" class="btn btn-sm" data-space="standard" aria-pressed="true">Standard</button>
+        <button type="button" class="btn btn-sm" data-space="relaxed" aria-pressed="false">Relaxed</button>
+      </div>
+      <div class="access-group" role="group" aria-label="Motion">
+        <span class="access-label">Motion</span>
+        <button type="button" class="btn btn-sm" data-motion="standard" aria-pressed="true">Standard</button>
+        <button type="button" class="btn btn-sm" data-motion="reduced" aria-pressed="false">Reduced</button>
+      </div>
+      <div class="access-group">
+        <span class="access-label">SVG Labels</span>
+        <button type="button" class="btn btn-sm" id="btn-labels" aria-pressed="true">Shown</button>
+      </div>
+    </div>
+  </div>
+  <div class="progress-wrap" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+</header>
+
+<main class="shell" id="main-content">
+  <section class="hero">
+    <div class="hero-kicker">ASE L3 / A6 · CTE AUTOMOTIVE SYSTEMS BENCH · HIGH-VOLTAGE EV</div>
+    <h1>BEV High-Voltage Powertrain, Inverter &amp; DC Fast Charging</h1>
+    <p class="hero-lead">Trace live high-voltage energy from the underfloor battery pack through orange shielded cabling, the SiC traction inverter, and the 3-phase motor—then compare 400 V vs. 800 V architectures, DCFC tapering curves, ASE L3 safe depowering, and six real scan-tool fault cases.</p>
+  </section>
+
+  <!-- 6-Chapter Navigation -->
+  <nav class="tablist-wrap" aria-label="Lesson chapters">
+    <div class="tablist" role="tablist">
+      <button type="button" class="tab" role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true" data-tab="0">
+        <span class="tab-num">CH 01</span>
+        <span class="tab-label">HV Powertrain Bench</span>
+      </button>
+      <button type="button" class="tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false" data-tab="1">
+        <span class="tab-num">CH 02</span>
+        <span class="tab-label">Inverter &amp; 3-Phase</span>
+      </button>
+      <button type="button" class="tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" data-tab="2">
+        <span class="tab-num">CH 03</span>
+        <span class="tab-label">Charging &amp; 800 V</span>
+      </button>
+      <button type="button" class="tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" data-tab="3">
+        <span class="tab-num">CH 04</span>
+        <span class="tab-label">HV Safety &amp; LOTO</span>
+      </button>
+      <button type="button" class="tab" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" data-tab="4">
+        <span class="tab-num">CH 05</span>
+        <span class="tab-label">Scan-Tool Faults</span>
+      </button>
+      <button type="button" class="tab" role="tab" id="tab-5" aria-controls="panel-5" aria-selected="false" data-tab="5">
+        <span class="tab-num">CH 06</span>
+        <span class="tab-label">Mastery Check</span>
+      </button>
+    </div>
+    <div class="tablist-meta">
+      <span id="chapter-meta">Chapter 1 of 6 · Cutaway BEV high-voltage powertrain &amp; energy flow</span>
+      <span>Keyboard: ← / → switch chapters</span>
+    </div>
+  </nav>
+
+  <!-- ================= CHAPTER 1: CUTAWAY BEV POWERTRAIN BENCH ================= -->
+  <section class="panel" role="tabpanel" id="panel-0" aria-labelledby="tab-0">
+    <div class="panel-head">
+      <div>
+        <div class="panel-kicker">Chapter 01 · Live High-Voltage Cutaway &amp; Energy Flow</div>
+        <h2>Inside a Battery Electric Vehicle (BEV)</h2>
+        <p>Every cable carrying <strong>&gt; 60 V DC or &gt; 30 V AC</strong> is jacketed in <strong>bright safety orange</strong>. Switch operating modes and toggle <strong>400 V vs. 800 V</strong> to see energy reverse during regen braking, bypass the OBC on DC fast charge, and cut current in half at 800 V.</p>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="toolbar-row">
+        <div class="tool-group" role="group" aria-label="Operating mode">
+          <span class="tool-label">Mode</span>
+          <button type="button" class="btn btn-sm" data-mode="accel" aria-pressed="true">Accelerate</button>
+          <button type="button" class="btn btn-sm" data-mode="cruise" aria-pressed="false">Cruise</button>
+          <button type="button" class="btn btn-sm" data-mode="regen" aria-pressed="false">Regen Brake</button>
+          <button type="button" class="btn btn-sm" data-mode="l2" aria-pressed="false">L2 AC Charge</button>
+          <button type="button" class="btn btn-sm" data-mode="dcfc" aria-pressed="false">DC Fast Charge</button>
+          <button type="button" class="btn btn-sm" data-mode="off" aria-pressed="false">MSD Pulled (Safe)</button>
+        </div>
+        <div class="tool-group" role="group" aria-label="Battery system voltage">
+          <span class="tool-label">Architecture</span>
+          <button type="button" class="btn btn-sm" data-volt="400" aria-pressed="true">400 V</button>
+          <button type="button" class="btn btn-sm" data-volt="800" aria-pressed="false">800 V</button>
+        </div>
+      </div>
+
+      <div class="bench-frame" id="bench-frame">
+        <svg id="bench-svg" viewBox="0 0 960 462" role="img" aria-label="Architectural side cutaway of a battery electric vehicle showing underfloor high-voltage battery, contactors, MSD, orange HV cabling, bi-directional inverter, 3-phase motor, reduction gear, on-board charger, DC-DC converter, 12V battery, charge port, and clickable component cards">
+          <defs>
+            <linearGradient id="evBodyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--subtle)" stop-opacity="0.92" />
+              <stop offset="100%" stop-color="var(--surface)" stop-opacity="0.96" />
+            </linearGradient>
+            <linearGradient id="evGlassGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="var(--ac-soft)" stop-opacity="0.88" />
+              <stop offset="100%" stop-color="var(--accent-soft)" stop-opacity="0.55" />
+            </linearGradient>
+          </defs>
+
+          <!-- Background Workshop Floor & Charger Station -->
+          <line x1="16" y1="382" x2="664" y2="382" stroke="var(--border-strong)" stroke-width="2" />
+          <text x="26" y="28" font-family="ui-monospace, monospace" font-size="9.8" font-weight="700" letter-spacing="0.06em" fill="var(--hv)" id="svg-mode-title">DRIVE MODE · ACCELERATE (DISCHARGE)</text>
+          <text x="26" y="42" font-family="ui-monospace, monospace" font-size="8.6" fill="var(--muted)" id="svg-mode-sub">HV Pack → Contactor → Inverter (DC→3Φ AC) → Motor → Axle</text>
+
+          <!-- External EVSE Pedestal (highlights during L2 / DCFC) -->
+          <g id="svg-evse" opacity="0.35">
+            <rect x="22" y="198" width="52" height="184" rx="8" fill="var(--bench-face)" stroke="var(--border-strong)" stroke-width="1.6" />
+            <rect x="30" y="212" width="36" height="28" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2" />
+            <text x="48" y="229" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" font-weight="700" fill="var(--accent)" id="svg-evse-lbl">EVSE</text>
+            <text x="48" y="256" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.2" font-weight="700" fill="var(--muted)" id="svg-evse-type">IDLE</text>
+            <circle cx="48" cy="276" r="5" fill="var(--muted)" id="svg-evse-led" />
+            <path id="svg-charge-cable" d="M74 260 C96 260, 96 244, 118 244" fill="none" stroke="var(--hv)" stroke-width="4" stroke-linecap="round" opacity="0.2" />
+          </g>
+
+          <!-- BEV Crossover Cutaway Silhouette -->
+          <path d="M106 340 L106 262 Q108 232 136 222 L212 206 L284 140 Q312 118 358 118 L516 118 Q562 120 598 156 L628 214 L646 226 Q656 236 656 262 L656 340 Z"
+                fill="url(#evBodyGrad)" stroke="var(--border-strong)" stroke-width="2" />
+          <!-- Cabin Glass Cutaway -->
+          <path d="M234 202 L292 148 Q314 132 356 132 L510 132 Q546 134 574 162 L600 202 Z"
+                fill="url(#evGlassGrad)" stroke="var(--border)" stroke-width="1.3" />
+          <line x1="416" y1="132" x2="416" y2="202" stroke="var(--border-strong)" stroke-width="2" />
+          <!-- Floor Pan & Firewall -->
+          <line x1="212" y1="292" x2="546" y2="292" stroke="var(--border)" stroke-width="1.4" />
+          <line x1="226" y1="208" x2="226" y2="310" stroke="var(--border-strong)" stroke-width="1.4" stroke-dasharray="4 3" />
+
+          <!-- Subtle cabin seat hints -->
+          <path d="M358 210 L358 258 L398 258 M468 210 L468 258 L508 258" fill="none" stroke="var(--border)" stroke-width="3" stroke-linecap="round" opacity="0.55" />
+          <!-- Headlight & Taillight -->
+          <rect x="108" y="242" width="12" height="10" rx="3" fill="var(--lv-fill)" opacity="0.85" />
+          <rect x="642" y="236" width="12" height="10" rx="3" fill="var(--risk)" opacity="0.82" />
+
+          <!-- === FLOW PIPES / ORANGE HV CABLES === -->
+          <!-- Charge Port -> OBC (AC L2) -->
+          <path d="M124 244 L152 244 L152 222" fill="none" stroke="var(--ac)" stroke-width="4" stroke-linecap="round" id="pipe-cp-obc" class="flow-anim is-off" />
+          <!-- OBC -> HV Pack (DC after rectification) -->
+          <path d="M196 226 L218 226 L218 320 L254 320" fill="none" stroke="var(--hv)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" id="pipe-obc-bat" class="flow-anim is-off" />
+          <!-- Charge Port -> HV Pack Direct (DCFC bypasses OBC!) -->
+          <path d="M124 244 L124 342 L254 342" fill="none" stroke="var(--hv)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" id="pipe-dcfc" class="flow-anim is-off" />
+          <!-- HV Pack -> Inverter (Main HV DC Bus) -->
+          <path d="M510 318 L544 318 L544 264 L526 264" fill="none" stroke="var(--hv)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" id="pipe-bat-inv" class="flow-anim" />
+          <!-- Inverter -> Motor (3-Phase AC Cables U/V/W) -->
+          <path d="M532 238 L586 238 L586 300" fill="none" stroke="var(--ac)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" id="pipe-inv-mot" class="flow-anim" />
+          <path d="M540 245 L592 245 L592 300" fill="none" stroke="var(--ac)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+          <!-- HV Pack -> DC-DC -> 12V Aux Battery -->
+          <path d="M356 298 L356 276 L292 276 L292 254" fill="none" stroke="var(--hv)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" id="pipe-hv-dcdc" class="flow-anim" />
+          <path d="M254 242 L232 242 L232 268 L194 268" fill="none" stroke="var(--lv-fill)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" id="pipe-dcdc-12v" class="flow-anim" />
+
+          <!-- === COMPONENT 01: UNDERFLOOR HV BATTERY PACK === -->
+          <g class="part-node is-active" data-part="0" role="button" tabindex="0" aria-label="Component 01: High-Voltage Battery Pack and BMS">
+            <rect class="part-ring" x="249" y="294" width="268" height="62" rx="8" fill="none" stroke="var(--hv)" stroke-width="1.8" stroke-dasharray="4 3" />
+            <rect x="254" y="299" width="258" height="52" rx="6" fill="var(--bench-face)" stroke="var(--hv)" stroke-width="2" />
+            <!-- SOC Fill Bar -->
+            <rect x="261" y="311" width="204" height="32" rx="3" fill="var(--subtle)" stroke="var(--border)" stroke-width="1" />
+            <rect id="svg-soc-fill" x="262" y="312" width="132" height="30" rx="2.5" fill="var(--regen-fill)" opacity="0.72" />
+            <!-- Cell Module Dividers -->
+            <line x1="295" y1="311" x2="295" y2="343" stroke="var(--bench-face)" stroke-width="1.8" />
+            <line x1="329" y1="311" x2="329" y2="343" stroke="var(--bench-face)" stroke-width="1.8" />
+            <line x1="363" y1="311" x2="363" y2="343" stroke="var(--bench-face)" stroke-width="1.8" />
+            <line x1="397" y1="311" x2="397" y2="343" stroke="var(--bench-face)" stroke-width="1.8" />
+            <line x1="431" y1="311" x2="431" y2="343" stroke="var(--bench-face)" stroke-width="1.8" />
+            <text x="363" y="331" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--ink)" id="svg-bat-lbl">400 V · SOC 65%</text>
+            <text x="363" y="308" text-anchor="middle" font-family="ui-monospace, monospace" font-size="6.8" font-weight="700" fill="var(--hv)" class="annot">HV BATTERY PACK &amp; BMS</text>
+          </g>
+
+          <!-- === COMPONENT 02: CONTACTORS & MANUAL SERVICE DISCONNECT === -->
+          <g class="part-node" data-part="1" role="button" tabindex="0" aria-label="Component 02: Main Contactors and Manual Service Disconnect">
+            <rect class="part-ring" x="466" y="306" width="44" height="40" rx="6" fill="none" stroke="var(--risk)" stroke-width="1.6" stroke-dasharray="3 2" />
+            <rect x="470" y="310" width="36" height="32" rx="4" fill="var(--hv-soft)" stroke="var(--hv)" stroke-width="1.3" />
+            <!-- Contactor switch arm -->
+            <circle cx="477" cy="326" r="2.5" fill="var(--ink)" />
+            <circle cx="499" cy="326" r="2.5" fill="var(--ink)" />
+            <line id="svg-contactor-arm" x1="477" y1="326" x2="499" y2="326" stroke="var(--ok)" stroke-width="2.6" stroke-linecap="round" />
+            <text x="488" y="319" text-anchor="middle" font-family="ui-monospace, monospace" font-size="6.3" font-weight="700" fill="var(--hv)" id="svg-msd-lbl">CLOSED</text>
+            <text x="488" y="338" text-anchor="middle" font-family="ui-monospace, monospace" font-size="6" font-weight="700" fill="var(--muted)">MSD</text>
+          </g>
+
+          <!-- === COMPONENT 03: BI-DIRECTIONAL TRACTION INVERTER === -->
+          <g class="part-node" data-part="2" role="button" tabindex="0" aria-label="Component 03: Bi-Directional Traction Inverter">
+            <rect class="part-ring" x="468" y="212" width="76" height="58" rx="7" fill="none" stroke="var(--ac)" stroke-width="1.6" stroke-dasharray="4 3" />
+            <rect x="472" y="216" width="68" height="50" rx="6" fill="var(--bench-face)" stroke="var(--ac)" stroke-width="1.8" />
+            <text x="506" y="230" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.4" font-weight="700" fill="var(--ac)">INVERTER</text>
+            <text x="506" y="242" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.8" font-weight="700" fill="var(--ink)" id="svg-inv-dir">DC → 3Φ AC</text>
+            <!-- Miniature wave glyph -->
+            <path d="M484 256 Q491 247, 498 256 T512 256 T526 256" fill="none" stroke="var(--ac)" stroke-width="1.8" id="svg-inv-wave" />
+          </g>
+
+          <!-- === COMPONENT 04: 3-PHASE MOTOR & REDUCTION GEAR === -->
+          <g class="part-node" data-part="3" role="button" tabindex="0" aria-label="Component 04: 3-Phase Permanent Magnet Motor and Gearset">
+            <rect class="part-ring" x="556" y="294" width="64" height="52" rx="8" fill="none" stroke="var(--ac)" stroke-width="1.6" stroke-dasharray="4 3" />
+            <rect x="560" y="298" width="56" height="44" rx="7" fill="var(--ac-soft)" stroke="var(--ac)" stroke-width="1.8" />
+            <circle cx="588" cy="320" r="14" fill="var(--bench-face)" stroke="var(--ac)" stroke-width="1.6" />
+            <g id="svg-motor-rotor">
+              <line x1="576" y1="320" x2="600" y2="320" stroke="var(--hv)" stroke-width="2.4" />
+              <line x1="588" y1="308" x2="588" y2="332" stroke="var(--ac)" stroke-width="2.4" />
+            </g>
+            <circle cx="588" cy="320" r="3.5" fill="var(--ink)" />
+            <text x="588" y="292" text-anchor="middle" font-family="ui-monospace, monospace" font-size="6.8" font-weight="700" fill="var(--ac)" class="annot">3Φ MOTOR · 9:1</text>
+          </g>
+
+          <!-- === COMPONENT 05: OBC + DC-DC + 12V AUX BATTERY === -->
+          <g class="part-node" data-part="4" role="button" tabindex="0" aria-label="Component 05: On-Board Charger, DC-DC Converter, and 12V Auxiliary Battery">
+            <rect class="part-ring" x="136" y="202" width="166" height="80" rx="8" fill="none" stroke="var(--lv)" stroke-width="1.5" stroke-dasharray="4 3" />
+            <!-- OBC Box -->
+            <rect x="142" y="207" width="62" height="36" rx="5" fill="var(--bench-face)" stroke="var(--ac)" stroke-width="1.5" />
+            <text x="173" y="222" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.4" font-weight="700" fill="var(--ac)">OBC</text>
+            <text x="173" y="234" text-anchor="middle" font-family="ui-monospace, monospace" font-size="6.6" fill="var(--muted)">AC → DC</text>
+            <!-- DC-DC Box -->
+            <rect x="252" y="220" width="46" height="34" rx="5" fill="var(--lv-soft)" stroke="var(--lv)" stroke-width="1.4" />
+            <text x="275" y="235" text-anchor="middle" font-family="ui-monospace, monospace" font-size="6.7" font-weight="700" fill="var(--lv)">DC-DC</text>
+            <text x="275" y="246" text-anchor="middle" font-family="ui-monospace, monospace" font-size="6" fill="var(--ink)">13.8 V</text>
+            <!-- 12V Aux Battery -->
+            <rect x="150" y="253" width="44" height="25" rx="4" fill="var(--lv-soft)" stroke="var(--lv)" stroke-width="1.4" />
+            <text x="172" y="269" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.2" font-weight="700" fill="var(--lv)">12 V</text>
+          </g>
+
+          <!-- === COMPONENT 06: CHARGE PORT === -->
+          <g class="part-node" data-part="5" role="button" tabindex="0" aria-label="Component 06: Charge Port NACS and CCS">
+            <rect class="part-ring" x="108" y="228" width="28" height="32" rx="5" fill="none" stroke="var(--hv)" stroke-width="1.5" stroke-dasharray="3 2" />
+            <rect x="113" y="233" width="18" height="22" rx="4" fill="var(--hv-soft)" stroke="var(--hv)" stroke-width="1.6" />
+            <circle cx="122" cy="240" r="2.2" fill="var(--ac)" />
+            <circle cx="122" cy="248" r="2.2" fill="var(--hv)" />
+            <text x="122" y="223" text-anchor="middle" font-family="ui-monospace, monospace" font-size="6.6" font-weight="700" fill="var(--hv)" class="annot">PORT</text>
+          </g>
+
+          <!-- Front & Rear Wheels (spinning spokes!) -->
+          <g transform="translate(182, 342)">
+            <circle cx="0" cy="0" r="40" fill="var(--ink)" opacity="0.9" />
+            <circle cx="0" cy="0" r="24" fill="var(--subtle)" stroke="var(--border-strong)" stroke-width="2" />
+            <g id="svg-wheel-f">
+              <line x1="-18" y1="0" x2="18" y2="0" stroke="var(--border-strong)" stroke-width="3.2" />
+              <line x1="0" y1="-18" x2="0" y2="18" stroke="var(--border-strong)" stroke-width="3.2" />
+            </g>
+            <circle cx="0" cy="0" r="6" fill="var(--accent)" />
+          </g>
+          <g transform="translate(588, 342)">
+            <circle cx="0" cy="0" r="40" fill="var(--ink)" opacity="0.9" />
+            <circle cx="0" cy="0" r="24" fill="var(--subtle)" stroke="var(--border-strong)" stroke-width="2" />
+            <g id="svg-wheel-r">
+              <line x1="-18" y1="0" x2="18" y2="0" stroke="var(--border-strong)" stroke-width="3.2" />
+              <line x1="0" y1="-18" x2="0" y2="18" stroke="var(--border-strong)" stroke-width="3.2" />
+            </g>
+            <circle cx="0" cy="0" r="6" fill="var(--hv)" />
+          </g>
+
+          <!-- Right Column: 6 Clickable Anatomy Cards -->
+          <text x="690" y="34" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" letter-spacing="0.06em" fill="var(--muted)">CLICK ANY COMPONENT</text>
+
+          <g class="part-node is-active" data-part="0" role="button" tabindex="0" aria-label="Card 01: HV Battery Pack">
+            <rect class="part-ring" x="683" y="43" width="252" height="50" rx="9" fill="none" stroke="var(--hv)" stroke-width="1.6" stroke-dasharray="4 3" />
+            <rect x="688" y="48" width="242" height="40" rx="7" fill="var(--hv-soft)" stroke="var(--hv)" stroke-width="1.3" />
+            <rect x="699" y="61" width="16" height="14" rx="2" fill="none" stroke="var(--hv)" stroke-width="2" />
+            <text x="723" y="65" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--hv)">01 · HV BATTERY &amp; BMS</text>
+            <text x="723" y="80" font-family="ui-monospace, monospace" font-size="10.2" font-weight="600" fill="var(--ink)" id="svg-c0">400 V · 65% SOC</text>
+          </g>
+
+          <g class="part-node" data-part="1" role="button" tabindex="0" aria-label="Card 02: Contactors and MSD">
+            <rect class="part-ring" x="683" y="98" width="252" height="50" rx="9" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 3" />
+            <rect x="688" y="103" width="242" height="40" rx="7" fill="var(--bench-face)" stroke="var(--border-strong)" stroke-width="1.2" />
+            <circle cx="707" cy="123" r="6" fill="none" stroke="var(--accent)" stroke-width="2" />
+            <text x="723" y="120" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--accent)">02 · CONTACTORS &amp; MSD</text>
+            <text x="723" y="135" font-family="ui-monospace, monospace" font-size="10.2" font-weight="600" fill="var(--ink)" id="svg-c1">CLOSED · HVIL OK</text>
+          </g>
+
+          <g class="part-node" data-part="2" role="button" tabindex="0" aria-label="Card 03: Traction Inverter">
+            <rect class="part-ring" x="683" y="153" width="252" height="50" rx="9" fill="none" stroke="var(--ac)" stroke-width="1.6" stroke-dasharray="4 3" />
+            <rect x="688" y="158" width="242" height="40" rx="7" fill="var(--ac-soft)" stroke="var(--ac)" stroke-width="1.2" />
+            <path d="M699 178 Q703 170 707 178 T715 178" fill="none" stroke="var(--ac)" stroke-width="2" />
+            <text x="723" y="175" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--ac)">03 · TRACTION INVERTER</text>
+            <text x="723" y="190" font-family="ui-monospace, monospace" font-size="10.2" font-weight="600" fill="var(--ink)" id="svg-c2">DC → 3Φ AC (SiC)</text>
+          </g>
+
+          <g class="part-node" data-part="3" role="button" tabindex="0" aria-label="Card 04: 3-Phase Motor and Gearset">
+            <rect class="part-ring" x="683" y="208" width="252" height="50" rx="9" fill="none" stroke="var(--regen)" stroke-width="1.6" stroke-dasharray="4 3" />
+            <rect x="688" y="213" width="242" height="40" rx="7" fill="var(--regen-soft)" stroke="var(--regen)" stroke-width="1.2" />
+            <circle cx="707" cy="233" r="7" fill="none" stroke="var(--regen)" stroke-width="2" />
+            <text x="723" y="230" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--regen)">04 · 3Φ MOTOR &amp; GEAR</text>
+            <text x="723" y="245" font-family="ui-monospace, monospace" font-size="10.2" font-weight="600" fill="var(--ink)" id="svg-c3">4,200 RPM · 9:1</text>
+          </g>
+
+          <g class="part-node" data-part="4" role="button" tabindex="0" aria-label="Card 05: OBC and DC-DC Converter">
+            <rect class="part-ring" x="683" y="263" width="252" height="50" rx="9" fill="none" stroke="var(--lv)" stroke-width="1.6" stroke-dasharray="4 3" />
+            <rect x="688" y="268" width="242" height="40" rx="7" fill="var(--lv-soft)" stroke="var(--lv)" stroke-width="1.2" />
+            <rect x="700" y="281" width="14" height="14" rx="2" fill="var(--lv)" />
+            <text x="723" y="285" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--lv)">05 · OBC &amp; DC-DC (12V)</text>
+            <text x="723" y="300" font-family="ui-monospace, monospace" font-size="10.2" font-weight="600" fill="var(--ink)" id="svg-c4">13.8 V Aux Active</text>
+          </g>
+
+          <g class="part-node" data-part="5" role="button" tabindex="0" aria-label="Card 06: Charge Port">
+            <rect class="part-ring" x="683" y="318" width="252" height="50" rx="9" fill="none" stroke="var(--hv)" stroke-width="1.6" stroke-dasharray="4 3" />
+            <rect x="688" y="323" width="242" height="40" rx="7" fill="var(--bench-face)" stroke="var(--border-strong)" stroke-width="1.2" />
+            <path d="M708 334 L703 344 H711 L706 353" fill="none" stroke="var(--hv)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <text x="723" y="340" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--hv)">06 · CHARGE PORT</text>
+            <text x="723" y="355" font-family="ui-monospace, monospace" font-size="10.2" font-weight="600" fill="var(--ink)" id="svg-c5">Unplugged (Drive)</text>
+          </g>
+
+          <!-- Bottom Summary Banner -->
+          <rect x="20" y="416" width="910" height="30" rx="6" fill="var(--subtle)" stroke="var(--border)" />
+          <text x="475" y="435" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="var(--ink)" id="svg-eq-banner">ACCEL · 400 V · 120 kW · 300.0 A · I²R Loss 1.35 kW · Motor 4,200 RPM · SOC 65%</text>
+        </svg>
+      </div>
+
+      <div class="ev-legend" aria-hidden="true">
+        <span><i class="ev-dot" style="background:var(--hv);"></i>Orange = HV DC (&gt;60 V)</span>
+        <span><i class="ev-dot" style="background:var(--ac);"></i>Blue = 3Φ AC / OBC Input</span>
+        <span><i class="ev-dot" style="background:var(--lv-fill);"></i>Amber = 12 V Aux Bus</span>
+        <span><i class="ev-dot" style="background:var(--regen-fill);"></i>Green = Regen / SOC Energy</span>
+      </div>
+
+      <!-- Active Component Strip -->
+      <div class="step-strip" aria-live="polite">
+        <span class="step-index" id="active-part-num">01</span>
+        <div class="step-copy">
+          <h3 id="active-part-title">HV Battery Pack &amp; BMS</h3>
+          <p id="active-part-body"></p>
+        </div>
+        <div class="step-metric">
+          <strong id="active-part-metric">400 V</strong>
+          <small id="active-part-sub">nominal bus</small>
+        </div>
+      </div>
+
+      <!-- Sliders -->
+      <div class="deck">
+        <div class="ctrl-box">
+          <label for="sl-pwr"><span>Power Demand / Pedal</span><span class="ctrl-val hv" id="val-pwr">120 kW</span></label>
+          <input type="range" id="sl-pwr" min="10" max="220" step="5" value="120" />
+          <div class="ctrl-hint">Scales current (I = P ÷ V) and copper heat loss (I²R) live.</div>
+        </div>
+        <div class="ctrl-box">
+          <label for="sl-soc"><span>Battery State of Charge (SOC)</span><span class="ctrl-val regen" id="val-soc">65%</span></label>
+          <input type="range" id="sl-soc" min="10" max="95" step="1" value="65" />
+          <div class="ctrl-hint">Real packs reserve top/bottom buffers to slow cell aging.</div>
+        </div>
+        <div class="ctrl-box">
+          <label><span>400 V vs. 800 V Current Advantage</span><span class="ctrl-val ac" id="val-i2r-cmp">Cut by 75% at 800 V</span></label>
+          <p id="i2r-cmp-note" style="font-size:0.81rem;color:var(--muted);margin:0.2rem 0 0;">Doubling voltage cuts current in half for the same kW—reducing I²R cable heat by 4×!</p>
+        </div>
+      </div>
+
+      <!-- KPIs -->
+      <div class="kpi-row">
+        <div class="kpi-box is-hv"><small>HV Bus Voltage</small><strong id="kpi-v">400 V</strong><span id="kpi-v-sub">Standard EV bus</span></div>
+        <div class="kpi-box"><small>HV Current (I=P/V)</small><strong id="kpi-i">300.0 A</strong><span>Cables carry live DC</span></div>
+        <div class="kpi-box is-ac"><small>Power Flow</small><strong id="kpi-kw">+120 kW</strong><span id="kpi-dir">Discharging pack</span></div>
+        <div class="kpi-box"><small>Cable Heat (I²R)</small><strong id="kpi-loss">1.35 kW</strong><span>R = 0.015 Ω loop</span></div>
+        <div class="kpi-box is-regen"><small>Motor / Wheel</small><strong id="kpi-rpm">4,200 RPM</strong><span id="kpi-mph">38 mph est.</span></div>
+        <div class="kpi-box is-lv"><small>12 V Aux (DC-DC)</small><strong id="kpi-12v">13.8 V</strong><span>No belt alternator!</span></div>
+      </div>
+
+      <div class="parts-list" id="parts-list"></div>
+    </div>
+    <div class="chapter-foot">
+      <span class="mono" style="font-size:0.78rem;color:var(--muted);">Next: DC → 3-Phase AC inverter waveforms &amp; instant torque curve</span>
+      <button type="button" class="btn btn-primary" data-goto="1">Chapter 02: Inverter &amp; 3-Phase →</button>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 2: INVERTER & 3-PHASE MOTOR ================= -->
+  <section class="panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" hidden>
+    <div class="panel-head">
+      <div>
+        <div class="panel-kicker">Chapter 02 · SiC Inverter, 3-Phase AC &amp; Torque Curve</div>
+        <h2>How DC Becomes Smooth 3-Phase Motion</h2>
+        <p>Batteries store <strong>direct current (DC)</strong>, yet modern EV motors run on <strong>3-phase alternating current (U, V, W)</strong> spaced <strong>120° apart</strong>. Six high-speed IGBT / SiC switches pulse DC thousands of times per second to synthesize clean sine waves—and reverse torque instantaneously for regen braking.</p>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="toolbar-row">
+        <div class="tool-group" role="group" aria-label="Inverter mode">
+          <span class="tool-label">Motor Role</span>
+          <button type="button" class="btn btn-sm" data-inv="drive" aria-pressed="true">Drive (DC → AC)</button>
+          <button type="button" class="btn btn-sm" data-inv="regen" aria-pressed="false">Regen (AC → DC)</button>
+        </div>
+        <span class="status-flag" id="inv-badge">● MOTORING · POSITIVE TORQUE</span>
+      </div>
+
+      <div class="bench-frame">
+        <svg id="inv-svg" viewBox="0 0 880 272" role="img" aria-label="Live 3-phase U V W sinusoidal inverter oscilloscope waveform showing 120-degree phase separation, frequency, and amplitude scaling"></svg>
+      </div>
+
+      <div class="deck deck-2">
+        <div class="ctrl-box">
+          <label for="sl-inv-rpm"><span>Motor Speed (Controls Frequency Hz)</span><span class="ctrl-val ac" id="val-inv-rpm">4,500 RPM · 300 Hz</span></label>
+          <input type="range" id="sl-inv-rpm" min="600" max="15000" step="100" value="4500" />
+          <div class="ctrl-hint">More RPM = higher electrical frequency (f = RPM × Pole Pairs ÷ 60; 4 pole pairs shown).</div>
+        </div>
+        <div class="ctrl-box">
+          <label for="sl-inv-tq"><span>Torque Request (Controls Current Amp.)</span><span class="ctrl-val hv" id="val-inv-tq">210 Nm (60%)</span></label>
+          <input type="range" id="sl-inv-tq" min="15" max="100" step="5" value="60" />
+          <div class="ctrl-hint">Higher torque increases wave amplitude (current sent to stator windings).</div>
+        </div>
+      </div>
+
+      <h3 style="font-size:1.12rem;margin:1.35rem 0 0.25rem;">Why EVs Don’t Need an 8-Speed Transmission</h3>
+      <p style="font-size:0.88rem;color:var(--muted);margin-bottom:0.7rem;">An electric motor produces <strong>full peak torque from 0 RPM</strong> right up to base speed (~4,500 RPM), then enters constant-power field weakening. Compare that to a typical 4-cylinder gas engine curve below.</p>
+
+      <div class="bench-frame">
+        <svg id="tq-svg" viewBox="0 0 880 248" role="img" aria-label="Torque and power versus RPM chart comparing EV instant flat torque from zero RPM against a gasoline internal combustion engine"></svg>
+      </div>
+
+      <div class="callout is-hv">
+        <strong>Drive ↔ Regen Rule (ASE L3):</strong> During regen braking, the vehicle’s momentum spins the rotor faster than the inverter’s field. The motor becomes a <strong>3-phase AC generator</strong>, and the inverter rectifies that AC right back into DC to recharge the HV battery—slashing mechanical brake pad wear!
+      </div>
+
+      <div class="sorter-head">
+        <div>
+          <h3 style="font-size:1.12rem;">EV Component Role Sorter</h3>
+          <p style="font-size:0.87rem;color:var(--muted);margin:0.15rem 0 0;">Match each job to the right EV subsystem.</p>
+        </div>
+        <span class="mono" style="font-weight:700;color:var(--hv);" id="sort-score">0 / 8 correct</span>
+      </div>
+      <div class="sorter-grid" id="sorter-grid"></div>
+    </div>
+    <div class="chapter-foot">
+      <button type="button" class="btn" data-goto="0">← Chapter 01</button>
+      <button type="button" class="btn btn-primary" data-goto="2">Chapter 03: Charging &amp; 800 V →</button>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 3: CHARGING LEVELS & DCFC CURVE ================= -->
+  <section class="panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+    <div class="panel-head">
+      <div>
+        <div class="panel-kicker">Chapter 03 · AC vs. DC Charging &amp; CC/CV Tapering</div>
+        <h2>Charging Levels &amp; Real DC Fast-Charge Curves</h2>
+        <p>On <strong>Level 1 and Level 2 AC</strong>, the vehicle’s <strong>On-Board Charger (OBC)</strong> converts AC to DC—typically capping at 11.5 kW. On <strong>DC Fast Charging (DCFC)</strong>, the station supplies high-voltage DC <em>straight to the pack</em>, then tapers power above ~55–80% SOC to prevent lithium plating.</p>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="toolbar-row">
+        <div class="tool-group" role="group" aria-label="Charger level">
+          <span class="tool-label">Charger</span>
+          <button type="button" class="btn btn-sm" data-chg="l1" aria-pressed="false">L1 · 120 V (1.4 kW)</button>
+          <button type="button" class="btn btn-sm" data-chg="l2" aria-pressed="false">L2 · 240 V (11.5 kW)</button>
+          <button type="button" class="btn btn-sm" data-chg="dc400" aria-pressed="true">DCFC 400 V (150 kW)</button>
+          <button type="button" class="btn btn-sm" data-chg="dc800" aria-pressed="false">DCFC 800 V (270 kW)</button>
+        </div>
+        <div class="tool-group" role="group" aria-label="Battery temperature">
+          <span class="tool-label">Pack Temp</span>
+          <button type="button" class="btn btn-sm" data-temp="cold" aria-pressed="false">15°F Cold</button>
+          <button type="button" class="btn btn-sm" data-temp="warm" aria-pressed="true">72°F Ideal</button>
+          <button type="button" class="btn btn-sm" data-temp="hot" aria-pressed="false">105°F Hot</button>
+        </div>
+      </div>
+
+      <div class="bench-frame">
+        <svg id="chg-svg" viewBox="0 0 880 302" role="img" aria-label="EV charging power versus state of charge curve showing constant current plateau and constant voltage tapering near 80 percent SOC"></svg>
+      </div>
+
+      <div class="deck">
+        <div class="ctrl-box">
+          <label for="sl-kwh"><span>Battery Pack Capacity</span><span class="ctrl-val" id="val-kwh">77 kWh</span></label>
+          <input type="range" id="sl-kwh" min="55" max="110" step="5" value="77" />
+          <div class="ctrl-hint">Usable energy capacity (typical EV crossover: 65–82 kWh).</div>
+        </div>
+        <div class="ctrl-box">
+          <label for="sl-s-soc"><span>Start SOC</span><span class="ctrl-val hv" id="val-s-soc">10%</span></label>
+          <input type="range" id="sl-s-soc" min="5" max="60" step="5" value="10" />
+          <div class="ctrl-hint">Lower SOC accepts peak constant-current (CC) power longer.</div>
+        </div>
+        <div class="ctrl-box">
+          <label for="sl-e-soc"><span>Target SOC</span><span class="ctrl-val regen" id="val-e-soc">80%</span></label>
+          <input type="range" id="sl-e-soc" min="65" max="100" step="5" value="80" />
+          <div class="ctrl-hint">Watch how setting 100% explodes total wait time on DCFC!</div>
+        </div>
+      </div>
+
+      <div class="kpi-row kpi-4">
+        <div class="kpi-box is-hv"><small>Est. Charge Time</small><strong id="chg-time">28 min</strong><span id="chg-time-sub">10% → 80% SOC</span></div>
+        <div class="kpi-box is-ac"><small>Avg / Peak Power</small><strong id="chg-avg">125 kW</strong><span id="chg-peak">Peak 150 kW</span></div>
+        <div class="kpi-box"><small>Peak Line Current</small><strong id="chg-amps">375 A</strong><span id="chg-v-sub">at 400 V DC</span></div>
+        <div class="kpi-box is-regen"><small>Range Added (~3.5 mi/kWh)</small><strong id="chg-mi">189 mi</strong><span id="chg-kwh-add">53.9 kWh stored</span></div>
+      </div>
+
+      <div class="ref-table-wrap">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>Standard / Port</th>
+              <th>Current Type</th>
+              <th>Typical Power</th>
+              <th>OBC Used?</th>
+              <th>Key Handshake / Control Rule</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>SAE J1772 (Level 1 / 2)</strong></td>
+              <td>AC Single-Phase</td>
+              <td>1.4 – 19.2 kW</td>
+              <td><strong>Yes</strong> (AC → DC)</td>
+              <td>Control Pilot (CP) 1 kHz PWM: <strong>Amps = Duty % × 0.6</strong> (10–85%)</td>
+            </tr>
+            <tr>
+              <td><strong>CCS1 (Combined Charging)</strong></td>
+              <td>AC + DC Fast Pins</td>
+              <td>50 – 350 kW</td>
+              <td><strong>No</strong> (DC bypasses)</td>
+              <td>PLC digital comms over CP pin; locks handle &amp; verifies insulation</td>
+            </tr>
+            <tr>
+              <td><strong>NACS / SAE J3400</strong></td>
+              <td>Shared AC/DC Pins</td>
+              <td>1.4 – 350+ kW</td>
+              <td>AC: Yes · DC: No</td>
+              <td>Internal switches route compact 2-pin pair to OBC or direct to pack</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="chapter-foot">
+      <button type="button" class="btn" data-goto="1">← Chapter 02</button>
+      <button type="button" class="btn btn-primary" data-goto="3">Chapter 04: HV Safety &amp; LOTO →</button>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 4: HV SAFETY & ISOLATION ================= -->
+  <section class="panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+    <div class="panel-head">
+      <div>
+        <div class="panel-kicker">Chapter 04 · ASE L3 Zero-Voltage Verification &amp; Isolation</div>
+        <h2>High-Voltage Safety, LOTO &amp; Isolation Resistance</h2>
+        <p>DC high voltage kills silently and prevents muscle release. Before touching <strong>any orange cable</strong>, technicians verify PPE, disable the pack via the <strong>Manual Service Disconnect (MSD)</strong>, discharge inverter capacitors, and prove dead with a <strong>CAT III 1000 V</strong> meter.</p>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="loto-steps" id="loto-steps" role="group" aria-label="5-step EV safe depower procedure"></div>
+
+      <div class="bench-frame">
+        <svg id="safe-svg" viewBox="0 0 880 264" role="img" aria-label="Interactive ASE L3 safe depowering diagram showing MSD, HVIL loop, pre-charge resistor, main contactors, inverter DC bus capacitors, and CAT III 1000V meter check points"></svg>
+      </div>
+
+      <div class="deck deck-2">
+        <div class="ctrl-box">
+          <label for="sl-iso"><span>Measured Isolation Resistance (R<sub>iso</sub>)</span><span class="ctrl-val hv" id="val-iso">1.5 MΩ</span></label>
+          <input type="range" id="sl-iso" min="50" max="5000" step="50" value="1200" />
+          <div class="ctrl-hint">Log-like shop test range shown from 50 kΩ (wet fault!) up to 500 MΩ (new pack).</div>
+        </div>
+        <div class="ctrl-box">
+          <label><span>FMVSS 305 Minimum Rule (500 Ω / V)</span><span class="ctrl-val ac" id="val-iso-volt">400 V Pack → ≥ 200 kΩ</span></label>
+          <div style="display:flex;gap:0.4rem;margin-top:0.4rem;">
+            <button type="button" class="btn btn-sm" data-isov="400" aria-pressed="true">400 V Pack</button>
+            <button type="button" class="btn btn-sm" data-isov="800" aria-pressed="false">800 V Pack</button>
+          </div>
+          <div class="ctrl-hint">FMVSS 305 sets the legal floor; OEMs often flag P0AA6 warnings much higher (&lt; 1 MΩ).</div>
+        </div>
+      </div>
+
+      <div class="kpi-row kpi-4">
+        <div class="kpi-box is-regen" id="iso-stat-box"><small>Isolation Status</small><strong id="iso-status">PASS (HEALTHY)</strong><span id="iso-sub">Well above OEM spec</span></div>
+        <div class="kpi-box"><small>Legal Minimum (500 Ω/V)</small><strong id="iso-min">200 kΩ</strong><span>FMVSS 305 threshold</span></div>
+        <div class="kpi-box"><small>Leakage Current (V ÷ R)</small><strong id="iso-leak">0.27 mA</strong><span>Chassis fault path</span></div>
+        <div class="kpi-box is-lv"><small>PPE Rating Required</small><strong>Class 0</strong><span>Up to 1,000 V AC / 1,500 V DC</span></div>
+      </div>
+
+      <div class="callout is-bad">
+        <strong>Pre-Charge &amp; Live-Dead-Live Rules:</strong> Never skip the <strong>Live-Dead-Live</strong> meter test (test meter on a known 12 V/live source → test HV terminals for <strong>0 V</strong> → re-test meter on known source to prove a blown fuse didn’t fool you!). And always perform an <strong>air-leak roll test</strong> on Class 0 rubber gloves inside leather protectors before every job.
+      </div>
+    </div>
+    <div class="chapter-foot">
+      <button type="button" class="btn" data-goto="2">← Chapter 03</button>
+      <button type="button" class="btn btn-primary" data-goto="4">Chapter 05: Scan-Tool Faults →</button>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 5: DIAGNOSTICS ================= -->
+  <section class="panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" hidden>
+    <div class="panel-head">
+      <div>
+        <div class="panel-kicker">Chapter 05 · Real-World EV Fault Isolation</div>
+        <h2>6 ASE L3 Shop Diagnostic Case Studies</h2>
+        <p>Read the EV scan-tool PIDs—<strong>HV Pack V</strong>, <strong>DC Bus V</strong>, <strong>Cell ΔV</strong>, <strong>Isolation kΩ</strong>, <strong>HVIL</strong>, and <strong>12 V Aux</strong>—just like a shop lead technician, then pick the root cause.</p>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="case-tabs" id="case-tabs" role="tablist" aria-label="Diagnostic case selection"></div>
+      <div id="diag-stage"></div>
+    </div>
+    <div class="chapter-foot">
+      <button type="button" class="btn" data-goto="3">← Chapter 04</button>
+      <button type="button" class="btn btn-primary" data-goto="5">Chapter 06: Mastery Check →</button>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 6: MASTERY QUIZ ================= -->
+  <section class="panel" role="tabpanel" id="panel-5" aria-labelledby="tab-5" hidden>
+    <div class="panel-head">
+      <div>
+        <div class="panel-kicker">Chapter 06 · Knowledge Verification</div>
+        <h2>8-Question ASE L3 / A6 Mastery Check</h2>
+        <p>Test your command of orange HV thresholds, 800 V efficiency gains, 3-phase inverter operation, CC/CV charging tapers, FMVSS 305 isolation math, and EV fault diagnosis.</p>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="quiz-head">
+        <span class="mono" style="font-weight:700;font-size:0.9rem;" id="quiz-score">0 / 8 answered · 0 correct</span>
+        <button type="button" class="btn btn-sm" id="btn-reset-quiz">Reset Quiz</button>
+      </div>
+      <div class="quiz-meter" aria-hidden="true"><div class="quiz-meter-fill" id="quiz-meter-fill"></div></div>
+      <div class="quiz-grid" id="quiz-grid"></div>
+    </div>
+    <div class="chapter-foot">
+      <button type="button" class="btn" data-goto="4">← Chapter 05</button>
+      <span class="mono" style="font-size:0.78rem;color:var(--muted);">Ready to explore Hybrid Power-Split next?</span>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var TOTAL_TABS = 6;
+  var R_LOOP = 0.015; // representative HV cable + connector loop resistance (ohms)
+
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function setText(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
+
+  var PART_INFO = [
+    { num: "01", title: "HV Battery Pack & BMS", desc: "Lithium-ion cell modules wired in series/parallel to deliver <strong>400 V or 800 V DC</strong>. The <strong>Battery Management System (BMS)</strong> monitors every cell group’s voltage, temperature, and isolation resistance—balancing cells and limiting charge/discharge power.", sub: "nominal bus & SOC" },
+    { num: "02", title: "Main Contactors & MSD", desc: "Heavy-duty electromagnetic relays controlled by the <strong>12 V system</strong>. When the key is off or the orange <strong>Manual Service Disconnect (MSD)</strong> is pulled, the contactors spring open—physically disconnecting lethal pack voltage from the vehicle’s cables.", sub: "HVIL & relay state" },
+    { num: "03", title: "Bi-Directional Traction Inverter", desc: "Uses high-speed <strong>IGBT or Silicon Carbide (SiC)</strong> transistors to convert pack <strong>DC → 3-phase AC</strong> when driving, and reverses into a rectifier (<strong>3-phase AC → DC</strong>) during regenerative braking. Contains large DC-bus capacitors that must bleed down after shutdown!", sub: "power conversion" },
+    { num: "04", title: "3-Phase Motor & Reduction Gear", desc: "Most BEVs use a <strong>Permanent Magnet Synchronous Motor (PMSM)</strong> paired with a simple <strong>single-speed reduction gear (~9:1)</strong>. Delivers full torque from <strong>0 RPM</strong>—eliminating clutches, torque converters, and multi-gear shifting.", sub: "rotor speed & ratio" },
+    { num: "05", title: "On-Board Charger & DC-DC Converter", desc: "EVs have <strong>no belt-driven alternator</strong>. The <strong>DC-DC converter</strong> steps HV down to <strong>13.8 V</strong> to keep the 12 V battery charged. The <strong>OBC</strong> rectifies Level 1/2 AC wall power into DC—bypassed entirely during DC fast charging!", sub: "auxiliary & AC charge" },
+    { num: "06", title: "Charge Port (J1772 / CCS1 / NACS)", desc: "Includes a locking latch, ground, <strong>Control Pilot (CP)</strong> communication pin, and dedicated high-current pins for DCFC. The station will NOT energize DC pins until the vehicle confirms plug lock and safe insulation resistance.", sub: "EVSE connection" }
+  ];
+
+  var MODE_META = {
+    accel:  { title: "DRIVE MODE · ACCELERATE (DISCHARGE)", sub: "HV Pack → Contactor → Inverter (DC→3Φ AC) → Motor → Axle", dir: 1, inv: "DC → 3Φ AC", pwrSign: 1, dirTxt: "Discharging pack", rpm: 4200, mph: 38, msd: "CLOSED", port: "Unplugged (Drive)", evse: "IDLE" },
+    cruise: { title: "DRIVE MODE · HIGHWAY CRUISE", sub: "Steady light discharge · high motor efficiency (~94%)", dir: 1, inv: "DC → 3Φ AC", pwrSign: 1, dirTxt: "Steady cruise draw", rpm: 7400, mph: 66, msd: "CLOSED", port: "Unplugged (Drive)", evse: "IDLE" },
+    regen:  { title: "DRIVE MODE · REGENERATIVE BRAKING", sub: "Wheels → Motor (Gen) → Inverter (3Φ AC→DC) → HV Pack", dir: -1, inv: "3Φ AC → DC", pwrSign: -1, dirTxt: "Capturing brake energy", rpm: 3600, mph: 32, msd: "CLOSED", port: "Unplugged (Regen)", evse: "IDLE" },
+    l2:     { title: "CHARGING · LEVEL 2 AC (VIA OBC)", sub: "240 V Wall EVSE → Charge Port → OBC (AC→DC) → HV Pack", dir: 1, inv: "STANDBY", pwrSign: -1, dirTxt: "AC via OBC (11.5 kW)", rpm: 0, mph: 0, msd: "CLOSED", port: "L2 AC Connected", evse: "240V" },
+    dcfc:   { title: "CHARGING · DC FAST CHARGE (DIRECT)", sub: "DCFC Station → Charge Port → HV Pack (bypasses OBC!)", dir: 1, inv: "STANDBY", pwrSign: -1, dirTxt: "Direct DC fast charge", rpm: 0, mph: 0, msd: "CLOSED", port: "DCFC Locked (HV)", evse: "DCFC" },
+    off:    { title: "KEY-OFF · MSD PULLED (SAFE ISOLATED)", sub: "HVIL Open → Main Contactors OPEN → Zero Bus Power", dir: 0, inv: "BLEEDING", pwrSign: 0, dirTxt: "Isolated · safe", rpm: 0, mph: 0, msd: "OPEN (MSD)", port: "Unplugged (Off)", evse: "OFF" }
+  };
+
+  var SORT_ITEMS = [
+    { text: "Converts 240 V home AC wall power into DC for the HV pack", ans: "obc", why: "The On-Board Charger (OBC) handles AC-to-DC rectification for Level 1 and Level 2 charging." },
+    { text: "Steps 400 V / 800 V DC down to 13.8 V to run lights, wipers &amp; computers", ans: "dcdc", why: "BEVs have no belt alternator—the DC-DC converter replaces it." },
+    { text: "Pulses DC into U, V, and W 3-phase AC waves 120° apart", ans: "inv", why: "IGBT/SiC switches inside the traction inverter create variable-frequency 3-phase AC." },
+    { text: "Monitors individual cell voltages, temperatures &amp; isolation resistance", ans: "bms", why: "The Battery Management System protects cells and calculates safe power/SOC limits." },
+    { text: "Bypassed completely during 150–350 kW DC Fast Charging", ans: "obc", why: "DCFC stations already supply regulated HV DC straight through the contactors to the pack." },
+    { text: "Acts as a 3-phase AC generator during one-pedal regen braking", ans: "inv", why: "Wheel momentum drives the motor while the inverter rectifies 3Φ AC back into DC." },
+    { text: "Uses 12 V coil power to open or close the main HV pack contacts", ans: "bms", why: "The BMS commands main positive/negative contactors only when HVIL and isolation pass." },
+    { text: "Powers the coil side of the contactors during vehicle startup", ans: "dcdc", why: "A dead 12 V aux battery prevents the HV pack from ever turning on—even at 90% SOC!" }
+  ];
+
+  var LOTO_STEPS = [
+    { k: "STEP 01", title: "Key Off &amp; Clear", desc: "Power vehicle OFF, verify READY light is out, move smart key 20+ ft away so the EV cannot accidentally wake up or start charging." },
+    { k: "STEP 02", title: "Class 0 PPE Test", desc: "Inspect <strong>Class 0 insulated rubber gloves</strong> (up to 1,000 V AC / 1,500 V DC) with an <strong>air-leak roll test</strong>, then wear leather protectors over them." },
+    { k: "STEP 03", title: "Pull MSD / Disconnect", desc: "Remove the orange <strong>Manual Service Disconnect (MSD)</strong>. The shorter <strong>HVIL</strong> pilot pins break first, commanding main contactors open before power blades separate." },
+    { k: "STEP 04", title: "Capacitor Bleed Wait", desc: "Wait <strong>5–10 minutes</strong> per OEM service info so internal inverter DC-bus filter capacitors bleed down safely below 30 V DC." },
+    { k: "STEP 05", title: "Live–Dead–Live Check", desc: "Prove your <strong>CAT III 1000 V</strong> meter on a known live source, verify <strong>0 V</strong> (+ to −, + to chassis, − to chassis), then re-test on the live source!" }
+  ];
+
+  var DIAG_CASES = [
+    {
+      id: "dead12v", label: "Case 01", title: "No READY · Black Dash",
+      symptom: "Customer reports their EV sits at 82% SOC from last night, yet pressing START does nothing—dash stays dark and the shift dial is dead.",
+      pids: { packV: "396 V", busV: "0 V", iso: "22 MΩ", hvil: "CLOSED", cellDv: "18 mV", aux12: "7.4 V", dtc: "U0100 / Low Sys V" },
+      opts: [
+        { label: "HV battery pack failed completely and needs replacement", ok: false, why: "Pack voltage is a healthy 396 V with balanced 18 mV ΔV and 22 MΩ isolation." },
+        { label: "Discharged / failed 12 V auxiliary battery prevents HV contactors from closing", ok: true, why: "Main contactors are powered by 12 V! At 7.4 V the BMS cannot wake up or close contactors—test/replace 12 V and verify DC-DC output." },
+        { label: "Faulty DC Fast Charge port latch", ok: false, why: "Nothing points to the charge port; the vehicle simply has collapsed 12 V control voltage." }
+      ]
+    },
+    {
+      id: "iso", label: "Case 02", title: "P0AA6 · Won't Enable HV",
+      symptom: "Warning lamp displays 'Check EV System'. Vehicle will not enter READY mode after driving through deep rain; scan tool flags P0AA6.",
+      pids: { packV: "392 V", busV: "0 V", iso: "85 kΩ", hvil: "CLOSED", cellDv: "22 mV", aux12: "12.6 V", dtc: "P0AA6 (Iso Fault)" },
+      opts: [
+        { label: "High-voltage isolation fault — moisture/coolant path leaking to chassis (< 200 kΩ floor)", ok: true, why: "At 400 V, FMVSS 305 requires ≥ 200 kΩ (500 Ω/V). Reading 85 kΩ signals a dangerous leakage path—isolate sections with a megohmmeter!" },
+        { label: "Normal reading for a wet rainy day", ok: false, why: "85 kΩ fails the legal 200 kΩ minimum! Never override or clear an isolation fault without finding the leak." },
+        { label: "Bad wheel speed sensor blocking regen", ok: false, why: "Wheel speed sensors do not cause low HV isolation resistance (85 kΩ)." }
+      ]
+    },
+    {
+      id: "hvil", label: "Case 03", title: "HVIL Open After Service",
+      symptom: "Right after an A/C compressor replacement, the EV refuses to enter READY mode. All battery voltages and isolation look spotless.",
+      pids: { packV: "402 V", busV: "0 V", iso: "45 MΩ", hvil: "OPEN", cellDv: "15 mV", aux12: "12.5 V", dtc: "P0A0D (HVIL Open)" },
+      opts: [
+        { label: "Unseated orange HV connector / open High-Voltage Interlock Loop (HVIL)", ok: true, why: "The low-voltage HVIL loop daisy-chains through every orange connector. If the A/C compressor plug isn't clicked tight, contactors are locked open!" },
+        { label: "Traction motor rotor magnets demagnetized", ok: false, why: "HVIL status explicitly reads OPEN, stopping HV before it ever reaches the motor." },
+        { label: "Weak cell inside battery module #4", ok: false, why: "Cell ΔV is an excellent 15 mV across the pack." }
+      ]
+    },
+    {
+      id: "prechg", label: "Case 04", title: "Pre-Charge Timeout",
+      symptom: "Clicking sound from under the floor, then 'Stop Safely Now'. Contactor tries to close but DC bus voltage inside the inverter barely moves.",
+      pids: { packV: "398 V", busV: "14 V", iso: "31 MΩ", hvil: "CLOSED", cellDv: "19 mV", aux12: "12.4 V", dtc: "P0AA1 / Pre-Charge" },
+      opts: [
+        { label: "Open pre-charge resistor or failed pre-charge relay inside the pack", ok: true, why: "Before closing the main positive contactor, the BMS routes current through a pre-charge resistor to charge inverter capacitors safely. Bus stuck at 14 V confirms it never pre-charged!" },
+        { label: "Rear brake caliper dragging", ok: false, why: "Mechanical brakes don't stop DC-bus capacitor voltage from rising during startup." },
+        { label: "Cabin heat pump out of refrigerant", ok: false, why: "Unrelated to DC-bus pre-charge voltage staying at 14 V vs 398 V pack." }
+      ]
+    },
+    {
+      id: "cell", label: "Case 05", title: "Sudden Turtle Mode @ 28%",
+      symptom: "Customer complains the car drops suddenly from 28% SOC to limp/turtle mode on highway hills, then recovers briefly when parked.",
+      pids: { packV: "374 V", busV: "374 V", iso: "29 MΩ", hvil: "CLOSED", cellDv: "410 mV", aux12: "13.8 V", dtc: "P0A7F / Cell ΔV" },
+      opts: [
+        { label: "Degraded / imbalanced cell group hitting low-voltage cutoff under load", ok: true, why: "Healthy EV packs hold ΔV under ~30–50 mV! A 410 mV spread drags one weak cell down under acceleration, triggering BMS power limiting early." },
+        { label: "Worn front tires lowering efficiency", ok: false, why: "Tires affect miles/kWh slightly, not a 410 mV cell-group voltage spread." },
+        { label: "OBC overheating while driving", ok: false, why: "The OBC is inactive during highway driving." }
+      ]
+    },
+    {
+      id: "obc", label: "Case 06", title: "Home L2 Dead · DCFC Works",
+      symptom: "EV refuses to charge on both a 120 V home outlet and a 240 V Level 2 station, yet charges normally to 80% at a DC Fast Charger.",
+      pids: { packV: "388 V", busV: "0 V", iso: "38 MΩ", hvil: "CLOSED", cellDv: "20 mV", aux12: "12.5 V", dtc: "P0D2A (OBC Fault)" },
+      opts: [
+        { label: "Failed On-Board Charger (OBC) — AC-to-DC rectifier stage", ok: true, why: "Because DCFC sends DC straight to the pack and bypasses the OBC, a working DCFC with dead L1/L2 points straight to the OBC or AC pilot circuit!" },
+        { label: "All lithium battery cells are dead", ok: false, why: "The pack charges happily on DCFC and shows healthy 20 mV balance." },
+        { label: "Broken traction inverter IGBT", ok: false, why: "The inverter is unused during AC charging." }
+      ]
+    }
+  ];
+
+  var QUIZ = [
+    {
+      tag: "Q1 · HV Safety Color Code",
+      q: "In automotive EV/hybrid standards, which voltage threshold requires bright orange protective cable jacketing?",
+      choices: ["Above 12 V DC", "Above 60 V DC or 30 V AC RMS", "Above 240 V DC only", "Only cables over 500 V DC"],
+      ans: 1,
+      explain: "Orange jacketing identifies hazardous high voltage: > 60 V DC or > 30 V AC RMS."
+    },
+    {
+      tag: "Q2 · 800 V vs. 400 V Math",
+      q: "Delivering 200 kW of DC fast charge at 800 V instead of 400 V cuts line current in half. How does cable heat loss (I²R) change?",
+      choices: ["Stays the same", "Drops by 50%", "Drops by 75% (one-fourth)", "Doubles"],
+      ans: 2,
+      explain: "Because heat loss scales with the SQUARE of current (I²R), cutting I in half cuts heat loss to (1/2)² = 1/4 (75% less heat!)."
+    },
+    {
+      tag: "Q3 · Traction Inverter Job",
+      q: "What is the primary job of the bi-directional traction inverter while accelerating?",
+      choices: ["Step 12 V up to 400 V for headlights", "Convert HV DC from the battery into variable-frequency 3-phase AC", "Pump coolant through the cabin heater", "Convert DC directly into mechanical rotation"],
+      ans: 1,
+      explain: "The inverter switches DC rapidly into U/V/W 3-phase AC waveforms spaced 120° apart to spin the motor."
+    },
+    {
+      tag: "Q4 · Instant Torque Advantage",
+      q: "Why do most BEVs use a simple single-speed reduction gear instead of an 8-speed transmission?",
+      choices: ["Electric motors generate peak torque from 0 RPM across a wide speed band", "They are limited to 45 mph", "Battery voltage replaces gears", "Transmission fluid conducts electricity"],
+      ans: 0,
+      explain: "Instant torque from 0 RPM up to base speed—plus smooth power up to 15,000+ RPM—eliminates multi-speed gearboxes."
+    },
+    {
+      tag: "Q5 · DCFC Tapering Curve",
+      q: "Why does DC Fast Charging slow dramatically between 80% and 100% SOC?",
+      choices: ["The charging station runs out of electricity", "The BMS tapers current (CV phase) to protect cells from overvoltage and lithium plating", "AC outlets take over at 80%", "The 12 V battery disconnects"],
+      ans: 1,
+      explain: "Near full charge, cells approach max voltage; the BMS tapers current smoothly (Constant Voltage mode) to prevent damage."
+    },
+    {
+      tag: "Q6 · FMVSS 305 Isolation Spec",
+      q: "Using the 500 Ω/V FMVSS 305 rule, what is the minimum legal isolation resistance for an 800 V EV pack?",
+      choices: ["50 kΩ", "200 kΩ", "400 kΩ", "800 MΩ"],
+      ans: 2,
+      explain: "500 Ω/V × 800 V = 400,000 Ω (400 kΩ). Healthy packs normally read tens or hundreds of megohms!"
+    },
+    {
+      tag: "Q7 · Live-Dead-Live Verification",
+      q: "After pulling the MSD and waiting for capacitors to bleed, why must you test your meter on a known live source AFTER reading 0 V?",
+      choices: ["To recharge the meter's battery", "To prove the meter or test leads didn't fail open during the check", "To reset the BMS DTCs", "To warm the probes"],
+      ans: 1,
+      explain: "Live-Dead-Live confirms your meter worked both before AND after verifying 0 V—preventing a false 'dead' reading from a blown fuse."
+    },
+    {
+      tag: "Q8 · OBC vs. DCFC Diagnostic",
+      q: "A BEV charges cleanly at a DC Fast Charger but fails to charge at any 120 V or 240 V AC outlet. What is the prime suspect?",
+      choices: ["Failed On-Board Charger (OBC) or AC pilot circuit", "Dead traction motor", "Collapsed main pack module", "Broken axle shaft"],
+      ans: 0,
+      explain: "DCFC bypasses the OBC completely. When DC works and AC fails, inspect the OBC and AC pilot/proximity lines."
+    }
+  ];
+
+  var state = {
+    theme: "light", size: "100%", space: "standard", motion: "standard", labels: true,
+    activeTab: 0, visited: { 0: true }, activePart: 0,
+    mode: "accel", volt: 400, pwr: 120, soc: 65, spin: 0,
+    invMode: "drive", invRpm: 4500, invTq: 60, sortPicks: {},
+    chgType: "dc400", chgTemp: "warm", kwh: 77, sSoc: 10, eSoc: 80,
+    lotoStep: 0, isoVal: 1200, isoVolt: 400,
+    caseIdx: 0, casePicks: {},
+    quiz: {}
+  };
+
+  function applyPrefs() {
+    var html = document.documentElement;
+    html.setAttribute("data-theme", state.theme);
+    html.style.fontSize = state.size;
+    html.setAttribute("data-spacing", state.space);
+    html.setAttribute("data-motion", state.motion);
+    var bt = document.getElementById("btn-theme");
+    if (bt) { bt.textContent = state.theme === "dark" ? "Light theme" : "Dark theme"; bt.setAttribute("aria-pressed", String(state.theme === "dark")); }
+    var bf = document.getElementById("bench-frame");
+    if (bf) bf.classList.toggle("hide-labels", !state.labels);
+    var bl = document.getElementById("btn-labels");
+    if (bl) { bl.textContent = state.labels ? "Shown" : "Hidden"; bl.setAttribute("aria-pressed", String(state.labels)); }
+    document.querySelectorAll("button[data-size]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-size") === state.size)); });
+    document.querySelectorAll("button[data-space]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-space") === state.space)); });
+    document.querySelectorAll("button[data-motion]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-motion") === state.motion)); });
+  }
+
+  function setTab(idx, scrollTop) {
+    idx = clamp(idx, 0, TOTAL_TABS - 1);
+    state.activeTab = idx;
+    state.visited[idx] = true;
+    for (var i = 0; i < TOTAL_TABS; i++) {
+      var tb = document.getElementById("tab-" + i), pn = document.getElementById("panel-" + i);
+      if (tb) { tb.setAttribute("aria-selected", String(i === idx)); tb.classList.toggle("is-visited", Boolean(state.visited[i])); }
+      if (pn) pn.hidden = (i !== idx);
+    }
+    var labels = [
+      "Cutaway BEV high-voltage powertrain & energy flow",
+      "DC → 3-phase AC inverter & torque curve",
+      "Charging levels, 800 V & CC/CV tapering curve",
+      "ASE L3 safe depowering & isolation resistance",
+      "6 ASE L3 EV scan-tool fault cases",
+      "8-question ASE L3/A6 mastery check"
+    ];
+    setText("chapter-meta", "Chapter " + (idx + 1) + " of " + TOTAL_TABS + " · " + labels[idx]);
+    var pf = document.getElementById("progress-fill");
+    if (pf) pf.style.width = (((idx + 1) / TOTAL_TABS) * 100).toFixed(2) + "%";
+    if (scrollTop) {
+      var target = document.querySelector(".tablist-wrap");
+      if (target && target.scrollIntoView) target.scrollIntoView({ behavior: state.motion === "reduced" ? "auto" : "smooth", block: "start" });
+    }
+  }
+
+  // ===== CHAPTER 1: BEV POWERTRAIN BENCH =====
+  function benchMetrics() {
+    var m = MODE_META[state.mode];
+    var pwr = state.pwr;
+    if (state.mode === "cruise") pwr = 18;
+    else if (state.mode === "regen") pwr = clamp(Math.round(state.pwr * 0.5), 10, 110);
+    else if (state.mode === "l2") pwr = 11.5;
+    else if (state.mode === "dcfc") pwr = state.volt === 800 ? 260 : 150;
+    else if (state.mode === "off") pwr = 0;
+
+    var amps = (pwr * 1000) / state.volt;
+    var lossKw = (amps * amps * R_LOOP) / 1000;
+    var amps400 = (pwr * 1000) / 400;
+    var loss400 = (amps400 * amps400 * R_LOOP) / 1000;
+    var amps800 = (pwr * 1000) / 800;
+    var loss800 = (amps800 * amps800 * R_LOOP) / 1000;
+    return { m: m, pwr: pwr, amps: amps, lossKw: lossKw, loss400: loss400, loss800: loss800 };
+  }
+
+  function renderBench() {
+    var d = benchMetrics();
+    var m = d.m;
+    var isDrive = (state.mode === "accel" || state.mode === "cruise");
+    var isRegen = state.mode === "regen";
+    var isL2 = state.mode === "l2";
+    var isDc = state.mode === "dcfc";
+    var isOff = state.mode === "off";
+
+    document.querySelectorAll("[data-mode]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-mode") === state.mode)); });
+    document.querySelectorAll("[data-volt]").forEach(function (b) { b.setAttribute("aria-pressed", String(Number(b.getAttribute("data-volt")) === state.volt)); });
+
+    setText("svg-mode-title", m.title);
+    setText("svg-mode-sub", m.sub);
+    setText("svg-bat-lbl", state.volt + " V · SOC " + state.soc + "%");
+    setText("svg-inv-dir", m.inv);
+    setText("svg-msd-lbl", m.msd);
+    document.getElementById("svg-soc-fill").setAttribute("width", ((state.soc / 100) * 202).toFixed(1));
+    document.getElementById("svg-soc-fill").setAttribute("fill", state.soc < 20 ? "var(--risk)" : (state.soc < 35 ? "var(--lv-fill)" : "var(--regen-fill)"));
+
+    var arm = document.getElementById("svg-contactor-arm");
+    arm.setAttribute("y2", isOff ? "316" : "326");
+    arm.setAttribute("stroke", isOff ? "var(--risk)" : "var(--ok)");
+
+    // EVSE highlight
+    var evse = document.getElementById("svg-evse");
+    evse.setAttribute("opacity", (isL2 || isDc) ? "1" : "0.35");
+    setText("svg-evse-type", m.evse);
+    document.getElementById("svg-evse-led").setAttribute("fill", (isL2 || isDc) ? "var(--regen-fill)" : "var(--muted)");
+    document.getElementById("svg-charge-cable").setAttribute("opacity", (isL2 || isDc) ? "1" : "0.2");
+    document.getElementById("svg-charge-cable").setAttribute("stroke", isDc ? "var(--hv)" : "var(--ac)");
+
+    // Flow animations
+    function setPipe(id, on, rev, fast) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.setAttribute("class", "flow-anim" + (!on ? " is-off" : "") + (rev ? " is-rev" : "") + (fast ? " is-fast" : ""));
+    }
+    setPipe("pipe-cp-obc", isL2, false, false);
+    setPipe("pipe-obc-bat", isL2, false, false);
+    setPipe("pipe-dcfc", isDc, false, true);
+    setPipe("pipe-bat-inv", isDrive || isRegen, isRegen, state.mode === "accel");
+    setPipe("pipe-inv-mot", isDrive || isRegen, isRegen, state.mode === "accel");
+    setPipe("pipe-hv-dcdc", !isOff, false, false);
+    setPipe("pipe-dcdc-12v", !isOff, false, false);
+
+    // Wheel & motor label
+    var pSign = (isOff ? "" : (m.pwrSign > 0 ? "+" : "−"));
+    var pLabel = (d.pwr % 1 === 0 ? d.pwr.toFixed(0) : d.pwr.toFixed(1)) + " kW";
+    setText("svg-c0", state.volt + " V · " + state.soc + "% SOC");
+    setText("svg-c1", isOff ? "OPEN · SAFE (0 V)" : "CLOSED · HVIL OK");
+    setText("svg-c2", m.inv + (isDrive || isRegen ? " (SiC)" : ""));
+    setText("svg-c3", m.rpm.toLocaleString() + " RPM · 9:1");
+    setText("svg-c4", isOff ? "12 V Stand-by" : (isL2 ? "OBC Active 11.5 kW" : "13.8 V Aux Active"));
+    setText("svg-c5", m.port);
+
+    setText("svg-eq-banner",
+      (state.mode === "off" ? "SAFE OFF" : state.mode.toUpperCase()) + " · " + state.volt + " V · " +
+      pLabel + " · " + d.amps.toFixed(1) + " A · I²R Loss " + d.lossKw.toFixed(2) + " kW · Motor " +
+      m.rpm.toLocaleString() + " RPM · SOC " + state.soc + "%"
+    );
+
+    // Sliders & KPIs
+    setText("val-pwr", state.pwr + " kW");
+    setText("val-soc", state.soc + "%");
+    setText("i2r-cmp-note", "At " + pLabel + ": 400 V burns " + d.loss400.toFixed(2) + " kW of cable heat vs. " + d.loss800.toFixed(2) + " kW at 800 V (75% less!).");
+    setText("val-i2r-cmp", d.pwr > 0 ? "Cut by 75% at 800 V" : "0 W (isolated)");
+
+    setText("kpi-v", state.volt + " V");
+    setText("kpi-v-sub", state.volt === 800 ? "Ultra-fast EV bus" : "Standard EV bus");
+    setText("kpi-i", d.amps.toFixed(1) + " A");
+    setText("kpi-kw", pSign + pLabel);
+    setText("kpi-dir", m.dirTxt);
+    setText("kpi-loss", d.lossKw.toFixed(2) + " kW");
+    setText("kpi-rpm", m.rpm.toLocaleString() + " RPM");
+    setText("kpi-mph", m.mph + " mph est.");
+    setText("kpi-12v", isOff ? "12.5 V" : "13.8 V");
+
+    setActivePart(state.activePart);
+  }
+
+  function setActivePart(idx) {
+    state.activePart = idx;
+    var p = PART_INFO[idx];
+    document.querySelectorAll("#bench-svg .part-node").forEach(function (g) { g.classList.toggle("is-active", Number(g.getAttribute("data-part")) === idx); });
+    document.querySelectorAll(".part-card").forEach(function (c) { c.classList.toggle("is-active", Number(c.getAttribute("data-part")) === idx); });
+    setText("active-part-num", p.num);
+    setText("active-part-title", p.title);
+    document.getElementById("active-part-body").innerHTML = p.desc;
+    var mVals = [
+      state.volt + " V",
+      MODE_META[state.mode].msd,
+      MODE_META[state.mode].inv,
+      MODE_META[state.mode].rpm.toLocaleString() + " RPM",
+      state.mode === "off" ? "12.5 V" : "13.8 V",
+      state.mode === "dcfc" ? "DC Direct" : (state.mode === "l2" ? "AC → OBC" : "Idle")
+    ];
+    setText("active-part-metric", mVals[idx]);
+    setText("active-part-sub", p.sub);
+  }
+
+  function renderPartsList() {
+    var list = document.getElementById("parts-list");
+    list.innerHTML = PART_INFO.map(function (p, i) {
+      return '<button type="button" class="part-card' + (i === state.activePart ? " is-active" : "") + '" data-part="' + i + '">' +
+        '<div class="part-card-num">' + p.num + ' · COMPONENT</div>' +
+        '<div class="part-card-title">' + p.title + '</div>' +
+        '<div class="part-card-sub">' + p.sub + '</div></button>';
+    }).join("");
+    list.querySelectorAll(".part-card").forEach(function (b) { b.addEventListener("click", function () { setActivePart(Number(b.getAttribute("data-part"))); }); });
+  }
+
+  var lastTs = 0;
+  function tick(ts) {
+    if (!lastTs) lastTs = ts;
+    var dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    if (state.activeTab === 0 && state.motion !== "reduced") {
+      var m = MODE_META[state.mode];
+      if (m.rpm > 0) {
+        state.spin = (state.spin + dt * (m.rpm / 22)) % 360;
+        var wF = document.getElementById("svg-wheel-f"), wR = document.getElementById("svg-wheel-r"), rot = document.getElementById("svg-motor-rotor");
+        if (wF) wF.setAttribute("transform", "rotate(" + (state.spin * 0.45).toFixed(1) + ")");
+        if (wR) wR.setAttribute("transform", "rotate(" + (state.spin * 0.45).toFixed(1) + ")");
+        if (rot) rot.setAttribute("transform", "rotate(" + state.spin.toFixed(1) + ", 588, 320)");
+      }
+    }
+    if (typeof requestAnimationFrame === "function") requestAnimationFrame(tick);
+  }
+
+  // ===== CHAPTER 2: 3-PHASE INVERTER & TORQUE CURVE =====
+  function renderInverter() {
+    var svg = document.getElementById("inv-svg");
+    if (!svg) return;
+    var isRegen = state.invMode === "regen";
+    document.querySelectorAll("[data-inv]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-inv") === state.invMode)); });
+    var freqHz = Math.round((state.invRpm * 4) / 60); // 4 pole pairs
+    var nm = Math.round((state.invTq / 100) * 350);
+    setText("val-inv-rpm", state.invRpm.toLocaleString() + " RPM · " + freqHz + " Hz");
+    setText("val-inv-tq", (isRegen ? "−" : "+") + nm + " Nm (" + state.invTq + "%)");
+    var badge = document.getElementById("inv-badge");
+    badge.className = "status-flag" + (isRegen ? "" : " warn");
+    badge.textContent = isRegen ? "● REGENERATING · 3Φ AC → DC PACK CHARGE" : "● MOTORING · DC → 3Φ AC POSITIVE TORQUE";
+
+    var x0 = 62, w = 788, yMid = 140, amp = 22 + (state.invTq / 100) * 74;
+    var cycles = 1.4 + (freqHz / 1000) * 5.2;
+    var phaseShift = isRegen ? -2 * Math.PI / 3 : 2 * Math.PI / 3;
+    var pts = [[], [], []];
+    for (var i = 0; i <= 140; i++) {
+      var u = i / 140;
+      var x = x0 + u * w;
+      var th = u * cycles * 2 * Math.PI;
+      for (var ph = 0; ph < 3; ph++) {
+        var y = yMid - Math.sin(th + ph * phaseShift) * amp;
+        pts[ph].push(x.toFixed(1) + "," + y.toFixed(1));
+      }
+    }
+    var cols = ["var(--hv)", "var(--ac)", "var(--regen)"];
+    var lbls = ["PHASE U (0°)", isRegen ? "PHASE V (−120°)" : "PHASE V (+120°)", isRegen ? "PHASE W (−240°)" : "PHASE W (+240°)"];
+
+    svg.innerHTML =
+      '<line x1="62" y1="36" x2="850" y2="36" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3" />' +
+      '<line x1="62" y1="140" x2="850" y2="140" stroke="var(--border-strong)" stroke-width="1.2" />' +
+      '<line x1="62" y1="244" x2="850" y2="244" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3" />' +
+      '<text x="54" y="40" text-anchor="end" font-family="ui-monospace, monospace" font-size="8.6" fill="var(--muted)">+I</text>' +
+      '<text x="54" y="143" text-anchor="end" font-family="ui-monospace, monospace" font-size="8.6" fill="var(--muted)">0 A</text>' +
+      '<text x="54" y="247" text-anchor="end" font-family="ui-monospace, monospace" font-size="8.6" fill="var(--muted)">−I</text>' +
+      '<polyline points="' + pts[0].join(" ") + '" fill="none" stroke="' + cols[0] + '" stroke-width="2.6" stroke-linejoin="round" />' +
+      '<polyline points="' + pts[1].join(" ") + '" fill="none" stroke="' + cols[1] + '" stroke-width="2.6" stroke-linejoin="round" />' +
+      '<polyline points="' + pts[2].join(" ") + '" fill="none" stroke="' + cols[2] + '" stroke-width="2.6" stroke-linejoin="round" />' +
+      '<text x="68" y="22" font-family="ui-monospace, monospace" font-size="9.2" font-weight="700" fill="' + cols[0] + '">' + lbls[0] + '</text>' +
+      '<text x="230" y="22" font-family="ui-monospace, monospace" font-size="9.2" font-weight="700" fill="' + cols[1] + '">' + lbls[1] + '</text>' +
+      '<text x="415" y="22" font-family="ui-monospace, monospace" font-size="9.2" font-weight="700" fill="' + cols[2] + '">' + lbls[2] + '</text>' +
+      '<text x="848" y="22" text-anchor="end" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--ink)">f = ' + freqHz + ' Hz · ' + (isRegen ? "Reversed Sequence" : "Forward Sequence") + '</text>' +
+      '<text x="456" y="264" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.5" fill="var(--muted)">PWM switching ~10–20 kHz shapes DC battery pulses into smooth 3-phase sine current</text>';
+  }
+
+  function renderTorqueCurve() {
+    var svg = document.getElementById("tq-svg");
+    if (!svg) return;
+    var x0 = 66, w = 780, y0 = 212, h = 166;
+    var evTq = [], evPwr = [], iceTq = [];
+    for (var rpm = 0; rpm <= 15000; rpm += 300) {
+      var x = x0 + (rpm / 15000) * w;
+      var tq = rpm <= 4500 ? 350 : (165000 / ((rpm * 2 * Math.PI) / 60));
+      var kw = (tq * (rpm * 2 * Math.PI / 60)) / 1000;
+      evTq.push(x.toFixed(1) + "," + (y0 - (tq / 380) * h).toFixed(1));
+      evPwr.push(x.toFixed(1) + "," + (y0 - (kw / 190) * h).toFixed(1));
+      if (rpm >= 600 && rpm <= 6600) {
+        var itq = 210 * (1 - Math.pow((rpm - 4000) / 3800, 2) * 0.55);
+        iceTq.push(x.toFixed(1) + "," + (y0 - (itq / 380) * h).toFixed(1));
+      }
+    }
+    var baseX = x0 + (4500 / 15000) * w;
+    svg.innerHTML =
+      '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + (x0 + w) + '" y2="' + y0 + '" stroke="var(--border-strong)" stroke-width="1.4" />' +
+      '<line x1="' + x0 + '" y1="46" x2="' + x0 + '" y2="' + y0 + '" stroke="var(--border-strong)" stroke-width="1.4" />' +
+      '<line x1="' + baseX.toFixed(1) + '" y1="46" x2="' + baseX.toFixed(1) + '" y2="' + y0 + '" stroke="var(--border)" stroke-width="1.2" stroke-dasharray="4 3" />' +
+      '<text x="' + (baseX + 6).toFixed(1) + '" y="62" font-family="ui-monospace, monospace" font-size="8.2" font-weight="700" fill="var(--muted)">Base Speed ~4,500 RPM (Field Weakening →)</text>' +
+      '<polyline points="' + evTq.join(" ") + '" fill="none" stroke="var(--hv)" stroke-width="3" />' +
+      '<polyline points="' + evPwr.join(" ") + '" fill="none" stroke="var(--regen)" stroke-width="2.6" />' +
+      '<polyline points="' + iceTq.join(" ") + '" fill="none" stroke="var(--muted)" stroke-width="2.2" stroke-dasharray="6 4" />' +
+      '<text x="66" y="28" font-family="ui-monospace, monospace" font-size="9.2" font-weight="700" fill="var(--hv)">— EV Torque (350 Nm @ 0 RPM!)</text>' +
+      '<text x="305" y="28" font-family="ui-monospace, monospace" font-size="9.2" font-weight="700" fill="var(--regen)">— EV Power (165 kW plateau)</text>' +
+      '<text x="530" y="28" font-family="ui-monospace, monospace" font-size="9.2" font-weight="700" fill="var(--muted)">- - 4-Cyl ICE Torque (redline 6.6k)</text>' +
+      [0, 3000, 6000, 9000, 12000, 15000].map(function (r) {
+        var rx = x0 + (r / 15000) * w;
+        return '<text x="' + rx.toFixed(1) + '" y="229" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.4" fill="var(--muted)">' + (r === 0 ? "0" : (r / 1000) + "k") + '</text>';
+      }).join("") +
+      '<text x="456" y="244" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.2" fill="var(--muted)">Motor / Engine Speed (RPM)</text>';
+  }
+
+  function renderSorter() {
+    var grid = document.getElementById("sorter-grid"), right = 0;
+    grid.innerHTML = SORT_ITEMS.map(function (it, i) {
+      var p = state.sortPicks[i], cls = p ? (p === it.ans ? "is-right" : "is-wrong") : "";
+      if (p === it.ans) right++;
+      return '<div class="sort-item ' + cls + '"><div class="sort-text">' + it.text + '</div>' +
+        '<div class="sort-btns">' +
+          '<button type="button" class="btn btn-sm" data-s-idx="' + i + '" data-s-val="bms" aria-pressed="' + String(p === "bms") + '">BMS</button>' +
+          '<button type="button" class="btn btn-sm" data-s-idx="' + i + '" data-s-val="inv" aria-pressed="' + String(p === "inv") + '">Inverter</button>' +
+          '<button type="button" class="btn btn-sm" data-s-idx="' + i + '" data-s-val="obc" aria-pressed="' + String(p === "obc") + '">OBC</button>' +
+          '<button type="button" class="btn btn-sm" data-s-idx="' + i + '" data-s-val="dcdc" aria-pressed="' + String(p === "dcdc") + '">DC-DC</button>' +
+        '</div>' + (p ? '<div class="sort-fb">' + (p === it.ans ? "✓ Correct — " : "✕ Review — ") + it.why + '</div>' : '') + '</div>';
+    }).join("");
+    setText("sort-score", right + " / " + SORT_ITEMS.length + " correct");
+    grid.querySelectorAll("[data-s-idx]").forEach(function (b) { b.addEventListener("click", function () { state.sortPicks[Number(b.getAttribute("data-s-idx"))] = b.getAttribute("data-s-val"); renderSorter(); }); });
+  }
+
+  // ===== CHAPTER 3: CHARGING CURVE LAB =====
+  function chgPowerAt(socPct, type, temp) {
+    var tMult = temp === "cold" ? 0.55 : (temp === "hot" ? 0.82 : 1.0);
+    if (type === "l1") return 1.44;
+    if (type === "l2") return 11.52;
+    if (type === "dc400") {
+      var p = socPct <= 50 ? 150 : (socPct <= 80 ? 150 - ((socPct - 50) / 30) * 85 : Math.max(20, 65 - ((socPct - 80) / 20) * 45));
+      return p * tMult;
+    }
+    // dc800
+    var p8 = socPct <= 55 ? 270 : (socPct <= 80 ? 270 - ((socPct - 55) / 25) * 140 : Math.max(28, 130 - ((socPct - 80) / 20) * 102));
+    return p8 * tMult;
+  }
+
+  function renderCharging() {
+    var svg = document.getElementById("chg-svg");
+    if (!svg) return;
+    document.querySelectorAll("[data-chg]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-chg") === state.chgType)); });
+    document.querySelectorAll("[data-temp]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-temp") === state.chgTemp)); });
+
+    if (state.eSoc <= state.sSoc + 5) state.eSoc = clamp(state.sSoc + 5, 65, 100);
+    setText("val-kwh", state.kwh + " kWh");
+    setText("val-s-soc", state.sSoc + "%");
+    setText("val-e-soc", state.eSoc + "%");
+
+    var eff = (state.chgType === "l1" || state.chgType === "l2") ? 0.90 : 0.94;
+    var volt = state.chgType === "l1" ? 120 : (state.chgType === "l2" ? 240 : (state.chgType === "dc800" ? 800 : 400));
+    var totalHr = 0, peakKw = 0;
+    for (var s = state.sSoc; s < state.eSoc; s++) {
+      var kw = chgPowerAt(s + 0.5, state.chgType, state.chgTemp);
+      if (kw > peakKw) peakKw = kw;
+      totalHr += (state.kwh * 0.01) / (kw * eff);
+    }
+    var kwhStored = state.kwh * ((state.eSoc - state.sSoc) / 100);
+    var avgKw = (kwhStored / eff) / Math.max(0.001, totalHr);
+    var totalMin = totalHr * 60;
+    var timeStr = totalMin >= 120 ? (totalHr.toFixed(1) + " hr") : (Math.round(totalMin) + " min");
+    var amps = (peakKw * 1000) / volt;
+
+    setText("chg-time", timeStr);
+    setText("chg-time-sub", state.sSoc + "% → " + state.eSoc + "% SOC");
+    setText("chg-avg", avgKw >= 20 ? (Math.round(avgKw) + " kW") : (avgKw.toFixed(1) + " kW"));
+    setText("chg-peak", "Peak " + (peakKw >= 20 ? Math.round(peakKw) : peakKw.toFixed(1)) + " kW");
+    setText("chg-amps", amps.toFixed(0) + " A");
+    setText("chg-v-sub", "at " + volt + " V " + (state.chgType.indexOf("dc") === 0 ? "DC" : "AC"));
+    setText("chg-mi", Math.round(kwhStored * 3.5) + " mi");
+    setText("chg-kwh-add", kwhStored.toFixed(1) + " kWh stored");
+
+    // Draw chart
+    var x0 = 70, w = 770, y0 = 258, h = 212, yMax = state.chgType === "l1" ? 4 : (state.chgType === "l2" ? 20 : 300);
+    var xOf = function (soc) { return x0 + (soc / 100) * w; };
+    var yOf = function (kw) { return y0 - (clamp(kw, 0, yMax) / yMax) * h; };
+    var pts = [], fillPts = [xOf(state.sSoc).toFixed(1) + "," + y0];
+    for (var k = 0; k <= 100; k += 2) {
+      var p = chgPowerAt(k, state.chgType, state.chgTemp);
+      pts.push(xOf(k).toFixed(1) + "," + yOf(p).toFixed(1));
+      if (k >= state.sSoc && k <= state.eSoc) fillPts.push(xOf(k).toFixed(1) + "," + yOf(p).toFixed(1));
+    }
+    fillPts.push(xOf(state.eSoc).toFixed(1) + "," + y0);
+    var grid = "";
+    for (var g = 0; g <= 4; g++) {
+      var gv = (yMax / 4) * g, gy = yOf(gv);
+      grid += '<line x1="' + x0 + '" y1="' + gy.toFixed(1) + '" x2="' + (x0 + w) + '" y2="' + gy.toFixed(1) + '" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3" />' +
+              '<text x="' + (x0 - 8) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end" font-family="ui-monospace, monospace" font-size="8.4" fill="var(--muted)">' + Math.round(gv) + '</text>';
+    }
+    var x80 = xOf(80);
+    svg.innerHTML = grid +
+      '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + (x0 + w) + '" y2="' + y0 + '" stroke="var(--border-strong)" stroke-width="1.4" />' +
+      '<line x1="' + x0 + '" y1="46" x2="' + x0 + '" y2="' + y0 + '" stroke="var(--border-strong)" stroke-width="1.4" />' +
+      '<polygon points="' + fillPts.join(" ") + '" fill="var(--hv-soft)" opacity="0.72" />' +
+      '<polyline points="' + pts.join(" ") + '" fill="none" stroke="var(--hv)" stroke-width="3" stroke-linejoin="round" />' +
+      '<line x1="' + x80.toFixed(1) + '" y1="46" x2="' + x80.toFixed(1) + '" y2="' + y0 + '" stroke="var(--regen)" stroke-width="1.5" stroke-dasharray="5 3" />' +
+      '<text x="' + (x80 - 6).toFixed(1) + '" y="62" text-anchor="end" font-family="ui-monospace, monospace" font-size="8.4" font-weight="700" fill="var(--regen)">80% DCFC Sweet Spot</text>' +
+      '<text x="' + (x0 + 8) + '" y="26" font-family="ui-monospace, monospace" font-size="9.4" font-weight="700" fill="var(--ink)">CHARGE POWER (kW) vs. STATE OF CHARGE (%)</text>' +
+      '<text x="' + (x0 + w) + '" y="26" text-anchor="end" font-family="ui-monospace, monospace" font-size="8.8" font-weight="700" fill="var(--hv)">' + (state.chgTemp === "cold" ? "COLD DERATED (55%)" : (state.chgTemp === "hot" ? "THERMAL CAP (82%)" : "IDEAL TEMP (100%)")) + '</text>' +
+      [0, 20, 40, 60, 80, 100].map(function (sc) {
+        return '<text x="' + xOf(sc).toFixed(1) + '" y="276" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.4" fill="var(--muted)">' + sc + '%</text>';
+      }).join("") +
+      '<text x="455" y="294" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.4" fill="var(--muted)">Battery State of Charge (SOC %)</text>';
+  }
+
+  // ===== CHAPTER 4: HV SAFETY, LOTO & ISOLATION =====
+  function renderSafety() {
+    var box = document.getElementById("loto-steps");
+    box.innerHTML = LOTO_STEPS.map(function (st, i) {
+      return '<button type="button" class="loto-btn' + (i < state.lotoStep ? " is-done" : "") + '" data-loto="' + i + '" aria-pressed="' + String(i === state.lotoStep) + '">' +
+        '<small>' + st.k + (i < state.lotoStep ? " ✓" : "") + '</small><strong>' + st.title + '</strong></button>';
+    }).join("");
+    box.querySelectorAll("[data-loto]").forEach(function (b) { b.addEventListener("click", function () { state.lotoStep = Number(b.getAttribute("data-loto")); renderSafety(); }); });
+
+    // Log-ish mapping for slider 50..5000 -> 50 kΩ .. 500 MΩ
+    var rKohm = state.isoVal <= 500 ? state.isoVal : Math.round(500 * Math.pow(10, ((state.isoVal - 500) / 4500) * 3));
+    var rStr = rKohm >= 1000 ? (rKohm / 1000).toFixed(rKohm >= 10000 ? 0 : 1) + " MΩ" : rKohm + " kΩ";
+    var minKohm = (500 * state.isoVolt) / 1000;
+    var isFail = rKohm < minKohm;
+    var isWarn = !isFail && rKohm < 1000;
+    var leakMa = (state.isoVolt / (rKohm * 1000)) * 1000;
+
+    setText("val-iso", rStr);
+    setText("val-iso-volt", state.isoVolt + " V Pack → ≥ " + minKohm + " kΩ");
+    document.querySelectorAll("[data-isov]").forEach(function (b) { b.setAttribute("aria-pressed", String(Number(b.getAttribute("data-isov")) === state.isoVolt)); });
+    setText("iso-min", minKohm + " kΩ");
+    setText("iso-leak", leakMa.toFixed(leakMa < 0.1 ? 2 : 2) + " mA");
+    setText("iso-status", isFail ? "FAULT (< SPEC)" : (isWarn ? "MARGINAL (WARN)" : "PASS (HEALTHY)"));
+    setText("iso-sub", isFail ? "Lock out! P0AA6 danger" : (isWarn ? "Check moisture / coolant" : "Well above OEM spec"));
+    document.getElementById("iso-stat-box").className = "kpi-box " + (isFail ? "is-bad" : (isWarn ? "is-lv" : "is-regen"));
+
+    // Draw Safe Depower Schematic SVG
+    var msdOpen = state.lotoStep >= 2;
+    var capSafe = state.lotoStep >= 3;
+    var meterOn = state.lotoStep >= 4;
+    var capV = msdOpen ? (capSafe ? "0.2 V (SAFE)" : "340 V → Bleeding") : state.isoVolt + " V LIVE!";
+    var st = LOTO_STEPS[state.lotoStep];
+    document.getElementById("safe-svg").innerHTML =
+      '<text x="28" y="26" font-family="ui-monospace, monospace" font-size="9.4" font-weight="700" fill="var(--hv)">' + st.k + ' · ' + st.title.toUpperCase() + '</text>' +
+      // HV Pack + MSD
+      '<rect x="34" y="54" width="218" height="148" rx="8" fill="var(--hv-soft)" stroke="var(--hv)" stroke-width="2" />' +
+      '<text x="143" y="76" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="var(--hv)">HV BATTERY (' + state.isoVolt + ' V)</text>' +
+      // MSD Plug
+      '<rect x="88" y="' + (msdOpen ? "92" : "108") + '" width="110" height="36" rx="5" fill="var(--bench-face)" stroke="' + (msdOpen ? "var(--ok)" : "var(--hv)") + '" stroke-width="2" />' +
+      '<text x="143" y="' + (msdOpen ? "114" : "130") + '" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.6" font-weight="700" fill="' + (msdOpen ? "var(--ok)" : "var(--hv)") + '">' + (msdOpen ? "MSD PULLED ✓" : "MSD SEATED") + '</text>' +
+      '<text x="143" y="182" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.2" fill="var(--muted)">HVIL: ' + (msdOpen ? "OPEN (SAFE)" : "CLOSED") + '</text>' +
+      // Main Contactors + Pre-charge Resistor
+      '<line x1="252" y1="92" x2="368" y2="92" stroke="var(--hv)" stroke-width="4" />' +
+      '<line x1="252" y1="166" x2="368" y2="166" stroke="var(--hv)" stroke-width="4" />' +
+      '<line x1="368" y1="92" x2="' + (msdOpen ? "406" : "416") + '" y2="' + (msdOpen ? "72" : "92") + '" stroke="' + (msdOpen ? "var(--ok)" : "var(--risk)") + '" stroke-width="3.6" stroke-linecap="round" />' +
+      '<line x1="368" y1="166" x2="' + (msdOpen ? "406" : "416") + '" y2="' + (msdOpen ? "184" : "166") + '" stroke="' + (msdOpen ? "var(--ok)" : "var(--risk)") + '" stroke-width="3.6" stroke-linecap="round" />' +
+      '<text x="392" y="114" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.5" font-weight="700" fill="var(--muted)">PRE-CHARGE</text>' +
+      '<rect x="352" y="121" width="80" height="14" rx="3" fill="var(--subtle)" stroke="var(--border-strong)" />' +
+      '<text x="392" y="131" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7" font-weight="700" fill="var(--ink)">R_pre = 20–50 Ω</text>' +
+      // Inverter DC Bus Capacitors
+      '<line x1="416" y1="92" x2="540" y2="92" stroke="var(--hv)" stroke-width="4" />' +
+      '<line x1="416" y1="166" x2="540" y2="166" stroke="var(--hv)" stroke-width="4" />' +
+      '<rect x="520" y="64" width="150" height="130" rx="8" fill="var(--ac-soft)" stroke="var(--ac)" stroke-width="1.8" />' +
+      '<text x="595" y="86" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.8" font-weight="700" fill="var(--ac)">INVERTER DC BUS</text>' +
+      '<line x1="564" y1="114" x2="626" y2="114" stroke="var(--ink)" stroke-width="3" />' +
+      '<line x1="564" y1="126" x2="626" y2="126" stroke="var(--ink)" stroke-width="3" />' +
+      '<text x="595" y="156" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="' + (capSafe ? "var(--ok)" : "var(--risk)") + '">' + capV + '</text>' +
+      '<text x="595" y="176" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.4" fill="var(--muted)">Filter Capacitors</text>' +
+      // CAT III 1000V Meter
+      '<rect x="706" y="72" width="144" height="114" rx="8" fill="' + (meterOn ? "var(--ok-soft)" : "var(--bench-face)") + '" stroke="' + (meterOn ? "var(--ok)" : "var(--border-strong)") + '" stroke-width="2" />' +
+      '<text x="778" y="96" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.2" font-weight="700" fill="var(--muted)">CAT III 1000 V DMM</text>' +
+      '<text x="778" y="130" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="' + (meterOn ? "var(--ok)" : "var(--ink)") + '">' + (meterOn ? "0.0 V" : "WAIT") + '</text>' +
+      '<text x="778" y="154" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.6" font-weight="700" fill="var(--muted)">' + (meterOn ? "LIVE-DEAD-LIVE OK ✓" : "Complete Step 05") + '</text>' +
+      '<line x1="670" y1="100" x2="706" y2="100" stroke="' + (meterOn ? "var(--ok)" : "var(--border)") + '" stroke-width="2" stroke-dasharray="4 3" />' +
+      '<line x1="670" y1="158" x2="706" y2="158" stroke="' + (meterOn ? "var(--ok)" : "var(--border)") + '" stroke-width="2" stroke-dasharray="4 3" />' +
+      // Bottom guidance banner
+      '<rect x="34" y="216" width="816" height="36" rx="6" fill="var(--subtle)" stroke="var(--border)" />' +
+      '<text x="442" y="238" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.2" font-weight="600" fill="var(--ink)">' + st.desc.replace(/<[^>]+>/g, "") + '</text>';
+  }
+
+  // ===== CHAPTER 5: DIAGNOSTICS =====
+  function scanToolSvg(c) {
+    var p = c.pids;
+    var row = function (x, y, lbl, val, bad) {
+      return '<rect x="' + x + '" y="' + y + '" width="136" height="44" rx="5" fill="' + (bad ? "var(--risk-soft)" : "var(--bench-face)") + '" stroke="' + (bad ? "var(--risk)" : "var(--border)") + '" stroke-width="1.3" />' +
+        '<text x="' + (x + 10) + '" y="' + (y + 16) + '" font-family="ui-monospace, monospace" font-size="7.6" font-weight="700" fill="var(--muted)">' + lbl + '</text>' +
+        '<text x="' + (x + 10) + '" y="' + (y + 34) + '" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="' + (bad ? "var(--risk)" : "var(--ink)") + '">' + val + '</text>';
+    };
+    return '<svg viewBox="0 0 462 152" role="img" aria-label="EV scan tool live PID snapshot for ' + c.title + '">' +
+      '<rect x="2" y="2" width="458" height="148" rx="8" fill="var(--subtle)" stroke="var(--border-strong)" stroke-width="1.4" />' +
+      '<text x="16" y="22" font-family="ui-monospace, monospace" font-size="8.6" font-weight="700" fill="var(--hv)">EV SCAN TOOL · ' + p.dtc + '</text>' +
+      row(14, 34, "HV PACK V", p.packV, false) +
+      row(162, 34, "DC BUS V", p.busV, p.busV === "14 V") +
+      row(310, 34, "ISOLATION", p.iso, p.iso.indexOf("85") === 0) +
+      row(14, 90, "HVIL LOOP", p.hvil, p.hvil === "OPEN") +
+      row(162, 90, "CELL ΔV", p.cellDv, p.cellDv.indexOf("410") === 0) +
+      row(310, 90, "12 V AUX", p.aux12, p.aux12.indexOf("7.") === 0) +
+    '</svg>';
+  }
+
+  function renderDiag() {
+    var tabs = document.getElementById("case-tabs");
+    tabs.innerHTML = DIAG_CASES.map(function (c, i) {
+      var pick = state.casePicks[i];
+      var solved = pick !== undefined && c.opts[pick].ok;
+      return '<button type="button" class="case-btn' + (solved ? " is-solved" : "") + '" role="tab" aria-selected="' + String(i === state.caseIdx) + '" data-case="' + i + '">' +
+        '<small>' + c.label + '</small><strong>' + c.title + '</strong></button>';
+    }).join("");
+    tabs.querySelectorAll("[data-case]").forEach(function (b) { b.addEventListener("click", function () { state.caseIdx = Number(b.getAttribute("data-case")); renderDiag(); }); });
+
+    var c = DIAG_CASES[state.caseIdx], pick = state.casePicks[state.caseIdx];
+    var stage = document.getElementById("diag-stage");
+    stage.innerHTML = '<div class="diag-grid">' +
+      '<div class="diag-card"><h3>' + c.label + ': ' + c.title + '</h3><p>' + c.symptom + '</p><div style="margin-top:0.85rem;">' + scanToolSvg(c) + '</div></div>' +
+      '<div class="diag-card"><h3>Select the Root Cause</h3><p>Match the highlighted out-of-spec PID to the exact EV subsystem fault.</p><div class="diag-opts">' +
+        c.opts.map(function (o, oi) {
+          var cls = pick !== undefined ? (o.ok ? "is-correct" : (oi === pick ? "is-wrong" : "")) : "";
+          return '<button type="button" class="diag-opt ' + cls + '" data-opt="' + oi + '">' + o.label + '</button>';
+        }).join("") + '</div>' +
+        (pick !== undefined ? '<div class="callout ' + (c.opts[pick].ok ? "is-ok" : "is-bad") + '"><strong>' + (c.opts[pick].ok ? "✓ Accurate Diagnosis — " : "✕ Re-check the PIDs — ") + '</strong>' + c.opts[pick].why + '</div>' : '') +
+      '</div></div>';
+    stage.querySelectorAll("[data-opt]").forEach(function (b) { b.addEventListener("click", function () { state.casePicks[state.caseIdx] = Number(b.getAttribute("data-opt")); renderDiag(); }); });
+  }
+
+  // ===== CHAPTER 6: MASTERY QUIZ =====
+  function renderQuiz() {
+    var grid = document.getElementById("quiz-grid"), answered = 0, correct = 0;
+    grid.innerHTML = QUIZ.map(function (q, qi) {
+      var pick = state.quiz[qi];
+      if (pick !== undefined) { answered++; if (pick === q.ans) correct++; }
+      return '<div class="q-card"><div class="q-tag">' + q.tag + '</div><div class="q-stem">' + q.q + '</div><div class="q-choices">' +
+        q.choices.map(function (ch, ci) {
+          var cls = pick !== undefined ? (ci === q.ans ? "is-correct" : (ci === pick ? "is-wrong" : "")) : "";
+          return '<button type="button" class="q-choice ' + cls + '" data-qi="' + qi + '" data-ci="' + ci + '">' + ch + '</button>';
+        }).join("") + '</div>' + (pick !== undefined ? '<div class="q-explain"><strong>' + (pick === q.ans ? "✓ Correct" : "✕ Review") + ':</strong> ' + q.explain + '</div>' : '') + '</div>';
+    }).join("");
+    setText("quiz-score", answered + " / " + QUIZ.length + " answered · " + correct + " correct");
+    document.getElementById("quiz-meter-fill").style.width = ((correct / QUIZ.length) * 100).toFixed(1) + "%";
+    grid.querySelectorAll("[data-qi]").forEach(function (b) { b.addEventListener("click", function () { state.quiz[Number(b.getAttribute("data-qi"))] = Number(b.getAttribute("data-ci")); renderQuiz(); }); });
+  }
+
+  // ===== WIRING =====
+  document.getElementById("btn-theme").addEventListener("click", function () { state.theme = state.theme === "dark" ? "light" : "dark"; applyPrefs(); });
+  document.getElementById("btn-access").addEventListener("click", function () { var p = document.getElementById("access-panel"), open = p.hidden; p.hidden = !open; document.getElementById("btn-access").setAttribute("aria-expanded", String(open)); });
+  document.getElementById("btn-labels").addEventListener("click", function () { state.labels = !state.labels; applyPrefs(); });
+  document.querySelectorAll("button[data-size]").forEach(function (b) { b.addEventListener("click", function () { state.size = b.getAttribute("data-size"); applyPrefs(); }); });
+  document.querySelectorAll("button[data-space]").forEach(function (b) { b.addEventListener("click", function () { state.space = b.getAttribute("data-space"); applyPrefs(); }); });
+  document.querySelectorAll("button[data-motion]").forEach(function (b) { b.addEventListener("click", function () { state.motion = b.getAttribute("data-motion"); applyPrefs(); }); });
+
+  document.querySelectorAll(".tab[data-tab]").forEach(function (tb) {
+    tb.addEventListener("click", function () { setTab(Number(tb.getAttribute("data-tab"))); });
+    tb.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); setTab((state.activeTab + 1) % TOTAL_TABS); document.getElementById("tab-" + state.activeTab).focus(); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); setTab((state.activeTab + TOTAL_TABS - 1) % TOTAL_TABS); document.getElementById("tab-" + state.activeTab).focus(); }
+    });
+  });
+  document.querySelectorAll("[data-goto]").forEach(function (b) { b.addEventListener("click", function () { setTab(Number(b.getAttribute("data-goto")), true); }); });
+
+  // Ch 1 controls
+  document.querySelectorAll("[data-mode]").forEach(function (b) { b.addEventListener("click", function () { state.mode = b.getAttribute("data-mode"); renderBench(); }); });
+  document.querySelectorAll("[data-volt]").forEach(function (b) { b.addEventListener("click", function () { state.volt = Number(b.getAttribute("data-volt")); renderBench(); }); });
+  document.getElementById("sl-pwr").addEventListener("input", function (e) { state.pwr = Number(e.target.value); renderBench(); });
+  document.getElementById("sl-soc").addEventListener("input", function (e) { state.soc = Number(e.target.value); renderBench(); });
+  document.querySelectorAll("#bench-svg .part-node").forEach(function (g) {
+    g.addEventListener("click", function () { setActivePart(Number(g.getAttribute("data-part"))); });
+    g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setActivePart(Number(g.getAttribute("data-part"))); } });
+  });
+
+  // Ch 2 controls
+  document.querySelectorAll("[data-inv]").forEach(function (b) { b.addEventListener("click", function () { state.invMode = b.getAttribute("data-inv"); renderInverter(); }); });
+  document.getElementById("sl-inv-rpm").addEventListener("input", function (e) { state.invRpm = Number(e.target.value); renderInverter(); });
+  document.getElementById("sl-inv-tq").addEventListener("input", function (e) { state.invTq = Number(e.target.value); renderInverter(); });
+
+  // Ch 3 controls
+  document.querySelectorAll("[data-chg]").forEach(function (b) { b.addEventListener("click", function () { state.chgType = b.getAttribute("data-chg"); renderCharging(); }); });
+  document.querySelectorAll("[data-temp]").forEach(function (b) { b.addEventListener("click", function () { state.chgTemp = b.getAttribute("data-temp"); renderCharging(); }); });
+  document.getElementById("sl-kwh").addEventListener("input", function (e) { state.kwh = Number(e.target.value); renderCharging(); });
+  document.getElementById("sl-s-soc").addEventListener("input", function (e) { state.sSoc = Number(e.target.value); renderCharging(); });
+  document.getElementById("sl-e-soc").addEventListener("input", function (e) { state.eSoc = Number(e.target.value); renderCharging(); });
+
+  // Ch 4 controls
+  document.getElementById("sl-iso").addEventListener("input", function (e) { state.isoVal = Number(e.target.value); renderSafety(); });
+  document.querySelectorAll("[data-isov]").forEach(function (b) { b.addEventListener("click", function () { state.isoVolt = Number(b.getAttribute("data-isov")); renderSafety(); }); });
+
+  document.getElementById("btn-reset-quiz").addEventListener("click", function () { state.quiz = {}; renderQuiz(); });
+
+  // Init
+  applyPrefs();
+  renderPartsList();
+  renderBench();
+  renderInverter();
+  renderTorqueCurve();
+  renderSorter();
+  renderCharging();
+  renderSafety();
+  renderDiag();
+  renderQuiz();
+  setTab(0);
+  if (typeof requestAnimationFrame === "function") requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
