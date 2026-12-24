@@ -18,7 +18,8 @@ Interactive lessons and demos for psychology, sociology, English, the arts, econ
 - [Noun Navigator: Types of Nouns](https://jjirik77.github.io/subject_lessons/nouns.html)
 - [AI Artist's Toolkit](https://jjirik77.github.io/subject_lessons/ai_artist.html)
 - [Velocity of Money](https://jjirik77.github.io/subject_lessons/velocity_of_money.html)
-- [HVAC Master Academy](https://jjirik77.github.io/subject_lessons/hvac.html)
+- [Heat Pump System Anatomy](https://jjirik77.github.io/subject_lessons/hvac.html)
+- [Aircraft Electrical Power System Simulator](https://jjirik77.github.io/subject_lessons/aircraft_electrical.html)
 - [Logical vs. Physical Architecture](https://jjirik77.github.io/subject_lessons/architecture_diagrams.html)
 - [Classroom Timer](https://jjirik77.github.io/subject_lessons/classroom_timer.html)
 
