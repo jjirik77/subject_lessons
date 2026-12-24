@@ -1,0 +1,1406 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-spacing="standard" data-motion="standard" style="font-size:100%">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hybrid Power-Split &amp; Planetary Gearset (eCVT)</title>
+<meta name="description" content="A standalone ASE L3-aligned CTE interactive bench featuring a live animated planetary gearset (78T/30T), collinear speed nomograph, Series vs. Parallel vs. Power-Split comparison, torque-split conservation lab, hybrid energy flow, and 6 diagnostic fault cases." />
+<meta property="og:title" content="Hybrid Power-Split &amp; Planetary Gearset (eCVT)" />
+<meta property="og:description" content="Master the Toyota/Ford eCVT planetary gearset with exact Willis speed equations, live MG1/ICE/MG2 nomograph, 72.2% / 27.8% torque split, Atkinson-cycle efficiency, and 6 ASE L3 scan-tool cases." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>
+  :root {
+    --bg: #F3F5F4;
+    --surface: #FCFCFB;
+    --subtle: #E6ECE9;
+    --grid-dot: #C0CCC6;
+    --border: #BAC7C0;
+    --border-strong: #4A5E56;
+    --ink: #131B18;
+    --muted: #455650;
+    --bench-face: #FFFFFF;
+    --accent: #0D6A49;
+    --accent-hover: #095238;
+    --accent-soft: #E0F2EB;
+    --accent-btn: #0D6A49;
+    --accent-btn-hover: #095238;
+    --accent-btn-ink: #FFFFFF;
+    --ice: #B53A24;
+    --ice-soft: #FBE9E5;
+    --mg1: #C4520B;
+    --mg1-soft: #FDEEE3;
+    --mg2: #12658C;
+    --mg2-soft: #E1EFF6;
+    --bat: #0D6A49;
+    --bat-fill: #179166;
+    --bat-soft: #E0F2EB;
+    --warn: #8C5808;
+    --warn-soft: #FAF0DC;
+    --ok: #0D6A49;
+    --ok-soft: #E0F2EB;
+    --risk: #B62E1F;
+    --risk-soft: #FCE8E6;
+    --focus: #0D6A49;
+    --shadow-sm: 0 2px 8px rgba(19, 27, 24, 0.05);
+    --shadow-md: 0 12px 32px rgba(19, 27, 24, 0.08);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --line: 1.62;
+    --para-gap: 0.95rem;
+    --font-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --maxw: 1120px;
+  }
+
+  html[data-theme="dark"] {
+    --bg: #0B110E;
+    --surface: #121A16;
+    --subtle: #1A2420;
+    --grid-dot: #26352F;
+    --border: #2F4039;
+    --border-strong: #7E998E;
+    --ink: #ECF3F0;
+    --muted: #AEC2B9;
+    --bench-face: #17211C;
+    --accent: #64D6AA;
+    --accent-hover: #89E2BF;
+    --accent-soft: #113024;
+    --accent-btn: #167954;
+    --accent-btn-hover: #0D6A49;
+    --accent-btn-ink: #FFFFFF;
+    --ice: #F5907E;
+    --ice-soft: #3A1C16;
+    --mg1: #FF9F5E;
+    --mg1-soft: #382012;
+    --mg2: #72C3EE;
+    --mg2-soft: #122938;
+    --bat: #64D6AA;
+    --bat-fill: #24A877;
+    --bat-soft: #113024;
+    --warn: #F2C366;
+    --warn-soft: #312510;
+    --ok: #64D6AA;
+    --ok-soft: #113024;
+    --risk: #F79184;
+    --risk-soft: #3A1916;
+    --focus: #64D6AA;
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.34);
+    --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.48);
+  }
+
+  html[data-spacing="relaxed"] { --line: 1.85; --para-gap: 1.25rem; letter-spacing: 0.015em; }
+  html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-motion="reduced"] *::after {
+    animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-motion="standard"] *, html[data-motion="standard"] *::before, html[data-motion="standard"] *::after {
+      animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); line-height: var(--line); min-height: 100vh; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.15; letter-spacing: -0.015em; color: var(--ink); text-wrap: balance; margin: 0; }
+  p { margin: 0 0 var(--para-gap) 0; } p:last-child { margin-bottom: 0; }
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .skip-link { position: absolute; left: -9999px; top: 0; background: var(--accent-btn); color: var(--accent-btn-ink); padding: 0.8rem 1.2rem; font-weight: 700; z-index: 9999; border-radius: 0 0 var(--radius-sm) 0; }
+  .skip-link:focus { left: 0; outline: 3px solid var(--focus); outline-offset: 2px; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+  /* Minimal Title-Free Sticky Top Bar */
+  .topbar { position: sticky; top: 0; z-index: 40; background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+  .topbar-inner { max-width: var(--maxw); margin: 0 auto; padding: 0.55rem 1.25rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.55rem; }
+  .topbar-actions { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+  .access-panel { border-top: 1px solid var(--border); background: var(--subtle); }
+  .access-panel[hidden] { display: none; }
+  .access-inner { max-width: var(--maxw); margin: 0 auto; padding: 0.85rem 1.25rem; display: flex; flex-wrap: wrap; gap: 0.9rem 1.4rem; align-items: center; }
+  .access-group { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+  .access-label { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-right: 0.25rem; }
+  .progress-wrap { height: 3px; background: var(--subtle); width: 100%; overflow: hidden; }
+  .progress-fill { height: 100%; width: 16.67%; background: var(--accent); transition: width 240ms ease; }
+
+  /* Buttons */
+  .btn {
+    appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+    min-height: 40px; padding: 0.45rem 0.9rem; border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
+    font-family: var(--font-sans); font-size: 0.86rem; font-weight: 600; line-height: 1.2; cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease; white-space: nowrap;
+  }
+  .btn:hover { background: var(--subtle); border-color: var(--ink); }
+  .btn-sm { min-height: 36px; padding: 0.35rem 0.72rem; font-size: 0.81rem; }
+  .btn-ghost { border-color: var(--border); background: transparent; }
+  .btn-primary { background: var(--accent-btn); border-color: var(--accent-btn); color: var(--accent-btn-ink); }
+  .btn-primary:hover { background: var(--accent-btn-hover); border-color: var(--accent-btn-hover); }
+  .btn[aria-pressed="true"] { background: var(--accent-btn); border-color: var(--accent-btn); color: var(--accent-btn-ink); }
+
+  /* Shell & Hero */
+  .shell { max-width: var(--maxw); margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  .hero { max-width: 76ch; margin-bottom: 1.55rem; }
+  .hero-kicker { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.55rem; }
+  .hero h1 { font-size: clamp(2.05rem, 4.1vw, 3.05rem); margin-bottom: 0.75rem; }
+  .hero-lead { font-size: 1.04rem; color: var(--muted); max-width: 66ch; margin-bottom: 0; }
+
+  /* 6-Chapter Tabs */
+  .tablist-wrap { margin-bottom: 1.25rem; }
+  .tablist { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.5rem; }
+  .tab {
+    appearance: none; text-align: left; background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 0.72rem 0.8rem; cursor: pointer; min-height: 70px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 0.3rem;
+    color: var(--ink); transition: border-color 140ms ease, background-color 140ms ease;
+  }
+  .tab:hover { border-color: var(--border-strong); background: var(--subtle); }
+  .tab[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 -3px 0 var(--accent); }
+  .tab-num { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; color: var(--accent); }
+  .tab-label { font-size: 0.82rem; font-weight: 600; line-height: 1.24; color: inherit; }
+  .tab.is-visited .tab-num::after { content: " ✓"; color: var(--ok); }
+  .tablist-meta { margin-top: 0.55rem; display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; font-family: var(--font-mono); font-size: 0.76rem; color: var(--muted); flex-wrap: wrap; }
+
+  /* Panels */
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-md); overflow: hidden; }
+  .panel[hidden] { display: none; }
+  .panel-head { padding: 1.45rem 1.7rem 1.1rem; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem; }
+  .panel-kicker { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.07em; color: var(--accent); margin-bottom: 0.25rem; }
+  .panel-head h2 { font-size: clamp(1.38rem, 2.5vw, 1.78rem); }
+  .panel-head p { margin: 0.35rem 0 0; font-size: 0.94rem; color: var(--muted); max-width: 66ch; }
+  .panel-body { padding: 1.45rem 1.7rem 1.7rem; }
+
+  /* Toolbars & Bench */
+  .toolbar-row { display: flex; flex-wrap: wrap; gap: 0.65rem 1.1rem; align-items: center; justify-content: space-between; margin-bottom: 1rem; padding: 0.75rem 0.9rem; background: var(--subtle); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+  .tool-group { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+  .tool-label { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); margin-right: 0.2rem; }
+  .bench-frame {
+    position: relative; background: radial-gradient(var(--grid-dot) 1.05px, transparent 1.05px);
+    background-size: 16px 16px; background-color: var(--bg);
+    border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.85rem; overflow: hidden;
+  }
+  .bench-frame svg { display: block; width: 100%; height: auto; }
+  .part-node { cursor: pointer; }
+  .part-node .part-ring { opacity: 0; transition: opacity 160ms ease; }
+  .part-node:hover .part-ring, .part-node.is-active .part-ring, .part-node:focus-visible .part-ring { opacity: 1; }
+  .part-node:focus-visible { outline: none; }
+  .hide-labels .annot { opacity: 0; pointer-events: none; }
+
+  @keyframes flowDash { to { stroke-dashoffset: -28; } }
+  @keyframes flowDashRev { to { stroke-dashoffset: 28; } }
+  .flow-anim { stroke-dasharray: 8 6; animation: flowDash 0.85s linear infinite; }
+  .flow-anim.is-rev { animation: flowDashRev 0.85s linear infinite; }
+  .flow-anim.is-off { animation: none; opacity: 0.22; }
+
+  /* Active Step Strip */
+  .step-strip {
+    margin-top: 1rem; padding: 1rem 1.15rem; border: 1px solid var(--border);
+    border-radius: var(--radius-sm); background: var(--bench-face);
+    display: grid; grid-template-columns: auto 1fr auto; gap: 0.85rem 1.1rem; align-items: center;
+  }
+  .step-index { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 6px; padding: 0.32rem 0.58rem; white-space: nowrap; }
+  .step-copy h3 { font-size: 1.06rem; margin-bottom: 0.22rem; }
+  .step-copy p { font-size: 0.91rem; color: var(--muted); margin: 0; }
+  .step-metric { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .step-metric strong { display: block; font-size: 1.08rem; font-weight: 700; color: var(--ink); }
+  .step-metric small { font-size: 0.74rem; color: var(--muted); }
+
+  /* Sliders & KPIs */
+  .deck { margin-top: 1rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
+  .deck-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ctrl-box { background: var(--subtle); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.85rem 0.95rem; }
+  .ctrl-box label { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; font-size: 0.83rem; font-weight: 600; margin-bottom: 0.45rem; }
+  .ctrl-val { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 0.92rem; font-weight: 700; color: var(--accent); }
+  .ctrl-val.ice { color: var(--ice); } .ctrl-val.mg1 { color: var(--mg1); } .ctrl-val.mg2 { color: var(--mg2); }
+  .ctrl-box input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; min-height: 24px; }
+  .ctrl-hint { margin-top: 0.28rem; font-size: 0.78rem; color: var(--muted); }
+
+  .kpi-row { margin-top: 0.9rem; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.55rem; }
+  .kpi-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .kpi-box { background: var(--bench-face); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.65rem 0.72rem; }
+  .kpi-box small { display: block; font-family: var(--font-mono); font-size: 0.69rem; font-weight: 700; letter-spacing: 0.04em; color: var(--muted); }
+  .kpi-box strong { display: block; font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 1.05rem; font-weight: 700; color: var(--ink); margin-top: 0.14rem; }
+  .kpi-box span { display: block; font-size: 0.73rem; color: var(--muted); margin-top: 0.08rem; }
+  .kpi-box.is-ice { border-color: var(--ice); background: var(--ice-soft); } .kpi-box.is-ice strong { color: var(--ice); }
+  .kpi-box.is-mg1 { border-color: var(--mg1); background: var(--mg1-soft); } .kpi-box.is-mg1 strong { color: var(--mg1); }
+  .kpi-box.is-mg2 { border-color: var(--mg2); background: var(--mg2-soft); } .kpi-box.is-mg2 strong { color: var(--mg2); }
+  .kpi-box.is-ok { border-color: var(--ok); background: var(--ok-soft); } .kpi-box.is-ok strong { color: var(--ok); }
+  .kpi-box.is-warn { border-color: var(--warn); background: var(--warn-soft); } .kpi-box.is-warn strong { color: var(--warn); }
+  .kpi-box.is-bad { border-color: var(--risk); background: var(--risk-soft); } .kpi-box.is-bad strong { color: var(--risk); }
+
+  .status-flag { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: var(--ok); }
+  .status-flag.warn { color: var(--warn); } .status-flag.bad { color: var(--risk); }
+
+  .hyb-legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.05rem; margin-top: 0.6rem; font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
+  .hyb-legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .hyb-dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+
+  .parts-list { margin-top: 1.15rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.65rem; }
+  .part-card { text-align: left; background: var(--bench-face); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.8rem 0.88rem; cursor: pointer; color: var(--ink); }
+  .part-card:hover { border-color: var(--border-strong); }
+  .part-card.is-active { border-color: var(--accent); background: var(--accent-soft); }
+  .part-card-num { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--accent); }
+  .part-card-title { font-size: 0.9rem; font-weight: 700; margin: 0.16rem 0; }
+  .part-card-sub { font-size: 0.78rem; color: var(--muted); line-height: 1.38; }
+
+  .callout { margin-top: 1.05rem; padding: 0.95rem 1.05rem; border-radius: var(--radius-sm); border-left: 4px solid var(--accent); background: var(--accent-soft); font-size: 0.91rem; }
+  .callout.is-mg1 { border-left-color: var(--mg1); background: var(--mg1-soft); }
+  .callout.is-warn { border-left-color: var(--warn); background: var(--warn-soft); }
+  .callout.is-bad { border-left-color: var(--risk); background: var(--risk-soft); }
+  .callout.is-ok { border-left-color: var(--ok); background: var(--ok-soft); }
+
+  /* Sorter */
+  .sorter-head { margin-top: 1.35rem; display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.7rem; }
+  .sorter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+  .sort-item { background: var(--bench-face); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.8rem 0.9rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .sort-item.is-right { border-color: var(--ok); background: var(--ok-soft); }
+  .sort-item.is-wrong { border-color: var(--risk); background: var(--risk-soft); }
+  .sort-text { font-size: 0.89rem; font-weight: 600; line-height: 1.38; }
+  .sort-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .sort-fb { font-size: 0.8rem; color: var(--muted); line-height: 1.35; }
+
+  /* Table */
+  .ref-table-wrap { margin-top: 1.15rem; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+  .ref-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; background: var(--bench-face); }
+  .ref-table th, .ref-table td { padding: 0.68rem 0.8rem; text-align: left; border-bottom: 1px solid var(--border); }
+  .ref-table th { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); background: var(--subtle); }
+  .ref-table tr:last-child td { border-bottom: none; }
+
+  /* Diagnostics */
+  .case-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin-bottom: 1rem; }
+  .case-btn { text-align: left; background: var(--bench-face); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.68rem 0.8rem; cursor: pointer; color: var(--ink); display: flex; flex-direction: column; gap: 0.16rem; }
+  .case-btn:hover { border-color: var(--border-strong); }
+  .case-btn[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 -3px 0 var(--accent); }
+  .case-btn small { font-family: var(--font-mono); font-size: 0.69rem; font-weight: 700; color: var(--accent); }
+  .case-btn strong { font-size: 0.86rem; }
+  .case-btn.is-solved small::after { content: " ✓"; color: var(--ok); }
+  .diag-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1rem; align-items: start; }
+  .diag-card { background: var(--bench-face); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1.1rem; }
+  .diag-card h3 { font-size: 1.1rem; margin-bottom: 0.35rem; }
+  .diag-card p { font-size: 0.9rem; color: var(--muted); }
+  .diag-opts { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.85rem; }
+  .diag-opt { text-align: left; padding: 0.72rem 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink); font-family: var(--font-sans); font-size: 0.87rem; font-weight: 600; cursor: pointer; }
+  .diag-opt:hover { background: var(--subtle); }
+  .diag-opt.is-correct { border-color: var(--ok); background: var(--ok-soft); color: var(--ok); }
+  .diag-opt.is-wrong { border-color: var(--risk); background: var(--risk-soft); color: var(--risk); }
+
+  /* Quiz */
+  .quiz-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.85rem; }
+  .quiz-meter { width: 100%; height: 8px; border-radius: 999px; background: var(--subtle); overflow: hidden; margin-bottom: 1.1rem; }
+  .quiz-meter-fill { height: 100%; width: 0%; background: var(--ok); transition: width 260ms ease; }
+  .quiz-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
+  .q-card { background: var(--bench-face); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1rem 1.05rem; display: flex; flex-direction: column; gap: 0.65rem; }
+  .q-tag { font-family: var(--font-mono); font-size: 0.71rem; font-weight: 700; color: var(--accent); letter-spacing: 0.05em; }
+  .q-stem { font-size: 0.93rem; font-weight: 600; line-height: 1.4; }
+  .q-choices { display: flex; flex-direction: column; gap: 0.42rem; }
+  .q-choice { text-align: left; padding: 0.6rem 0.75rem; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink); font-family: var(--font-sans); font-size: 0.84rem; font-weight: 500; cursor: pointer; }
+  .q-choice:hover { background: var(--subtle); }
+  .q-choice.is-correct { border-color: var(--ok); background: var(--ok-soft); font-weight: 700; }
+  .q-choice.is-wrong { border-color: var(--risk); background: var(--risk-soft); }
+  .q-explain { font-size: 0.82rem; color: var(--muted); padding-top: 0.3rem; border-top: 1px dashed var(--border); }
+
+  .chapter-foot { padding: 1rem 1.7rem; border-top: 1px solid var(--border); background: var(--subtle); display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+
+  @media (max-width: 960px) {
+    .tablist { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .kpi-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .kpi-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .parts-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .diag-grid { grid-template-columns: 1fr; }
+    .case-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 680px) {
+    .tablist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .deck, .deck-2, .sorter-grid, .quiz-grid, .parts-list, .kpi-row, .kpi-4, .case-tabs { grid-template-columns: 1fr; }
+    .step-strip { grid-template-columns: 1fr; }
+    .step-metric { text-align: left; }
+    .panel-head, .panel-body, .chapter-foot { padding-left: 1.1rem; padding-right: 1.1rem; }
+  }
+</style>
+<script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
+<body>
+<a class="skip-link" href="#main-content">Skip to interactive lab</a>
+
+<!-- Minimal Title-Free Sticky Top Bar -->
+<header class="topbar" aria-label="Display settings">
+  <div class="topbar-inner">
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-sm btn-ghost" id="btn-theme" aria-pressed="false">Dark theme</button>
+      <button type="button" class="btn btn-sm btn-ghost" id="btn-access" aria-expanded="false" aria-controls="access-panel">Display &amp; access</button>
+    </div>
+  </div>
+  <div class="access-panel" id="access-panel" hidden>
+    <div class="access-inner">
+      <div class="access-group" role="group" aria-label="Text size">
+        <span class="access-label">Text</span>
+        <button type="button" class="btn btn-sm" data-size="92%" aria-pressed="false">Compact</button>
+        <button type="button" class="btn btn-sm" data-size="100%" aria-pressed="true">Default</button>
+        <button type="button" class="btn btn-sm" data-size="112%" aria-pressed="false">Large</button>
+      </div>
+      <div class="access-group" role="group" aria-label="Line spacing">
+        <span class="access-label">Spacing</span>
+        <button type="button" class="btn btn-sm" data-space="standard" aria-pressed="true">Standard</button>
+        <button type="button" class="btn btn-sm" data-space="relaxed" aria-pressed="false">Relaxed</button>
+      </div>
+      <div class="access-group" role="group" aria-label="Motion">
+        <span class="access-label">Motion</span>
+        <button type="button" class="btn btn-sm" data-motion="standard" aria-pressed="true">Standard</button>
+        <button type="button" class="btn btn-sm" data-motion="reduced" aria-pressed="false">Reduced</button>
+      </div>
+      <div class="access-group">
+        <span class="access-label">SVG Labels</span>
+        <button type="button" class="btn btn-sm" id="btn-labels" aria-pressed="true">Shown</button>
+      </div>
+    </div>
+  </div>
+  <div class="progress-wrap" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+</header>
+
+<main class="shell" id="main-content">
+  <section class="hero">
+    <div class="hero-kicker">ASE L3 · CTE AUTOMOTIVE SYSTEMS BENCH · HYBRID eCVT</div>
+    <h1>Hybrid Power-Split &amp; Planetary Gearset</h1>
+    <p class="hero-lead">No clutch. No torque converter. No reverse gear. Spin the live <strong>78-tooth Ring / 30-tooth Sun planetary gearset</strong> alongside its collinear <strong>speed nomograph</strong> to see how <strong>MG1</strong>, <strong>MG2</strong>, and the gas engine coordinate across every driving mode.</p>
+  </section>
+
+  <!-- 6-Chapter Tabs -->
+  <nav class="tablist-wrap" aria-label="Lesson chapters">
+    <div class="tablist" role="tablist">
+      <button type="button" class="tab" role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true" data-tab="0">
+        <span class="tab-num">CH 01</span>
+        <span class="tab-label">Planetary Bench</span>
+      </button>
+      <button type="button" class="tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false" data-tab="1">
+        <span class="tab-num">CH 02</span>
+        <span class="tab-label">Hybrid Layouts</span>
+      </button>
+      <button type="button" class="tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" data-tab="2">
+        <span class="tab-num">CH 03</span>
+        <span class="tab-label">Torque Split Lab</span>
+      </button>
+      <button type="button" class="tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" data-tab="3">
+        <span class="tab-num">CH 04</span>
+        <span class="tab-label">Energy Flow &amp; Pack</span>
+      </button>
+      <button type="button" class="tab" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" data-tab="4">
+        <span class="tab-num">CH 05</span>
+        <span class="tab-label">Scan-Tool Faults</span>
+      </button>
+      <button type="button" class="tab" role="tab" id="tab-5" aria-controls="panel-5" aria-selected="false" data-tab="5">
+        <span class="tab-num">CH 06</span>
+        <span class="tab-label">Mastery Check</span>
+      </button>
+    </div>
+    <div class="tablist-meta">
+      <span id="chapter-meta">Chapter 1 of 6 · Live planetary gearset (78T/30T) &amp; collinear nomograph</span>
+      <span>Keyboard: ← / → switch chapters</span>
+    </div>
+  </nav>
+
+  <!-- ================= CHAPTER 1: PLANETARY BENCH & NOMOGRAPH ================= -->
+  <section class="panel" role="tabpanel" id="panel-0" aria-labelledby="tab-0">
+    <div class="panel-head">
+      <div>
+        <div class="panel-kicker">Chapter 01 · Willis Planetary Kinematics &amp; Live Nomograph</div>
+        <h2>The eCVT Planetary Power-Split Device</h2>
+        <p>The gas engine turns the <strong>Planet Carrier (ICE)</strong>, the traction motor drives the <strong>78T Ring Gear (MG2 → wheels)</strong>, and the generator controls the <strong>30T Sun Gear (MG1)</strong>. Their speeds stay locked on a single straight line: <strong>MG1 = 3.6 × ICE − 2.6 × MG2</strong>.</p>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="toolbar-row">
+        <div class="tool-group" role="group" aria-label="Driving mode presets">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-play" aria-pressed="true">Pause</button>
+          <span class="tool-label" style="margin-left:0.35rem;">Mode</span>
+          <button type="button" class="btn btn-sm" data-preset="ev">EV Launch</button>
+          <button type="button" class="btn btn-sm" data-preset="idle">Idle Charge</button>
+          <button type="button" class="btn btn-sm" data-preset="cruise" aria-pressed="true">Cruise (45)</button>
+          <button type="button" class="btn btn-sm" data-preset="wot">WOT Pass</button>
+          <button type="button" class="btn btn-sm" data-preset="regen">Regen Brake</button>
+          <button type="button" class="btn btn-sm" data-preset="rev">Reverse</button>
+          <button type="button" class="btn btn-sm" data-preset="overspeed">EV 65 mph!</button>
+        </div>
+        <span class="status-flag" id="mg1-badge">● MG1 SAFE RANGE</span>
+      </div>
+
+      <div class="bench-frame" id="bench-frame">
+        <svg id="bench-svg" viewBox="0 0 960 462" role="img" aria-label="Interactive planetary gearset cutaway synced to a live collinear MG1-ICE-MG2 speed nomograph and 6 clickable hybrid component cards">
+          <!-- Left: Animated Planetary Gearset -->
+          <text x="190" y="30" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" letter-spacing="0.06em" fill="var(--accent)">PLANETARY GEARSET (78T : 30T)</text>
+
+          <!-- Outer Ring Gear Housing (MG2 / Wheels) -->
+          <g class="part-node" data-part="0" role="button" tabindex="0" aria-label="Component 01: Ring Gear 78T connected to MG2 and wheels">
+            <circle class="part-ring" cx="190" cy="212" r="144" fill="none" stroke="var(--mg2)" stroke-width="2" stroke-dasharray="5 3" />
+            <circle cx="190" cy="212" r="134" fill="var(--mg2-soft)" stroke="var(--mg2)" stroke-width="11" />
+            <g id="svg-ring-grp">
+              <circle cx="190" cy="212" r="126" fill="none" stroke="var(--mg2)" stroke-width="6" stroke-dasharray="7 9" />
+              <line x1="190" y1="84" x2="190" y2="98" stroke="var(--surface)" stroke-width="3" />
+              <line x1="190" y1="326" x2="190" y2="340" stroke="var(--surface)" stroke-width="3" />
+            </g>
+            <circle cx="190" cy="212" r="118" fill="var(--bench-face)" stroke="var(--border)" stroke-width="1.2" />
+          </g>
+
+          <!-- Planet Carrier + 4 Orbiting Planet Gears (ICE) -->
+          <g class="part-node" data-part="1" role="button" tabindex="0" aria-label="Component 02: Planet Carrier connected to ICE gas engine">
+            <g id="svg-carrier-grp">
+              <circle cx="190" cy="212" r="78" fill="none" stroke="var(--ice)" stroke-width="5" stroke-dasharray="14 8" opacity="0.6" />
+              <line x1="190" y1="134" x2="190" y2="290" stroke="var(--ice)" stroke-width="3.5" opacity="0.35" />
+              <line x1="112" y1="212" x2="268" y2="212" stroke="var(--ice)" stroke-width="3.5" opacity="0.35" />
+              <!-- 4 Planet Gears at r=78 -->
+              <g transform="translate(190, 134)"><circle r="33" fill="var(--ice-soft)" stroke="var(--ice)" stroke-width="3" /><g class="planet-spin"><line x1="-22" y1="0" x2="22" y2="0" stroke="var(--ice)" stroke-width="2.4" /><line x1="0" y1="-22" x2="0" y2="22" stroke="var(--ice)" stroke-width="2.4" /></g><circle r="6" fill="var(--ink)" /></g>
+              <g transform="translate(268, 212)"><circle r="33" fill="var(--ice-soft)" stroke="var(--ice)" stroke-width="3" /><g class="planet-spin"><line x1="-22" y1="0" x2="22" y2="0" stroke="var(--ice)" stroke-width="2.4" /><line x1="0" y1="-22" x2="0" y2="22" stroke="var(--ice)" stroke-width="2.4" /></g><circle r="6" fill="var(--ink)" /></g>
+              <g transform="translate(190, 290)"><circle r="33" fill="var(--ice-soft)" stroke="var(--ice)" stroke-width="3" /><g class="planet-spin"><line x1="-22" y1="0" x2="22" y2="0" stroke="var(--ice)" stroke-width="2.4" /><line x1="0" y1="-22" x2="0" y2="22" stroke="var(--ice)" stroke-width="2.4" /></g><circle r="6" fill="var(--ink)" /></g>
+              <g transform="translate(112, 212)"><circle r="33" fill="var(--ice-soft)" stroke="var(--ice)" stroke-width="3" /><g class="planet-spin"><line x1="-22" y1="0" x2="22" y2="0" stroke="var(--ice)" stroke-width="2.4" /><line x1="0" y1="-22" x2="0" y2="22" stroke="var(--ice)" stroke-width="2.4" /></g><circle r="6" fill="var(--ink)" /></g>
+            </g>
+          </g>
+
+          <!-- Center Sun Gear (MG1) -->
+          <g class="part-node" data-part="2" role="button" tabindex="0" aria-label="Component 03: Sun Gear 30T connected to MG1">
+            <g id="svg-sun-grp">
+              <circle cx="190" cy="212" r="44" fill="var(--mg1-soft)" stroke="var(--mg1)" stroke-width="4" />
+              <circle cx="190" cy="212" r="40" fill="none" stroke="var(--mg1)" stroke-width="4" stroke-dasharray="5 6" />
+              <line x1="162" y1="212" x2="218" y2="212" stroke="var(--mg1)" stroke-width="2.5" />
+              <line x1="190" y1="184" x2="190" y2="240" stroke="var(--mg1)" stroke-width="2.5" />
+            </g>
+            <circle cx="190" cy="212" r="18" fill="var(--bench-face)" stroke="var(--mg1)" stroke-width="1.8" />
+            <text x="190" y="210" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.5" font-weight="700" fill="var(--mg1)">SUN</text>
+            <text x="190" y="220" text-anchor="middle" font-family="ui-monospace, monospace" font-size="6.8" font-weight="700" fill="var(--ink)">MG1</text>
+          </g>
+
+          <!-- Tiny legend under gearset -->
+          <text x="190" y="378" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.4" font-weight="700" fill="var(--mg2)">Ring (78T) = MG2 · Wheels</text>
+          <text x="190" y="394" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.4" font-weight="700" fill="var(--ice)">Carrier = ICE (4 Planets) · Sun (30T) = MG1</text>
+
+          <!-- Center: Live Collinear Nomograph (x: 374..656, y: 42..392) -->
+          <rect x="366" y="42" width="296" height="358" rx="10" fill="var(--bench-face)" stroke="var(--border)" />
+          <text x="514" y="64" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="700" letter-spacing="0.05em" fill="var(--accent)">COLLINEAR SPEED NOMOGRAPH</text>
+          <!-- Overspeed shaded zones -->
+          <rect x="380" y="76" width="268" height="30" rx="3" fill="var(--risk-soft)" opacity="0.7" />
+          <rect x="380" y="352" width="268" height="30" rx="3" fill="var(--risk-soft)" opacity="0.7" />
+          <text x="642" y="94" text-anchor="end" font-family="ui-monospace, monospace" font-size="6.8" font-weight="700" fill="var(--risk)">+10k LIMIT</text>
+          <text x="642" y="370" text-anchor="end" font-family="ui-monospace, monospace" font-size="6.8" font-weight="700" fill="var(--risk)">−10k LIMIT</text>
+          <!-- 0 RPM baseline -->
+          <line x1="380" y1="229" x2="648" y2="229" stroke="var(--border-strong)" stroke-width="1.3" stroke-dasharray="4 3" />
+          <text x="382" y="224" font-family="ui-monospace, monospace" font-size="7.2" fill="var(--muted)">0 RPM</text>
+          <!-- 3 Vertical Axes: MG1 x=420, ICE x=576 (78/108 of 216 -> 27.8% from MG2!), MG2 x=636 -->
+          <line x1="420" y1="76" x2="420" y2="382" stroke="var(--mg1)" stroke-width="2" />
+          <line x1="576" y1="76" x2="576" y2="382" stroke="var(--ice)" stroke-width="2" />
+          <line x1="636" y1="76" x2="636" y2="382" stroke="var(--mg2)" stroke-width="2" />
+          <text x="420" y="395" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.6" font-weight="700" fill="var(--mg1)">MG1</text>
+          <text x="568" y="395" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.6" font-weight="700" fill="var(--ice)">ICE (Carrier)</text>
+          <text x="636" y="395" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.6" font-weight="700" fill="var(--mg2)">MG2</text>
+          <!-- Dynamic Lever Line & Dots -->
+          <line id="nomo-line" x1="420" y1="237" x2="636" y2="189" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" />
+          <circle id="nomo-mg1" cx="420" cy="237" r="7" fill="var(--mg1)" stroke="var(--bench-face)" stroke-width="2" />
+          <circle id="nomo-ice" cx="576" cy="203" r="7" fill="var(--ice)" stroke="var(--bench-face)" stroke-width="2" />
+          <circle id="nomo-mg2" cx="636" cy="189" r="7" fill="var(--mg2)" stroke="var(--bench-face)" stroke-width="2" />
+          <text id="nomo-mg1-lbl" x="420" y="255" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.6" font-weight="700" fill="var(--mg1)">−540</text>
+          <text id="nomo-ice-lbl" x="576" y="191" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.6" font-weight="700" fill="var(--ice)">1,800</text>
+          <text id="nomo-mg2-lbl" x="636" y="177" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.6" font-weight="700" fill="var(--mg2)">2,700</text>
+
+          <!-- Right Column: 6 Clickable Component Cards -->
+          <text x="690" y="34" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" letter-spacing="0.06em" fill="var(--muted)">CLICK ANY COMPONENT</text>
+
+          <g class="part-node is-active" data-part="0" role="button" tabindex="0" aria-label="Card 01: Ring Gear 78T">
+            <rect class="part-ring" x="683" y="43" width="252" height="50" rx="9" fill="none" stroke="var(--mg2)" stroke-width="1.6" stroke-dasharray="4 3" />
+            <rect x="688" y="48" width="242" height="40" rx="7" fill="var(--mg2-soft)" stroke="var(--mg2)" stroke-width="1.3" />
+            <circle cx="707" cy="68" r="7" fill="none" stroke="var(--mg2)" stroke-width="2.2" />
+            <text x="723" y="65" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--mg2)">01 · RING GEAR (78T)</text>
+            <text x="723" y="80" font-family="ui-monospace, monospace" font-size="10.2" font-weight="600" fill="var(--ink)" id="svg-c0">+2,700 RPM (45 mph)</text>
+          </g>
+
+          <g class="part-node" data-part="1" role="button" tabindex="0" aria-label="Card 02: Planet Carrier">
+            <rect class="part-ring" x="683" y="98" width="252" height="50" rx="9" fill="none" stroke="var(--ice)" stroke-width="1.6" stroke-dasharray="4 3" />
+            <rect x="688" y="103" width="242" height="40" rx="7" fill="var(--ice-soft)" stroke="var(--ice)" stroke-width="1.2" />
+            <rect x="700" y="116" width="14" height="14" rx="3" fill="none" stroke="var(--ice)" stroke-width="2" />
+            <text x="723" y="120" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--ice)">02 · CARRIER (ICE)</text>
+            <text x="723" y="135" font-family="ui-monospace, monospace" font-size="10.2" font-weight="600" fill="var(--ink)" id="svg-c1">1,800 RPM · 72.2% mech</text>
+          </g>
+
+          <g class="part-node" data-part="2" role="button" tabindex="0" aria-label="Card 03: Sun Gear 30T">
+            <rect class="part-ring" x="683" y="153" width="252" height="50" rx="9" fill="none" stroke="var(--mg1)" stroke-width="1.6" stroke-dasharray="4 3" />
+            <rect x="688" y="158" width="242" height="40" rx="7" fill="var(--mg1-soft)" stroke="var(--mg1)" stroke-width="1.2" />
+            <circle cx="707" cy="178" r="6" fill="var(--mg1)" />
+            <text x="723" y="175" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--mg1)">03 · SUN GEAR (30T)</text>
+            <text x="723" y="190" font-family="ui-monospace, monospace" font-size="10.2" font-weight="600" fill="var(--ink)" id="svg-c2">−540 RPM · 27.8% elec</text>
+          </g>
+
+          <g class="part-node" data-part="3" role="button" tabindex="0" aria-label="Card 04: MG1 Motor Generator">
+            <rect class="part-ring" x="683" y="208" width="252" height="50" rx="9" fill="none" stroke="var(--mg1)" stroke-width="1.6" stroke-dasharray="4 3" />
+            <rect x="688" y="213" width="242" height="40" rx="7" fill="var(--bench-face)" stroke="var(--border-strong)" stroke-width="1.2" />
+            <path d="M707 224 L702 234 H710 L705 242" fill="none" stroke="var(--mg1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <text x="723" y="230" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--mg1)">04 · MG1 (RATIO CTRL)</text>
+            <text x="723" y="245" font-family="ui-monospace, monospace" font-size="10.2" font-weight="600" fill="var(--ink)" id="svg-c3">Motoring (Recirc.)</text>
+          </g>
+
+          <g class="part-node" data-part="4" role="button" tabindex="0" aria-label="Card 05: MG2 Traction Motor">
+            <rect class="part-ring" x="683" y="263" width="252" height="50" rx="9" fill="none" stroke="var(--mg2)" stroke-width="1.6" stroke-dasharray="4 3" />
+            <rect x="688" y="268" width="242" height="40" rx="7" fill="var(--bench-face)" stroke="var(--border-strong)" stroke-width="1.2" />
+            <rect x="700" y="281" width="14" height="14" rx="2" fill="var(--mg2)" />
+            <text x="723" y="285" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--mg2)">05 · MG2 (TRACTION)</text>
+            <text x="723" y="300" font-family="ui-monospace, monospace" font-size="10.2" font-weight="600" fill="var(--ink)" id="svg-c4">Drives wheels + Boost</text>
+          </g>
+
+          <g class="part-node" data-part="5" role="button" tabindex="0" aria-label="Card 06: HV Battery and Inverter">
+            <rect class="part-ring" x="683" y="318" width="252" height="50" rx="9" fill="none" stroke="var(--bat)" stroke-width="1.6" stroke-dasharray="4 3" />
+            <rect x="688" y="323" width="242" height="40" rx="7" fill="var(--bat-soft)" stroke="var(--bat)" stroke-width="1.2" />
+            <rect x="700" y="336" width="14" height="14" rx="2" fill="var(--bat)" />
+            <text x="723" y="340" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--bat)">06 · HV PACK &amp; INVERTER</text>
+            <text x="723" y="355" font-family="ui-monospace, monospace" font-size="10.2" font-weight="600" fill="var(--ink)" id="svg-c5">40–80% SOC Buffer</text>
+          </g>
+
+          <!-- Bottom Live Equation Banner -->
+          <rect x="20" y="416" width="910" height="30" rx="6" fill="var(--subtle)" stroke="var(--border)" />
+          <text x="475" y="435" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="var(--ink)" id="svg-eq-banner">MG1 = 3.6×(1,800) − 2.6×(+2,700) = −540 RPM · 45 mph</text>
+        </svg>
+      </div>
+
+      <div class="step-strip" aria-live="polite">
+        <span class="step-index" id="active-part-num">01</span>
+        <div class="step-copy">
+          <h3 id="active-part-title">Ring Gear (78 Teeth · MG2)</h3>
+          <p id="active-part-body"></p>
+        </div>
+        <div class="step-metric">
+          <strong id="active-part-metric">2,700 RPM</strong>
+          <small id="active-part-sub">wheel speed shaft</small>
+        </div>
+      </div>
+
+      <div class="deck deck-2">
+        <div class="ctrl-box">
+          <label for="sl-mph"><span>Vehicle Speed (Controls MG2 Ring)</span><span class="ctrl-val mg2" id="val-mph">45 mph · 2,700 RPM</span></label>
+          <input type="range" id="sl-mph" min="-10" max="80" step="1" value="45" />
+          <div class="ctrl-hint">Negative mph = Reverse (MG2 simply spins backwards—zero reverse gear!).</div>
+        </div>
+        <div class="ctrl-box">
+          <label for="sl-ice"><span>Engine Speed (Controls Planet Carrier)</span><span class="ctrl-val ice" id="val-ice">1,800 RPM</span></label>
+          <input type="range" id="sl-ice" min="0" max="5200" step="100" value="1800" />
+          <div class="ctrl-hint">Try 0 RPM + 50 mph to watch MG1 hit the −10,000 RPM overspeed zone!</div>
+        </div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi-box is-mg1" id="kpi-mg1-box"><small>MG1 (Sun · 30T)</small><strong id="kpi-mg1">−540 RPM</strong><span id="kpi-mg1-role">Motoring (Recirc.)</span></div>
+        <div class="kpi-box is-ice"><small>ICE (Carrier)</small><strong id="kpi-ice">1,800 RPM</strong><span id="kpi-ice-state">Running</span></div>
+        <div class="kpi-box is-mg2"><small>MG2 (Ring · 78T)</small><strong id="kpi-mg2">+2,700 RPM</strong><span id="kpi-mph">45 mph</span></div>
+        <div class="kpi-box is-ok"><small>Mech. Torque Split</small><strong>72.2%</strong><span>78 ÷ 108 teeth</span></div>
+        <div class="kpi-box"><small>Elec. Torque Split</small><strong>27.8%</strong><span>30 ÷ 108 teeth</span></div>
+        <div class="kpi-box"><small>Effective Ratio</small><strong id="kpi-ratio">0.67 : 1</strong><span>ICE ÷ MG2 speed</span></div>
+      </div>
+
+      <div class="parts-list" id="parts-list"></div>
+    </div>
+    <div class="chapter-foot">
+      <span class="mono" style="font-size:0.78rem;color:var(--muted);">Next: Series vs. Parallel vs. Power-Split architectures</span>
+      <button type="button" class="btn btn-primary" data-goto="1">Chapter 02: Hybrid Layouts →</button>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 2: HYBRID ARCHITECTURES ================= -->
+  <section class="panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" hidden>
+    <div class="panel-head">
+      <div>
+        <div class="panel-kicker">Chapter 02 · Series, Parallel &amp; Series-Parallel</div>
+        <h2>Comparing the 3 Major Hybrid Architectures</h2>
+        <p>Every hybrid blends gas and electric propulsion differently. Toggle between <strong>Series</strong>, <strong>Parallel</strong>, and <strong>Power-Split (eCVT)</strong> to see which shafts connect directly to the wheels and where efficiency shines.</p>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="toolbar-row">
+        <div class="tool-group" role="group" aria-label="Hybrid architecture selection">
+          <span class="tool-label">Architecture</span>
+          <button type="button" class="btn btn-sm" data-arch="series" aria-pressed="false">Series (e-POWER / Volt)</button>
+          <button type="button" class="btn btn-sm" data-arch="parallel" aria-pressed="false">Parallel (Mild / P2)</button>
+          <button type="button" class="btn btn-sm" data-arch="split" aria-pressed="true">Power-Split (THS / HF eCVT)</button>
+        </div>
+        <span class="status-flag" id="arch-badge">● BEST OVERALL MPG</span>
+      </div>
+
+      <div class="bench-frame">
+        <svg id="arch-svg" viewBox="0 0 880 264" role="img" aria-label="Block diagram comparing Series, Parallel, and Series-Parallel Power-Split hybrid drive layouts"></svg>
+      </div>
+
+      <div class="sorter-head">
+        <div>
+          <h3 style="font-size:1.12rem;">Hybrid Architecture &amp; Component Sorter</h3>
+          <p style="font-size:0.87rem;color:var(--muted);margin:0.15rem 0 0;">Match each trait to Series, Parallel, or Power-Split (eCVT).</p>
+        </div>
+        <span class="mono" style="font-weight:700;color:var(--accent);" id="sort-score">0 / 8 correct</span>
+      </div>
+      <div class="sorter-grid" id="sorter-grid"></div>
+    </div>
+    <div class="chapter-foot">
+      <button type="button" class="btn" data-goto="0">← Chapter 01</button>
+      <button type="button" class="btn btn-primary" data-goto="2">Chapter 03: Torque Split Lab →</button>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 3: TORQUE SPLIT & ATKINSON ================= -->
+  <section class="panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+    <div class="panel-head">
+      <div>
+        <div class="panel-kicker">Chapter 03 · Power Conservation &amp; Atkinson Efficiency</div>
+        <h2>Mechanical vs. Electrical Power-Split Lab</h2>
+        <p>When the engine supplies torque to the carrier, <strong>72.2%</strong> flows straight down the mechanical shaft to the wheels while <strong>27.8%</strong> reacts against <strong>MG1</strong>. See exact energy conservation live—and spot when <strong>power recirculation</strong> happens!</p>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="bench-frame">
+        <svg id="split-svg" viewBox="0 0 880 278" role="img" aria-label="Bar chart and torque balance diagram showing exact 72.2 percent mechanical and 27.8 percent electrical power split across the planetary gearset"></svg>
+      </div>
+
+      <div class="deck">
+        <div class="ctrl-box">
+          <label for="sl-sp-tq"><span>ICE Engine Torque</span><span class="ctrl-val ice" id="val-sp-tq">140 Nm</span></label>
+          <input type="range" id="sl-sp-tq" min="40" max="200" step="5" value="140" />
+          <div class="ctrl-hint">Always splits 72.2% to Ring (MG2) &amp; 27.8% to Sun (MG1).</div>
+        </div>
+        <div class="ctrl-box">
+          <label for="sl-sp-ice"><span>ICE Speed (RPM)</span><span class="ctrl-val ice" id="val-sp-ice">2,400 RPM</span></label>
+          <input type="range" id="sl-sp-ice" min="1000" max="4800" step="100" value="2400" />
+          <div class="ctrl-hint">Sets total input power: P_ICE = T × ω.</div>
+        </div>
+        <div class="ctrl-box">
+          <label for="sl-sp-mph"><span>Vehicle Speed (mph)</span><span class="ctrl-val mg2" id="val-sp-mph">40 mph</span></label>
+          <input type="range" id="sl-sp-mph" min="5" max="80" step="1" value="40" />
+          <div class="ctrl-hint">Watch MG1 flip from Generating (+) to Recirculating (−)!</div>
+        </div>
+      </div>
+
+      <div class="kpi-row kpi-4">
+        <div class="kpi-box is-ice"><small>Total ICE Power</small><strong id="sp-p-ice">35.2 kW</strong><span>T × ω carrier input</span></div>
+        <div class="kpi-box is-mg2"><small>Mech. Path → Wheels</small><strong id="sp-p-mech">25.4 kW</strong><span id="sp-t-ring">101.1 Nm to Ring</span></div>
+        <div class="kpi-box is-mg1" id="sp-mg1-box"><small>Elec. Path via MG1</small><strong id="sp-p-mg1">+9.8 kW</strong><span id="sp-mg1-dir">Generating (→ MG2/Pack)</span></div>
+        <div class="kpi-box is-ok"><small>Conservation Check</small><strong id="sp-sum">35.2 kW</strong><span>P_mech + P_elec = P_ICE</span></div>
+      </div>
+
+      <div class="callout is-ok">
+        <strong>Why Atkinson-Cycle Gas Engines Pair With Hybrids:</strong> Hybrids hold the intake valve open slightly into compression (<strong>Late Intake Valve Closing</strong>), pushing a portion of air back out. That cuts pumping losses and creates an <strong>expansion ratio greater than the compression ratio</strong>—pushing brake thermal efficiency above <strong>40%</strong>! Electric torque from MG2 hides the Atkinson engine’s weak low-RPM torque.
+      </div>
+    </div>
+    <div class="chapter-foot">
+      <button type="button" class="btn" data-goto="1">← Chapter 02</button>
+      <button type="button" class="btn btn-primary" data-goto="3">Chapter 04: Energy Flow &amp; Pack →</button>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 4: ENERGY FLOW & PACK ================= -->
+  <section class="panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+    <div class="panel-head">
+      <div>
+        <div class="panel-kicker">Chapter 04 · Live Hybrid Mode Map &amp; Battery Chemistry</div>
+        <h2>Hybrid Drive Modes &amp; NiMH vs. Li-ion Packs</h2>
+        <p>Watch real-time energy arrows route between the <strong>ICE</strong>, <strong>MG1</strong>, <strong>MG2</strong>, <strong>Inverter</strong>, and <strong>HV Battery</strong> across every hybrid operating mode—no external plug required.</p>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="toolbar-row">
+        <div class="tool-group" role="group" aria-label="Hybrid energy flow mode">
+          <span class="tool-label">Flow Mode</span>
+          <button type="button" class="btn btn-sm" data-ef="ev" aria-pressed="true">EV Stealth</button>
+          <button type="button" class="btn btn-sm" data-ef="assist" aria-pressed="false">Full Assist (WOT)</button>
+          <button type="button" class="btn btn-sm" data-ef="charge" aria-pressed="false">Cruise + Charge</button>
+          <button type="button" class="btn btn-sm" data-ef="regen" aria-pressed="false">Regen Braking</button>
+          <button type="button" class="btn btn-sm" data-ef="rev" aria-pressed="false">Reverse (EV Only)</button>
+        </div>
+      </div>
+
+      <div class="bench-frame">
+        <svg id="flow-svg" viewBox="0 0 880 264" role="img" aria-label="Hybrid vehicle energy flow diagram routing power between ICE, planetary PSD, MG1, MG2, inverter, wheels, and HV battery"></svg>
+      </div>
+      <div class="hyb-legend" aria-hidden="true">
+        <span><i class="hyb-dot" style="background:var(--ice);"></i>Mechanical ICE Path</span>
+        <span><i class="hyb-dot" style="background:var(--mg1);"></i>MG1 Generator / Ratio Control</span>
+        <span><i class="hyb-dot" style="background:var(--mg2);"></i>MG2 Wheel Drive</span>
+        <span><i class="hyb-dot" style="background:var(--bat-fill);"></i>HV Battery / Regen Flow</span>
+      </div>
+
+      <div class="ref-table-wrap">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>Hybrid Pack Spec</th>
+              <th>NiMH (Classic Prius / Camry)</th>
+              <th>Li-ion (Modern Hybrid HEV)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Nominal Cell Voltage</strong></td>
+              <td><strong>1.2 V</strong> per cell (6 cells = 7.2 V module)</td>
+              <td><strong>3.6–3.7 V</strong> per cell (higher energy density)</td>
+            </tr>
+            <tr>
+              <td><strong>Target SOC Window</strong></td>
+              <td><strong>40% – 80%</strong> (centered near 60%)</td>
+              <td><strong>35% – 75%</strong> (never full/empty for longevity)</td>
+            </tr>
+            <tr>
+              <td><strong>Typical Pack Size</strong></td>
+              <td>1.3 – 1.6 kWh (201.6 V – 288 V)</td>
+              <td>1.0 – 2.0 kWh (207 V – 270 V, lighter!)</td>
+            </tr>
+            <tr>
+              <td><strong>Common Shop Failure</strong></td>
+              <td><strong>P0A80</strong> block ΔV &gt; 0.3 V; clogged fan filter</td>
+              <td>Thermal imbalance; BMS sensor or contactor fault</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="chapter-foot">
+      <button type="button" class="btn" data-goto="2">← Chapter 03</button>
+      <button type="button" class="btn btn-primary" data-goto="4">Chapter 05: Scan-Tool Faults →</button>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 5: DIAGNOSTICS ================= -->
+  <section class="panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" hidden>
+    <div class="panel-head">
+      <div>
+        <div class="panel-kicker">Chapter 05 · Real-World Hybrid Fault Isolation</div>
+        <h2>6 ASE L3 Hybrid Scan-Tool Case Studies</h2>
+        <p>Diagnose real hybrid drivability, battery-pack, cooling, interlock, and regen complaints from live scan-tool PID snapshots.</p>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="case-tabs" id="case-tabs" role="tablist" aria-label="Diagnostic case selection"></div>
+      <div id="diag-stage"></div>
+    </div>
+    <div class="chapter-foot">
+      <button type="button" class="btn" data-goto="3">← Chapter 04</button>
+      <button type="button" class="btn btn-primary" data-goto="5">Chapter 06: Mastery Check →</button>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 6: QUIZ ================= -->
+  <section class="panel" role="tabpanel" id="panel-5" aria-labelledby="tab-5" hidden>
+    <div class="panel-head">
+      <div>
+        <div class="panel-kicker">Chapter 06 · Knowledge Verification</div>
+        <h2>8-Question ASE L3 Hybrid Mastery Check</h2>
+        <p>Confirm your mastery of the Willis planetary equation, torque split ratios, MG1 overspeed limits, Atkinson-cycle efficiency, and hybrid diagnostics.</p>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="quiz-head">
+        <span class="mono" style="font-weight:700;font-size:0.9rem;" id="quiz-score">0 / 8 answered · 0 correct</span>
+        <button type="button" class="btn btn-sm" id="btn-reset-quiz">Reset Quiz</button>
+      </div>
+      <div class="quiz-meter" aria-hidden="true"><div class="quiz-meter-fill" id="quiz-meter-fill"></div></div>
+      <div class="quiz-grid" id="quiz-grid"></div>
+    </div>
+    <div class="chapter-foot">
+      <button type="button" class="btn" data-goto="4">← Chapter 05</button>
+      <span class="mono" style="font-size:0.78rem;color:var(--muted);">CTE Automotive Trio Complete · ICE · BEV · Hybrid</span>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var TOTAL_TABS = 6;
+  var ZS = 30, ZR = 78; // Toyota THS planetary tooth counts
+  var TORQ_RING_FRAC = ZR / (ZS + ZR); // 78/108 = 0.72222...
+  var TORQ_SUN_FRAC = ZS / (ZS + ZR);  // 30/108 = 0.27777...
+
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function setText(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
+  function mg1From(iceRpm, mg2Rpm) { return 3.6 * iceRpm - 2.6 * mg2Rpm; }
+  function fmtSigned(n) { var r = Math.round(n); return (r < 0 ? "−" : (r > 0 ? "+" : "")) + Math.abs(r).toLocaleString(); }
+
+  var PART_INFO = [
+    { num: "01", title: "Ring Gear (78 Teeth · MG2)", desc: "Outer internal gear locked directly to <strong>MG2</strong> and the final-drive differential (wheels). Whenever the vehicle rolls forward, the Ring Gear turns forward; in Reverse, MG2 turns it backward.", sub: "wheel speed shaft" },
+    { num: "02", title: "Planet Carrier (ICE Engine)", desc: "Holds the 4 planetary pinion gears and connects straight to the gas engine through a damper plate—<strong>no clutch or torque converter</strong>! Splits engine torque permanently: <strong>72.2%</strong> to Ring, <strong>27.8%</strong> to Sun.", sub: "input torque split" },
+    { num: "03", title: "Sun Gear (30 Teeth · MG1)", desc: "Center gear wired straight to <strong>MG1</strong>. Because it has only 30 teeth, it spins fast (up to ±10,000 RPM) and acts as the <strong>electronic CVT ratio lever</strong>!", sub: "high-speed gear" },
+    { num: "04", title: "MG1 (Starter / Generator)", desc: "Starts the ICE cleanly (zero 12 V starter motor!), generates electricity from 27.8% of engine torque, and applies electromagnetic resistance so the engine stays in its peak-efficiency RPM sweet spot.", sub: "eCVT controller" },
+    { num: "05", title: "MG2 (Traction Motor)", desc: "Larger 3-phase motor coupled straight to the Ring Gear and wheels. Delivers instant EV launch torque, boosts acceleration during passing, slows the car via <strong>regen braking</strong>, and handles <strong>Reverse</strong>!", sub: "drive & regen" },
+    { num: "06", title: "HV Battery & Dual Inverter", desc: "A compact <strong>1.0–1.8 kWh</strong> pack buffered between <strong>40% and 80% SOC</strong>. Two side-by-side inverters route power fluidly between MG1, MG2, and the pack—never needing an external wall plug.", sub: "energy buffer" }
+  ];
+
+  var PRESETS = {
+    ev:        { mph: 15, ice: 0 },
+    idle:      { mph: 0,  ice: 1200 },
+    cruise:    { mph: 45, ice: 1800 },
+    wot:       { mph: 65, ice: 4200 },
+    regen:     { mph: 35, ice: 0 },
+    rev:       { mph: -5, ice: 0 },
+    overspeed: { mph: 65, ice: 0 }
+  };
+
+  var ARCH_META = {
+    series: {
+      badge: "● BEST STOP-AND-GO", cls: "",
+      desc: "ICE only spins a generator—NEVER mechanically connected to the wheels! Feels silky-smooth like an EV, but double energy conversion (mech → elec → mech) hurts high-speed highway efficiency."
+    },
+    parallel: {
+      badge: "● SIMPLE & COMPACT", cls: "warn",
+      desc: "Both ICE and electric motor share the same shaft/transmission through a clutch. Low cost and strong highway efficiency, but still uses multi-speed gears and cannot continuously vary engine RPM independently."
+    },
+    split: {
+      badge: "● BEST OVERALL MPG", cls: "",
+      desc: "Planetary eCVT splits power along BOTH a mechanical path (72.2% direct!) and an electrical path (27.8% via MG1). Zero clutch, zero shifting belts, zero reverse gear—and the engine always runs at peak efficiency!"
+    }
+  };
+
+  var SORT_ITEMS = [
+    { text: "Uses a 78T/30T planetary gearset to blend mechanical and electrical paths", ans: "split", why: "Series-parallel power-split (Toyota THS / Ford HF eCVT) eliminates clutches and gears." },
+    { text: "The gas engine NEVER mechanically turns the wheels—it only runs a generator", ans: "series", why: "Series hybrids drive wheels 100% electrically (e.g., Nissan e-POWER, diesel-electric locomotives)." },
+    { text: "Places a single pancake motor between the ICE and a standard stepped gearbox", ans: "parallel", why: "P2 parallel hybrids add electric assist/regen directly onto the engine crankshaft path." },
+    { text: "Requires NO separate reverse gear—MG2 simply reverses rotation", ans: "split", why: "Because MG2 connects straight to the Ring Gear/wheels, reversing phase order drives backward." },
+    { text: "Suffers lower highway MPG due to double conversion (fuel → elec → wheel)", ans: "series", why: "No mechanical bypass exists in pure series layouts at steady 70 mph cruising." },
+    { text: "Uses MG1 torque reaction as a continuously variable ratio controller", ans: "split", why: "Adjusting MG1 electrical load shifts ICE RPM smoothly anywhere along the collinear nomograph." },
+    { text: "Typically retains a traditional multi-speed automatic or dual-clutch transmission", ans: "parallel", why: "Parallel layouts bolt the electric motor into a conventional stepped drivetrain." },
+    { text: "Spins the ICE briefly at high EV speed just to prevent MG1 overspeeding", ans: "split", why: "At 0 ICE RPM, MG1 = −2.6 × MG2; spinning ICE gently brings MG1 back inside ±10,000 RPM." }
+  ];
+
+  var FLOW_META = {
+    ev:     { title: "EV STEALTH LAUNCH", note: "ICE OFF (0 RPM) · HV Pack feeds MG2 only · MG1 freewheels backwards at −2.6 × MG2.", ice: 0, mg1: 0, mg2: 1, bat: 1, rev: false },
+    assist: { title: "FULL ASSIST (WOT PASS)", note: "ICE + HV Pack BOTH feed MG2 · 72.2% mechanical + electrical boost for maximum passing torque!", ice: 1, mg1: 1, mg2: 1, bat: 1, rev: false },
+    charge: { title: "CRUISE + CHARGE", note: "ICE drives wheels directly AND spins MG1 to top up the HV Pack back toward ~60% SOC.", ice: 1, mg1: 1, mg2: 1, bat: -1, rev: false },
+    regen:  { title: "REGENERATIVE BRAKING", note: "ICE OFF · Wheel momentum drives MG2 as a generator, recharging the HV Pack!", ice: 0, mg1: 0, mg2: -1, bat: -1, rev: true },
+    rev:    { title: "REVERSE (NO REVERSE GEAR)", note: "ICE OFF · Inverter reverses MG2 phase sequence to drive Ring Gear backwards cleanly.", ice: 0, mg1: 0, mg2: -1, bat: 1, rev: false }
+  };
+
+  var DIAG_CASES = [
+    {
+      id: "p0a80", label: "Case 01", title: "P0A80 · Weak HV Pack",
+      symptom: "MPG plunged from 48 to 31, the gas engine runs almost nonstop, and the dash SOC bar jumps rapidly from 75% down to 25% on small hills.",
+      pids: { ice: "1,400 RPM", mg1: "+4,200", mg2: "0 RPM", soc: "32% ↔ 78%", bdv: "0.84 V", temp: "108°F", dtc: "P0A80 (Replace Pack)" },
+      opts: [
+        { label: "Degraded NiMH HV battery blocks (excessive ΔV > 0.30 V under load)", ok: true, why: "Healthy blocks stay within ~0.05–0.15 V. A 0.84 V spread proves weak internal modules losing capacity—causing rapid SOC swings and P0A80!" },
+        { label: "Broken reverse gear inside the planetary set", ok: false, why: "Power-split eCVTs have no reverse gear, and gears don't cause 0.84 V block voltage spread." },
+        { label: "Low 12 V windshield wiper fluid", ok: false, why: "Unrelated to P0A80 and hybrid block voltage spread." }
+      ]
+    },
+    {
+      id: "fan", label: "Case 02", title: "Loud Rear Fan · Reduced Power",
+      symptom: "Customer hears the rear seat cooling fan screaming continuously. On hot summer drives, EV mode disappears and regen feels weak.",
+      pids: { ice: "1,950 RPM", mg1: "+1,200", mg2: "2,400", soc: "58%", bdv: "0.14 V", temp: "134°F", dtc: "P0A82 / High Temp" },
+      opts: [
+        { label: "Clogged HV battery cabin cooling intake filter causing pack overheating (134°F)", ok: true, why: "Pet hair/lint blocks the rear-seat intake screen! At 134°F the BMS aggressively limits charge/discharge power to prevent permanent cell damage." },
+        { label: "Sun gear teeth stripped inside the transaxle", ok: false, why: "All gear speeds track normally and block ΔV is healthy (0.14 V)—the smoking gun is 134°F!" },
+        { label: "Worn catalytic converter", ok: false, why: "A catalyst issue wouldn't drive HV pack temperature to 134°F." }
+      ]
+    },
+    {
+      id: "hvil", label: "Case 03", title: "P0A0D · No READY After Service",
+      symptom: "Right after replacing the hybrid battery pack, the tech clicks the orange service plug straight in—yet the car refuses to enter READY mode.",
+      pids: { ice: "0 RPM", mg1: "0 RPM", mg2: "0 RPM", soc: "60%", bdv: "0.08 V", temp: "74°F", dtc: "P0A0D (Interlock)" },
+      opts: [
+        { label: "Orange Service Plug latch wasn't slid DOWN to close the HVIL interlock pins", ok: true, why: "Classic L3 shop trap! The service plug lever must click UP, swing flat, AND slide sideways/DOWN to seat the tiny HVIL pilot switch—otherwise P0A0D blocks READY." },
+        { label: "Bad Atkinson intake cam timing", ok: false, why: "P0A0D explicitly identifies an open High-Voltage Interlock Loop (HVIL)." },
+        { label: "New battery shipped completely dead", ok: false, why: "Pack sits happily at 60% SOC with 0.08 V ΔV." }
+      ]
+    },
+    {
+      id: "mg1", label: "Case 04", title: "No Engine Start · MG1 Zero",
+      symptom: "Hybrid enters accessory mode and battery SOC is healthy (64%), but pressing brake + START never cranks the gas engine. No click, no spin.",
+      pids: { ice: "0 RPM", mg1: "0 RPM", mg2: "0 RPM", soc: "64%", bdv: "0.10 V", temp: "78°F", dtc: "P0A7A (MG1 Inv)" },
+      opts: [
+        { label: "Failed MG1 inverter / IGBT stage — hybrid relies on MG1 to crank the ICE", ok: true, why: "Most power-split hybrids have NO 12 V starter motor! When MG1's inverter fails (P0A7A), nothing can spin the Sun Gear to start the gas engine." },
+        { label: "Dead 12 V belt starter solenoid", ok: false, why: "Power-split hybrids use MG1 through the inverter to crank the ICE—no conventional starter!" },
+        { label: "Bad rear tire pressure sensor", ok: false, why: "TPMS cannot inhibit MG1 inverter startup." }
+      ]
+    },
+    {
+      id: "regen", label: "Case 05", title: "No Regen · Harsh Brake Pedal",
+      symptom: "Warning lights for ABS, VSC, and Brake appear. Braking feels firm and grabs hard on the hydraulic pads, with zero green energy arrows returning to the battery.",
+      pids: { ice: "0 RPM", mg1: "−2,100", mg2: "1,800", soc: "55%", bdv: "0.12 V", temp: "82°F", dtc: "C1256 (Brake Act.)" },
+      opts: [
+        { label: "Failed brake actuator / skid-control ECU forcing 100% hydraulic failsafe braking", ok: true, why: "Cooperative regen requires the brake ECU to blend MG2 regen with hydraulic pressure. With C1256, it defaults to safe mechanical brakes only—killing regen!" },
+        { label: "HV battery overcharged at 100% SOC", ok: false, why: "SOC is right in the sweet spot at 55%." },
+        { label: "Clogged air filter on the gas engine", ok: false, why: "Unrelated to ABS/brake actuator code C1256." }
+      ]
+    },
+    {
+      id: "misfire", label: "Case 06", title: "Screaming ICE + Sluggish Merge",
+      symptom: "Merging onto the freeway, the gas engine sounds unusually loud and labored while acceleration drags. Pack SOC drops quickly as MG2 tries to compensate.",
+      pids: { ice: "4,400 RPM", mg1: "+7,000", mg2: "3,400", soc: "38%", bdv: "0.16 V", temp: "96°F", dtc: "P0302 (Cyl #2)" },
+      opts: [
+        { label: "ICE Cylinder #2 misfire — eCVT raises RPM & drains pack trying to make torque", ok: true, why: "Don't overlook basic ICE faults on a hybrid! With Cyl #2 dead, the Hybrid Control ECU revs higher and leans on MG2 to mask missing combustion torque." },
+        { label: "Damaged 78T Ring Gear bearings", ok: false, why: "Gear speeds match the Willis law exactly (3.6 × 4,400 − 2.6 × 3,400 = +7,000 RPM) — the fault is the P0302 misfire." },
+        { label: "Failed cabin heater blower", ok: false, why: "Completely unrelated to P0302 misfire and loss of highway power." }
+      ]
+    }
+  ];
+
+  var QUIZ = [
+    {
+      tag: "Q1 · Willis Planetary Law",
+      q: "In a 78T Ring / 30T Sun planetary set, what happens to MG1 when the ICE is OFF (0 RPM) and the car drives forward (MG2 > 0)?",
+      choices: ["MG1 stops at 0 RPM", "MG1 spins backward at −2.6 × MG2 RPM", "MG1 spins forward at +3.6 × MG2 RPM", "The Ring Gear locks solid"],
+      ans: 1,
+      explain: "Setting ICE = 0 in MG1 = 3.6×ICE − 2.6×MG2 leaves MG1 = −2.6 × MG2 (spinning backwards freely)."
+    },
+    {
+      tag: "Q2 · Permanent Torque Split",
+      q: "With 78 Ring teeth and 30 Sun teeth (108 total), what share of ICE engine torque travels mechanically straight to the Ring Gear?",
+      choices: ["27.8%", "50.0%", "72.2%", "100%"],
+      ans: 2,
+      explain: "Ring Torque Share = Z_R ÷ (Z_R + Z_S) = 78 ÷ 108 = 72.2% mechanical, 27.8% electrical via MG1."
+    },
+    {
+      tag: "Q3 · High-Speed EV Limit",
+      q: "Why do many power-split hybrids automatically spin up the gas engine above ~45 mph even when cruising lightly?",
+      choices: ["To keep the headlights bright", "To prevent MG1 from exceeding its safe negative RPM overspeed limit", "To warm the brake rotors", "Because electric motors stall at 45 mph"],
+      ans: 1,
+      explain: "At 0 ICE RPM, MG1 spins at −2.6 × MG2. Spinning the ICE gently keeps MG1 safely below ~10,000 RPM!"
+    },
+    {
+      tag: "Q4 · Reverse Operation",
+      q: "How does a power-split hybrid (Toyota THS / Ford eCVT) drive backward in Reverse?",
+      choices: ["Engages a sliding reverse idler gear", "Reverses the gas engine crankshaft direction", "Reverses MG2's 3-phase rotation electrically—no reverse gear needed", "Drops a belt onto a reverse pulley"],
+      ans: 2,
+      explain: "There is NO reverse gear! The inverter reverses 3-phase AC sequence so MG2 spins the Ring Gear backward."
+    },
+    {
+      tag: "Q5 · Atkinson Cycle Secret",
+      q: "What makes an Atkinson-cycle hybrid engine exceed 40% brake thermal efficiency?",
+      choices: ["Late intake valve closing creates an expansion ratio larger than the compression ratio", "It uses diesel fuel", "It eliminates piston rings", "It runs without coolant"],
+      ans: 0,
+      explain: "LIVC pushes a bit of charge back out during compression, extracting more expansion work per drop of fuel."
+    },
+    {
+      tag: "Q6 · Series vs. Power-Split",
+      q: "Why do power-split hybrids beat pure Series hybrids at steady 70 mph highway speeds?",
+      choices: ["They bypass 72.2% of ICE torque mechanically straight to the wheels with minimal conversion loss", "They carry larger gasoline tanks", "They disable regen permanently", "Series hybrids cannot exceed 50 mph"],
+      ans: 0,
+      explain: "Direct mechanical flow avoids double conversion (mechanical → electrical → mechanical) on highways."
+    },
+    {
+      tag: "Q7 · Hybrid SOC Buffer",
+      q: "Why do non-plug-in hybrid packs deliberately keep battery SOC centered between roughly 40% and 80%?",
+      choices: ["The gauge is broken above 80%", "To reserve room for regen braking while extending cycle life dramatically", "NiMH batteries cannot exceed 80% ever", "To save copper wire"],
+      ans: 1,
+      explain: "Mid-range SOC keeps headroom to absorb sudden downhill regen AND prevents deep-discharge cell aging."
+    },
+    {
+      tag: "Q8 · Classic P0A80 Diagnosis",
+      q: "Which live scan-tool reading strongly confirms a failing NiMH hybrid battery pack (DTC P0A80)?",
+      choices: ["Block voltage spread (ΔV) of 0.84 V under load and erratic SOC jumps", "Equal block voltages within 0.05 V", "MG1 spinning backward during EV launch", "Coolant temp holding steady at 195°F"],
+      ans: 0,
+      explain: "Weak modules sag sharply under load and spike during regen, pushing ΔV well above the ~0.30 V limit."
+    }
+  ];
+
+  var state = {
+    theme: "light", size: "100%", space: "standard", motion: "standard", labels: true,
+    activeTab: 0, visited: { 0: true }, activePart: 0,
+    playing: true, mph: 45, ice: 1800, angR: 0, angC: 0, angS: 0, angP: 0,
+    arch: "split", sortPicks: {},
+    spTq: 140, spIce: 2400, spMph: 40,
+    ef: "ev",
+    caseIdx: 0, casePicks: {},
+    quiz: {}
+  };
+
+  function applyPrefs() {
+    var html = document.documentElement;
+    html.setAttribute("data-theme", state.theme);
+    html.style.fontSize = state.size;
+    html.setAttribute("data-spacing", state.space);
+    html.setAttribute("data-motion", state.motion);
+    var bt = document.getElementById("btn-theme");
+    if (bt) { bt.textContent = state.theme === "dark" ? "Light theme" : "Dark theme"; bt.setAttribute("aria-pressed", String(state.theme === "dark")); }
+    var bf = document.getElementById("bench-frame");
+    if (bf) bf.classList.toggle("hide-labels", !state.labels);
+    var bl = document.getElementById("btn-labels");
+    if (bl) { bl.textContent = state.labels ? "Shown" : "Hidden"; bl.setAttribute("aria-pressed", String(state.labels)); }
+    document.querySelectorAll("button[data-size]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-size") === state.size)); });
+    document.querySelectorAll("button[data-space]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-space") === state.space)); });
+    document.querySelectorAll("button[data-motion]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-motion") === state.motion)); });
+  }
+
+  function setTab(idx, scrollTop) {
+    idx = clamp(idx, 0, TOTAL_TABS - 1);
+    state.activeTab = idx;
+    state.visited[idx] = true;
+    for (var i = 0; i < TOTAL_TABS; i++) {
+      var tb = document.getElementById("tab-" + i), pn = document.getElementById("panel-" + i);
+      if (tb) { tb.setAttribute("aria-selected", String(i === idx)); tb.classList.toggle("is-visited", Boolean(state.visited[i])); }
+      if (pn) pn.hidden = (i !== idx);
+    }
+    var labels = [
+      "Live planetary gearset (78T/30T) & collinear nomograph",
+      "Series vs. Parallel vs. Power-Split layouts",
+      "Exact 72.2% / 27.8% torque-split & Atkinson lab",
+      "Live hybrid drive mode flow & NiMH/Li-ion table",
+      "6 ASE L3 hybrid scan-tool fault cases",
+      "8-question ASE L3 hybrid mastery check"
+    ];
+    setText("chapter-meta", "Chapter " + (idx + 1) + " of " + TOTAL_TABS + " · " + labels[idx]);
+    var pf = document.getElementById("progress-fill");
+    if (pf) pf.style.width = (((idx + 1) / TOTAL_TABS) * 100).toFixed(2) + "%";
+    if (scrollTop) {
+      var target = document.querySelector(".tablist-wrap");
+      if (target && target.scrollIntoView) target.scrollIntoView({ behavior: state.motion === "reduced" ? "auto" : "smooth", block: "start" });
+    }
+  }
+
+  // ===== CHAPTER 1: PLANETARY BENCH & NOMOGRAPH =====
+  function renderPlanetary() {
+    var mg2 = Math.round(state.mph * 60);
+    var ice = state.ice;
+    var mg1 = Math.round(mg1From(ice, mg2));
+    var over = Math.abs(mg1) > 9000;
+    var warn = !over && Math.abs(mg1) > 7000;
+
+    setText("val-mph", state.mph + " mph · " + fmtSigned(mg2).replace("+", "") + " RPM");
+    setText("val-ice", ice.toLocaleString() + " RPM");
+    document.getElementById("sl-mph").value = String(state.mph);
+    document.getElementById("sl-ice").value = String(ice);
+
+    var mb = document.getElementById("mg1-badge");
+    mb.className = "status-flag" + (over ? " bad" : (warn ? " warn" : ""));
+    mb.textContent = over ? "▲ MG1 OVERSPEED · START ICE!" : (warn ? "▲ HIGH MG1 SPEED" : "● MG1 SAFE RANGE");
+    document.getElementById("kpi-mg1-box").className = "kpi-box " + (over ? "is-bad" : (warn ? "is-warn" : "is-mg1"));
+
+    // Nomograph Y mapping: +10,000 -> y=82, 0 -> y=229, -10,000 -> y=376 (scale = 147px / 10000 RPM)
+    var yOf = function (rpm) { return clamp(229 - (rpm / 10000) * 147, 74, 384); };
+    var y1 = yOf(mg1), yC = yOf(ice), y2 = yOf(mg2);
+    document.getElementById("nomo-line").setAttribute("y1", y1.toFixed(1));
+    document.getElementById("nomo-line").setAttribute("y2", y2.toFixed(1));
+    document.getElementById("nomo-mg1").setAttribute("cy", y1.toFixed(1));
+    document.getElementById("nomo-ice").setAttribute("cy", yC.toFixed(1));
+    document.getElementById("nomo-mg2").setAttribute("cy", y2.toFixed(1));
+    document.getElementById("nomo-mg1-lbl").setAttribute("y", (y1 > 345 ? y1 - 12 : y1 + 18).toFixed(1));
+    document.getElementById("nomo-ice-lbl").setAttribute("y", (yC < 105 ? yC + 18 : yC - 12).toFixed(1));
+    document.getElementById("nomo-mg2-lbl").setAttribute("y", (y2 < 105 ? y2 + 18 : y2 - 12).toFixed(1));
+    setText("nomo-mg1-lbl", fmtSigned(mg1));
+    setText("nomo-ice-lbl", ice.toLocaleString());
+    setText("nomo-mg2-lbl", fmtSigned(mg2));
+
+    var mg1Role = ice === 0 ? "Freewheel (ICE off)" : (mg1 > 0 ? "Generating (→ MG2)" : (mg1 === 0 ? "Locked (Overdrive!)" : "Motoring (Recirc.)"));
+    var ratioTxt = mg2 === 0 ? "∞ (Idle Chg)" : (ice === 0 ? "EV Only" : Math.abs(ice / mg2).toFixed(2) + " : 1");
+    setText("kpi-mg1", fmtSigned(mg1) + " RPM");
+    setText("kpi-mg1-role", mg1Role);
+    setText("kpi-ice", ice.toLocaleString() + " RPM");
+    setText("kpi-ice-state", ice === 0 ? "Engine OFF" : "Atkinson Running");
+    setText("kpi-mg2", fmtSigned(mg2) + " RPM");
+    setText("kpi-mph", state.mph < 0 ? Math.abs(state.mph) + " mph Rev" : state.mph + " mph");
+    setText("kpi-ratio", ratioTxt);
+
+    setText("svg-c0", fmtSigned(mg2) + " RPM (" + state.mph + " mph)");
+    setText("svg-c1", ice.toLocaleString() + " RPM · 72.2% mech");
+    setText("svg-c2", fmtSigned(mg1) + " RPM · 27.8% elec");
+    setText("svg-c3", mg1Role);
+    setText("svg-c4", state.mph < 0 ? "Reverse EV Drive" : (ice === 0 ? "EV Drive / Regen" : "Drives wheels + Boost"));
+    setText("svg-eq-banner", "MG1 = 3.6×(" + ice.toLocaleString() + ") − 2.6×(" + fmtSigned(mg2) + ") = " + fmtSigned(mg1) + " RPM · " + state.mph + " mph");
+
+    setActivePart(state.activePart);
+  }
+
+  function setActivePart(idx) {
+    state.activePart = idx;
+    var p = PART_INFO[idx];
+    document.querySelectorAll("#bench-svg .part-node").forEach(function (g) { g.classList.toggle("is-active", Number(g.getAttribute("data-part")) === idx); });
+    document.querySelectorAll(".part-card").forEach(function (c) { c.classList.toggle("is-active", Number(c.getAttribute("data-part")) === idx); });
+    setText("active-part-num", p.num);
+    setText("active-part-title", p.title);
+    document.getElementById("active-part-body").innerHTML = p.desc;
+    var mg2 = Math.round(state.mph * 60), mg1 = Math.round(mg1From(state.ice, mg2));
+    var vals = [fmtSigned(mg2) + " RPM", state.ice.toLocaleString() + " RPM", fmtSigned(mg1) + " RPM", state.ice === 0 ? "Freewheel" : (mg1 >= 0 ? "Generator" : "Motoring"), state.mph < 0 ? "Reverse" : "Forward", "40–80% SOC"];
+    setText("active-part-metric", vals[idx]);
+    setText("active-part-sub", p.sub);
+  }
+
+  function renderPartsList() {
+    var list = document.getElementById("parts-list");
+    list.innerHTML = PART_INFO.map(function (p, i) {
+      return '<button type="button" class="part-card' + (i === state.activePart ? " is-active" : "") + '" data-part="' + i + '">' +
+        '<div class="part-card-num">' + p.num + ' · COMPONENT</div>' +
+        '<div class="part-card-title">' + p.title + '</div>' +
+        '<div class="part-card-sub">' + p.sub + '</div></button>';
+    }).join("");
+    list.querySelectorAll(".part-card").forEach(function (b) { b.addEventListener("click", function () { setActivePart(Number(b.getAttribute("data-part"))); }); });
+  }
+
+  var lastTs = 0;
+  function tick(ts) {
+    if (!lastTs) lastTs = ts;
+    var dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    if (state.playing && state.activeTab === 0 && state.motion !== "reduced") {
+      var mg2 = state.mph * 60, ice = state.ice, mg1 = mg1From(ice, mg2);
+      var k = 0.045; // smooth visual deg/sec per RPM
+      state.angR = (state.angR + mg2 * k * dt) % 360;
+      state.angC = (state.angC + ice * k * dt) % 360;
+      state.angS = (state.angS + mg1 * k * dt) % 360;
+      state.angP = (state.angP + (mg2 - ice) * k * 1.6 * dt) % 360;
+      var rg = document.getElementById("svg-ring-grp"), cg = document.getElementById("svg-carrier-grp"), sg = document.getElementById("svg-sun-grp");
+      if (rg) rg.setAttribute("transform", "rotate(" + state.angR.toFixed(1) + ", 190, 212)");
+      if (cg) cg.setAttribute("transform", "rotate(" + state.angC.toFixed(1) + ", 190, 212)");
+      if (sg) sg.setAttribute("transform", "rotate(" + state.angS.toFixed(1) + ", 190, 212)");
+      document.querySelectorAll(".planet-spin").forEach(function (el) { el.setAttribute("transform", "rotate(" + state.angP.toFixed(1) + ")"); });
+    }
+    if (typeof requestAnimationFrame === "function") requestAnimationFrame(tick);
+  }
+
+  // ===== CHAPTER 2: HYBRID ARCHITECTURES & SORTER =====
+  function renderArch() {
+    var m = ARCH_META[state.arch];
+    document.querySelectorAll("[data-arch]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-arch") === state.arch)); });
+    var bd = document.getElementById("arch-badge");
+    bd.className = "status-flag " + m.cls;
+    bd.textContent = m.badge;
+
+    var box = function (x, y, w, h, lbl, sub, col, soft) {
+      return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="8" fill="' + soft + '" stroke="' + col + '" stroke-width="1.8" />' +
+        '<text x="' + (x + w / 2) + '" y="' + (y + h / 2 - 4) + '" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.2" font-weight="700" fill="' + col + '">' + lbl + '</text>' +
+        '<text x="' + (x + w / 2) + '" y="' + (y + h / 2 + 13) + '" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.8" fill="var(--ink)">' + sub + '</text>';
+    };
+    var body = "";
+    if (state.arch === "series") {
+      body =
+        '<line x1="174" y1="108" x2="232" y2="108" stroke="var(--ice)" stroke-width="4" class="flow-anim" />' +
+        '<line x1="372" y1="108" x2="432" y2="108" stroke="var(--mg1)" stroke-width="4" class="flow-anim" />' +
+        '<line x1="572" y1="108" x2="628" y2="108" stroke="var(--mg2)" stroke-width="4" class="flow-anim" />' +
+        '<line x1="752" y1="108" x2="800" y2="108" stroke="var(--mg2)" stroke-width="4" class="flow-anim" />' +
+        '<line x1="502" y1="142" x2="502" y2="178" stroke="var(--bat-fill)" stroke-width="3.6" class="flow-anim" />' +
+        box(34, 74, 140, 68, "ICE ENGINE", "Runs generator only", "var(--ice)", "var(--ice-soft)") +
+        box(232, 74, 140, 68, "GENERATOR", "Mech → Electric", "var(--mg1)", "var(--mg1-soft)") +
+        box(432, 74, 140, 68, "INVERTER", "Power router", "var(--bat)", "var(--bat-soft)") +
+        box(628, 74, 124, 68, "EV MOTOR", "100% drive torque", "var(--mg2)", "var(--mg2-soft)") +
+        box(800, 78, 56, 60, "WHL", "Drive", "var(--ink)", "var(--subtle)") +
+        box(432, 178, 140, 44, "HV BATTERY", "Buffer pack", "var(--bat)", "var(--bat-soft)") +
+        '<text x="440" y="246" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.6" font-weight="600" fill="var(--muted)">' + m.desc + '</text>';
+    } else if (state.arch === "parallel") {
+      body =
+        '<line x1="174" y1="108" x2="232" y2="108" stroke="var(--ice)" stroke-width="4" class="flow-anim" />' +
+        '<line x1="312" y1="108" x2="362" y2="108" stroke="var(--ice)" stroke-width="4" class="flow-anim" />' +
+        '<line x1="502" y1="108" x2="564" y2="108" stroke="var(--mg2)" stroke-width="4" class="flow-anim" />' +
+        '<line x1="704" y1="108" x2="778" y2="108" stroke="var(--mg2)" stroke-width="4" class="flow-anim" />' +
+        '<line x1="432" y1="142" x2="432" y2="178" stroke="var(--bat-fill)" stroke-width="3.6" class="flow-anim" />' +
+        box(34, 74, 140, 68, "ICE ENGINE", "Direct torque", "var(--ice)", "var(--ice-soft)") +
+        box(232, 86, 80, 44, "CLUTCH", "Disconnect", "var(--warn)", "var(--warn-soft)") +
+        box(362, 74, 140, 68, "P2 MOTOR", "Assist + Regen", "var(--mg2)", "var(--mg2-soft)") +
+        box(564, 74, 140, 68, "6–8 SPD AUTO", "Stepped gears", "var(--accent)", "var(--accent-soft)") +
+        box(778, 78, 66, 60, "WHL", "Drive", "var(--ink)", "var(--subtle)") +
+        box(362, 178, 140, 44, "HV BATTERY", "48V or 200–350V", "var(--bat)", "var(--bat-soft)") +
+        '<text x="440" y="246" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.6" font-weight="600" fill="var(--muted)">' + m.desc + '</text>';
+    } else {
+      body =
+        '<line x1="174" y1="108" x2="252" y2="108" stroke="var(--ice)" stroke-width="4.4" class="flow-anim" />' +
+        '<line x1="392" y1="90" x2="480" y2="66" stroke="var(--mg1)" stroke-width="3.4" class="flow-anim" />' +
+        '<line x1="392" y1="126" x2="626" y2="126" stroke="var(--mg2)" stroke-width="4.4" class="flow-anim" />' +
+        '<line x1="550" y1="98" x2="550" y2="178" stroke="var(--bat-fill)" stroke-width="3.4" class="flow-anim" />' +
+        '<line x1="620" y1="74" x2="696" y2="96" stroke="var(--mg1)" stroke-width="3" class="flow-anim" />' +
+        '<line x1="762" y1="126" x2="800" y2="126" stroke="var(--mg2)" stroke-width="4.4" class="flow-anim" />' +
+        box(34, 74, 140, 68, "ICE ENGINE", "Atkinson (Carrier)", "var(--ice)", "var(--ice-soft)") +
+        box(252, 74, 140, 68, "PLANETARY PSD", "72.2% M / 27.8% E", "var(--accent)", "var(--accent-soft)") +
+        box(480, 38, 140, 60, "MG1 (SUN)", "Ratio + Generator", "var(--mg1)", "var(--mg1-soft)") +
+        box(626, 94, 136, 64, "MG2 (RING)", "Traction + Regen", "var(--mg2)", "var(--mg2-soft)") +
+        box(800, 96, 56, 60, "WHL", "Drive", "var(--ink)", "var(--subtle)") +
+        box(480, 178, 140, 44, "HV BATTERY", "Inverter + Buffer", "var(--bat)", "var(--bat-soft)") +
+        '<text x="440" y="246" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.6" font-weight="600" fill="var(--muted)">' + m.desc + '</text>';
+    }
+    document.getElementById("arch-svg").innerHTML = body;
+  }
+
+  function renderSorter() {
+    var grid = document.getElementById("sorter-grid"), right = 0;
+    grid.innerHTML = SORT_ITEMS.map(function (it, i) {
+      var p = state.sortPicks[i], cls = p ? (p === it.ans ? "is-right" : "is-wrong") : "";
+      if (p === it.ans) right++;
+      return '<div class="sort-item ' + cls + '"><div class="sort-text">' + it.text + '</div>' +
+        '<div class="sort-btns">' +
+          '<button type="button" class="btn btn-sm" data-s-idx="' + i + '" data-s-val="series" aria-pressed="' + String(p === "series") + '">Series</button>' +
+          '<button type="button" class="btn btn-sm" data-s-idx="' + i + '" data-s-val="parallel" aria-pressed="' + String(p === "parallel") + '">Parallel</button>' +
+          '<button type="button" class="btn btn-sm" data-s-idx="' + i + '" data-s-val="split" aria-pressed="' + String(p === "split") + '">Power-Split</button>' +
+        '</div>' + (p ? '<div class="sort-fb">' + (p === it.ans ? "✓ Correct — " : "✕ Review — ") + it.why + '</div>' : '') + '</div>';
+    }).join("");
+    setText("sort-score", right + " / " + SORT_ITEMS.length + " correct");
+    grid.querySelectorAll("[data-s-idx]").forEach(function (b) { b.addEventListener("click", function () { state.sortPicks[Number(b.getAttribute("data-s-idx"))] = b.getAttribute("data-s-val"); renderSorter(); }); });
+  }
+
+  // ===== CHAPTER 3: TORQUE & POWER SPLIT CONSERVATION LAB =====
+  function renderSplit() {
+    var svg = document.getElementById("split-svg");
+    if (!svg) return;
+    var tIce = state.spTq, nIce = state.spIce, nMg2 = state.spMph * 60;
+    var nMg1 = mg1From(nIce, nMg2);
+    var tRing = tIce * TORQ_RING_FRAC;
+    var tMg1 = tIce * TORQ_SUN_FRAC;
+    var omega = function (rpm) { return (rpm * 2 * Math.PI) / 60; };
+    var pIce = (tIce * omega(nIce)) / 1000;
+    var pMech = (tRing * omega(nMg2)) / 1000;
+    var pElec = (tMg1 * omega(nMg1)) / 1000; // positive = MG1 generates, negative = power recirculation!
+    var recirc = pElec < -0.1;
+
+    setText("val-sp-tq", tIce + " Nm");
+    setText("val-sp-ice", nIce.toLocaleString() + " RPM");
+    setText("val-sp-mph", state.spMph + " mph");
+    setText("sp-p-ice", pIce.toFixed(1) + " kW");
+    setText("sp-p-mech", pMech.toFixed(1) + " kW");
+    setText("sp-t-ring", tRing.toFixed(1) + " Nm to Ring");
+    setText("sp-p-mg1", (pElec < 0 ? "−" : "+") + Math.abs(pElec).toFixed(1) + " kW");
+    setText("sp-mg1-dir", recirc ? "Recirculating! (MG1 motors)" : "Generating (→ MG2/Pack)");
+    document.getElementById("sp-mg1-box").className = "kpi-box " + (recirc ? "is-warn" : "is-mg1");
+    setText("sp-sum", (pMech + pElec).toFixed(1) + " kW");
+
+    var maxP = Math.max(40, Math.abs(pIce), Math.abs(pMech), Math.abs(pElec)) * 1.25;
+    var barW = function (val) { return Math.min(440, (Math.abs(val) / maxP) * 440); };
+    var row = function (y, lbl, val, col, soft, note) {
+      var w = barW(val);
+      return '<text x="202" y="' + (y + 22) + '" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="' + col + '">' + lbl + '</text>' +
+        '<rect x="218" y="' + y + '" width="450" height="34" rx="5" fill="var(--subtle)" stroke="var(--border)" />' +
+        '<rect x="218" y="' + y + '" width="' + w.toFixed(1) + '" height="34" rx="5" fill="' + soft + '" stroke="' + col + '" stroke-width="1.8" />' +
+        '<text x="684" y="' + (y + 22) + '" font-family="ui-monospace, monospace" font-size="10.2" font-weight="700" fill="var(--ink)">' + (val < 0 ? "−" : "") + Math.abs(val).toFixed(1) + ' kW · ' + note + '</text>';
+    };
+    svg.innerHTML =
+      '<text x="34" y="28" font-family="ui-monospace, monospace" font-size="9.6" font-weight="700" fill="var(--accent)">EXACT ENERGY CONSERVATION: P_ICE = P_MECH (RING) + P_ELEC (MG1)</text>' +
+      '<text x="846" y="28" text-anchor="end" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="' + (recirc ? "var(--warn)" : "var(--ok)") + '">' + (recirc ? "▲ POWER RECIRCULATION" : "● NORMAL POWER-SPLIT") + '</text>' +
+      row(58, "ICE INPUT (Carrier)", pIce, "var(--ice)", "var(--ice-soft)", tIce + " Nm @ " + nIce.toLocaleString() + " RPM") +
+      row(114, "MECH PATH (Ring 78T)", pMech, "var(--mg2)", "var(--mg2-soft)", "72.2% torque direct") +
+      row(170, "ELEC PATH (Sun 30T)", pElec, recirc ? "var(--warn)" : "var(--mg1)", recirc ? "var(--warn-soft)" : "var(--mg1-soft)", recirc ? "MG1 motors (−RPM)" : "27.8% torque → gen") +
+      '<rect x="34" y="226" width="812" height="36" rx="6" fill="var(--bench-face)" stroke="var(--border)" />' +
+      '<text x="440" y="248" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.4" font-weight="700" fill="var(--ink)">Sum Check: ' + pMech.toFixed(1) + ' + (' + pElec.toFixed(1) + ') = ' + (pMech + pElec).toFixed(1) + ' kW (exact match to ' + pIce.toFixed(1) + ' kW ICE input!)</text>';
+  }
+
+  // ===== CHAPTER 4: HYBRID ENERGY FLOW =====
+  function renderFlow() {
+    var m = FLOW_META[state.ef];
+    document.querySelectorAll("[data-ef]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-ef") === state.ef)); });
+    var cls = function (v) { return "flow-anim" + (v === 0 ? " is-off" : (v < 0 ? " is-rev" : "")); };
+    var box = function (x, y, w, h, lbl, sub, col, soft) {
+      return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="9" fill="' + soft + '" stroke="' + col + '" stroke-width="1.9" />' +
+        '<text x="' + (x + w / 2) + '" y="' + (y + h / 2 - 4) + '" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.2" font-weight="700" fill="' + col + '">' + lbl + '</text>' +
+        '<text x="' + (x + w / 2) + '" y="' + (y + h / 2 + 13) + '" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="var(--ink)">' + sub + '</text>';
+    };
+    document.getElementById("flow-svg").innerHTML =
+      '<text x="34" y="28" font-family="ui-monospace, monospace" font-size="9.6" font-weight="700" fill="var(--accent)">HYBRID ENERGY ROUTING · ' + m.title + '</text>' +
+      '<line x1="184" y1="98" x2="294" y2="98" stroke="var(--ice)" stroke-width="4.6" class="' + cls(m.ice) + '" />' +
+      '<line x1="454" y1="98" x2="546" y2="98" stroke="var(--mg2)" stroke-width="4.6" class="' + cls(m.mg2) + '" />' +
+      '<line x1="706" y1="98" x2="778" y2="98" stroke="var(--mg2)" stroke-width="4.6" class="' + cls(m.mg2) + '" />' +
+      '<line x1="374" y1="132" x2="374" y2="168" stroke="var(--mg1)" stroke-width="3.6" class="' + cls(m.mg1) + '" />' +
+      '<line x1="454" y1="194" x2="546" y2="194" stroke="var(--bat-fill)" stroke-width="4" class="' + cls(m.bat) + '" />' +
+      '<line x1="626" y1="168" x2="626" y2="132" stroke="var(--bat-fill)" stroke-width="4" class="' + cls(m.bat) + '" />' +
+      box(44, 64, 140, 68, "ICE ENGINE", m.ice ? "Running (Atkinson)" : "OFF (0 RPM)", "var(--ice)", m.ice ? "var(--ice-soft)" : "var(--subtle)") +
+      box(294, 64, 160, 68, "PLANETARY PSD", "MG1 / Carrier / MG2", "var(--accent)", "var(--accent-soft)") +
+      box(546, 64, 160, 68, "MG2 / WHEELS", m.mg2 < 0 ? (state.ef === "rev" ? "Reverse Drive" : "Generating (Regen)") : "Traction Drive", "var(--mg2)", "var(--mg2-soft)") +
+      box(778, 68, 66, 60, "WHL", state.ef === "rev" ? "◀ Rev" : "Fwd ▶", "var(--ink)", "var(--subtle)") +
+      box(294, 168, 160, 52, "MG1 &amp; INV.", m.mg1 ? "Generating / Ratio" : "Freewheel / Off", "var(--mg1)", m.mg1 ? "var(--mg1-soft)" : "var(--subtle)") +
+      box(546, 168, 160, 52, "HV BATTERY", m.bat < 0 ? "Charging (+SOC)" : "Discharging (−SOC)", "var(--bat)", "var(--bat-soft)") +
+      '<rect x="34" y="232" width="812" height="26" rx="5" fill="var(--subtle)" stroke="var(--border)" />' +
+      '<text x="440" y="249" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.4" font-weight="600" fill="var(--ink)">' + m.note + '</text>';
+  }
+
+  // ===== CHAPTER 5: DIAGNOSTICS =====
+  function scanToolSvg(c) {
+    var p = c.pids;
+    var row = function (x, y, lbl, val, bad) {
+      return '<rect x="' + x + '" y="' + y + '" width="136" height="44" rx="5" fill="' + (bad ? "var(--risk-soft)" : "var(--bench-face)") + '" stroke="' + (bad ? "var(--risk)" : "var(--border)") + '" stroke-width="1.3" />' +
+        '<text x="' + (x + 10) + '" y="' + (y + 16) + '" font-family="ui-monospace, monospace" font-size="7.6" font-weight="700" fill="var(--muted)">' + lbl + '</text>' +
+        '<text x="' + (x + 10) + '" y="' + (y + 34) + '" font-family="ui-monospace, monospace" font-size="11.2" font-weight="700" fill="' + (bad ? "var(--risk)" : "var(--ink)") + '">' + val + '</text>';
+    };
+    return '<svg viewBox="0 0 462 152" role="img" aria-label="Hybrid scan tool live PID snapshot for ' + c.title + '">' +
+      '<rect x="2" y="2" width="458" height="148" rx="8" fill="var(--subtle)" stroke="var(--border-strong)" stroke-width="1.4" />' +
+      '<text x="16" y="22" font-family="ui-monospace, monospace" font-size="8.6" font-weight="700" fill="var(--accent)">HYBRID SCAN TOOL · ' + p.dtc + '</text>' +
+      row(14, 34, "ICE RPM", p.ice, p.dtc.indexOf("P0302") === 0) +
+      row(162, 34, "MG1 / MG2", p.mg1 + " / " + p.mg2.split(" ")[0], p.dtc.indexOf("P0A7A") === 0) +
+      row(310, 34, "PACK SOC", p.soc, p.soc.indexOf("↔") >= 0) +
+      row(14, 90, "BLOCK ΔV", p.bdv, p.bdv.indexOf("0.84") === 0) +
+      row(162, 90, "PACK TEMP", p.temp, p.temp.indexOf("134") === 0) +
+      row(310, 90, "PRIMARY DTC", p.dtc.split(" ")[0], true) +
+    '</svg>';
+  }
+
+  function renderDiag() {
+    var tabs = document.getElementById("case-tabs");
+    tabs.innerHTML = DIAG_CASES.map(function (c, i) {
+      var pick = state.casePicks[i], solved = pick !== undefined && c.opts[pick].ok;
+      return '<button type="button" class="case-btn' + (solved ? " is-solved" : "") + '" role="tab" aria-selected="' + String(i === state.caseIdx) + '" data-case="' + i + '">' +
+        '<small>' + c.label + '</small><strong>' + c.title + '</strong></button>';
+    }).join("");
+    tabs.querySelectorAll("[data-case]").forEach(function (b) { b.addEventListener("click", function () { state.caseIdx = Number(b.getAttribute("data-case")); renderDiag(); }); });
+    var c = DIAG_CASES[state.caseIdx], pick = state.casePicks[state.caseIdx];
+    var stage = document.getElementById("diag-stage");
+    stage.innerHTML = '<div class="diag-grid">' +
+      '<div class="diag-card"><h3>' + c.label + ': ' + c.title + '</h3><p>' + c.symptom + '</p><div style="margin-top:0.85rem;">' + scanToolSvg(c) + '</div></div>' +
+      '<div class="diag-card"><h3>Select the Root Cause</h3><p>Match the highlighted PID anomaly and DTC to the exact hybrid subsystem fault.</p><div class="diag-opts">' +
+        c.opts.map(function (o, oi) {
+          var cls = pick !== undefined ? (o.ok ? "is-correct" : (oi === pick ? "is-wrong" : "")) : "";
+          return '<button type="button" class="diag-opt ' + cls + '" data-opt="' + oi + '">' + o.label + '</button>';
+        }).join("") + '</div>' +
+        (pick !== undefined ? '<div class="callout ' + (c.opts[pick].ok ? "is-ok" : "is-bad") + '"><strong>' + (c.opts[pick].ok ? "✓ Accurate Diagnosis — " : "✕ Re-check the PIDs — ") + '</strong>' + c.opts[pick].why + '</div>' : '') +
+      '</div></div>';
+    stage.querySelectorAll("[data-opt]").forEach(function (b) { b.addEventListener("click", function () { state.casePicks[state.caseIdx] = Number(b.getAttribute("data-opt")); renderDiag(); }); });
+  }
+
+  // ===== CHAPTER 6: QUIZ =====
+  function renderQuiz() {
+    var grid = document.getElementById("quiz-grid"), answered = 0, correct = 0;
+    grid.innerHTML = QUIZ.map(function (q, qi) {
+      var pick = state.quiz[qi];
+      if (pick !== undefined) { answered++; if (pick === q.ans) correct++; }
+      return '<div class="q-card"><div class="q-tag">' + q.tag + '</div><div class="q-stem">' + q.q + '</div><div class="q-choices">' +
+        q.choices.map(function (ch, ci) {
+          var cls = pick !== undefined ? (ci === q.ans ? "is-correct" : (ci === pick ? "is-wrong" : "")) : "";
+          return '<button type="button" class="q-choice ' + cls + '" data-qi="' + qi + '" data-ci="' + ci + '">' + ch + '</button>';
+        }).join("") + '</div>' + (pick !== undefined ? '<div class="q-explain"><strong>' + (pick === q.ans ? "✓ Correct" : "✕ Review") + ':</strong> ' + q.explain + '</div>' : '') + '</div>';
+    }).join("");
+    setText("quiz-score", answered + " / " + QUIZ.length + " answered · " + correct + " correct");
+    document.getElementById("quiz-meter-fill").style.width = ((correct / QUIZ.length) * 100).toFixed(1) + "%";
+    grid.querySelectorAll("[data-qi]").forEach(function (b) { b.addEventListener("click", function () { state.quiz[Number(b.getAttribute("data-qi"))] = Number(b.getAttribute("data-ci")); renderQuiz(); }); });
+  }
+
+  // ===== WIRING =====
+  document.getElementById("btn-theme").addEventListener("click", function () { state.theme = state.theme === "dark" ? "light" : "dark"; applyPrefs(); });
+  document.getElementById("btn-access").addEventListener("click", function () { var p = document.getElementById("access-panel"), open = p.hidden; p.hidden = !open; document.getElementById("btn-access").setAttribute("aria-expanded", String(open)); });
+  document.getElementById("btn-labels").addEventListener("click", function () { state.labels = !state.labels; applyPrefs(); });
+  document.querySelectorAll("button[data-size]").forEach(function (b) { b.addEventListener("click", function () { state.size = b.getAttribute("data-size"); applyPrefs(); }); });
+  document.querySelectorAll("button[data-space]").forEach(function (b) { b.addEventListener("click", function () { state.space = b.getAttribute("data-space"); applyPrefs(); }); });
+  document.querySelectorAll("button[data-motion]").forEach(function (b) { b.addEventListener("click", function () { state.motion = b.getAttribute("data-motion"); applyPrefs(); }); });
+  document.querySelectorAll(".tab[data-tab]").forEach(function (tb) {
+    tb.addEventListener("click", function () { setTab(Number(tb.getAttribute("data-tab"))); });
+    tb.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); setTab((state.activeTab + 1) % TOTAL_TABS); document.getElementById("tab-" + state.activeTab).focus(); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); setTab((state.activeTab + TOTAL_TABS - 1) % TOTAL_TABS); document.getElementById("tab-" + state.activeTab).focus(); }
+    });
+  });
+  document.querySelectorAll("[data-goto]").forEach(function (b) { b.addEventListener("click", function () { setTab(Number(b.getAttribute("data-goto")), true); }); });
+
+  var bp = document.getElementById("btn-play");
+  bp.addEventListener("click", function () { state.playing = !state.playing; bp.textContent = state.playing ? "Pause" : "Play"; bp.setAttribute("aria-pressed", String(state.playing)); });
+  document.querySelectorAll("[data-preset]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var k = b.getAttribute("data-preset"), p = PRESETS[k];
+      if (!p) return;
+      state.mph = p.mph; state.ice = p.ice;
+      document.querySelectorAll("[data-preset]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      renderPlanetary();
+    });
+  });
+  document.getElementById("sl-mph").addEventListener("input", function (e) { state.mph = Number(e.target.value); document.querySelectorAll("[data-preset]").forEach(function (x) { x.setAttribute("aria-pressed", "false"); }); renderPlanetary(); });
+  document.getElementById("sl-ice").addEventListener("input", function (e) { state.ice = Number(e.target.value); document.querySelectorAll("[data-preset]").forEach(function (x) { x.setAttribute("aria-pressed", "false"); }); renderPlanetary(); });
+  document.querySelectorAll("#bench-svg .part-node").forEach(function (g) {
+    g.addEventListener("click", function () { setActivePart(Number(g.getAttribute("data-part"))); });
+    g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setActivePart(Number(g.getAttribute("data-part"))); } });
+  });
+
+  document.querySelectorAll("[data-arch]").forEach(function (b) { b.addEventListener("click", function () { state.arch = b.getAttribute("data-arch"); renderArch(); }); });
+  document.getElementById("sl-sp-tq").addEventListener("input", function (e) { state.spTq = Number(e.target.value); renderSplit(); });
+  document.getElementById("sl-sp-ice").addEventListener("input", function (e) { state.spIce = Number(e.target.value); renderSplit(); });
+  document.getElementById("sl-sp-mph").addEventListener("input", function (e) { state.spMph = Number(e.target.value); renderSplit(); });
+  document.querySelectorAll("[data-ef]").forEach(function (b) { b.addEventListener("click", function () { state.ef = b.getAttribute("data-ef"); renderFlow(); }); });
+  document.getElementById("btn-reset-quiz").addEventListener("click", function () { state.quiz = {}; renderQuiz(); });
+
+  // Init
+  applyPrefs();
+  renderPartsList();
+  renderPlanetary();
+  renderArch();
+  renderSorter();
+  renderSplit();
+  renderFlow();
+  renderDiag();
+  renderQuiz();
+  setTab(0);
+  if (typeof requestAnimationFrame === "function") requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
